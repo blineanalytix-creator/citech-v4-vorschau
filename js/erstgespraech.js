@@ -49,7 +49,8 @@
   function antworten() {
     return weg.slice(0, stand - 1).map(function (b) {
       var a = gewaehlt.get(b), wort = a && a.querySelector('strong');
-      return { kurz: b.getAttribute('data-kurz') || '', text: wort ? wort.textContent.trim() : '' };
+      // data-wort: das kurze Wort einer Antwort, die auf der Seite als ganzer Satz steht
+      return { kurz: b.getAttribute('data-kurz') || '', text: a ? (a.getAttribute('data-wort') || (wort ? wort.textContent.trim() : '')) : '' };
     }).filter(function (z) { return z.text; });
   }
 
