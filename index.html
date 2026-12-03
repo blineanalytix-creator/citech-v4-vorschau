@@ -28,21 +28,21 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=4">
-<link rel="stylesheet" href="css/leiste.css?v=4">
-<link rel="stylesheet" href="css/startseite.css?v=4">
+<link rel="stylesheet" href="css/grund.css?v=5">
+<link rel="stylesheet" href="css/leiste.css?v=5">
+<link rel="stylesheet" href="css/startseite.css?v=5">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=4" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=5" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese drei Zeilen entfernen: die zwei Vergleichsaufnahmen für ?take= und die Prüfhilfen -->
-<script src="ein-take/kling-daten.js?v=4" defer blocking="render"></script>
-<script src="ein-take/verbunden-daten.js?v=4" defer blocking="render"></script>
-<script src="js/pruefhilfen.js?v=4" defer blocking="render"></script>
+<script src="ein-take/kling-daten.js?v=5" defer blocking="render"></script>
+<script src="ein-take/verbunden-daten.js?v=5" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=5" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=4" defer blocking="render"></script>
-<script src="js/startseite.js?v=4" defer blocking="render"></script>
+<script src="js/leiste.js?v=5" defer blocking="render"></script>
+<script src="js/startseite.js?v=5" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -50,6 +50,7 @@
   <defs>
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
     <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
   </defs>
 </svg>
@@ -135,7 +136,7 @@
         <div class="aussage" id="aussage">
           <h1 id="titel"><span class="zeile">Lorem ipsum</span> <span class="zeile">dolor sit amet</span></h1>
           <p class="unterzeile">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
-          <a class="knopf" href="#">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+          <a class="knopf" id="hauptknopf" href="#">Zu den Angeboten <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-runter"/></svg></span></a>
         </div>
 
         <!-- Abschnitt nach dem Video: kommt aus dem Dunkel seines Bildschirms. Die vier Namen sind die Menüpunkte. -->

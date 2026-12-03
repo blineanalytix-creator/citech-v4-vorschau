@@ -14,6 +14,7 @@
    ?offen=2            Bereich 1 bis 4 der Leiste ist von Anfang an offen                       leiste.js
    ?ohnewarm           Leiste: Vorbereiten der offenen Formen abschalten                        leiste.js
    ?ohne=id1,id2       blendet einzelne Ebenen ganz aus (Ursachen von Hängern eingrenzen)       hier
+   ?tab=Text           stellt Text vor den Titel im Tab (Fassungen nebeneinander zeigen)        hier
    ?selbsttest=1       die Seite scrollt sich in 16 s selbst durch und meldet die Bildzeiten    hier
      &warten=2500      ... so viele Millisekunden nach dem Start des Videos (sonst 2500)
      &melden=8765      ... und schickt das Ergebnis an den Empfänger von pruefung/fluessig.py
@@ -34,6 +35,9 @@
 
   /* ?ohne=id1,id2 */
   (adresse.get('ohne') || '').split(',').forEach(function (id) { var el = id && document.getElementById(id); if (el) el.style.display = 'none'; });
+
+  /* ?tab=Text */
+  if (adresse.get('tab')) document.title = adresse.get('tab') + ' · ' + document.title;
 
   /* Stand der Fahrt, wie ihn js/startseite.js zum Ablesen bereitstellt */
   function stand() { return window.CITECH && window.CITECH.fahrt ? window.CITECH.fahrt.stand() : { aufnahme: '-', fassung: '-', stelle: 0, spulbar: false, bereit: false, gezeigt: -1, ziel: 0, springt: false, sprungMs: 0 }; }

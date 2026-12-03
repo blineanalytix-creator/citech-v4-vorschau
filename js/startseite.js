@@ -85,6 +85,7 @@
   var LICHT_ZIEL = { quer: { x: 0.71, y: 0.53 }, hoch: { x: 0.62, yInBreiten: 1.12 } };
   var LICHT_VIERFACH = ' scale(4)';   // die Lichtflächen sind im CSS ein Viertel groß gerechnet und fest vierfach vergrößert, das bleibt in jeder Verschiebung stehen
 
+  var WEGE_NACH_KLICK = 900;      // Millisekunden: So lange dauert der Auftritt der vier Wege nach dem Klick auf den Knopf im ersten Bildschirm
   var NACHLAUF = 160;             // Millisekunden: So weich gleitet die Bewegung dem Scrollen nach
   var LICHT_VORWAERMEN = 1500;    // Millisekunden nach dem Laden, in denen die Lichtflächen wirklich gezeichnet werden (siehe zeichneEnde)
   var ABSCHNITTE = 4;             // der Zähler unten rechts: "01 / 04"
@@ -323,6 +324,31 @@
   window.addEventListener('resize', waehleFassung);   // Handy gedreht oder Fenster vom Quer- ins Hochformat gezogen
   if (window.ResizeObserver) new ResizeObserver(messe).observe(karte);
   window.requestAnimationFrame(takt);
+
+
+  /* Der Knopf im ersten Bildschirm überspringt das Video: Die Seite springt ans Ende des Videos (dort ist das Bild schon dunkel), dann treten
+     die vier Wege auf wie beim Scrollen von Hand, nur von selbst. Eine Fahrt durch das ganze Video war zu lang (6 Sekunden, verworfen am 03.12.2026).
+     stelle wird beim Sprung mitgesetzt, sonst liefe das Video im Nachlauf einmal im Zeitraffer durch. Wer selbst scrollt, tippt oder eine Taste
+     drückt, übernimmt wieder. */
+  var fahrtNr = 0, wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function zuDenWegen(ereignis) {
+    ereignis.preventDefault();
+    var von = mass.oben + VA * mass.weg, bis = mass.oben + (VA + WA) * mass.weg, beginn = 0, diese = ++fahrtNr;
+    if (window.scrollY >= bis) return;
+    window.scrollTo(0, wenigBewegung.matches ? bis : Math.max(von, window.scrollY));
+    stelle = scrollAnteil();
+    if (wenigBewegung.matches) return;
+    von = window.scrollY;
+    window.requestAnimationFrame(function schritt(zeit) {
+      if (diese !== fahrtNr) return;
+      beginn = beginn || zeit;
+      var t = Math.min(1, (zeit - beginn) / WEGE_NACH_KLICK);
+      window.scrollTo(0, von + (bis - von) * weich(t));
+      if (t < 1) window.requestAnimationFrame(schritt);
+    });
+  }
+  hole('hauptknopf').addEventListener('click', zuDenWegen);
+  ['wheel', 'touchstart', 'keydown'].forEach(function (art) { window.addEventListener(art, function () { fahrtNr++; }, { passive: true }); });
 
 
   /* ===== 6. Zum Ablesen für die Prüfhilfen (js/pruefhilfen.js). Steuert nichts. ===== */
