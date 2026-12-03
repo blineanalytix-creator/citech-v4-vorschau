@@ -1,0 +1,154 @@
+/* CITECH AI · leiste.css
+   Kopf der Karte: Logo links, die Menü-Lasche aus Glas in der Mitte (klappt unter jedem Wort auf), Aktion rechts.
+   Das Verhalten (Form ausrechnen, öffnen, schließen) steht in js/leiste.js. Dieses Stylesheet regelt Aussehen und Übergänge:
+   Das Skript setzt nur Klassen (auf, an, da, bleibt, sofort, warm, geformt) und die gemessenen Maße.
+
+   Aufbau im HTML: header.leiste > a.logo, nav.menue, a.aktion, button.menue-knopf (nur Hochformat). Davor div.schleier.
+   In nav.menue liegen zuerst die Formen (span.schatten, span.glas, span.ton), dann je Bereich das Wort (a) und seine Fläche (div.flaeche).
+   Die geschlossene Lasche (Klasse "zu") steht im HTML, die offenen Formen (Klasse "offen") legt das Skript an, eine je Bereich. */
+
+
+/* ---------- Kopf: Logo und Aktion stehen auf einer Linie bei 5,3 % der Kartenhöhe, die Lasche hängt oben bündig am Rand der Karte ---------- */
+.leiste { position: absolute; z-index: 7; left: var(--rand); right: var(--rand); top: 0; height: 10.6cqh;   /* über dem Schleier (6), der die Seite abdunkelt, solange ein Bereich offen ist */
+          display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+          --strich: rgba(var(--offwhite-rgb), .44); --glas: rgba(9, 15, 22, .5); --glas-offen: rgba(8, 13, 19, .72); --unscharf: blur(max(14px, .95cqw)) saturate(1.15);
+          --herein: cubic-bezier(.1, .4, .45, .9);
+          --blende: .18s; }   /* Dauer der Überblendung beim Öffnen, Wechseln und Schließen (Stellschraube, zusammen mit den Ruhezeiten in js/leiste.js) */
+/* Schleier: dunkelt Bild und Titel ab, solange ein Bereich der Leiste offen ist. Immer gezeichnet, nur die Deckkraft ändert sich. */
+.schleier { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: rgba(4, 7, 10, .55); opacity: .002; will-change: opacity; transition: opacity .2s ease; }
+.schleier.da { opacity: .998; }
+.logo img { display: block; height: 2.3cqw; min-height: 24px; width: auto; }
+
+
+/* ---------- Lasche aus Glas ----------
+   Oben bündig, oben nach außen geschwungen (--r), unten abgerundet (--R).
+   EINE Kontur je Form: Das Skript (lasche) rechnet sie aus den gemessenen Maßen und setzt sie als Maske (ein einziges Bild) und als Linie (.kante).
+   Die Linie ist doppelt so breit wie sichtbar, ihre äußere Hälfte schneidet die Maske ab.
+   Das Glas besteht aus zwei deckungsgleichen Lagen mit derselben Maske: .glas ist nur die Unschärfe, .ton die Tönung mit der hellen Kante
+   (Grund steht unten bei "Aufklappen"). Die beiden liegen übereinander, nie nebeneinander: Es gibt keine Naht.
+   Drei frühere Bauweisen sind gescheitert und bleiben verboten:
+   0. clip-path statt Maske: Chromium schneidet damit die Unschärfe nicht ab, sie bleibt als Rechteck neben den Schwüngen stehen.
+   1. Drei Glasflächen nebeneinander (Mitte und zwei Schwünge): Jede zeichnete für sich weich, an den Nähten entstanden Ecken (FEHLER/leiste 2.png).
+   2. Eine Fläche, Form und Kante aus vielen Verlaufs-Kacheln (mask, background): Der Browser rundet jede Kachel für sich auf ganze Pixel.
+      Bei 1920 px Fensterbreite fiel rechts die senkrechte Linie aus der Maske, die Lasche schloss rechts nicht ab.
+   Der Schatten liegt auf einem eigenen Element, weil die Form ihn abschneiden würde. Der Text steht auf der Linie von Logo und Aktion. */
+.menue { --h: max(8.7cqh, 64px); --r: max(1.3cqw, 16px); --R: max(1.7cqw, 20px);
+         position: relative; align-self: start; display: flex; align-items: center; height: var(--h); padding: max(0px, calc(10.6cqh - var(--h))) 1cqw 0; }
+.menue .schatten { position: absolute; inset: 0; border-radius: 0 0 var(--R) var(--R); pointer-events: none;
+                   box-shadow: 0 2.3cqw 2.2cqw -1.2cqw rgba(0, 0, 0, .85), 0 3.6cqw 4.4cqw -1.5cqw rgba(0, 0, 0, .6); }
+.menue .glas, .menue .ton { position: absolute; inset: 0; border-radius: 0 0 var(--R) var(--R); pointer-events: none; }   /* Stand ohne Skript: schlichte Lasche ohne Schwünge */
+.menue .glas { -webkit-backdrop-filter: var(--unscharf); backdrop-filter: var(--unscharf); }
+.menue .ton { background-color: var(--glas); }
+.menue.geformt .glas, .menue.geformt .ton { left: calc(-1 * var(--r)); right: calc(-1 * var(--r)); border-radius: 0;
+                                            -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.menue .kante { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--strich); }
+/* Browser ohne Unschärfe und die Einstellung "weniger Durchsicht": das Glas dichter tönen, damit die Schrift lesbar bleibt */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { .leiste { --glas: rgba(14, 22, 31, .78); --glas-offen: rgba(10, 16, 23, .95); } }
+@media (prefers-reduced-transparency: reduce) {
+  .leiste { --glas: rgba(14, 22, 31, .9); --glas-offen: rgba(10, 16, 23, .97); }
+  .menue .glas { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+
+/* ---------- Aufklappen ----------
+   Jeder Bereich hat seine eigene fertige Form, Lasche und Fläche darunter als EINE Kontur
+   (Klasse "offen": Schatten, Unschärfe, Tönung). Beim Öffnen, Wechseln und Schließen blendet eine fertige Form aus und die nächste ein (nur Deckkraft):
+   Eine Glasform wächst nie Bild für Bild, denn dabei müsste der Browser Maske und Unschärfe in jedem Bild neu rechnen.
+   Die offenen Formen ruhen unsichtbar (visibility), damit beim Scrollen des Videos nur die eine Lasche Unschärfe rechnet.
+   Die Deckkraft liegt auf jeder Lage selbst: Auf einem Elternelement würde sie die Unschärfe vom Video dahinter abschneiden.
+   Warum zwei Lagen: Die erste Fassung hatte Unschärfe und Tönung in einer Fläche und blendete zwei solche Flächen über. In der Mitte des Wechsels
+   waren beide halb durchsichtig, das Glas wurde dünn und der Titel dahinter schien kurz scharf durch (in Zeitlupe gesehen). Jetzt gilt:
+   - Tönung, Kante und Schatten blenden über. Die alte Form geht gleichmäßig (linear), die neue kommt schnell (--herein): So bleibt die Tönung dort,
+     wo beide Formen liegen, die ganze Zeit gleich (gerechnet für 72 % Tönung, Abweichung unter 1 %).
+   - Unschärfe: Wo zwei Formen übereinander liegen, ist immer eine von beiden ganz da (zwei Unschärfen übereinander sieht man nicht, eine Lücke schon).
+     Die Unschärfe der geschlossenen Lasche bleibt deshalb immer stehen. Beim Wechsel zu einer größeren Form blendet die neue ein und die alte bleibt,
+     bis die neue ganz da ist (Klasse "bleibt"); beim Wechsel zu einer kleineren ist die neue sofort da (Klasse "sofort") und die alte blendet aus. */
+.menue .schatten, .menue .ton { opacity: .998; will-change: opacity; transition: opacity var(--blende) var(--herein); }
+.menue.auf .schatten.zu, .menue.auf .ton.zu { opacity: .002; transition: opacity var(--blende) linear; }
+.menue .offen { bottom: calc(-1 * var(--f, 0px)); visibility: hidden; }
+.menue .schatten.offen, .menue .ton.offen { opacity: .002; transition: opacity var(--blende) linear, visibility 0s linear var(--nachlauf); }
+.menue .ton.offen { background-color: var(--glas-offen); }
+.menue .schatten.offen.da, .menue .ton.offen.da { opacity: .998; visibility: visible; transition: opacity var(--blende) var(--herein), visibility 0s; }
+.menue .glas.offen { opacity: .002; will-change: opacity; transition: opacity var(--blende) linear, visibility 0s linear var(--nachlauf); }
+.menue .glas.offen.bleibt { transition: opacity 0s linear var(--blende), visibility 0s linear var(--nachlauf); }
+.menue .glas.offen.da { opacity: .998; visibility: visible; transition: opacity var(--blende) var(--herein), visibility 0s; }
+.menue .glas.offen.da.sofort { transition: none; }
+/* Vorwärmen (Regel A.10): Eine Unschärfe-Fläche, die erst im Augenblick des Öffnens entsteht, kostet in einem frischen Browser einmal ein langes Bild
+   (gemessen: 30 bis 36 ms beim ersten Öffnen und bei der ersten Form anderer Größe; in einem schon benutzten Browser kaum).
+   Deshalb sind die offenen Formen mitgezeichnet (fast durchsichtig, Klasse "warm"), 1. gleich nach dem Laden für 90 flüssige Bilder und
+   2. solange der Zeiger oder der Tastaturfokus in der Leiste ist: Sie entstehen dann schon beim Ankommen, nicht erst beim Öffnen.
+   Sonst ruhen sie, damit beim Scrollen nur die eine Lasche Unschärfe rechnet. */
+.menue { --nachlauf: var(--blende); }   /* so lange bleibt eine ausblendende Form noch gezeichnet */
+.menue.warm { --nachlauf: 0s; }         /* beim Vorwärmen sofort da: später fiele das Entstehen genau auf den Beginn des Öffnens */
+.menue.warm .offen { visibility: visible; }
+
+
+/* ---------- Die Worte der Leiste und die blaue Pille ---------- */
+.menue > a { --pille: max(1.72em, 36px);   /* Höhe der Pille */
+             position: relative; isolation: isolate; display: grid; place-items: center; height: 100%; padding: 0 1.8cqw; font: 300 max(1.2cqw, 16px)/1 var(--titel); letter-spacing: .01em;
+             white-space: nowrap; text-shadow: 0 1px 8px rgba(0, 0, 0, .45); transition: color .16s ease, text-shadow .16s ease; }
+/* Blaue Pille hinter dem gewählten Bereich (Wunsch des Auftraggebers vom 02.12.2026: "damit der User direkt sieht, in welchem Bereich er sich befindet").
+   Dieselbe Farbe und dunkle Schrift wie der Hauptknopf. Jedes Wort hat seine eigene Pille, sie blendet nur ein und aus (kein Wandern, kein Federn).
+   Ihr linker und rechter Rand liegen auf den Kanten der Liste und des Bildes darunter (1,7 % vom Rand der Lasche:
+   1 % Innenabstand der Lasche und 0,7 % hier; ändert sich eines davon, auch den Innenabstand von .flaeche anpassen). */
+.menue > a::before { content: ""; position: absolute; z-index: -1; left: .7cqw; right: .7cqw; top: 50%; height: var(--pille); margin-top: calc(var(--pille) / -2);
+                     border-radius: 999px; background: var(--prueflicht); opacity: .002; will-change: opacity; transition: opacity .16s ease; }
+.menue > a.an { color: var(--nacht); text-shadow: 0 1px 8px rgba(0, 0, 0, 0); }
+.menue > a.an::before { opacity: .998; }
+/* Tastatur: heller Ring um die Pille (der Cyan-Ring der übrigen Seite wäre auf der Cyan-Pille nicht zu sehen) */
+.menue > a:focus-visible { outline: none; }
+.menue > a:focus-visible::after { content: ""; position: absolute; left: calc(.7cqw - 4px); right: calc(.7cqw - 4px); top: 50%; height: calc(var(--pille) + 8px);
+                                  margin-top: calc(var(--pille) / -2 - 4px); border-radius: 999px; box-shadow: inset 0 0 0 2px var(--offwhite); pointer-events: none; }
+
+
+/* ---------- Fläche unter der Leiste: links die Unterpunkte, rechts ein Bild ----------
+   Liste und Bild stehen in EINER Rasterzeile, das Bild füllt sie: Es richtet sich deshalb immer nach der Liste daneben, bei zwei Unterpunkten wie bei vier.
+   Das Bild schließt mit der SCHRIFT der Liste ab (Wunsch vom 02.12.2026: "dass das Bild je Kategorie immer sauber abschließt"): oben auf der Höhe
+   der Großbuchstaben des ersten Unterpunkts, unten auf der Grundlinie der letzten Zeile. Dafür ist es um den Innenabstand der Unterpunkte (--pol)
+   und den Leerraum der Schrift eingerückt (Poppins: 0,25 der Schriftgröße über den Großbuchstaben, Source Sans: 0,39 unter der Grundlinie).
+   Das ist nur der Stand ohne Skript: js/leiste.js misst nach und setzt den Abstand auf ganze Bildpunkte (der Browser rundet Schriftmaße je Größe anders).
+   Drei Arten wurden nebeneinander verglichen: Bild so hoch wie die unsichtbaren Felder der Unterpunkte (stand oben und unten 20 px über die Schrift), enge Felder, und diese.
+   Die Inhalte sind immer gezeichnet (Bilder schon entpackt), nur die Deckkraft ändert sich. Geschlossene Flächen nehmen keine Maus und keine Tastatur an (inert). */
+.flaeche { --pol: .8cqw; --ft: max(1.25cqw, 17px); --fd: max(1.02cqw, 15px);
+           position: absolute; left: 0; right: 0; top: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 15.5cqw; column-gap: 1.4cqw; align-items: stretch;
+           padding: .5cqw 1.7cqw .95cqw; text-align: left; opacity: .002; pointer-events: none; will-change: opacity; transition: opacity .1s ease; }
+.flaeche.da { opacity: .998; pointer-events: auto; transition: opacity .16s ease .05s; }
+.flaeche ul { display: grid; gap: .2cqw; align-content: start; margin: 0; padding: 0; list-style: none; }
+.flaeche ul a { display: block; padding: var(--pol) 1.1cqw; border-radius: 1.1cqw; transition: background-color .12s ease; }
+.flaeche ul a:hover, .flaeche ul a:focus-visible { background-color: rgba(var(--offwhite-rgb), .14); }
+.flaeche strong { display: block; font: 400 var(--ft)/1.2 var(--titel); letter-spacing: -.005em; }
+.flaeche ul span { display: block; margin-top: .3cqw; font: 400 var(--fd)/1.4 var(--lese); }
+.flaeche .vorschau { position: relative; overflow: hidden; border-radius: 1.1cqw; margin: calc(var(--pol) + .25 * var(--ft)) 0 calc(var(--pol) + .39 * var(--fd)); }
+.flaeche .vorschau img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.flaeche .vorschau::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .3); }
+.flaeche a:focus-visible { border-radius: 1.1cqw; outline-offset: 2px; }
+
+
+/* ---------- Aktion rechts ----------
+   Freier Text mit Pfeil im Kreis. Eine eigene Glasfläche wurde probiert und verworfen (30.11.2026);
+   lesbar wird sie wie das Logo durch den dunklen Verlauf von oben (.oben in der Datei der Seite). */
+.aktion { justify-self: end; display: flex; align-items: center; gap: .9cqw; font: 300 max(1.2cqw, 16px)/1 var(--titel); letter-spacing: .01em;
+          text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
+.menue-knopf { display: none; }   /* Knopf für das Menü im Hochformat (siehe unten) */
+
+
+/* ---------- Einstellung "weniger Bewegung": alles schaltet sofort um ----------
+   Die Regeln der offenen Formen haben mehr Klassen als ".menue .glas", deshalb stehen sie hier mit vollem Namen. */
+@media (prefers-reduced-motion: reduce) {
+  .schleier, .menue .schatten, .menue .ton, .menue.auf .schatten.zu, .menue.auf .ton.zu,
+  .menue .schatten.offen, .menue .ton.offen, .menue .glas.offen, .menue .schatten.offen.da, .menue .ton.offen.da, .menue .glas.offen.da, .menue .glas.offen.bleibt,
+  .menue > a, .menue > a::before, .flaeche, .flaeche.da, .flaeche ul a { transition: none; }
+}
+
+
+/* ---------- Hochformat ----------
+   Die Leiste gibt es hier nicht: Logo links, rechts der runde Knopf für das Menü. Das Menü fürs Handy (eine Liste über den ganzen Bildschirm)
+   ist noch nicht gebaut, der Knopf hat deshalb noch keine Wirkung. */
+@media (max-aspect-ratio: 1/1) {
+  .leiste { height: 10.8cqh; grid-template-columns: 1fr auto; }   /* Linie von Logo und Knopf bei 5,4 % der Kartenhöhe */
+  .logo img { height: 6.4cqw; min-height: 22px; }
+  .menue, .aktion { display: none; }
+  .menue-knopf { display: grid; justify-self: end; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--buehne-rgb), .2);
+                 box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .5); cursor: pointer; }
+  .menue-knopf svg { width: 40%; height: 40%; }
+}
