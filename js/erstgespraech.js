@@ -40,7 +40,7 @@
 
   function rand(bild) {
     var s = Number(bild.getAttribute('data-schritt')) || 1;
-    zaehler.textContent = zwei(s) + ' / ' + zwei(schritte);
+    zaehler.textContent = zwei(Math.floor(s)) + ' / ' + zwei(schritte);   // ein Zwischenbild (data-schritt="2.5") zählt nicht eigens, nur die Linie rückt vor
     weit.style.transform = 'scaleX(' + (s / schritte).toFixed(3) + ')';
     zurueck.hidden = stand < 2;
   }
