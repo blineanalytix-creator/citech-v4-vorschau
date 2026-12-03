@@ -1,0 +1,145 @@
+/* CITECH AI · erstgespraech.css
+   Die Seite Erstgespräch: ein geführter Dialog in der großen Karte. Links die Frage, rechts die Antworten zum Antippen
+   (im Hochformat untereinander). Immer ist genau ein Bild zu sehen; den Wechsel steuert js/erstgespraech.js.
+   Das Skript setzt nur Klassen (da, sofort) und den Versatz --dx. Geändert werden beim Wechsel nur Deckkraft und Verschiebung (Regel A.10).
+
+   Ebenen der Karte von hinten nach vorn (Reihenfolge im HTML):
+     .himmel   bläulicher Schein oben in der Mitte: Gegen ihn hebt sich der Schatten der Leiste ab
+     .licht    das eine Cyan-Licht rechts hinter den Antworten (dieselbe Fläche wie hinter den vier Wegen der Startseite)
+     .schleier, .leiste   Kopf mit Menü (leiste.css)
+     .dialog, .fuss       die Inhalte
+
+   Noch doppelt vorhanden (03.12.2026): Rahmen und Karte (.fest, .karte), der Schein (.himmel), das Licht und der untere Rand (.fuss)
+   stehen mit denselben Werten auch in startseite.css. Sobald diese Seite bestätigt ist, wandern sie nach grund.css;
+   das berührt die Startseite und braucht den Bildpunkt-Vergleich (Regel B.6), deshalb nicht im ersten Entwurf. */
+
+
+/* ---------- Rahmen und Karte (Werte wie startseite.css) ---------- */
+.fest { height: 100vh; height: 100svh; padding: 1.4vw;
+        background: var(--grund) radial-gradient(120% 80% at 50% 0%, #181F29 0%, #10151C 30%, var(--nacht) 60%, var(--grund) 100%) no-repeat; }
+.karte { position: relative; height: 100%; container-type: size; border-radius: 2.2vw; overflow: hidden; isolation: isolate; background: #04070A;
+         box-shadow: 0 2.4vw 6vw -1.6vw rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(191, 211, 221, .16);
+         --fuss-unten: 4cqh;                    /* Abstand der Angaben vom unteren Rand der Karte */
+         --fuss-luft: 1.2cqh;                   /* Abstand zwischen Linie und Angaben */
+         --fuss-schrift: max(1.02cqw, 15px);    /* Schriftgröße der Angaben */
+         --fuss-zeile: max(3.4cqh, 32px); }     /* Höhe der Zeile mit "Zurück" und Zähler */
+/* Überschrift der Seite: für Vorleseprogramme und Suchmaschinen da, am Bildschirm nicht zu sehen (jedes Bild hat seine eigene Frage) */
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+
+/* ---------- Ebenen hinter den Inhalten ---------- */
+.himmel { position: absolute; inset: 0; pointer-events: none;
+          background: radial-gradient(58% 30% at 50% 0%, rgba(38, 74, 102, .78) 0%, rgba(22, 44, 64, .34) 50%, rgba(10, 20, 30, 0) 100%); }
+/* Ein Viertel so groß gerechnet und fest vierfach vergrößert, wie auf der Startseite (ein weicher Verlauf braucht die Auflösung nicht) */
+.licht { position: absolute; left: 58.5cqw; top: 37.5cqh; width: 25cqw; height: 31cqh; transform: scale(4); pointer-events: none;
+         background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .6) 0%, rgba(2, 176, 244, .4) 22%, rgba(var(--lichtblau-rgb), .2) 46%, rgba(var(--lichtblau-rgb), .07) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+
+
+/* ---------- Der Dialog ----------
+   Alle Bilder liegen an derselben Stelle übereinander. Sichtbar ist das mit der Klasse "da".
+   Ein Bild kommt von der Seite herein (--dx, vom Skript gesetzt, immer ganze Bildpunkte: sonst steht die Schrift am Ziel unscharf, Regel D.8)
+   und blendet dabei ein; das alte geht zur anderen Seite hinaus. Unsichtbare Bilder nehmen weder Maus noch Tastatur an (visibility). */
+.dialog { --blende: .26s;   /* Dauer des Wechsels (Stellschraube, dieselbe Zahl steht als WECHSEL in js/erstgespraech.js) */
+          position: absolute; z-index: 5; left: var(--rand); right: var(--rand); top: 14cqh;
+          bottom: calc(var(--fuss-unten) + var(--fuss-zeile) + var(--fuss-luft) + 3cqh);
+          animation: ein .7s ease .1s both; }
+.bild { --dx: 0px;
+        position: absolute; inset: 0; display: grid; grid-template-columns: 40cqw 1fr; align-items: center; column-gap: 4cqw;
+        opacity: .002; visibility: hidden; transform: translate3d(var(--dx), 0, 0);
+        transition: opacity var(--blende) ease, transform var(--blende) var(--weich), visibility 0s linear var(--blende); }
+.bild.da { opacity: 1; visibility: visible; transition: opacity var(--blende) ease, transform var(--blende) var(--weich), visibility 0s; }
+.bild.sofort { transition: none; }
+
+/* Die Frage: so groß wie die Frage über den vier Wegen der Startseite (5,2 % der Kartenbreite, zwei Zeilen) */
+.bild h2 { margin: 0; font: 600 min(5.2cqw, 14cqh)/1.08 var(--titel); letter-spacing: -.03em; }
+.bild h2:focus { outline: none; }   /* bekommt nach jedem Wechsel den Fokus, damit Tastatur und Vorleseprogramm im neuen Bild stehen */
+.bild h2 .zeile { display: block; white-space: nowrap; }
+
+
+/* ---------- Antworten ----------
+   Getöntes Glas ohne Unschärfe, wie die Kacheln der Startseite. Ohne "raster" stehen sie als Zeilen untereinander;
+   drei Zeilen sind zusammen so hoch wie zwei Reihen Kacheln (--block), damit die Frage links in jedem Bild auf derselben Höhe steht. */
+.antworten { --fuge: 1cqw; --block: calc(60cqh + var(--fuge));
+             display: grid; gap: var(--fuge); align-content: center; }
+.antworten.raster { grid-template-columns: 1fr 1fr; }
+.antwort { position: relative; display: flex; align-items: center; gap: 1.4cqw; width: 100%; min-height: calc((var(--block) - 2 * var(--fuge)) / 3);
+           margin: 0; padding: 0 2cqw 0 2.2cqw; border: 0; border-radius: 1.6cqw; cursor: pointer; text-align: left; color: inherit; font: inherit;
+           background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8);
+           transition: background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
+.antwort strong { font: 600 max(2.1cqw, 22px)/1.1 var(--titel); letter-spacing: -.02em; }
+.antwort .text { font: 400 max(1.2cqw, 16px)/1.45 var(--lese); }
+.antwort .kreis { margin-left: auto; flex: none; transition: background-color .15s ease, color .15s ease; }
+/* Abstände oben und unten richten sich auch nach der Höhe der Karte: In einem breiten, niedrigen Fenster (ihr Bildschirm, Karte rund 1840 × 600)
+   wären zwei Reihen Kacheln sonst höher als der Platz und ragten in den unteren Rand (gemessen 03.12.2026). In üblichen Fenstern gelten die Werte der Startseite. */
+.antworten.raster .antwort { flex-direction: column; align-items: flex-start; gap: 0; min-height: 30cqh; padding: min(2cqw, 4.2cqh) 2cqw min(1.6cqw, 3.4cqh) 2.2cqw; }
+.antworten.raster .antwort .text { margin-top: min(.9cqw, 1.4cqh); max-width: 17cqw; }
+.antworten.raster .antwort .kreis { margin-top: auto; align-self: flex-end; }
+.antwort:focus-visible { border-radius: 1.6cqw; }
+/* Zeiger darüber, gedrückt, schon gewählt (nach "Zurück" sieht man, was man gewählt hatte): heller Rand, gefüllter Kreis.
+   Kein Cyan: Es bleibt dem Hauptknopf, dem Licht und dem gewählten Bereich der Leiste vorbehalten. */
+@media (hover: hover) {
+  .antwort:hover { background-color: rgba(var(--offwhite-rgb), .07); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .9), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
+  .antwort:hover .kreis { background-color: var(--offwhite); color: var(--nacht); }
+}
+.antwort:active, .antwort[aria-pressed="true"] { background-color: rgba(var(--offwhite-rgb), .1); box-shadow: inset 0 0 0 2px var(--offwhite), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
+.antwort:active .kreis, .antwort[aria-pressed="true"] .kreis { background-color: var(--offwhite); color: var(--nacht); }
+
+
+/* ---------- Abschluss: die bisherigen Antworten, darunter der Hauptknopf ---------- */
+.abschluss { padding: 2.2cqw 2.4cqw 2.4cqw; border-radius: 1.6cqw;
+             background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
+.auswahl { margin: 0; padding: 0; list-style: none; }
+.auswahl li { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; padding: max(1.9cqh, 12px) 0; border-bottom: 1px solid rgba(191, 211, 221, .22); }
+.auswahl li:first-child { padding-top: 0; }
+.auswahl span { font: 400 max(1.2cqw, 16px)/1.3 var(--lese); }
+.auswahl strong { font: 400 max(1.35cqw, 17px)/1.3 var(--titel); text-align: right; }
+.abschluss .knopf { border: 0; cursor: pointer; }   /* der Hauptknopf aus grund.css, hier auch als <button> */
+.hinweis-entwurf { margin: max(1.8cqh, 12px) 0 0; font: 400 max(1.1cqw, 15px)/1.45 var(--lese); }
+
+
+/* ---------- Unterer Rand: Linie (wächst mit jedem Bild), Zurück, Zähler ---------- */
+.fuss { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); bottom: var(--fuss-unten); }
+.fuss .linie { position: relative; height: 1px; background: rgba(191, 211, 221, .15); overflow: hidden; }
+.fuss .weit { position: absolute; inset: 0; background: rgba(var(--offwhite-rgb), .5); transform-origin: 0 50%; transform: scaleX(.25); transition: transform .4s var(--weich); }
+.fuss .angaben { display: flex; justify-content: space-between; align-items: center; height: var(--fuss-zeile); margin-top: var(--fuss-luft);
+                 font: 400 var(--fuss-schrift)/1 var(--lese); font-variant-numeric: tabular-nums; }
+.fuss #zaehler { margin-left: auto; }
+.zurueck { display: inline-flex; align-items: center; gap: .6em; height: 100%; margin: 0; padding: 0 1em 0 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
+.zurueck svg { width: 1em; height: 1em; }
+.zurueck[hidden] { display: inline-flex; visibility: hidden; }   /* im ersten Bild nicht da, der Platz bleibt */
+@media (hover: hover) { .zurueck:hover { text-decoration: underline; text-underline-offset: .24em; } }
+
+
+/* ---------- Erscheinen beim Laden ---------- */
+@keyframes ein { from { opacity: .002; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .dialog { animation: none; }
+  .bild, .bild.da, .fuss .weit, .antwort, .antwort .kreis { transition: none; }
+}
+
+
+/* ---------- Hochformat (Handy): Frage oben, Antworten als Zeilen darunter ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .fest { padding: 2.4vw; }
+  .karte { border-radius: 6vw; --fuss-unten: 2.4cqh; --fuss-luft: .6cqh; --fuss-schrift: 15px; --fuss-zeile: 44px; }
+  .himmel { background: radial-gradient(90% 20% at 50% 0%, rgba(24, 52, 74, .55) 0%, rgba(10, 20, 30, 0) 100%); }
+  .licht { left: 38.25cqw; top: 92cqw; width: 47.5cqw; height: 40cqw;
+           background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .5) 0%, rgba(2, 176, 244, .3) 24%, rgba(var(--lichtblau-rgb), .14) 48%, rgba(var(--lichtblau-rgb), .05) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+  .dialog { top: 15cqh; bottom: calc(var(--fuss-unten) + var(--fuss-zeile) + var(--fuss-luft) + 2cqh); }
+  .bild { display: block; }
+  /* Größen nach der Breite, begrenzt durch die Höhe: Auf einem kurzen Handy (360 × 640) müssen Frage und vier Antworten über den unteren Rand passen */
+  .bild h2 { font-size: min(10.4cqw, 6cqh); }
+  .antworten, .abschluss { margin-top: min(9cqw, 4.5cqh); }
+  .antworten { --fuge: min(3cqw, 1.6cqh); }
+  .antworten.raster { grid-template-columns: 1fr; }
+  .antwort, .antworten.raster .antwort { flex-direction: row; align-items: center; gap: 4cqw; min-height: 0; padding: min(5cqw, 2.5cqh) 4cqw min(5cqw, 2.5cqh) 5.4cqw; border-radius: 5cqw; }
+  .antwort strong { font-size: max(5.4cqw, 20px); }
+  .antwort .text { display: none; }
+  .antwort .kreis, .antworten.raster .antwort .kreis { margin: 0 0 0 auto; align-self: center; height: 40px; }
+  .antwort:focus-visible { border-radius: 5cqw; }
+  .abschluss { padding: min(6cqw, 3.2cqh) 5.4cqw; border-radius: 5cqw; }
+  .auswahl li { gap: 4cqw; padding: min(3.4cqw, 1.8cqh) 0; }
+  .auswahl span { font-size: 16px; }
+  .auswahl strong { font-size: 17px; }
+  .hinweis-entwurf { margin-top: 4cqw; font-size: 15px; }
+}

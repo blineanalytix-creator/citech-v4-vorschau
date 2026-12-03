@@ -15,6 +15,8 @@
    ?ohnewarm           Leiste: Vorbereiten der offenen Formen abschalten                        leiste.js
    ?ohne=id1,id2       blendet einzelne Ebenen ganz aus (Ursachen von Hängern eingrenzen)       hier
    ?tab=Text           stellt Text vor den Titel im Tab (Fassungen nebeneinander zeigen)        hier
+   ?titel=Zeile|Zeile  ersetzt die Zeilen des Titels im ersten Bildschirm (Texte ausprobieren)  hier
+   ?unterzeile=Text    ersetzt den Text unter dem Titel                                         hier
    ?selbsttest=1       die Seite scrollt sich in 16 s selbst durch und meldet die Bildzeiten    hier
      &warten=2500      ... so viele Millisekunden nach dem Start des Videos (sonst 2500)
      &melden=8765      ... und schickt das Ergebnis an den Empfänger von pruefung/fluessig.py
@@ -35,6 +37,10 @@
 
   /* ?ohne=id1,id2 */
   (adresse.get('ohne') || '').split(',').forEach(function (id) { var el = id && document.getElementById(id); if (el) el.style.display = 'none'; });
+
+  /* ?titel=Zeile|Zeile und ?unterzeile=Text: Texte im ersten Bildschirm ausprobieren, ohne die Seite zu ändern */
+  if (adresse.get('titel')) adresse.get('titel').split('|').forEach(function (text, nr) { var zeile = document.querySelectorAll('#titel .zeile')[nr]; if (zeile) zeile.textContent = text; });
+  if (adresse.get('unterzeile')) document.querySelector('#aussage .unterzeile').textContent = adresse.get('unterzeile');
 
   /* ?tab=Text */
   if (adresse.get('tab')) document.title = adresse.get('tab') + ' · ' + document.title;

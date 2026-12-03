@@ -1,0 +1,128 @@
+/* CITECH AI · erstgespraech.js
+   Der geführte Dialog der Seite Erstgespräch: wechselt von Bild zu Bild, merkt sich die Antworten, führt zurück,
+   füllt am Ende die Zusammenfassung und den E-Mail-Link. Aussehen und Übergänge stehen in css/erstgespraech.css.
+
+   Das Skript kennt keine Frage und keine Antwort: Welche Bilder es gibt und wohin eine Antwort führt, steht im HTML
+   (data-weiter an der Antwort oder an ihrem Bild, Erklärung im Kopf von erstgespraech.html). Es setzt nur Klassen (da, sofort),
+   den Versatz --dx und die Merkmale aria-pressed und hidden.
+
+   Zurück geht auf drei Wegen, alle über den Verlauf des Browsers: der Knopf "Zurück" unten, die Zurück-Taste des Browsers
+   und die Wischgeste am Handy. Ohne das würde die Wischgeste mitten im Dialog die Seite verlassen.
+
+   Es werden keine Angaben gespeichert oder gesendet: Die Antworten stehen nur im Speicher dieser Seite, bis der Besucher
+   selbst einen Termin wählt oder seine E-Mail abschickt. */
+(function () {
+  'use strict';
+  var dialog = document.getElementById('dialog');
+  if (!dialog) return;
+
+
+  /* ===== Einstellungen ===== */
+  var WECHSEL = 260;   // Dauer des Wechsels in Millisekunden (dieselbe Zahl steht als --blende in css/erstgespraech.css)
+  var VERSATZ = 28;    // so viele Pixel kommt ein Bild von der Seite herein. 28 ergibt bei 100, 125, 150 und 175 % Skalierung ganze Gerätepunkte.
+
+
+  /* ===== Elemente ===== */
+  var bilder = [].slice.call(dialog.querySelectorAll('.bild'));
+  var zurueck = document.getElementById('zurueck'), zaehler = document.getElementById('zaehler'), weit = document.getElementById('weit');
+  var schritte = bilder.reduce(function (max, b) { return Math.max(max, Number(b.getAttribute('data-schritt')) || 1); }, 1);
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Der Weg des Besuchers: die Bilder, die er gesehen hat, in dieser Reihenfolge. "stand" zeigt auf das sichtbare (ab 1 gezählt).
+     Bilder hinter dem Stand bleiben stehen, bis er eine andere Antwort wählt: So geht auch die Vorwärts-Taste des Browsers. */
+  var weg = [dialog.querySelector('.bild.da') || bilder[0]], stand = 1;
+  var gewaehlt = new Map();   // Bild -> die Antwort, die dort gewählt wurde
+  var laeuft = 0;             // Zeitpunkt, bis zu dem ein Wechsel läuft (Klicks währenddessen zählen nicht)
+
+
+  /* ===== Anzeige ===== */
+  function zwei(n) { return (n < 10 ? '0' : '') + n; }
+
+  function rand(bild) {
+    var s = Number(bild.getAttribute('data-schritt')) || 1;
+    zaehler.textContent = zwei(s) + ' / ' + zwei(schritte);
+    weit.style.transform = 'scaleX(' + (s / schritte).toFixed(3) + ')';
+    zurueck.hidden = stand < 2;
+  }
+
+  // Zusammenfassung im Abschluss: je beantwortetem Bild eine Zeile (sein Kurzwort und die gewählte Antwort)
+  function antworten() {
+    return weg.slice(0, stand - 1).map(function (b) {
+      var a = gewaehlt.get(b), wort = a && a.querySelector('strong');
+      return { kurz: b.getAttribute('data-kurz') || '', text: wort ? wort.textContent.trim() : '' };
+    }).filter(function (z) { return z.text; });
+  }
+
+  function abschluss(bild) {
+    var liste = bild.querySelector('[data-auswahl]'), post = bild.querySelector('[data-postfach]'), zeilen = antworten();
+    if (liste) {
+      liste.textContent = '';
+      zeilen.forEach(function (z) {
+        var li = document.createElement('li'), kurz = document.createElement('span'), text = document.createElement('strong');
+        kurz.textContent = z.kurz; text.textContent = z.text;
+        li.appendChild(kurz); li.appendChild(text); liste.appendChild(li);
+      });
+    }
+    if (post) {
+      var inhalt = zeilen.map(function (z) { return z.kurz + ': ' + z.text; }).join('\n') + '\n\n';
+      post.href = 'mailto:' + post.getAttribute('data-postfach') + '@' + post.getAttribute('data-haus') +
+                  '?subject=' + encodeURIComponent(post.getAttribute('data-betreff') || '') + '&body=' + encodeURIComponent(inhalt);
+    }
+  }
+
+
+  /* ===== Wechsel =====
+     richtung +1: Das neue Bild kommt von rechts, das alte geht nach links. -1: umgekehrt. */
+  function zeige(neu, richtung, fokus) {
+    var alt = dialog.querySelector('.bild.da');
+    if (neu === alt) return;
+    abschluss(neu);
+    rand(neu);
+    var weite = ruhig.matches ? 0 : VERSATZ * richtung;
+    neu.classList.add('sofort');
+    neu.style.setProperty('--dx', weite + 'px');
+    void neu.offsetWidth;   // der Browser muss die Ausgangslage einmal berechnet haben, sonst gleitet nichts
+    neu.classList.remove('sofort');
+    if (alt) { alt.classList.remove('da'); alt.style.setProperty('--dx', -weite + 'px'); }
+    neu.classList.add('da');
+    neu.style.setProperty('--dx', '0px');
+    laeuft = Date.now() + WECHSEL;
+    if (fokus) { var frage = neu.querySelector('h2'); if (frage) frage.focus({ preventScroll: true }); }
+  }
+
+  function waehle(antwort) {
+    if (Date.now() < laeuft) return;
+    var bild = antwort.closest('.bild'), ziel = document.getElementById(antwort.getAttribute('data-weiter') || bild.getAttribute('data-weiter') || '');
+    if (!ziel) return;
+    [].forEach.call(bild.querySelectorAll('.antwort'), function (a) { a.setAttribute('aria-pressed', a === antwort ? 'true' : 'false'); });
+    gewaehlt.set(bild, antwort);
+    weg.length = stand;      // was hinter dem Stand lag, gilt nicht mehr
+    weg.push(ziel); stand = weg.length;
+    history.pushState({ stand: stand }, '');
+    zeige(ziel, 1, true);
+  }
+
+
+  /* ===== Bedienung ===== */
+  dialog.addEventListener('click', function (e) {
+    var antwort = e.target.closest('.antwort');
+    if (antwort && dialog.contains(antwort)) waehle(antwort);
+  });
+  zurueck.addEventListener('click', function () { if (stand > 1 && Date.now() >= laeuft) history.back(); });
+
+  // Zurück und Vor im Browser. Einträge ohne unsere Angabe (ein Sprung zu "#" über einen Link der Seite) ändern nichts.
+  window.addEventListener('popstate', function (e) {
+    if (!e.state || !e.state.stand) return;
+    var ziel = Math.min(Math.max(1, e.state.stand), weg.length);
+    if (ziel === stand) return;
+    var richtung = ziel < stand ? -1 : 1;
+    stand = ziel;
+    zeige(weg[stand - 1], richtung, true);
+  });
+
+
+  /* ===== Start ===== */
+  history.replaceState({ stand: 1 }, '');
+  rand(weg[0]);
+  document.documentElement.setAttribute('data-geladen', 'ja');   // sagt der Leiste, dass die Seite bereit ist (js/leiste.js bereitet dann ihre Formen vor)
+})();
