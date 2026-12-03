@@ -70,7 +70,7 @@
 .antwort strong { font: 600 max(2.1cqw, 22px)/1.1 var(--titel); letter-spacing: -.02em; }
 .antwort .text { font: 400 max(1.2cqw, 16px)/1.45 var(--lese); }
 /* Antworten, die ganze Sätze sind: kleiner und leichter als ein einzelnes Wort, damit vier Sätze ruhig untereinander stehen */
-.antworten.saetze .antwort strong { font: 400 max(1.7cqw, 19px)/1.25 var(--titel); letter-spacing: -.01em; text-wrap: balance; }
+.antworten.saetze .antwort strong { font: 400 max(min(1.7cqw, 4.6cqh), 19px)/1.25 var(--titel); letter-spacing: -.01em; text-wrap: balance; }
 .zusammen { white-space: nowrap; }   /* Wörter, die beim Umbruch nicht getrennt werden dürfen ("EU AI Act", "KI-Lösung") */
 .antwort .kreis { margin-left: auto; flex: none; transition: background-color .15s ease, color .15s ease; }
 /* Abstände oben und unten richten sich auch nach der Höhe der Karte: In einem breiten, niedrigen Fenster (ihr Bildschirm, Karte rund 1840 × 600)
