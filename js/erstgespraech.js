@@ -18,7 +18,7 @@
 
 
   /* ===== Einstellungen ===== */
-  var WECHSEL = 260;   // Dauer des Wechsels in Millisekunden (dieselbe Zahl steht als --blende in css/erstgespraech.css)
+  var WECHSEL = 520;   // Dauer des Wechsels in Millisekunden (dieselbe Zahl steht als --blende in css/erstgespraech.css)
   var VERSATZ = 28;    // so viele Pixel kommt ein Bild von der Seite herein. 28 ergibt bei 100, 125, 150 und 175 % Skalierung ganze Gerätepunkte.
 
 

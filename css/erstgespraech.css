@@ -1,11 +1,11 @@
 /* CITECH AI · erstgespraech.css
-   Die Seite Erstgespräch: ein geführter Dialog in der großen Karte. Links die Frage, rechts die Antworten zum Antippen
-   (im Hochformat untereinander). Immer ist genau ein Bild zu sehen; den Wechsel steuert js/erstgespraech.js.
+   Die Seite Erstgespräch: ein geführter Dialog in der großen Karte. Die Frage steht direkt über den Antworten zum Antippen,
+   beides in einer Spalte (am Rechner mittig, am Handy über die ganze Breite). Immer ist genau ein Bild zu sehen; den Wechsel steuert js/erstgespraech.js.
    Das Skript setzt nur Klassen (da, sofort) und den Versatz --dx. Geändert werden beim Wechsel nur Deckkraft und Verschiebung (Regel A.10).
 
    Ebenen der Karte von hinten nach vorn (Reihenfolge im HTML):
      .himmel   bläulicher Schein oben in der Mitte: Gegen ihn hebt sich der Schatten der Leiste ab
-     .licht    das eine Cyan-Licht rechts hinter den Antworten (dieselbe Fläche wie hinter den vier Wegen der Startseite)
+     .licht    das eine Cyan-Licht hinter den Antworten (dieselbe Fläche wie hinter den vier Wegen der Startseite)
      .schleier, .leiste   Kopf mit Menü (leiste.css)
      .dialog, .fuss       die Inhalte
 
@@ -31,7 +31,7 @@
 .himmel { position: absolute; inset: 0; pointer-events: none;
           background: radial-gradient(58% 30% at 50% 0%, rgba(38, 74, 102, .78) 0%, rgba(22, 44, 64, .34) 50%, rgba(10, 20, 30, 0) 100%); }
 /* Ein Viertel so groß gerechnet und fest vierfach vergrößert, wie auf der Startseite (ein weicher Verlauf braucht die Auflösung nicht) */
-.licht { position: absolute; left: 58.5cqw; top: 37.5cqh; width: 25cqw; height: 31cqh; transform: scale(4); pointer-events: none;
+.licht { position: absolute; left: 37.5cqw; top: 42cqh; width: 25cqw; height: 31cqh; transform: scale(4); pointer-events: none;
          background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .6) 0%, rgba(2, 176, 244, .4) 22%, rgba(var(--lichtblau-rgb), .2) 46%, rgba(var(--lichtblau-rgb), .07) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
 
 
@@ -39,54 +39,43 @@
    Alle Bilder liegen an derselben Stelle übereinander. Sichtbar ist das mit der Klasse "da".
    Ein Bild kommt von der Seite herein (--dx, vom Skript gesetzt, immer ganze Bildpunkte: sonst steht die Schrift am Ziel unscharf, Regel D.8)
    und blendet dabei ein; das alte geht zur anderen Seite hinaus. Unsichtbare Bilder nehmen weder Maus noch Tastatur an (visibility). */
-.dialog { --blende: .26s;   /* Dauer des Wechsels (Stellschraube, dieselbe Zahl steht als WECHSEL in js/erstgespraech.js) */
+.dialog { --blende: .52s;   /* Dauer des Wechsels (Stellschraube, dieselbe Zahl steht als WECHSEL in js/erstgespraech.js) */
           position: absolute; z-index: 5; left: var(--rand); right: var(--rand); top: 14cqh;
           bottom: calc(var(--fuss-unten) + var(--fuss-zeile) + var(--fuss-luft) + 3cqh);
           animation: ein .7s ease .1s both; }
 .bild { --dx: 0px;
-        position: absolute; inset: 0; display: grid; grid-template-columns: 40cqw 1fr; align-items: center; column-gap: 4cqw;
+        position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: max(3.4cqh, 20px);
         opacity: .002; visibility: hidden; transform: translate3d(var(--dx), 0, 0);
         transition: opacity var(--blende) ease, transform var(--blende) var(--weich), visibility 0s linear var(--blende); }
 .bild.da { opacity: 1; visibility: visible; transition: opacity var(--blende) ease, transform var(--blende) var(--weich), visibility 0s; }
 .bild.sofort { transition: none; }
+/* Eine Spalte, Frage direkt über den Antworten: Am Rechner ging der Blick bei "Frage links, Antworten rechts" zuerst zu den Antworten (ihre Rückmeldung, 04.12.2026).
+   Die Recherche dazu (Quellen in Projekt/FAHRPLAN.md): Was zusammengehört, steht untereinander in einer Spalte; das Handy war schon so gebaut. */
+.bild > * { width: 52cqw; }
+.bild:has(.abschluss) { gap: max(2.6cqh, 14px); }   /* der Kasten im letzten Bild ist hoch und rückt näher an die Frage */
 
-/* Die Frage: so groß wie die Frage über den vier Wegen der Startseite (5,2 % der Kartenbreite, zwei Zeilen) */
-.bild h2 { margin: 0; font: 600 min(5.2cqw, 14cqh)/1.08 var(--titel); letter-spacing: -.03em; }
+/* Die Frage: am Rechner in einer Zeile und mittig über der Spalte (linksbündig über einer mittigen Spalte wirkte unentschieden, ihre Rückmeldung vom 04.12.2026).
+   Die zwei Zeilen (class="zeile") gelten nur im Hochformat. */
+.bild h2 { margin: 0; font: 600 min(3.6cqw, 10cqh)/1.08 var(--titel); letter-spacing: -.03em; text-align: center; }
 .bild h2:focus { outline: none; }   /* bekommt nach jedem Wechsel den Fokus, damit Tastatur und Vorleseprogramm im neuen Bild stehen */
-.bild h2 .zeile { display: block; white-space: nowrap; }
-/* Ein Satz unter der Frage (class="kopf" hält beide zusammen). Im Querformat hängt er unter der Frage, ohne sie zu verschieben:
-   Die Frage bleibt in jedem Bild auf derselben Höhe, ob der Satz zu sehen ist oder nicht. */
-.kopf { position: relative; }
-.unterzeile span { display: block; }   /* im Querformat jeder Satz in seiner Zeile */
-.unterzeile { position: absolute; left: 0; top: 100%; width: 40cqw; margin: max(2.4cqh, 14px) 0 0; color: var(--prueflicht);   /* Cyan auf ihren Wunsch (04.12.2026), damit der Hinweis sich abhebt */
-              font: 400 max(min(1.25cqw, 3.4cqh), 16px)/1.45 var(--lese); }
+/* Ein Hinweis unter den Antworten (im HTML mit data-nur an einen Weg gebunden). Cyan auf ihren Wunsch (04.12.2026), damit er sich abhebt. */
+.hinweis { margin: 0; color: var(--prueflicht); font: 400 max(min(1.25cqw, 3.4cqh), 16px)/1.45 var(--lese); text-align: center; }
 
 
 /* ---------- Antworten ----------
-   Getöntes Glas ohne Unschärfe, wie die Kacheln der Startseite. Ohne "raster" stehen sie als Zeilen untereinander.
-   Alle Antworten eines Bildes teilen sich dieselbe Höhe (--block, so hoch wie zwei Reihen Kacheln), gleich ob es zwei, drei oder vier sind:
-   So steht die Frage links in jedem Bild auf derselben Höhe. Braucht der Text mehr Platz, wächst der Block. */
-.antworten { --fuge: 1cqw; --block: calc(60cqh + var(--fuge));
-             display: grid; gap: var(--fuge); grid-auto-rows: 1fr; min-height: var(--block); }
-.antworten.raster { grid-template-columns: 1fr 1fr; }
-.antwort { position: relative; display: flex; align-items: center; gap: 1.4cqw; width: 100%;
-           margin: 0; padding: min(1cqw, 1.5cqh) 2cqw min(1cqw, 1.5cqh) 2.2cqw; border: 0; border-radius: 1.6cqw; cursor: pointer; text-align: left; color: inherit; font: inherit;
+   Getöntes Glas ohne Unschärfe, wie die Kacheln der Startseite. Sie stehen als Zeilen untereinander. */
+.antworten { --fuge: max(1.5cqh, 9px); display: grid; gap: var(--fuge); }
+.antwort { position: relative; display: flex; align-items: center; gap: 1.4cqw; width: 100%; min-height: max(8.6cqh, 52px);
+           margin: 0; padding: min(1cqw, 1.5cqh) 1.6cqw min(1cqw, 1.5cqh) 1.8cqw; border: 0; border-radius: 1.6cqw; cursor: pointer; text-align: left; color: inherit; font: inherit;
            background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8);
            transition: background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
-.antwort strong { font: 600 max(2.1cqw, 22px)/1.1 var(--titel); letter-spacing: -.02em; }
-.antwort .text { font: 400 max(1.2cqw, 16px)/1.45 var(--lese); }
-/* Antworten, die ganze Sätze sind: kleiner und leichter als ein einzelnes Wort, damit vier Sätze ruhig untereinander stehen.
+/* Am Rechner alle Antworten in derselben leichten Schrift; im Hochformat sind einzelne Wörter größer und fetter als ganze Sätze (class="saetze").
    Umbruch: der gewöhnliche (kein text-wrap). Die erste Zeile läuft so weit zum Pfeil, wie die Wörter reichen, der Rest steht in der zweiten.
    "balance" und "pretty" (beide am 04.12.2026 verworfen) verteilen die Wörter gleichmäßiger und kürzen dafür die erste Zeile:
    Der Satz steht dann schmal am linken Rand ("gestaucht"), und jeder Browser macht es anders. Wie voll die erste Zeile wird, prüft pruefung/dialog_test.mjs. */
-.antworten.saetze .antwort strong { font: 400 max(min(1.7cqw, 4.6cqh), 19px)/1.25 var(--titel); letter-spacing: -.01em; }
+.antwort strong { font: 400 max(min(1.5cqw, 4.2cqh), 19px)/1.25 var(--titel); letter-spacing: -.01em; }
 .zusammen { white-space: nowrap; }   /* Wörter, die beim Umbruch nicht getrennt werden dürfen ("EU AI Act", "KI-Lösung") */
 .antwort .kreis { margin-left: auto; flex: none; transition: background-color .15s ease, color .15s ease; }
-/* Abstände oben und unten richten sich auch nach der Höhe der Karte: In einem breiten, niedrigen Fenster (ihr Bildschirm, Karte rund 1840 × 600)
-   wären zwei Reihen Kacheln sonst höher als der Platz und ragten in den unteren Rand (gemessen 03.12.2026). In üblichen Fenstern gelten die Werte der Startseite. */
-.antworten.raster .antwort { flex-direction: column; align-items: flex-start; gap: 0; padding: min(2cqw, 4.2cqh) 2cqw min(1.6cqw, 3.4cqh) 2.2cqw; }
-.antworten.raster .antwort .text { margin-top: min(.9cqw, 1.4cqh); max-width: 17cqw; }
-.antworten.raster .antwort .kreis { margin-top: auto; align-self: flex-end; }
 .antwort:focus-visible { border-radius: 1.6cqw; }
 /* Zeiger darüber, gedrückt, schon gewählt (nach "Zurück" sieht man, was man gewählt hatte): heller Rand, gefüllter Kreis.
    Kein Cyan: Es bleibt dem Hauptknopf, dem Licht und dem gewählten Bereich der Leiste vorbehalten. */
@@ -99,9 +88,8 @@
 
 
 /* Mehrfachauswahl (class="mehrfach" um die Antworten und den Knopf "Weiter"): Der Kreis zeigt einen Haken statt eines Pfeils, sichtbar erst, wenn die Antwort angekreuzt ist.
-   Antworten und Knopf sind zusammen so hoch wie der Block der anderen Bilder, damit die Frage links auf derselben Höhe bleibt. */
-.mehrfach { --vor-hoch: max(5.6cqh, 48px); --vor-luft: max(2cqh, 12px); min-width: 0; }
-.mehrfach .antworten { min-height: calc(var(--block) - var(--vor-hoch) - var(--vor-luft)); }
+   Darunter der Knopf "Weiter" und der Satz "Mehrere Antworten möglich". */
+.mehrfach { --vor-luft: max(2cqh, 12px); min-width: 0; }
 .mehrfach .antwort .kreis svg { width: 46%; height: 46%; opacity: 0; }
 .mehrfach .antwort[aria-pressed="true"] .kreis svg { opacity: 1; }
 @media (hover: hover) { .mehrfach .antwort:not([aria-pressed="true"]):hover .kreis { background-color: transparent; color: inherit; } }
@@ -120,7 +108,7 @@
 /* Die Antworten als abgehakte Liste: je Antwort ein heller Kreis mit Haken (wie der gefüllte Kreis einer gewählten Antwort) und ihr Wort.
    Das Kurzwort davor ("Anliegen", "Ziel") steht nur für Vorleseprogramme da: Am Handy passen Kurzwort und Wort bei vielen Antworten
    nicht in eine Zeile (gemessen 04.12.2026: zehn Fälle bei 360 Pixel), und die Überschrift sagt schon, was die Liste ist.
-   Im Querformat zwei Spalten: Der Kasten bleibt niedrig und steht ruhiger neben der Frage. */
+   Im Querformat zwei Spalten: Der Kasten bleibt niedrig und passt auch im flachen Fenster unter die Frage. */
 .auswahl { display: grid; grid-template-columns: 1fr 1fr; gap: max(1.4cqh, 8px) 2cqw; margin: max(2cqh, 12px) 0 0; padding: 0; list-style: none; }
 .auswahl li { display: flex; align-items: center; gap: max(.7cqw, 10px); min-width: 0; }
 .auswahl li::before { content: ""; flex: none; width: max(min(1.3cqw, 3.4cqh), 18px); aspect-ratio: 1; border-radius: 50%;
@@ -161,7 +149,7 @@
 }
 
 
-/* ---------- Hochformat (Handy): Frage oben, Antworten als Zeilen darunter ---------- */
+/* ---------- Hochformat (Handy): die Spalte über die ganze Breite, Frage linksbündig in zwei Zeilen ---------- */
 @media (max-aspect-ratio: 1/1) {
   .fest { padding: 2.4vw; }
   .karte { border-radius: 6vw; --fuss-unten: 2.4cqh; --fuss-luft: .6cqh; --fuss-schrift: 15px; --fuss-zeile: 44px; }
@@ -170,23 +158,22 @@
            background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .5) 0%, rgba(2, 176, 244, .3) 24%, rgba(var(--lichtblau-rgb), .14) 48%, rgba(var(--lichtblau-rgb), .05) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
   .dialog { top: 15cqh; bottom: calc(var(--fuss-unten) + var(--fuss-zeile) + var(--fuss-luft) + 2cqh); }
   .bild { display: block; }
+  .bild > * { width: auto; }
   /* Größen nach der Breite, begrenzt durch die Höhe: Auf einem kurzen Handy (360 × 640) müssen Frage und vier Antworten über den unteren Rand passen */
-  .bild h2 { font-size: min(10.4cqw, 6cqh); }
-  .unterzeile { position: static; width: auto; margin-top: min(4cqw, 2cqh); font-size: 16px; }
-  .unterzeile span { display: inline; }
+  .bild h2 { font-size: min(10.4cqw, 6cqh); text-align: left; }
+  .bild h2 .zeile { display: block; white-space: nowrap; }
+  .hinweis { margin-top: min(5cqw, 2.4cqh); font-size: 16px; text-align: left; }
   .antworten, .mehrfach { margin-top: min(9cqw, 4.5cqh); }
   .abschluss { margin-top: min(9cqw, 3cqh); }   /* am kurzen Handy näher an der Frage: Der Kasten mit Titel, vier Zeilen, Anmerkung und Knopf braucht die Höhe */
-  .antworten { --fuge: min(3cqw, 1.6cqh); grid-auto-rows: auto; min-height: 0; }
-  .antworten.raster { grid-template-columns: 1fr; }
-  .antwort, .antworten.raster .antwort { flex-direction: row; align-items: center; gap: 4cqw; min-height: 0; padding: min(5cqw, 2.5cqh) 4cqw min(5cqw, 2.5cqh) 5.4cqw; border-radius: 5cqw; }
-  .antwort strong { font-size: max(5.4cqw, 20px); }
-  .antworten.saetze .antwort strong { font-size: max(4.5cqw, 17px); }
-  .antwort .text { display: none; }
-  .antwort .kreis, .antworten.raster .antwort .kreis { margin: 0 0 0 auto; align-self: center; height: 40px; }
+  .antworten { --fuge: min(3cqw, 1.6cqh); }
+  .antwort { gap: 4cqw; min-height: 0; padding: min(5cqw, 2.5cqh) 4cqw min(5cqw, 2.5cqh) 5.4cqw; border-radius: 5cqw; }
+  .antwort strong { font: 600 max(5.4cqw, 20px)/1.1 var(--titel); letter-spacing: -.02em; }
+  .antworten.saetze .antwort strong { font: 400 max(4.5cqw, 17px)/1.25 var(--titel); letter-spacing: -.01em; }
+  .antwort .kreis { height: 40px; }
   .antwort:focus-visible { border-radius: 5cqw; }
   /* Mehrfachauswahl: Antworten etwas niedriger, damit am kurzen Handy (360 × 640) der Knopf "Weiter" darunter passt */
   .mehrfach { --vor-luft: min(3.4cqw, 1.7cqh); }
-  .mehrfach .antworten { margin-top: 0; min-height: 0; }
+  .mehrfach .antworten { margin-top: 0; }
   .mehrfach .antwort { padding-top: min(5cqw, 1.8cqh); padding-bottom: min(5cqw, 1.8cqh); }
   .vor { gap: 4cqw; }
   .vor p { font-size: 15px; }
@@ -203,26 +190,4 @@
   .feld svg { right: 3.6cqw; top: 13px; width: 18px; height: 18px; }
   .eingabe { height: max(46px, min(22cqw, 11cqh)); padding: 9px calc(7.2cqw + 18px) 9px 3.6cqw; border-radius: 3cqw; font-size: 17px; }
   .eingabe:focus-visible { border-radius: 3cqw; }
-}
-
-
-/* ---------- VORLÄUFIG (04.12.2026): Fassung C für den Rechner ----------
-   Anlass: Am Rechner "wandert das Auge direkt zu den Auswahlmöglichkeiten" statt zur Frage. Die Fassungen A (Antworten erscheinen später)
-   und B (Frage oben, Karten nebeneinander) hat sie abgelehnt und um Recherche gebeten. Ergebnis der Recherche (Quellen in Projekt/FAHRPLAN.md):
-   Frage und Antworten gehören in EINE Spalte, die Frage direkt über den Antworten (GOV.UK "question pages", Baymard zu einspaltigen Formularen,
-   Blickmessung zu Beschriftungen über dem Feld). Nur Querformat; das Handy ist schon so gebaut und bleibt.
-   Datei: erstgespraech-c.html (class="variante-c" am html-Element). Nach ihrer Entscheidung: übernehmen oder samt Datei und Eintrag in werkzeuge/vorschau_bauen.py entfernen. */
-@media not all and (max-aspect-ratio: 1/1) {
-  .variante-c .licht { left: 37.5cqw; top: 42cqh; }
-  .variante-c .bild { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: max(3.4cqh, 20px); }
-  .variante-c .bild > * { width: 52cqw; }
-  .variante-c .bild h2 { font-size: min(3.6cqw, 10cqh); }
-  .variante-c .bild h2 .zeile { display: inline; white-space: normal; }
-  .variante-c .unterzeile { position: static; width: auto; margin-top: max(1.6cqh, 10px); }
-  .variante-c .unterzeile span { display: inline; }
-  .variante-c .antworten, .variante-c .mehrfach .antworten { --fuge: max(1.5cqh, 9px); grid-template-columns: 1fr; grid-auto-rows: auto; min-height: 0; }
-  .variante-c .antworten .antwort { flex-direction: row; align-items: center; gap: 1.4cqw; min-height: max(8.6cqh, 52px); padding: min(1cqw, 1.5cqh) 1.6cqw min(1cqw, 1.5cqh) 1.8cqw; }
-  .variante-c .antworten .antwort strong { font: 400 max(min(1.5cqw, 4.2cqh), 19px)/1.25 var(--titel); letter-spacing: -.01em; }
-  .variante-c .antworten .antwort .kreis { margin: 0 0 0 auto; align-self: center; }
-  .variante-c .bild:has(.abschluss) { gap: max(2.6cqh, 14px); }
 }
