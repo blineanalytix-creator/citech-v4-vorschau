@@ -49,6 +49,8 @@
   function antworten() {
     return weg.slice(0, stand - 1).map(function (b) {
       var a = gewaehlt.get(b), wort = a && a.querySelector('strong');
+      // data-ohne-zeile: Diese Antwort wird vom nächsten Bild genauer gefasst und bekommt keine eigene Zeile (sonst wird die Zusammenfassung zu hoch)
+      if (a && a.hasAttribute('data-ohne-zeile')) return { kurz: '', text: '' };
       // data-wort: das kurze Wort einer Antwort, die auf der Seite als ganzer Satz steht
       return { kurz: b.getAttribute('data-kurz') || '', text: a ? (a.getAttribute('data-wort') || (wort ? wort.textContent.trim() : '')) : '' };
     }).filter(function (z) { return z.text; });
