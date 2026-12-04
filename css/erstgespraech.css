@@ -92,6 +92,17 @@
 .antwort:active .kreis, .antwort[aria-pressed="true"] .kreis { background-color: var(--offwhite); color: var(--nacht); }
 
 
+/* Mehrfachauswahl (class="mehrfach" um die Antworten und den Knopf "Weiter"): Der Kreis zeigt einen Haken statt eines Pfeils, sichtbar erst, wenn die Antwort angekreuzt ist.
+   Antworten und Knopf sind zusammen so hoch wie der Block der anderen Bilder, damit die Frage links auf derselben Höhe bleibt. */
+.mehrfach { --vor-hoch: max(5.6cqh, 48px); --vor-luft: max(2cqh, 12px); min-width: 0; }
+.mehrfach .antworten { min-height: calc(var(--block) - var(--vor-hoch) - var(--vor-luft)); }
+.mehrfach .antwort .kreis svg { width: 46%; height: 46%; opacity: 0; }
+.mehrfach .antwort[aria-pressed="true"] .kreis svg { opacity: 1; }
+@media (hover: hover) { .mehrfach .antwort:not([aria-pressed="true"]):hover .kreis { background-color: transparent; color: inherit; } }
+.vor { display: flex; align-items: center; gap: 1.4cqw; margin-top: var(--vor-luft); }
+.vor .knopf { flex: none; margin-top: 0; border: 0; cursor: pointer; }
+.vor p { margin: 0; font: 400 max(1.1cqw, 15px)/1.3 var(--lese); }
+
 /* ---------- Abschluss: die bisherigen Antworten, darunter der Hauptknopf ---------- */
 .abschluss { min-width: 0;   /* sonst macht eine lange Anmerkung (eine Zeile ohne Umbruch) die Spalte breiter als die Karte */
              padding: min(2.2cqw, 3.6cqh) 2.4cqw min(2.4cqw, 4cqh); border-radius: 1.6cqw;   /* oben und unten durch die Höhe begrenzt: im flachen Fenster (1920 × 740) passt der Kasten sonst nicht über die Fußlinie */
@@ -155,7 +166,7 @@
   .bild { display: block; }
   /* Größen nach der Breite, begrenzt durch die Höhe: Auf einem kurzen Handy (360 × 640) müssen Frage und vier Antworten über den unteren Rand passen */
   .bild h2 { font-size: min(10.4cqw, 6cqh); }
-  .antworten { margin-top: min(9cqw, 4.5cqh); }
+  .antworten, .mehrfach { margin-top: min(9cqw, 4.5cqh); }
   .abschluss { margin-top: min(9cqw, 3cqh); }   /* am kurzen Handy näher an der Frage: Der Kasten mit Titel, vier Zeilen, Anmerkung und Knopf braucht die Höhe */
   .antworten { --fuge: min(3cqw, 1.6cqh); grid-auto-rows: auto; min-height: 0; }
   .antworten.raster { grid-template-columns: 1fr; }
@@ -165,6 +176,12 @@
   .antwort .text { display: none; }
   .antwort .kreis, .antworten.raster .antwort .kreis { margin: 0 0 0 auto; align-self: center; height: 40px; }
   .antwort:focus-visible { border-radius: 5cqw; }
+  /* Mehrfachauswahl: Antworten etwas niedriger, damit am kurzen Handy (360 × 640) der Knopf "Weiter" darunter passt */
+  .mehrfach { --vor-luft: min(3.4cqw, 1.7cqh); }
+  .mehrfach .antworten { margin-top: 0; min-height: 0; }
+  .mehrfach .antwort { padding-top: min(5cqw, 1.8cqh); padding-bottom: min(5cqw, 1.8cqh); }
+  .vor { gap: 4cqw; }
+  .vor p { font-size: 15px; }
   .abschluss { padding: min(6cqw, 3.2cqh) 5.4cqw; border-radius: 5cqw; }
   .auswahl-titel, .zusatz-frage { font-size: 17px; }
   .zusatz-frage { margin-top: min(4.4cqw, 2.3cqh); }

@@ -47,13 +47,20 @@
   }
 
   // Zusammenfassung im Abschluss: je beantwortetem Bild eine Zeile (sein Kurzwort und die gewählte Antwort)
+  function wortVon(a) { var w = a.querySelector('strong'); return a.getAttribute('data-wort') || (w ? w.textContent.trim() : ''); }   // data-wort: das kurze Wort einer Antwort, die als ganzer Satz dasteht
+
   function antworten() {
     return weg.slice(0, stand - 1).map(function (b) {
-      var a = gewaehlt.get(b), wort = a && a.querySelector('strong');
+      var a = gewaehlt.get(b), kurz = b.getAttribute('data-kurz') || '';
+      if (!a) return { kurz: kurz, text: '' };
+      // Mehrfachauswahl: eine Antwort steht mit ihrem Wort da, mehrere als Anzahl (der Satz dafür steht im HTML, data-mehrfach); "alle" ist für die E-Mail
+      if (Array.isArray(a)) {
+        var worte = a.map(wortVon), muster = (b.querySelector('[data-mehrfach]') || b).getAttribute('data-mehrfach') || '';
+        return { kurz: kurz, text: worte.length > 1 && muster ? muster.replace('{n}', worte.length) : worte.join(', '), alle: worte.join(', ') };
+      }
       // data-ohne-zeile: Diese Antwort wird vom nächsten Bild genauer gefasst und bekommt keine eigene Zeile (sonst wird die Zusammenfassung zu hoch)
-      if (a && a.hasAttribute('data-ohne-zeile')) return { kurz: '', text: '' };
-      // data-wort: das kurze Wort einer Antwort, die auf der Seite als ganzer Satz steht
-      return { kurz: b.getAttribute('data-kurz') || '', text: a ? (a.getAttribute('data-wort') || (wort ? wort.textContent.trim() : '')) : '' };
+      if (a.hasAttribute('data-ohne-zeile')) return { kurz: '', text: '' };
+      return { kurz: kurz, text: wortVon(a) };
     }).filter(function (z) { return z.text; });
   }
 
@@ -69,7 +76,7 @@
       });
     }
     if (post) {
-      var inhalt = zeilen.map(function (z) { return z.kurz + ': ' + z.text; }).join('\n') +
+      var inhalt = zeilen.map(function (z) { return z.kurz + ': ' + (z.alle || z.text); }).join('\n') +
                    (notiz ? '\n' + (eingabe.getAttribute('data-kurz') || '') + ': ' + notiz : '') + '\n\n';
       post.href = 'mailto:' + post.getAttribute('data-postfach') + '@' + post.getAttribute('data-haus') +
                   '?subject=' + encodeURIComponent(post.getAttribute('data-betreff') || '') + '&body=' + encodeURIComponent(inhalt);
@@ -98,10 +105,22 @@
 
   function waehle(antwort) {
     if (Date.now() < laeuft) return;
-    var bild = antwort.closest('.bild'), ziel = document.getElementById(antwort.getAttribute('data-weiter') || bild.getAttribute('data-weiter') || '');
-    if (!ziel) return;
+    var bild = antwort.closest('.bild');
+    // Mehrfachauswahl (data-mehrfach an den Antworten): Antippen kreuzt an oder ab und führt nicht weiter, das tut der Knopf mit data-vor
+    if (antwort.closest('[data-mehrfach]')) {
+      antwort.setAttribute('aria-pressed', antwort.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      gewaehlt.set(bild, [].slice.call(bild.querySelectorAll('.antwort[aria-pressed="true"]')));
+      return;
+    }
     [].forEach.call(bild.querySelectorAll('.antwort'), function (a) { a.setAttribute('aria-pressed', a === antwort ? 'true' : 'false'); });
     gewaehlt.set(bild, antwort);
+    weiter(bild, antwort.getAttribute('data-weiter'));
+  }
+
+  // Zum nächsten Bild: Das Ziel nennt die Antwort oder ihr Bild (data-weiter)
+  function weiter(bild, zielName) {
+    var ziel = document.getElementById(zielName || bild.getAttribute('data-weiter') || '');
+    if (!ziel) return;
     // Das Bild, das jetzt neu betreten wird, zeigt keine Wahl aus einem früheren Durchgang mehr: Die Markierung "schon gewählt" ist nur für den Rückweg da.
     // Sonst steht nach einem Neuanfang eine Antwort hervorgehoben da, die der Besucher auf diesem Weg nie angetippt hat (Rückmeldung vom 04.12.2026).
     gewaehlt.delete(ziel);
@@ -116,7 +135,9 @@
   /* ===== Bedienung ===== */
   dialog.addEventListener('click', function (e) {
     var antwort = e.target.closest('.antwort');
-    if (antwort && dialog.contains(antwort)) waehle(antwort);
+    if (antwort && dialog.contains(antwort)) { waehle(antwort); return; }
+    var vor = e.target.closest('[data-vor]');
+    if (vor && Date.now() >= laeuft) weiter(vor.closest('.bild'));
   });
   zurueck.addEventListener('click', function () { if (stand > 1 && Date.now() >= laeuft) history.back(); });
 
