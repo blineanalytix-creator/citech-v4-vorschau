@@ -98,7 +98,7 @@
              background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
 /* Im Kasten zwei kleine Überschriften: über der Liste ("Das haben Sie uns gesagt") und über dem Feld für die Ergänzung.
    Schriftgrößen auch durch die Höhe begrenzt: Im flachen Fenster (1920 × 740) passen Liste, Feld und Knopf sonst nicht über die Fußlinie. */
-.auswahl-titel, .zusatz-frage { margin: 0; font: 400 max(min(1.35cqw, 3.6cqh), 17px)/1.3 var(--titel); }
+.auswahl-titel, .zusatz-frage { display: block; margin: 0; font: 400 max(min(1.35cqw, 3.6cqh), 17px)/1.3 var(--titel); }
 .zusatz-frage { margin-top: max(2.6cqh, 14px); }
 /* Die Antworten als abgehakte Liste: je Antwort ein heller Kreis mit Haken (wie der gefüllte Kreis einer gewählten Antwort) und ihr Wort.
    Das Kurzwort davor ("Anliegen", "Ziel") steht nur für Vorleseprogramme da: Am Handy passen Kurzwort und Wort bei vielen Antworten
@@ -112,20 +112,15 @@
 .auswahl strong { font: 400 max(min(1.2cqw, 3.2cqh), 16px)/1.3 var(--titel); }
 .abschluss .knopf { border: 0; cursor: pointer; }   /* der Hauptknopf aus grund.css, hier auch als <button> */
 .hinweis-entwurf { margin: max(1.8cqh, 12px) 0 0; font: 400 max(1.1cqw, 15px)/1.45 var(--lese); }
-/* Die Ergänzung: sieht aus wie ein Schreibfeld (wie .eingabe), ist aber ein Knopf und führt zum Bild mit dem Textfeld.
-   Darin steht "Hier schreiben" oder der Anfang des geschriebenen Textes (eine Zeile, der Rest wird mit "…" abgeschnitten), rechts ein Stift. */
-.zusatz { display: flex; align-items: center; gap: 1cqw; width: 100%; min-height: max(5.6cqh, 46px); margin: max(1.1cqh, 8px) 0 0; padding: 0 1.2cqw; border: 0; border-radius: .9cqw;
-          background: rgba(var(--buehne-rgb), .55); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44); color: inherit; cursor: text; text-align: left;
-          transition: box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
-.zusatz strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 max(min(1.2cqw, 3.2cqh), 17px)/1.3 var(--lese); }
-.zusatz svg { flex: none; width: max(1.1cqw, 18px); height: max(1.1cqw, 18px); }
-.zusatz:focus-visible { border-radius: .9cqw; }
-@media (hover: hover) { .zusatz:hover { box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .9); } }
-.zusatz:active { box-shadow: inset 0 0 0 2px var(--offwhite); }
-/* Das Textfeld für die Anmerkung. Schrift mindestens 16 Pixel: Darunter vergrößert das iPhone beim Antippen die ganze Seite. */
-.eingabe { display: block; width: 100%; height: max(22cqh, 120px); margin: 0; padding: 1cqw 1.2cqw; border: 0; border-radius: .9cqw; resize: none;
-           background: rgba(var(--buehne-rgb), .55); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44); color: inherit; font: 400 max(1.2cqw, 17px)/1.45 var(--lese); }
+/* Die Ergänzung: ein Textfeld gleich im Kasten, rechts oben ein Stift als Zeichen "hier schreiben" (nimmt keine Klicks an).
+   Schrift mindestens 16 Pixel: Darunter vergrößert das iPhone beim Antippen die ganze Seite. Der Platzhalter in der Schriftfarbe, kein Grau. */
+.feld { position: relative; margin-top: max(1.1cqh, 8px); }
+.feld svg { position: absolute; right: 1.2cqw; top: max(1.5cqh, 13px); width: max(1.1cqw, 18px); height: max(1.1cqw, 18px); pointer-events: none; }
+.eingabe { display: block; width: 100%; height: max(11cqh, 70px); margin: 0; padding: max(1.3cqh, 10px) calc(2.4cqw + 18px) max(1.3cqh, 10px) 1.2cqw; border: 0; border-radius: .9cqw; resize: none;
+           background: rgba(var(--buehne-rgb), .55); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44); color: inherit; font: 400 max(min(1.2cqw, 3.2cqh), 17px)/1.45 var(--lese); }
+.eingabe::placeholder { color: inherit; opacity: 1; }
 .eingabe:focus-visible { outline: 2px solid var(--prueflicht); outline-offset: 2px; border-radius: .9cqw; }
+@media (hover: hover) { .eingabe:hover { box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .9); } }
 
 
 /* ---------- Unterer Rand: Linie (wächst mit jedem Bild), Zurück, Zähler ---------- */
@@ -145,7 +140,7 @@
 @keyframes ein { from { opacity: .002; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .dialog { animation: none; }
-  .bild, .bild.da, .fuss .weit, .antwort, .antwort .kreis, .zusatz { transition: none; }
+  .bild, .bild.da, .fuss .weit, .antwort, .antwort .kreis { transition: none; }
 }
 
 
@@ -179,9 +174,8 @@
   .auswahl strong { font-size: 16px; }
   .hinweis-entwurf { margin-top: 4cqw; font-size: 15px; }
   .abschluss .knopf { margin-top: min(6cqw, 2.6cqh); }
-  .zusatz { gap: 3cqw; min-height: 46px; padding: 0 3.6cqw; border-radius: 3cqw; }
-  .zusatz strong { font-size: 17px; }
-  .zusatz svg { width: 18px; height: 18px; }
-  .zusatz:focus-visible, .eingabe:focus-visible { border-radius: 3cqw; }
-  .eingabe { height: min(34cqw, 20cqh); padding: 3cqw 3.6cqw; border-radius: 3cqw; font-size: 17px; }
+  .feld { margin-top: min(2.4cqw, 1.3cqh); }
+  .feld svg { right: 3.6cqw; top: 13px; width: 18px; height: 18px; }
+  .eingabe { height: max(46px, min(22cqw, 11cqh)); padding: 9px calc(7.2cqw + 18px) 9px 3.6cqw; border-radius: 3cqw; font-size: 17px; }
+  .eingabe:focus-visible { border-radius: 3cqw; }
 }
