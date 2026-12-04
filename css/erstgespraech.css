@@ -185,11 +185,3 @@
   .zusatz:focus-visible, .eingabe:focus-visible { border-radius: 3cqw; }
   .eingabe { height: min(34cqw, 20cqh); padding: 3cqw 3.6cqw; border-radius: 3cqw; font-size: 17px; }
 }
-
-
-/* ---------- VORLÄUFIG (04.12.2026): Fassung B des letzten Bildes zum Vergleich, nur in erstgespraech-b.html (class="variante-b" am <html>) ----------
-   Die Antworten als Marken nebeneinander statt als Zeilen. Nach ihrer Entscheidung: diesen Block und erstgespraech-b.html löschen oder B zur Regel machen. */
-.variante-b .auswahl { display: flex; flex-wrap: wrap; gap: max(.5cqw, 8px); }
-.variante-b .auswahl li { padding: max(.9cqh, 6px) max(1cqw, 12px); border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44); }
-.variante-b .auswahl li::before { content: none; }
-@media (max-aspect-ratio: 1/1) { .variante-b .auswahl strong { font-size: 15px; } }
