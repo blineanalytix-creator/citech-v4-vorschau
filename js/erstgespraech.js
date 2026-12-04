@@ -99,6 +99,10 @@
     if (!ziel) return;
     [].forEach.call(bild.querySelectorAll('.antwort'), function (a) { a.setAttribute('aria-pressed', a === antwort ? 'true' : 'false'); });
     gewaehlt.set(bild, antwort);
+    // Das Bild, das jetzt neu betreten wird, zeigt keine Wahl aus einem früheren Durchgang mehr: Die Markierung "schon gewählt" ist nur für den Rückweg da.
+    // Sonst steht nach einem Neuanfang eine Antwort hervorgehoben da, die der Besucher auf diesem Weg nie angetippt hat (Rückmeldung vom 04.12.2026).
+    gewaehlt.delete(ziel);
+    [].forEach.call(ziel.querySelectorAll('.antwort'), function (a) { a.removeAttribute('aria-pressed'); });
     weg.length = stand;      // was hinter dem Stand lag, gilt nicht mehr
     weg.push(ziel); stand = weg.length;
     history.pushState({ stand: stand }, '');
