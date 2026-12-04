@@ -204,15 +204,17 @@
 /* ---------- Hellmodus (class="hell" am html-Element, gesetzt von js/modus.js) ----------
    Entschieden am 28.11.2026 (DESIGN.md 3): Die Bühne rund um die Karte bleibt dunkel, nur die Fläche wechselt. Fläche Off White, Schrift Tinte (13,3 : 1),
    keine zweite, blassere Textfarbe. Hauptknopf Tinte mit heller Schrift und Pfeil im Cyan-Kreis. Kein Cyan als Schrift (auf Off White nur 1,6 : 1):
-   Der Hinweis unter den Antworten steht deshalb in Tinte und halbfett. Das Licht hinter den Antworten bleibt, aber schwächer.
+   Der Hinweis unter den Antworten steht deshalb in Tinte und halbfett. Das Licht hinter den Antworten gibt es nur im Dunkelmodus.
    Hier werden nur Farben neu gesetzt; Maße und Anordnung sind in beiden Modi dieselben. */
 .hell .karte { --schrift: var(--tinte); --schrift-rgb: var(--tinte-rgb); --gegen: var(--offwhite); --ring: var(--tinte);
                --knopf-grund: var(--tinte); --knopf-schrift: var(--offwhite); --knopf-kreis: var(--prueflicht); --knopf-pfeil: var(--nacht);
-               --flaeche: linear-gradient(180deg, #F6F4F4 0%, #EFF0F1 100%);
-               --glas-karte: rgba(255, 255, 255, .6); --tiefe: rgba(var(--tinte-rgb), .22); --feld: rgba(255, 255, 255, .8);
+               --flaeche: linear-gradient(180deg, #ECEDEE 0%, #E4E7E9 100%);   /* gedämpft: Off White (#F4F1F1) war ihr neben der dunklen Bühne "zu hell" (04.12.2026) */
+               --glas-karte: rgba(255, 255, 255, .35); --tiefe: rgba(var(--tinte-rgb), .22); --feld: rgba(255, 255, 255, .5);
                --linie: rgba(var(--tinte-rgb), .14); --hinweis: var(--tinte);
                --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23F4F1F1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E"); }
 .hell .himmel { display: none; }   /* der bläuliche Schein hebt im Dunkeln den Schatten der Leiste ab; auf heller Fläche ist der Schatten von selbst zu sehen */
-.hell .licht { background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .3) 0%, rgba(2, 176, 244, .2) 22%, rgba(var(--lichtblau-rgb), .1) 46%, rgba(var(--lichtblau-rgb), .035) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+.hell .licht { display: none; }    /* kein blaues Leuchten auf heller Fläche ("das blaue Leuchten passt nicht", 04.12.2026) */
+/* VORLÄUFIG zum Vergleich: eine zweite, dunklere Stufe der hellen Fläche (?modus=hell&ton=b). Nach ihrer Wahl bleibt eine Stufe, die andere und "ton" in js/modus.js entfallen. */
+.hell.ton-b .karte { --flaeche: linear-gradient(180deg, #DFE3E6 0%, #D6DBDF 100%); }
 .hell .hinweis { font-weight: 600; }
 .hell .menue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }   /* in der dunklen Lasche gelten die Farben für dunklen Grund */

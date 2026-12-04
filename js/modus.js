@@ -7,4 +7,5 @@
   'use strict';
   var m = /[?&]modus=(hell|dunkel)\b/.exec(location.search);
   document.documentElement.classList.toggle('hell', !!m && m[1] === 'hell');
+  document.documentElement.classList.toggle('ton-b', location.search.indexOf('ton=b') > -1);   // VORLÄUFIG: zweite Stufe der hellen Fläche zum Vergleich
 })();
