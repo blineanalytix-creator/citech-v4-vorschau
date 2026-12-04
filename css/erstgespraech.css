@@ -206,33 +206,23 @@
 }
 
 
-/* ---------- VORLÄUFIG (04.12.2026): zwei Fassungen für den Rechner zum Vergleich ----------
-   Anlass: Am Rechner "wandert das Auge direkt zu den Auswahlmöglichkeiten" statt zur Frage. Nur Querformat, das Handy bleibt, wie es ist.
-   A (erstgespraech-a.html, class="variante-a"): Anordnung wie bisher, aber die Frage steht zuerst da, die Antworten folgen nacheinander.
-   B (erstgespraech-b.html, class="variante-b"): die Frage oben über die ganze Breite, die Antworten darunter nebeneinander (Leserichtung wie am Handy).
-   Nach ihrer Entscheidung: die nicht gewählte Fassung samt Datei und Eintrag in werkzeuge/vorschau_bauen.py entfernen, die gewählte zur Regel machen. */
+/* ---------- VORLÄUFIG (04.12.2026): Fassung C für den Rechner ----------
+   Anlass: Am Rechner "wandert das Auge direkt zu den Auswahlmöglichkeiten" statt zur Frage. Die Fassungen A (Antworten erscheinen später)
+   und B (Frage oben, Karten nebeneinander) hat sie abgelehnt und um Recherche gebeten. Ergebnis der Recherche (Quellen in Projekt/FAHRPLAN.md):
+   Frage und Antworten gehören in EINE Spalte, die Frage direkt über den Antworten (GOV.UK "question pages", Baymard zu einspaltigen Formularen,
+   Blickmessung zu Beschriftungen über dem Feld). Nur Querformat; das Handy ist schon so gebaut und bleibt.
+   Datei: erstgespraech-c.html (class="variante-c" am html-Element). Nach ihrer Entscheidung: übernehmen oder samt Datei und Eintrag in werkzeuge/vorschau_bauen.py entfernen. */
 @media not all and (max-aspect-ratio: 1/1) {
-  .variante-a .bild .antwort, .variante-a .bild .vor, .variante-a .bild .abschluss { opacity: .002; transform: translate3d(0, 14px, 0); transition: opacity .12s ease; }
-  .variante-a .bild.da .antwort, .variante-a .bild.da .vor, .variante-a .bild.da .abschluss {
-    opacity: 1; transform: none;
-    transition: opacity .4s ease var(--spaet, .3s), transform .4s var(--weich) var(--spaet, .3s), background-color .15s ease, box-shadow .15s ease; }
-  .variante-a .antwort:nth-child(2) { --spaet: .39s; }
-  .variante-a .antwort:nth-child(3) { --spaet: .48s; }
-  .variante-a .antwort:nth-child(4) { --spaet: .57s; }
-  .variante-a .vor { --spaet: .66s; }
-  .variante-a .bild.sofort .antwort, .variante-a .bild.sofort .vor, .variante-a .bild.sofort .abschluss { transition: none; }
-
-  .variante-b .licht { left: 37.5cqw; top: 46cqh; }
-  .variante-b .bild { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: max(4.4cqh, 24px); }
-  .variante-b .bild h2 { font-size: min(4.2cqw, 12cqh); }
-  .variante-b .bild h2 .zeile { display: inline; white-space: normal; }
-  .variante-b .unterzeile { position: static; width: auto; margin-top: max(1.6cqh, 10px); }
-  .variante-b .unterzeile span { display: inline; }
-  .variante-b .antworten { grid-auto-flow: column; grid-auto-columns: 1fr; grid-auto-rows: auto; min-height: 0; height: min(38cqh, 15cqw); }
-  .variante-b .antwort { flex-direction: column; align-items: flex-start; gap: 0; padding: min(1.5cqw, 3.4cqh) 1.5cqw min(1.2cqw, 2.8cqh) 1.6cqw; }
-  .variante-b .antwort .kreis { margin: auto 0 0 auto; }
-  .variante-b .antworten.saetze .antwort strong { font-size: max(min(1.5cqw, 4.6cqh), 19px); }   /* die Spalte ist schmaler als bisher: höchstens zwei Zeilen */
-  .variante-b .mehrfach .antworten { height: min(32cqh, 15cqw); min-height: 0; }
-  .variante-b .abschluss { align-self: flex-start; width: 58cqw; }
-  .variante-b .bild:has(.abschluss) { gap: max(3cqh, 16px); }
+  .variante-c .licht { left: 37.5cqw; top: 42cqh; }
+  .variante-c .bild { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: max(3.4cqh, 20px); }
+  .variante-c .bild > * { width: 52cqw; }
+  .variante-c .bild h2 { font-size: min(3.6cqw, 10cqh); }
+  .variante-c .bild h2 .zeile { display: inline; white-space: normal; }
+  .variante-c .unterzeile { position: static; width: auto; margin-top: max(1.6cqh, 10px); }
+  .variante-c .unterzeile span { display: inline; }
+  .variante-c .antworten, .variante-c .mehrfach .antworten { --fuge: max(1.5cqh, 9px); grid-template-columns: 1fr; grid-auto-rows: auto; min-height: 0; }
+  .variante-c .antworten .antwort { flex-direction: row; align-items: center; gap: 1.4cqw; min-height: max(8.6cqh, 52px); padding: min(1cqw, 1.5cqh) 1.6cqw min(1cqw, 1.5cqh) 1.8cqw; }
+  .variante-c .antworten .antwort strong { font: 400 max(min(1.5cqw, 4.2cqh), 19px)/1.25 var(--titel); letter-spacing: -.01em; }
+  .variante-c .antworten .antwort .kreis { margin: 0 0 0 auto; align-self: center; }
+  .variante-c .bild:has(.abschluss) { gap: max(2.6cqh, 14px); }
 }
