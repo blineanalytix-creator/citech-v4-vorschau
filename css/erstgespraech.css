@@ -58,7 +58,8 @@
    Die Frage bleibt in jedem Bild auf derselben Höhe, ob der Satz zu sehen ist oder nicht. */
 .kopf { position: relative; }
 .unterzeile span { display: block; }   /* im Querformat jeder Satz in seiner Zeile */
-.unterzeile { position: absolute; left: 0; top: 100%; width: 40cqw; margin: max(2.4cqh, 14px) 0 0; font: 400 max(min(1.25cqw, 3.4cqh), 16px)/1.45 var(--lese); }
+.unterzeile { position: absolute; left: 0; top: 100%; width: 40cqw; margin: max(2.4cqh, 14px) 0 0; color: var(--prueflicht);   /* Cyan auf ihren Wunsch (04.12.2026), damit der Hinweis sich abhebt */
+              font: 400 max(min(1.25cqw, 3.4cqh), 16px)/1.45 var(--lese); }
 
 
 /* ---------- Antworten ----------
@@ -202,4 +203,36 @@
   .feld svg { right: 3.6cqw; top: 13px; width: 18px; height: 18px; }
   .eingabe { height: max(46px, min(22cqw, 11cqh)); padding: 9px calc(7.2cqw + 18px) 9px 3.6cqw; border-radius: 3cqw; font-size: 17px; }
   .eingabe:focus-visible { border-radius: 3cqw; }
+}
+
+
+/* ---------- VORLÄUFIG (04.12.2026): zwei Fassungen für den Rechner zum Vergleich ----------
+   Anlass: Am Rechner "wandert das Auge direkt zu den Auswahlmöglichkeiten" statt zur Frage. Nur Querformat, das Handy bleibt, wie es ist.
+   A (erstgespraech-a.html, class="variante-a"): Anordnung wie bisher, aber die Frage steht zuerst da, die Antworten folgen nacheinander.
+   B (erstgespraech-b.html, class="variante-b"): die Frage oben über die ganze Breite, die Antworten darunter nebeneinander (Leserichtung wie am Handy).
+   Nach ihrer Entscheidung: die nicht gewählte Fassung samt Datei und Eintrag in werkzeuge/vorschau_bauen.py entfernen, die gewählte zur Regel machen. */
+@media not all and (max-aspect-ratio: 1/1) {
+  .variante-a .bild .antwort, .variante-a .bild .vor, .variante-a .bild .abschluss { opacity: .002; transform: translate3d(0, 14px, 0); transition: opacity .12s ease; }
+  .variante-a .bild.da .antwort, .variante-a .bild.da .vor, .variante-a .bild.da .abschluss {
+    opacity: 1; transform: none;
+    transition: opacity .4s ease var(--spaet, .3s), transform .4s var(--weich) var(--spaet, .3s), background-color .15s ease, box-shadow .15s ease; }
+  .variante-a .antwort:nth-child(2) { --spaet: .39s; }
+  .variante-a .antwort:nth-child(3) { --spaet: .48s; }
+  .variante-a .antwort:nth-child(4) { --spaet: .57s; }
+  .variante-a .vor { --spaet: .66s; }
+  .variante-a .bild.sofort .antwort, .variante-a .bild.sofort .vor, .variante-a .bild.sofort .abschluss { transition: none; }
+
+  .variante-b .licht { left: 37.5cqw; top: 46cqh; }
+  .variante-b .bild { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: max(4.4cqh, 24px); }
+  .variante-b .bild h2 { font-size: min(4.2cqw, 12cqh); }
+  .variante-b .bild h2 .zeile { display: inline; white-space: normal; }
+  .variante-b .unterzeile { position: static; width: auto; margin-top: max(1.6cqh, 10px); }
+  .variante-b .unterzeile span { display: inline; }
+  .variante-b .antworten { grid-auto-flow: column; grid-auto-columns: 1fr; grid-auto-rows: auto; min-height: 0; height: min(38cqh, 15cqw); }
+  .variante-b .antwort { flex-direction: column; align-items: flex-start; gap: 0; padding: min(1.5cqw, 3.4cqh) 1.5cqw min(1.2cqw, 2.8cqh) 1.6cqw; }
+  .variante-b .antwort .kreis { margin: auto 0 0 auto; }
+  .variante-b .antworten.saetze .antwort strong { font-size: max(min(1.5cqw, 4.6cqh), 19px); }   /* die Spalte ist schmaler als bisher: höchstens zwei Zeilen */
+  .variante-b .mehrfach .antworten { height: min(32cqh, 15cqw); min-height: 0; }
+  .variante-b .abschluss { align-self: flex-start; width: 58cqw; }
+  .variante-b .bild:has(.abschluss) { gap: max(3cqh, 16px); }
 }
