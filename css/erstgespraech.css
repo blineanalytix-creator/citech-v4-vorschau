@@ -17,8 +17,16 @@
 /* ---------- Rahmen und Karte (Werte wie startseite.css) ---------- */
 .fest { height: 100vh; height: 100svh; padding: 1.4vw;
         background: var(--grund) radial-gradient(120% 80% at 50% 0%, #181F29 0%, #10151C 30%, var(--nacht) 60%, var(--grund) 100%) no-repeat; }
-.karte { position: relative; height: 100%; container-type: size; border-radius: 2.2vw; overflow: hidden; isolation: isolate; background: #04070A;
+.karte { position: relative; height: 100%; container-type: size; border-radius: 2.2vw; overflow: hidden; isolation: isolate; background: var(--flaeche); color: var(--schrift);
          box-shadow: 0 2.4vw 6vw -1.6vw rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(191, 211, 221, .16);
+         /* Farben dieser Seite, hier für den Dunkelmodus; die Werte für den Hellmodus stehen am Ende der Datei */
+         --flaeche: #04070A;                                /* die Fläche der Karte */
+         --glas-karte: rgba(7, 13, 19, .4);                 /* Tönung der Antworten und des Kastens im letzten Bild */
+         --tiefe: rgba(0, 0, 0, .8);                        /* Schatten unter Antworten und Kasten */
+         --feld: rgba(var(--buehne-rgb), .55);              /* Grund des Textfelds */
+         --linie: rgba(191, 211, 221, .15);                 /* die feine Linie am unteren Rand */
+         --hinweis: var(--prueflicht);                      /* Farbe des Hinweises unter den Antworten */
+         --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A0F15' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E");   /* Haken in der Farbe --gegen, für die abgehakte Liste */
          --fuss-unten: 4cqh;                    /* Abstand der Angaben vom unteren Rand der Karte */
          --fuss-luft: 1.2cqh;                   /* Abstand zwischen Linie und Angaben */
          --fuss-schrift: max(1.02cqw, 15px);    /* Schriftgröße der Angaben */
@@ -59,7 +67,7 @@
 .bild h2 { margin: 0; font: 600 min(3.6cqw, 10cqh)/1.08 var(--titel); letter-spacing: -.03em; text-align: center; }
 .bild h2:focus { outline: none; }   /* bekommt nach jedem Wechsel den Fokus, damit Tastatur und Vorleseprogramm im neuen Bild stehen */
 /* Ein Hinweis unter den Antworten (im HTML mit data-nur an einen Weg gebunden). Cyan auf ihren Wunsch (04.12.2026), damit er sich abhebt. */
-.hinweis { margin: 0; color: var(--prueflicht); font: 400 max(min(1.25cqw, 3.4cqh), 16px)/1.45 var(--lese); text-align: center; }
+.hinweis { margin: 0; color: var(--hinweis); font: 400 max(min(1.25cqw, 3.4cqh), 16px)/1.45 var(--lese); text-align: center; }
 
 
 /* ---------- Antworten ----------
@@ -67,7 +75,7 @@
 .antworten { --fuge: max(1.5cqh, 9px); display: grid; gap: var(--fuge); }
 .antwort { position: relative; display: flex; align-items: center; gap: 1.4cqw; width: 100%; min-height: max(8.6cqh, 52px);
            margin: 0; padding: min(1cqw, 1.5cqh) 1.6cqw min(1cqw, 1.5cqh) 1.8cqw; border: 0; border-radius: 1.6cqw; cursor: pointer; text-align: left; color: inherit; font: inherit;
-           background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8);
+           background: var(--glas-karte); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .44), 0 2cqw 2.4cqw -1.3cqw var(--tiefe);
            transition: background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
 /* Am Rechner alle Antworten in derselben leichten Schrift; im Hochformat sind einzelne Wörter größer und fetter als ganze Sätze (class="saetze").
    Umbruch: der gewöhnliche (kein text-wrap). Die erste Zeile läuft so weit zum Pfeil, wie die Wörter reichen, der Rest steht in der zweiten.
@@ -78,13 +86,13 @@
 .antwort .kreis { margin-left: auto; flex: none; transition: background-color .15s ease, color .15s ease; }
 .antwort:focus-visible { border-radius: 1.6cqw; }
 /* Zeiger darüber, gedrückt, schon gewählt (nach "Zurück" sieht man, was man gewählt hatte): heller Rand, gefüllter Kreis.
-   Kein Cyan: Es bleibt dem Hauptknopf, dem Licht und dem gewählten Bereich der Leiste vorbehalten. */
+   Kein Cyan: Es bleibt dem Hauptknopf, dem Licht, dem gewählten Bereich der Leiste und dem Hinweis vorbehalten. */
 @media (hover: hover) {
-  .antwort:hover { background-color: rgba(var(--offwhite-rgb), .07); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .9), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
-  .antwort:hover .kreis { background-color: var(--offwhite); color: var(--nacht); }
+  .antwort:hover { background-color: rgba(var(--schrift-rgb), .07); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
+  .antwort:hover .kreis { background-color: var(--schrift); color: var(--gegen); }
 }
-.antwort:active, .antwort[aria-pressed="true"] { background-color: rgba(var(--offwhite-rgb), .1); box-shadow: inset 0 0 0 2px var(--offwhite), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
-.antwort:active .kreis, .antwort[aria-pressed="true"] .kreis { background-color: var(--offwhite); color: var(--nacht); }
+.antwort:active, .antwort[aria-pressed="true"] { background-color: rgba(var(--schrift-rgb), .1); box-shadow: inset 0 0 0 2px var(--schrift), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
+.antwort:active .kreis, .antwort[aria-pressed="true"] .kreis { background-color: var(--schrift); color: var(--gegen); }
 
 
 /* Mehrfachauswahl (class="mehrfach" um die Antworten und den Knopf "Weiter"): Der Kreis zeigt einen Haken statt eines Pfeils, sichtbar erst, wenn die Antwort angekreuzt ist.
@@ -100,7 +108,7 @@
 /* ---------- Abschluss: die bisherigen Antworten, darunter der Hauptknopf ---------- */
 .abschluss { min-width: 0;   /* sonst macht eine lange Anmerkung (eine Zeile ohne Umbruch) die Spalte breiter als die Karte */
              padding: min(2.2cqw, 3.6cqh) 2.4cqw min(2.4cqw, 4cqh); border-radius: 1.6cqw;   /* oben und unten durch die Höhe begrenzt: im flachen Fenster (1920 × 740) passt der Kasten sonst nicht über die Fußlinie */
-             background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
+             background: var(--glas-karte); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .44), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
 /* Im Kasten zwei kleine Überschriften: über der Liste ("Das haben Sie uns gesagt") und über dem Feld für die Ergänzung.
    Schriftgrößen auch durch die Höhe begrenzt: Im flachen Fenster (1920 × 740) passen Liste, Feld und Knopf sonst nicht über die Fußlinie. */
 .auswahl-titel, .zusatz-frage { display: block; margin: 0; font: 400 max(min(1.35cqw, 3.6cqh), 17px)/1.3 var(--titel); }
@@ -112,7 +120,7 @@
 .auswahl { display: grid; grid-template-columns: 1fr 1fr; gap: max(1.4cqh, 8px) 2cqw; margin: max(2cqh, 12px) 0 0; padding: 0; list-style: none; }
 .auswahl li { display: flex; align-items: center; gap: max(.7cqw, 10px); min-width: 0; }
 .auswahl li::before { content: ""; flex: none; width: max(min(1.3cqw, 3.4cqh), 18px); aspect-ratio: 1; border-radius: 50%;
-                      background: var(--offwhite) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A0F15' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E") center / 100% no-repeat; }
+                      background: var(--schrift) var(--haken) center / 100% no-repeat; }
 .auswahl span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .auswahl strong { font: 400 max(min(1.2cqw, 3.2cqh), 16px)/1.3 var(--titel); }
 .abschluss .knopf { border: 0; cursor: pointer; }   /* der Hauptknopf aus grund.css, hier auch als <button> */
@@ -122,16 +130,16 @@
 .feld { position: relative; margin-top: max(1.1cqh, 8px); }
 .feld svg { position: absolute; right: 1.2cqw; top: max(1.5cqh, 13px); width: max(1.1cqw, 18px); height: max(1.1cqw, 18px); pointer-events: none; }
 .eingabe { display: block; width: 100%; height: max(11cqh, 70px); margin: 0; padding: max(1.3cqh, 10px) calc(2.4cqw + 18px) max(1.3cqh, 10px) 1.2cqw; border: 0; border-radius: .9cqw; resize: none;
-           background: rgba(var(--buehne-rgb), .55); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44); color: inherit; font: 400 max(min(1.2cqw, 3.2cqh), 17px)/1.45 var(--lese); }
+           background: var(--feld); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .44); color: inherit; font: 400 max(min(1.2cqw, 3.2cqh), 17px)/1.45 var(--lese); }
 .eingabe::placeholder { color: inherit; opacity: 1; }
-.eingabe:focus-visible { outline: 2px solid var(--prueflicht); outline-offset: 2px; border-radius: .9cqw; }
-@media (hover: hover) { .eingabe:hover { box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .9); } }
+.eingabe:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: .9cqw; }
+@media (hover: hover) { .eingabe:hover { box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9); } }
 
 
 /* ---------- Unterer Rand: Linie (wächst mit jedem Bild), Zurück, Zähler ---------- */
 .fuss { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); bottom: var(--fuss-unten); }
-.fuss .linie { position: relative; height: 1px; background: rgba(191, 211, 221, .15); overflow: hidden; }
-.fuss .weit { position: absolute; inset: 0; background: rgba(var(--offwhite-rgb), .5); transform-origin: 0 50%; transform: scaleX(.25); transition: transform .4s var(--weich); }
+.fuss .linie { position: relative; height: 1px; background: var(--linie); overflow: hidden; }
+.fuss .weit { position: absolute; inset: 0; background: rgba(var(--schrift-rgb), .5); transform-origin: 0 50%; transform: scaleX(.25); transition: transform .4s var(--weich); }
 .fuss .angaben { display: flex; justify-content: space-between; align-items: center; height: var(--fuss-zeile); margin-top: var(--fuss-luft);
                  font: 400 var(--fuss-schrift)/1 var(--lese); font-variant-numeric: tabular-nums; }
 .fuss #zaehler { margin-left: auto; }
@@ -191,3 +199,20 @@
   .eingabe { height: max(46px, min(22cqw, 11cqh)); padding: 9px calc(7.2cqw + 18px) 9px 3.6cqw; border-radius: 3cqw; font-size: 17px; }
   .eingabe:focus-visible { border-radius: 3cqw; }
 }
+
+
+/* ---------- Hellmodus (class="hell" am html-Element, gesetzt von js/modus.js) ----------
+   Entschieden am 28.11.2026 (DESIGN.md 3): Die Bühne rund um die Karte bleibt dunkel, nur die Fläche wechselt. Fläche Off White, Schrift Tinte (13,3 : 1),
+   keine zweite, blassere Textfarbe. Hauptknopf Tinte mit heller Schrift und Pfeil im Cyan-Kreis. Kein Cyan als Schrift (auf Off White nur 1,6 : 1):
+   Der Hinweis unter den Antworten steht deshalb in Tinte und halbfett. Das Licht hinter den Antworten bleibt, aber schwächer.
+   Hier werden nur Farben neu gesetzt; Maße und Anordnung sind in beiden Modi dieselben. */
+.hell .karte { --schrift: var(--tinte); --schrift-rgb: var(--tinte-rgb); --gegen: var(--offwhite); --ring: var(--tinte);
+               --knopf-grund: var(--tinte); --knopf-schrift: var(--offwhite); --knopf-kreis: var(--prueflicht); --knopf-pfeil: var(--nacht);
+               --flaeche: linear-gradient(180deg, #F6F4F4 0%, #EFF0F1 100%);
+               --glas-karte: rgba(255, 255, 255, .6); --tiefe: rgba(var(--tinte-rgb), .22); --feld: rgba(255, 255, 255, .8);
+               --linie: rgba(var(--tinte-rgb), .14); --hinweis: var(--tinte);
+               --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23F4F1F1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E"); }
+.hell .himmel { display: none; }   /* der bläuliche Schein hebt im Dunkeln den Schatten der Leiste ab; auf heller Fläche ist der Schatten von selbst zu sehen */
+.hell .licht { background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .3) 0%, rgba(2, 176, 244, .2) 22%, rgba(var(--lichtblau-rgb), .1) 46%, rgba(var(--lichtblau-rgb), .035) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+.hell .hinweis { font-weight: 600; }
+.hell .menue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }   /* in der dunklen Lasche gelten die Farben für dunklen Grund */

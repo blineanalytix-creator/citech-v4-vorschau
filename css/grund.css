@@ -23,7 +23,8 @@
 :root {
   --nacht: #0A0F15;        /* dunkle Schrift auf Cyan, dunkelster Ton im Verlauf um die Karte */
   --prueflicht: #00D4FF;   /* Cyan. Nur an vier Stellen: Hauptknopf, das eine Licht, gewählter Bereich der Leiste, Hinweis unter einer Frage (auf ihren Wunsch, 04.12.2026) */
-  --offwhite: #F4F1F1;     /* Schrift */
+  --offwhite: #F4F1F1;     /* Schrift auf dunklem Grund, Fläche im Hellmodus */
+  --tinte: #0B2A38;        /* Schrift und Hauptknopf auf heller Fläche (Hellmodus), nie Schwarz */
   --grund: #06080B;        /* Seite rund um die Karte */
   --buehne: #05080B;       /* das Dunkel der Karte */
 
@@ -31,6 +32,7 @@
      Bei den Kommas bleiben, hier und beim Verwenden: Die neuere Schreibweise ohne Kommas (244 241 241 / .44) zeichnet der Browser
      um eine Helligkeitsstufe anders (gemessen 02.12.2026, in Verläufen an rund 68.000 Bildpunkten). */
   --offwhite-rgb: 244, 241, 241;
+  --tinte-rgb: 11, 42, 56;
   --buehne-rgb: 5, 8, 11;
   --prueflicht-rgb: 0, 212, 255;
   --lichtblau-rgb: 3, 149, 232;   /* Lichtblau #0395E8 aus dem Styleguide: der äußere Teil des Lichts */
@@ -40,6 +42,18 @@
   --weich: cubic-bezier(.2, .7, .2, 1);
 
   --rand: 4.6cqw;          /* Abstand des Inhalts vom linken und rechten Rand der Karte */
+
+  /* Farben nach ihrer Aufgabe. Hier stehen die Werte für dunklen Grund; eine Seite mit heller Fläche setzt sie für den Hellmodus neu
+     (class="hell" am html-Element, gesetzt von js/modus.js; bisher nur css/erstgespraech.css). Wer eine Farbe für Text, Linien oder den Hauptknopf braucht,
+     nimmt diese Namen und nicht --offwhite oder --prueflicht direkt: Dann wechselt die Stelle von selbst mit. */
+  --schrift: var(--offwhite);            /* Text und Linien auf der Fläche */
+  --schrift-rgb: var(--offwhite-rgb);
+  --gegen: var(--nacht);                 /* Zeichen auf einer mit --schrift gefüllten Form (Pfeil im gefüllten Kreis) */
+  --ring: var(--prueflicht);             /* Ring um das Element, das die Tastatur gerade hält */
+  --knopf-grund: var(--prueflicht);      /* Hauptknopf: Fläche, Schrift, Kreis, Pfeil im Kreis */
+  --knopf-schrift: var(--nacht);
+  --knopf-kreis: var(--nacht);
+  --knopf-pfeil: var(--prueflicht);
 }
 @media (max-aspect-ratio: 1/1) {
   :root { --rand: 6cqw; }
@@ -51,23 +65,24 @@
 body { margin: 0; color: var(--offwhite); font-family: var(--lese); background: var(--grund); -webkit-font-smoothing: antialiased; }
 a, button { color: inherit; text-decoration: none; }
 /* Tastatur: Der Ring folgt der Rundung des Elements. Elemente mit eigener Rundung behalten sie (ihre Regel steht weiter unten und gewinnt). */
-:focus-visible { outline: 2px solid var(--prueflicht); outline-offset: 3px; border-radius: 999px; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 999px; }
 /* Sammlung der Symbole am Anfang der Seite (unsichtbar, die Symbole werden mit <use href="#name"> geholt) */
 .symbole { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 
 /* ---------- Baustein: Pfeil im Kreis ---------- */
-.kreis { display: grid; place-items: center; height: max(4.2cqh, 36px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .5); }
+.kreis { display: grid; place-items: center; height: max(4.2cqh, 36px); aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); }
 .kreis svg { width: 36%; height: 36%; }
 
 
 /* ---------- Baustein: Hauptknopf ----------
    Cyan, ganz rund, dunkle leichte Schrift (Poppins 400, nie fetter), rechts der Pfeil im dunklen Kreis.
+   Auf heller Fläche (Hellmodus): Tinte mit heller Schrift, der Pfeil im Cyan-Kreis (entschieden am 28.11.2026: Cyan hebt sich von Off White nur 1,6 : 1 ab).
    Höhe 5,6 % der Kartenhöhe, mindestens 48 Pixel. Der Abstand nach oben gehört zu seinem Platz unter dem Text. */
 .knopf { --knopf-hoch: max(5.6cqh, 48px);
          display: inline-flex; align-items: center; gap: 1.4cqw; margin-top: min(2.6cqw, 5cqh); height: var(--knopf-hoch); padding: 0 .4cqw 0 2cqw; border-radius: 999px;
-         background: var(--prueflicht); color: var(--nacht); font: 400 max(1.22cqw, 16px)/1 var(--titel); white-space: nowrap; }
-.knopf .rund { display: grid; place-items: center; height: calc(var(--knopf-hoch) - .8cqw); aspect-ratio: 1; border-radius: 50%; background: var(--nacht); color: var(--prueflicht); }
+         background: var(--knopf-grund); color: var(--knopf-schrift); font: 400 max(1.22cqw, 16px)/1 var(--titel); white-space: nowrap; }
+.knopf .rund { display: grid; place-items: center; height: calc(var(--knopf-hoch) - .8cqw); aspect-ratio: 1; border-radius: 50%; background: var(--knopf-kreis); color: var(--knopf-pfeil); }
 .knopf svg { width: 36%; height: 36%; }
 @media (max-aspect-ratio: 1/1) {
   .knopf { margin-top: 6cqw; gap: 3.2cqw; padding: 0 1.4cqw 0 5.4cqw; font-size: max(4.2cqw, 16px); }

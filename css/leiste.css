@@ -18,6 +18,7 @@
 .schleier { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: rgba(4, 7, 10, .55); opacity: .002; will-change: opacity; transition: opacity .2s ease; }
 .schleier.da { opacity: .998; }
 .logo img { display: block; height: 2.3cqw; min-height: 24px; width: auto; }
+.logo .fuer-hell { display: none; }   /* zweite Fassung des Logos mit dunkler Schrift, nur auf Seiten mit heller Fläche im HTML */
 
 
 /* ---------- Lasche aus Glas ----------
@@ -132,6 +133,20 @@
 .menue-knopf { display: none; }   /* Knopf für das Menü im Hochformat (siehe unten) */
 
 
+/* ---------- Hellmodus (class="hell" am html-Element) auf einer Seite mit heller Fläche ----------
+   Logo, Aktion und der Knopf fürs Menü stehen auf der hellen Fläche und nehmen deren Schriftfarbe (--schrift). Die Lasche bleibt dunkel:
+   Sie hängt am oberen Rand der Karte wie ein Stück der dunklen Bühne ("Die Bühne bleibt in beiden Modi dunkel", DESIGN.md 3), mit heller Schrift.
+   Ihr Glas ist dichter getönt, weil helles Glas über heller Fläche grau und trüb würde. */
+.hell .logo .fuer-dunkel { display: none; }
+.hell .logo .fuer-hell { display: block; }
+.hell .leiste { --glas: rgba(10, 15, 21, .9); --glas-offen: rgba(8, 13, 19, .95); }
+.hell .menue { color: var(--offwhite); }
+.hell .menue .schatten { box-shadow: 0 2.3cqw 2.2cqw -1.2cqw rgba(var(--tinte-rgb), .4), 0 3.6cqw 4.4cqw -1.5cqw rgba(var(--tinte-rgb), .25); }
+.hell .aktion { text-shadow: none; }
+.hell .schleier { background: rgba(var(--tinte-rgb), .35); }
+@media (max-aspect-ratio: 1/1) { .hell .menue-knopf { background: transparent; } }
+
+
 /* ---------- Einstellung "weniger Bewegung": alles schaltet sofort um ----------
    Die Regeln der offenen Formen haben mehr Klassen als ".menue .glas", deshalb stehen sie hier mit vollem Namen. */
 @media (prefers-reduced-motion: reduce) {
@@ -149,6 +164,6 @@
   .logo img { height: 6.4cqw; min-height: 22px; }
   .menue, .aktion { display: none; }
   .menue-knopf { display: grid; justify-self: end; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--buehne-rgb), .2);
-                 box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .5); cursor: pointer; }
+                 box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); cursor: pointer; }
   .menue-knopf svg { width: 40%; height: 40%; }
 }
