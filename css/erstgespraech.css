@@ -54,6 +54,11 @@
 .bild h2 { margin: 0; font: 600 min(5.2cqw, 14cqh)/1.08 var(--titel); letter-spacing: -.03em; }
 .bild h2:focus { outline: none; }   /* bekommt nach jedem Wechsel den Fokus, damit Tastatur und Vorleseprogramm im neuen Bild stehen */
 .bild h2 .zeile { display: block; white-space: nowrap; }
+/* Ein Satz unter der Frage (class="kopf" hält beide zusammen). Im Querformat hängt er unter der Frage, ohne sie zu verschieben:
+   Die Frage bleibt in jedem Bild auf derselben Höhe, ob der Satz zu sehen ist oder nicht. */
+.kopf { position: relative; }
+.unterzeile span { display: block; }   /* im Querformat jeder Satz in seiner Zeile */
+.unterzeile { position: absolute; left: 0; top: 100%; width: 40cqw; margin: max(2.4cqh, 14px) 0 0; font: 400 max(min(1.25cqw, 3.4cqh), 16px)/1.45 var(--lese); }
 
 
 /* ---------- Antworten ----------
@@ -166,6 +171,8 @@
   .bild { display: block; }
   /* Größen nach der Breite, begrenzt durch die Höhe: Auf einem kurzen Handy (360 × 640) müssen Frage und vier Antworten über den unteren Rand passen */
   .bild h2 { font-size: min(10.4cqw, 6cqh); }
+  .unterzeile { position: static; width: auto; margin-top: min(4cqw, 2cqh); font-size: 16px; }
+  .unterzeile span { display: inline; }
   .antworten, .mehrfach { margin-top: min(9cqw, 4.5cqh); }
   .abschluss { margin-top: min(9cqw, 3cqh); }   /* am kurzen Handy näher an der Frage: Der Kasten mit Titel, vier Zeilen, Anmerkung und Knopf braucht die Höhe */
   .antworten { --fuge: min(3cqw, 1.6cqh); grid-auto-rows: auto; min-height: 0; }

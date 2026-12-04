@@ -4,7 +4,7 @@
 
    Das Skript kennt keine Frage und keine Antwort: Welche Bilder es gibt und wohin eine Antwort führt, steht im HTML
    (data-weiter an der Antwort oder an ihrem Bild, Erklärung im Kopf von erstgespraech.html). Es setzt nur Klassen (da, sofort),
-   den Versatz --dx und die Merkmale aria-pressed und hidden.
+   den Versatz --dx und die Merkmale aria-pressed und hidden (auch an Elementen mit data-nur, die nur zu einem Weg gehören).
 
    Zurück geht auf drei Wegen, alle über den Verlauf des Browsers: der Knopf "Zurück" unten, die Zurück-Taste des Browsers
    und die Wischgeste am Handy. Ohne das würde die Wischgeste mitten im Dialog die Seite verlassen.
@@ -91,6 +91,8 @@
     if (neu === alt) return;
     abschluss(neu);
     rand(neu);
+    // data-nur: Dieses Element gehört zu einem bestimmten Weg und ist nur zu sehen, wenn der Besucher über das genannte Bild gekommen ist
+    [].forEach.call(neu.querySelectorAll('[data-nur]'), function (e) { e.hidden = weg.slice(0, stand).indexOf(document.getElementById(e.getAttribute('data-nur'))) < 0; });
     var weite = ruhig.matches ? 0 : VERSATZ * richtung;
     neu.classList.add('sofort');
     neu.style.setProperty('--dx', weite + 'px');
