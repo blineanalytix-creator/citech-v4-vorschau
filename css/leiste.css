@@ -3,7 +3,7 @@
    Das Verhalten (Form ausrechnen, öffnen, schließen) steht in js/leiste.js. Dieses Stylesheet regelt Aussehen und Übergänge:
    Das Skript setzt nur Klassen (auf, an, da, bleibt, sofort, warm, geformt) und die gemessenen Maße.
 
-   Aufbau im HTML: header.leiste > a.logo, nav.menue, a.aktion, button.menue-knopf (nur Hochformat). Davor div.schleier.
+   Aufbau im HTML: header.leiste > a.logo, nav.menue, a.aktion, button.modus-knopf (nur Seiten mit Hellmodus), button.menue-knopf (nur Hochformat). Davor div.schleier.
    In nav.menue liegen zuerst die Formen (span.schatten, span.glas, span.ton), dann je Bereich das Wort (a) und seine Fläche (div.flaeche).
    Die geschlossene Lasche (Klasse "zu") steht im HTML, die offenen Formen (Klasse "offen") legt das Skript an, eine je Bereich. */
 
@@ -133,6 +133,19 @@
 .menue-knopf { display: none; }   /* Knopf für das Menü im Hochformat (siehe unten) */
 
 
+/* ---------- Schalter für hell und dunkel (nur auf Seiten, die beide Modi haben; header class="leiste mit-schalter") ----------
+   Ein runder Knopf rechts neben der Aktion, im Hochformat links neben dem Knopf fürs Menü. Im Dunkeln zeigt er die Sonne, im Hellen den Mond:
+   das, wohin ein Klick führt. Welcher Modus gilt und was der Klick tut, steht in js/modus.js. */
+.modus-knopf { grid-column: 3; grid-row: 1; justify-self: end; display: grid; place-items: center; height: max(4.2cqh, 36px); aspect-ratio: 1; margin: 0; padding: 0; border: 0; border-radius: 50%;
+               background: none; color: inherit; cursor: pointer; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); transition: background-color .15s ease, color .15s ease; }
+.modus-knopf svg { width: 46%; height: 46%; }
+.modus-knopf .zu-dunkel, .hell .modus-knopf .zu-hell { display: none; }
+.hell .modus-knopf .zu-dunkel { display: block; }
+.mit-schalter .aktion { grid-column: 3; grid-row: 1; margin-right: calc(max(4.2cqh, 36px) + 1.1cqw); }
+@media (hover: hover) { .modus-knopf:hover { background-color: var(--schrift); color: var(--gegen); } }
+@media (pointer: coarse) { .modus-knopf { height: 44px; } .mit-schalter .aktion { margin-right: calc(44px + 1.1cqw); } }   /* zum Antippen mindestens 44 Pixel */
+
+
 /* ---------- Hellmodus (class="hell" am html-Element) auf einer Seite mit heller Fläche ----------
    Logo, Aktion und der Knopf fürs Menü stehen auf der hellen Fläche und nehmen deren Schriftfarbe (--schrift). Die Lasche bleibt dunkel:
    Sie hängt am oberen Rand der Karte wie ein Stück der dunklen Bühne ("Die Bühne bleibt in beiden Modi dunkel", DESIGN.md 3), mit heller Schrift.
@@ -155,7 +168,7 @@
 @media (prefers-reduced-motion: reduce) {
   .schleier, .menue .schatten, .menue .ton, .menue.auf .schatten.zu, .menue.auf .ton.zu,
   .menue .schatten.offen, .menue .ton.offen, .menue .glas.offen, .menue .schatten.offen.da, .menue .ton.offen.da, .menue .glas.offen.da, .menue .glas.offen.bleibt,
-  .menue > a, .menue > a::before, .flaeche, .flaeche.da, .flaeche ul a { transition: none; }
+  .menue > a, .menue > a::before, .flaeche, .flaeche.da, .flaeche ul a, .modus-knopf { transition: none; }
 }
 
 
@@ -169,4 +182,6 @@
   .menue-knopf { display: grid; justify-self: end; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--buehne-rgb), .2);
                  box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); cursor: pointer; }
   .menue-knopf svg { width: 40%; height: 40%; }
+  .leiste.mit-schalter { grid-template-columns: 1fr auto auto; column-gap: 3cqw; }
+  .modus-knopf { grid-column: auto; grid-row: auto; width: 44px; height: 44px; }
 }

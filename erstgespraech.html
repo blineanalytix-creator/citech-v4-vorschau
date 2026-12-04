@@ -14,7 +14,7 @@
     css/grund.css           Schriften, Farben, Grundregeln, Hauptknopf, Pfeil im Kreis (gilt für alle Seiten)
     css/leiste.css          Kopf der Karte: Logo, Menü-Lasche, Aktion rechts (gilt für alle Seiten)
     css/erstgespraech.css   die Karte dieser Seite, Frage, Antworten, Abschluss, unterer Rand
-    js/modus.js             Hellmodus oder Dunkelmodus (vorläufig über die Adresse: ?modus=hell)
+    js/modus.js             Hellmodus oder Dunkelmodus: nach dem Gerät, dazu der Schalter oben rechts
     js/leiste.js            Form und Aufklappen der Menü-Lasche
     js/erstgespraech.js     der Wechsel von Bild zu Bild, Zurück, Zusammenfassung, E-Mail-Link
 
@@ -38,14 +38,14 @@
   Die Frage in Bild 4 und die Abschlüsse sind Arbeitsfassungen.
   Offen: Der Knopf "Termin wählen" hat noch kein Ziel, das Buchungswerkzeug ist noch nicht eingerichtet (Projekt/FAHRPLAN.md, Schritt 1).
 -->
-<link rel="stylesheet" href="css/grund.css?v=32">
-<link rel="stylesheet" href="css/leiste.css?v=32">
-<link rel="stylesheet" href="css/erstgespraech.css?v=32">
+<link rel="stylesheet" href="css/grund.css?v=33">
+<link rel="stylesheet" href="css/leiste.css?v=33">
+<link rel="stylesheet" href="css/erstgespraech.css?v=33">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=32" defer blocking="render"></script>
-<script src="js/leiste.js?v=32" defer blocking="render"></script>
-<script src="js/erstgespraech.js?v=32" defer blocking="render"></script>
+<script src="js/modus.js?v=33" defer blocking="render"></script>
+<script src="js/leiste.js?v=33" defer blocking="render"></script>
+<script src="js/erstgespraech.js?v=33" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -56,6 +56,8 @@
     <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
     <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
+    <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
   </defs>
   <symbol id="stift" viewBox="0 0 16 16"><path d="M2.8 13.2l.7-3L10.9 2.8a1.3 1.3 0 0 1 1.8 0l.5.5a1.3 1.3 0 0 1 0 1.8L5.8 12.5l-3 .7z"/><path d="M9.7 4l2.3 2.3"/></symbol>
 </svg>
@@ -70,7 +72,7 @@
 
       <!-- Kopf: Logo, Menü, Aktion. Derselbe Aufbau wie auf der Startseite. -->
       <div class="schleier" id="schleier"></div>
-      <header class="leiste">
+      <header class="leiste mit-schalter">
         <a class="logo" href="./"><img class="fuer-dunkel" src="assets/logo-quer.png" alt="CITECH AI, zur Startseite"><img class="fuer-hell" src="assets/logo-quer-hell.png" alt="CITECH AI, zur Startseite"></a>
 
         <nav class="menue" id="menue" aria-label="Hauptnavigation">
@@ -120,6 +122,8 @@
         </nav>
 
         <a class="aktion" href="erstgespraech.html" aria-current="page">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        <!-- Schalter für hell und dunkel (js/modus.js). Die zwei Beschriftungen stehen hier im HTML: Das Skript setzt die jeweils passende als Namen des Knopfs ein. -->
+        <button class="modus-knopf" type="button" data-modus-knopf data-zu-hell="Zur hellen Ansicht wechseln" data-zu-dunkel="Zur dunklen Ansicht wechseln" aria-label="Zur hellen Ansicht wechseln"><svg class="zu-hell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sonne"/></svg><svg class="zu-dunkel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mond"/></svg></button>
         <!-- Knopf für das Menü im Hochformat (das Menü fürs Handy ist noch nicht gebaut, der Knopf hat noch keine Wirkung) -->
         <button class="menue-knopf" type="button" aria-label="Menü öffnen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><use href="#menue-linien"/></svg></button>
       </header>
