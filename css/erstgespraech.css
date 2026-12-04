@@ -208,13 +208,13 @@
    Hier werden nur Farben neu gesetzt; Maße und Anordnung sind in beiden Modi dieselben. */
 .hell .karte { --schrift: var(--tinte); --schrift-rgb: var(--tinte-rgb); --gegen: var(--offwhite); --ring: var(--tinte);
                --knopf-grund: var(--tinte); --knopf-schrift: var(--offwhite); --knopf-kreis: var(--prueflicht); --knopf-pfeil: var(--nacht);
-               --flaeche: linear-gradient(180deg, #ECEDEE 0%, #E4E7E9 100%);   /* gedämpft: Off White (#F4F1F1) war ihr neben der dunklen Bühne "zu hell" (04.12.2026) */
-               --glas-karte: rgba(255, 255, 255, .35); --tiefe: rgba(var(--tinte-rgb), .22); --feld: rgba(255, 255, 255, .5);
+               /* Ein grauer Verlauf statt einer weißen Fläche: Off White (#F4F1F1) war ihr neben der dunklen Bühne "zu hell", ihr Wunsch: "einen gräulichen Verlauf legen" (04.12.2026).
+                  Oben in der Mitte am hellsten, zum Rand und nach unten grauer; dieselbe Form wie der Verlauf der Bühne (.fest). */
+               --flaeche: radial-gradient(120% 90% at 50% 0%, #F5F5F7 0%, #E9E9ED 50%, #D9DADF 100%);
+               --glas-karte: rgba(255, 255, 255, .4); --tiefe: rgba(var(--tinte-rgb), .22); --feld: rgba(255, 255, 255, .5);
                --linie: rgba(var(--tinte-rgb), .14); --hinweis: var(--tinte);
                --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23F4F1F1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E"); }
 .hell .himmel { display: none; }   /* der bläuliche Schein hebt im Dunkeln den Schatten der Leiste ab; auf heller Fläche ist der Schatten von selbst zu sehen */
 .hell .licht { display: none; }    /* kein blaues Leuchten auf heller Fläche ("das blaue Leuchten passt nicht", 04.12.2026) */
-/* VORLÄUFIG zum Vergleich: eine zweite, dunklere Stufe der hellen Fläche (?modus=hell&ton=b). Nach ihrer Wahl bleibt eine Stufe, die andere und "ton" in js/modus.js entfallen. */
-.hell.ton-b .karte { --flaeche: linear-gradient(180deg, #DFE3E6 0%, #D6DBDF 100%); }
 .hell .hinweis { font-weight: 600; }
 .hell .menue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }   /* in der dunklen Lasche gelten die Farben für dunklen Grund */

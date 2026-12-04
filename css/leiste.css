@@ -136,12 +136,15 @@
 /* ---------- Hellmodus (class="hell" am html-Element) auf einer Seite mit heller Fläche ----------
    Logo, Aktion und der Knopf fürs Menü stehen auf der hellen Fläche und nehmen deren Schriftfarbe (--schrift). Die Lasche bleibt dunkel:
    Sie hängt am oberen Rand der Karte wie ein Stück der dunklen Bühne ("Die Bühne bleibt in beiden Modi dunkel", DESIGN.md 3), mit heller Schrift.
-   Ihr Glas ist dichter getönt, weil helles Glas über heller Fläche grau und trüb würde. */
+   Sie ist deckend im Ton der Bühne über der Karte: Durchscheinendes dunkles Glas wird über heller Fläche grau und trüb.
+   Ohne die helle Linie an der Kante: Zwischen dunkler Lasche und heller Fläche stand sie als grauer, unscharfer Saum (ihre Rückmeldung vom 04.12.2026:
+   "Dort sieht die Linie verschwommen aus"). Die Kante ist hier von selbst scharf. Der Schatten ist kürzer und schwächer als im Dunkeln. */
 .hell .logo .fuer-dunkel { display: none; }
 .hell .logo .fuer-hell { display: block; }
-.hell .leiste { --glas: rgba(10, 15, 21, .9); --glas-offen: rgba(8, 13, 19, .95); }
+.hell .leiste { --glas: rgb(22, 27, 36); --glas-offen: rgb(22, 27, 36); }
+.hell .menue .kante { stroke: none; }
 .hell .menue { color: var(--offwhite); }
-.hell .menue .schatten { box-shadow: 0 2.3cqw 2.2cqw -1.2cqw rgba(var(--tinte-rgb), .4), 0 3.6cqw 4.4cqw -1.5cqw rgba(var(--tinte-rgb), .25); }
+.hell .menue .schatten { box-shadow: 0 1.1cqw 1.6cqw -.9cqw rgba(var(--tinte-rgb), .4); }
 .hell .aktion { text-shadow: none; }
 .hell .schleier { background: rgba(var(--tinte-rgb), .35); }
 @media (max-aspect-ratio: 1/1) { .hell .menue-knopf { background: transparent; } }
