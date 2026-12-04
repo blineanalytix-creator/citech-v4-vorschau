@@ -93,11 +93,14 @@
 
 
 /* ---------- Abschluss: die bisherigen Antworten, darunter der Hauptknopf ---------- */
-.abschluss { padding: 2.2cqw 2.4cqw 2.4cqw; border-radius: 1.6cqw;
+.abschluss { padding: min(2.2cqw, 3.6cqh) 2.4cqw min(2.4cqw, 4cqh); border-radius: 1.6cqw;   /* oben und unten durch die Höhe begrenzt: im flachen Fenster (1920 × 740) passt der Kasten sonst nicht über die Fußlinie */
              background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
 .auswahl { margin: 0; padding: 0; list-style: none; }
 .auswahl li { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; padding: max(1.9cqh, 12px) 0; border-bottom: 1px solid rgba(191, 211, 221, .22); }
 .auswahl li:first-child { padding-top: 0; }
+/* Zeile über der Liste: sagt, wozu die Antworten dienen. Steht wie eine Kopfzeile über den Zeilen, deshalb bekommt die erste Zeile darunter ihren Abstand zurück. */
+.auswahl-titel { margin: 0; padding-bottom: max(1.9cqh, 12px); border-bottom: 1px solid rgba(191, 211, 221, .22); font: 400 max(1.35cqw, 17px)/1.3 var(--titel); }
+.auswahl-titel + .auswahl li:first-child { padding-top: max(1.9cqh, 12px); }
 .auswahl span { font: 400 max(1.2cqw, 16px)/1.3 var(--lese); }
 .auswahl strong { font: 400 max(1.35cqw, 17px)/1.3 var(--titel); text-align: right; }
 .abschluss .knopf { border: 0; cursor: pointer; }   /* der Hauptknopf aus grund.css, hier auch als <button> */
@@ -147,6 +150,8 @@
   .antwort:focus-visible { border-radius: 5cqw; }
   .abschluss { padding: min(6cqw, 3.2cqh) 5.4cqw; border-radius: 5cqw; }
   .auswahl li { gap: 4cqw; padding: min(3.4cqw, 1.8cqh) 0; }
+  .auswahl-titel { padding-bottom: min(2.2cqw, 1.2cqh); font-size: 17px; }
+  .auswahl-titel + .auswahl li:first-child { padding-top: min(2.6cqw, 1.4cqh); }
   .auswahl span { font-size: 16px; }
   .auswahl strong { font-size: 17px; }
   .hinweis-entwurf { margin-top: 4cqw; font-size: 15px; }
