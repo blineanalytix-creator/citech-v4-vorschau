@@ -93,18 +93,33 @@
 
 
 /* ---------- Abschluss: die bisherigen Antworten, darunter der Hauptknopf ---------- */
-.abschluss { padding: min(2.2cqw, 3.6cqh) 2.4cqw min(2.4cqw, 4cqh); border-radius: 1.6cqw;   /* oben und unten durch die Höhe begrenzt: im flachen Fenster (1920 × 740) passt der Kasten sonst nicht über die Fußlinie */
+.abschluss { min-width: 0;   /* sonst macht eine lange Anmerkung (eine Zeile ohne Umbruch) die Spalte breiter als die Karte */
+             padding: min(2.2cqw, 3.6cqh) 2.4cqw min(2.4cqw, 4cqh); border-radius: 1.6cqw;   /* oben und unten durch die Höhe begrenzt: im flachen Fenster (1920 × 740) passt der Kasten sonst nicht über die Fußlinie */
              background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
 .auswahl { margin: 0; padding: 0; list-style: none; }
-.auswahl li { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; padding: max(1.9cqh, 12px) 0; border-bottom: 1px solid rgba(191, 211, 221, .22); }
+.auswahl li { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; padding: max(1.9cqh, 10px) 0; border-bottom: 1px solid rgba(191, 211, 221, .22); }
 .auswahl li:first-child { padding-top: 0; }
 /* Zeile über der Liste: sagt, wozu die Antworten dienen. Steht wie eine Kopfzeile über den Zeilen, deshalb bekommt die erste Zeile darunter ihren Abstand zurück. */
-.auswahl-titel { margin: 0; padding-bottom: max(1.9cqh, 12px); border-bottom: 1px solid rgba(191, 211, 221, .22); font: 400 max(1.35cqw, 17px)/1.3 var(--titel); }
-.auswahl-titel + .auswahl li:first-child { padding-top: max(1.9cqh, 12px); }
+.auswahl-titel { margin: 0; padding-bottom: max(1.9cqh, 10px); border-bottom: 1px solid rgba(191, 211, 221, .22); font: 400 max(1.35cqw, 17px)/1.3 var(--titel); }
+.auswahl-titel + .auswahl li:first-child { padding-top: max(1.9cqh, 10px); }
 .auswahl span { font: 400 max(1.2cqw, 16px)/1.3 var(--lese); }
 .auswahl strong { font: 400 max(1.35cqw, 17px)/1.3 var(--titel); text-align: right; }
 .abschluss .knopf { border: 0; cursor: pointer; }   /* der Hauptknopf aus grund.css, hier auch als <button> */
 .hinweis-entwurf { margin: max(1.8cqh, 12px) 0 0; font: 400 max(1.1cqw, 15px)/1.45 var(--lese); }
+/* Zeile "Anmerkung" unter der Liste: sieht aus wie eine Zeile der Liste, ist aber ein Knopf und führt zum Bild mit dem Textfeld.
+   Rechts steht "Hinzufügen" oder der Anfang des geschriebenen Textes (eine Zeile, der Rest wird mit "…" abgeschnitten). */
+.zusatz { display: flex; align-items: center; gap: 1.2cqw; width: 100%; margin: 0; padding: max(1.9cqh, 10px) 0; border: 0; border-bottom: 1px solid rgba(191, 211, 221, .22); border-radius: 0;
+          background: none; color: inherit; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+.zusatz > span:first-child { flex: none; font: 400 max(1.2cqw, 16px)/1.3 var(--lese); }
+.zusatz strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font: 400 max(1.35cqw, 17px)/1.3 var(--titel); }
+.zusatz .kreis { flex: none; height: 24px; transition: background-color .15s ease, color .15s ease; }
+.zusatz:focus-visible { border-radius: 6px; }
+@media (hover: hover) { .zusatz:hover .kreis { background-color: var(--offwhite); color: var(--nacht); } }
+.zusatz:active .kreis { background-color: var(--offwhite); color: var(--nacht); }
+/* Das Textfeld für die Anmerkung. Schrift mindestens 16 Pixel: Darunter vergrößert das iPhone beim Antippen die ganze Seite. */
+.eingabe { display: block; width: 100%; height: max(22cqh, 120px); margin: 0; padding: 1cqw 1.2cqw; border: 0; border-radius: .9cqw; resize: none;
+           background: rgba(var(--buehne-rgb), .55); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44); color: inherit; font: 400 max(1.2cqw, 17px)/1.45 var(--lese); }
+.eingabe:focus-visible { outline: 2px solid var(--prueflicht); outline-offset: 2px; border-radius: .9cqw; }
 
 
 /* ---------- Unterer Rand: Linie (wächst mit jedem Bild), Zurück, Zähler ---------- */
@@ -124,7 +139,7 @@
 @keyframes ein { from { opacity: .002; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .dialog { animation: none; }
-  .bild, .bild.da, .fuss .weit, .antwort, .antwort .kreis { transition: none; }
+  .bild, .bild.da, .fuss .weit, .antwort, .antwort .kreis, .zusatz .kreis { transition: none; }
 }
 
 
@@ -139,7 +154,8 @@
   .bild { display: block; }
   /* Größen nach der Breite, begrenzt durch die Höhe: Auf einem kurzen Handy (360 × 640) müssen Frage und vier Antworten über den unteren Rand passen */
   .bild h2 { font-size: min(10.4cqw, 6cqh); }
-  .antworten, .abschluss { margin-top: min(9cqw, 4.5cqh); }
+  .antworten { margin-top: min(9cqw, 4.5cqh); }
+  .abschluss { margin-top: min(9cqw, 3cqh); }   /* am kurzen Handy näher an der Frage: Der Kasten mit Titel, vier Zeilen, Anmerkung und Knopf braucht die Höhe */
   .antworten { --fuge: min(3cqw, 1.6cqh); grid-auto-rows: auto; min-height: 0; }
   .antworten.raster { grid-template-columns: 1fr; }
   .antwort, .antworten.raster .antwort { flex-direction: row; align-items: center; gap: 4cqw; min-height: 0; padding: min(5cqw, 2.5cqh) 4cqw min(5cqw, 2.5cqh) 5.4cqw; border-radius: 5cqw; }
@@ -155,4 +171,11 @@
   .auswahl span { font-size: 16px; }
   .auswahl strong { font-size: 17px; }
   .hinweis-entwurf { margin-top: 4cqw; font-size: 15px; }
+  .abschluss .knopf { margin-top: min(6cqw, 2.6cqh); }
+  .zusatz { gap: 3cqw; padding: min(3.4cqw, 1.5cqh) 0; }
+  .zusatz > span:first-child { font-size: 16px; }
+  .zusatz strong { font-size: 17px; }
+  .zusatz .kreis { height: 28px; }
+  .zusatz:focus-visible, .eingabe:focus-visible { border-radius: 3cqw; }
+  .eingabe { height: min(34cqw, 20cqh); padding: 3cqw 3.6cqw; border-radius: 3cqw; font-size: 17px; }
 }

@@ -1,15 +1,15 @@
 /* CITECH AI · erstgespraech.js
    Der geführte Dialog der Seite Erstgespräch: wechselt von Bild zu Bild, merkt sich die Antworten, führt zurück,
-   füllt am Ende die Zusammenfassung und den E-Mail-Link. Aussehen und Übergänge stehen in css/erstgespraech.css.
+   füllt am Ende die Zusammenfassung und den E-Mail-Link, nimmt eine freiwillige Anmerkung auf. Aussehen und Übergänge stehen in css/erstgespraech.css.
 
    Das Skript kennt keine Frage und keine Antwort: Welche Bilder es gibt und wohin eine Antwort führt, steht im HTML
-   (data-weiter an der Antwort oder an ihrem Bild, Erklärung im Kopf von erstgespraech.html). Es setzt nur Klassen (da, sofort),
+   (data-weiter an der Antwort oder an ihrem Bild, data-zu und data-zurueck an anderen Knöpfen, Erklärung im Kopf von erstgespraech.html). Es setzt nur Klassen (da, sofort),
    den Versatz --dx und die Merkmale aria-pressed und hidden.
 
    Zurück geht auf drei Wegen, alle über den Verlauf des Browsers: der Knopf "Zurück" unten, die Zurück-Taste des Browsers
    und die Wischgeste am Handy. Ohne das würde die Wischgeste mitten im Dialog die Seite verlassen.
 
-   Es werden keine Angaben gespeichert oder gesendet: Die Antworten stehen nur im Speicher dieser Seite, bis der Besucher
+   Es werden keine Angaben gespeichert oder gesendet: Die Antworten und die Anmerkung stehen nur im Speicher dieser Seite, bis der Besucher
    selbst einen Termin wählt oder seine E-Mail abschickt. */
 (function () {
   'use strict';
@@ -27,6 +27,8 @@
   var zurueck = document.getElementById('zurueck'), zaehler = document.getElementById('zaehler'), weit = document.getElementById('weit');
   var schritte = bilder.reduce(function (max, b) { return Math.max(max, Number(b.getAttribute('data-schritt')) || 1); }, 1);
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var eingabe = dialog.querySelector('[data-eingabe]');   // das Textfeld der freiwilligen Anmerkung (fehlt es, gibt es keine)
+  var mitMaus = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   /* Der Weg des Besuchers: die Bilder, die er gesehen hat, in dieser Reihenfolge. "stand" zeigt auf das sichtbare (ab 1 gezählt).
      Bilder hinter dem Stand bleiben stehen, bis er eine andere Antwort wählt: So geht auch die Vorwärts-Taste des Browsers. */
@@ -58,6 +60,9 @@
 
   function abschluss(bild) {
     var liste = bild.querySelector('[data-auswahl]'), post = bild.querySelector('[data-postfach]'), zeilen = antworten();
+    // Die Anmerkung: ihr Anfang steht in der Zeile, die zum Textfeld führt (data-notiz; leer steht dort das Wort aus data-leer), der ganze Text in der E-Mail
+    var platz = bild.querySelector('[data-notiz]'), notiz = eingabe ? eingabe.value.trim() : '';
+    if (platz) platz.textContent = notiz || platz.getAttribute('data-leer') || '';
     if (liste) {
       liste.textContent = '';
       zeilen.forEach(function (z) {
@@ -67,7 +72,8 @@
       });
     }
     if (post) {
-      var inhalt = zeilen.map(function (z) { return z.kurz + ': ' + z.text; }).join('\n') + '\n\n';
+      var inhalt = zeilen.map(function (z) { return z.kurz + ': ' + z.text; }).join('\n') +
+                   (notiz ? '\n' + (eingabe.getAttribute('data-kurz') || '') + ': ' + notiz : '') + '\n\n';
       post.href = 'mailto:' + post.getAttribute('data-postfach') + '@' + post.getAttribute('data-haus') +
                   '?subject=' + encodeURIComponent(post.getAttribute('data-betreff') || '') + '&body=' + encodeURIComponent(inhalt);
     }
@@ -90,7 +96,8 @@
     neu.classList.add('da');
     neu.style.setProperty('--dx', '0px');
     laeuft = Date.now() + WECHSEL;
-    if (fokus) { var frage = neu.querySelector('h2'); if (frage) frage.focus({ preventScroll: true }); }
+    // Fokus auf die Frage. Im Bild mit dem Textfeld am Rechner gleich ins Feld; am Handy nicht, dort würde die Tastatur die Frage sofort verdecken.
+    if (fokus) { var frage = (mitMaus.matches && neu.querySelector('[data-eingabe]')) || neu.querySelector('h2'); if (frage) frage.focus({ preventScroll: true }); }
   }
 
   function waehle(antwort) {
@@ -103,6 +110,11 @@
     // Sonst steht nach einem Neuanfang eine Antwort hervorgehoben da, die der Besucher auf diesem Weg nie angetippt hat (Rückmeldung vom 04.12.2026).
     gewaehlt.delete(ziel);
     [].forEach.call(ziel.querySelectorAll('.antwort'), function (a) { a.removeAttribute('aria-pressed'); });
+    gehe(ziel);
+  }
+
+  // Ein Bild weiter, mit Eintrag im Verlauf des Browsers. Auch für Knöpfe, die keine Antwort sind (data-zu: der Abstecher zum Textfeld).
+  function gehe(ziel) {
     weg.length = stand;      // was hinter dem Stand lag, gilt nicht mehr
     weg.push(ziel); stand = weg.length;
     history.pushState({ stand: stand }, '');
@@ -113,7 +125,11 @@
   /* ===== Bedienung ===== */
   dialog.addEventListener('click', function (e) {
     var antwort = e.target.closest('.antwort');
-    if (antwort && dialog.contains(antwort)) waehle(antwort);
+    if (antwort && dialog.contains(antwort)) { waehle(antwort); return; }
+    if (Date.now() < laeuft) return;
+    var zu = e.target.closest('[data-zu]'), ziel = zu && document.getElementById(zu.getAttribute('data-zu'));
+    if (ziel) gehe(ziel);
+    else if (e.target.closest('[data-zurueck]') && stand > 1) history.back();
   });
   zurueck.addEventListener('click', function () { if (stand > 1 && Date.now() >= laeuft) history.back(); });
 
