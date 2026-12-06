@@ -44,7 +44,7 @@
   --rand: 4.6cqw;          /* Abstand des Inhalts vom linken und rechten Rand der Karte */
 
   /* Farben nach ihrer Aufgabe. Hier stehen die Werte für dunklen Grund; eine Seite mit heller Fläche setzt sie für den Hellmodus neu
-     (class="hell" am html-Element, gesetzt von js/modus.js; bisher nur css/erstgespraech.css). Wer eine Farbe für Text, Linien oder den Hauptknopf braucht,
+     (class="hell" am html-Element, gesetzt von js/modus.js; die Werte stehen gleich unter diesem Block). Wer eine Farbe für Text, Linien oder den Hauptknopf braucht,
      nimmt diese Namen und nicht --offwhite oder --prueflicht direkt: Dann wechselt die Stelle von selbst mit. */
   --schrift: var(--offwhite);            /* Text und Linien auf der Fläche */
   --schrift-rgb: var(--offwhite-rgb);
@@ -55,10 +55,23 @@
   --knopf-schrift: var(--nacht);
   --knopf-kreis: var(--nacht);
   --knopf-pfeil: var(--prueflicht);
+  --flaeche: #04070A;                    /* die Fläche der Karten auf den Seiten mit Schalter (background: var(--flaeche)) */
 }
 @media (max-aspect-ratio: 1/1) {
   :root { --rand: 6cqw; }
 }
+
+/* Hellmodus, was auf jeder Seite mit Schalter gleich ist (Seiten: Erstgespräch, Schulungen). Entschieden am 28.11.2026 (DESIGN.md 3):
+   Die Bühne rund um die Karte bleibt dunkel, nur die Flächen wechseln. Schrift Tinte, keine zweite, blassere Textfarbe.
+   Hauptknopf Tinte mit heller Schrift und Pfeil im Cyan-Kreis. Kein Cyan als Schrift (auf heller Fläche nur 1,6 : 1).
+   "html.hell" und nicht nur ".hell": Auf der Startseite heißt die helle Karte am Ende ebenfalls .hell. */
+html.hell { --schrift: var(--tinte); --schrift-rgb: var(--tinte-rgb); --gegen: var(--offwhite); --ring: var(--tinte);
+            --knopf-grund: var(--tinte); --knopf-schrift: var(--offwhite); --knopf-kreis: var(--prueflicht); --knopf-pfeil: var(--nacht);
+            /* Ein grauer Verlauf statt einer weißen Fläche: Off White (#F4F1F1) war ihr neben der dunklen Bühne "zu hell", ihr Wunsch: "einen gräulichen Verlauf legen" (04.12.2026).
+               Oben in der Mitte am hellsten, zum Rand und nach unten grauer; dieselbe Form wie der Verlauf der Bühne (.fest). */
+            --flaeche: radial-gradient(120% 90% at 50% 0%, #F5F5F7 0%, #E9E9ED 50%, #D9DADF 100%); }
+html.hell .himmel { display: none; }   /* der bläuliche Schein hebt im Dunkeln den Schatten der Leiste ab; auf heller Fläche ist der Schatten von selbst zu sehen */
+html.hell .menue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }   /* in der dunklen Lasche gelten die Farben für dunklen Grund */
 
 
 /* ---------- Grundregeln ---------- */

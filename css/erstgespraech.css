@@ -16,7 +16,6 @@
 /* ---------- Die Karte dieser Seite: Fläche, Farben, Maße des unteren Rands ---------- */
 .karte { background: var(--flaeche); color: var(--schrift);
          /* Farben dieser Seite, hier für den Dunkelmodus; die Werte für den Hellmodus stehen am Ende der Datei */
-         --flaeche: #04070A;                                /* die Fläche der Karte */
          --glas-karte: rgba(7, 13, 19, .4);                 /* Tönung der Antworten und des Kastens im letzten Bild */
          --tiefe: rgba(0, 0, 0, .8);                        /* Schatten unter Antworten und Kasten */
          --feld: rgba(var(--buehne-rgb), .55);              /* Grund des Textfelds */
@@ -177,20 +176,11 @@
 }
 
 
-/* ---------- Hellmodus (class="hell" am html-Element, gesetzt von js/modus.js) ----------
-   Entschieden am 28.11.2026 (DESIGN.md 3): Die Bühne rund um die Karte bleibt dunkel, nur die Fläche wechselt. Fläche Off White, Schrift Tinte (13,3 : 1),
-   keine zweite, blassere Textfarbe. Hauptknopf Tinte mit heller Schrift und Pfeil im Cyan-Kreis. Kein Cyan als Schrift (auf Off White nur 1,6 : 1):
-   Der Hinweis unter den Antworten steht deshalb in Tinte und halbfett. Das Licht hinter den Antworten gibt es nur im Dunkelmodus.
-   Hier werden nur Farben neu gesetzt; Maße und Anordnung sind in beiden Modi dieselben. */
-.hell .karte { --schrift: var(--tinte); --schrift-rgb: var(--tinte-rgb); --gegen: var(--offwhite); --ring: var(--tinte);
-               --knopf-grund: var(--tinte); --knopf-schrift: var(--offwhite); --knopf-kreis: var(--prueflicht); --knopf-pfeil: var(--nacht);
-               /* Ein grauer Verlauf statt einer weißen Fläche: Off White (#F4F1F1) war ihr neben der dunklen Bühne "zu hell", ihr Wunsch: "einen gräulichen Verlauf legen" (04.12.2026).
-                  Oben in der Mitte am hellsten, zum Rand und nach unten grauer; dieselbe Form wie der Verlauf der Bühne (.fest). */
-               --flaeche: radial-gradient(120% 90% at 50% 0%, #F5F5F7 0%, #E9E9ED 50%, #D9DADF 100%);
-               --glas-karte: rgba(255, 255, 255, .4); --tiefe: rgba(var(--tinte-rgb), .22); --feld: rgba(255, 255, 255, .5);
+/* ---------- Hellmodus: die Farben, die nur diese Seite hat ----------
+   Schrift, Hauptknopf, Fläche, Schein und Lasche wechseln in grund.css. Der Hinweis unter den Antworten steht in Tinte und halbfett (kein Cyan als Schrift),
+   das Licht hinter den Antworten gibt es nur im Dunkelmodus. Hier werden nur Farben neu gesetzt; Maße und Anordnung sind in beiden Modi dieselben. */
+.hell .karte { --glas-karte: rgba(255, 255, 255, .4); --tiefe: rgba(var(--tinte-rgb), .22); --feld: rgba(255, 255, 255, .5);
                --linie: rgba(var(--tinte-rgb), .14); --hinweis: var(--tinte);
                --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23F4F1F1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E"); }
-.hell .himmel { display: none; }   /* der bläuliche Schein hebt im Dunkeln den Schatten der Leiste ab; auf heller Fläche ist der Schatten von selbst zu sehen */
 .hell .licht { display: none; }    /* kein blaues Leuchten auf heller Fläche ("das blaue Leuchten passt nicht", 04.12.2026) */
 .hell .hinweis { font-weight: 600; }
-.hell .menue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }   /* in der dunklen Lasche gelten die Farben für dunklen Grund */
