@@ -1,0 +1,95 @@
+/* CITECH AI · standbild-uebergang.css
+   Nur für standbild-uebergang.html: zwei Fassungen für das Ende der Startsequenz als Standbild, zum Zeigen und Entscheiden (06.12.2026).
+   Kein Teil der Website. Gebaut wird erst die Fassung, die sie wählt; dann wandert das Nötige nach startseite.css und diese Datei entfällt.
+
+   Fassung A (html[data-fassung="a"]): nah am Vorbild Ideen/Mensch/IMG_1651.PNG. Das Video bleibt groß und steht in einer Form mit zwei Kerben:
+     unten links die Frage, unten rechts eine helle Karte; rechts daneben die vier Angebote als schmale Zeilen.
+   Fassung B (html[data-fassung="b"]): Das Video füllt weiter die ganze Karte. Die Frage und die vier Angebote liegen als Glas darüber.
+
+   Die Kerben sind keine Maske: Flächen in der Farbe der Karte liegen über dem Bild (.sb-frage, .sb-kerbe), kleine Eckstücke runden die Übergänge.
+   Eine Maske auf dem Video würde beim Spulen jedes Bild kosten (Regel A.10). */
+
+.sb { --sb-grund: #04070A;        /* Farbe der Karte am Ende der Fahrt (.dunkel-ende in startseite.css) */
+      --sb-rund: 1.6cqw;          /* Rundung von Bild, Kerben und Kacheln */
+      --sb-luft: 1.2cqw;          /* Abstand zwischen Bild und dem, was in einer Kerbe steht */
+      --sb-spalte: 20cqw;         /* Breite der rechten Spalte mit den Angeboten (Fassung A) */
+      --sb-karte-b: 31cqw; --sb-karte-h: 24cqh;   /* helle Karte unten rechts (Fassung A) */
+      position: absolute; z-index: 5; left: var(--rand); right: var(--rand); top: 14cqh; bottom: 9.5cqh; }
+
+/* Die Seite steht still: kein Scrollweg, und was die echte Seite am Ende zeigt, ist hier ersetzt */
+html[data-fassung] .geschichte { height: 100svh; }
+.wege, .licht-wege, .licht-ende, .hinweis { display: none; }
+
+.sb-film { position: absolute; overflow: hidden; border-radius: var(--sb-rund); }
+.sb-film img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sb-frage h2 { margin: 0; font: 600 min(3.2cqw, 8.6cqh)/1.08 var(--titel); letter-spacing: -.03em; }
+.sb-frage .zeile { display: block; white-space: nowrap; }
+.sb-wege { position: absolute; display: grid; }
+.sb-weg { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: 0 1.2cqw 0 1.6cqw; border-radius: var(--sb-rund); color: inherit; text-decoration: none; }
+.sb-weg strong { font: 600 max(1.5cqw, 18px)/1.1 var(--titel); letter-spacing: -.02em; }
+.sb-weg .kreis { flex: none; }
+
+
+/* ===== Fassung A: Form mit zwei Kerben, Angebote rechts ===== */
+[data-fassung="a"] .sb-film { left: 0; top: 0; bottom: 0; right: calc(var(--sb-spalte) + 2cqw); }
+
+/* Kerbe unten links mit der Frage. Die Fläche hat die Farbe der Karte, ihre obere rechte Ecke ist rund; ::before und ::after runden das Bild dort, wo es an die Kerbe stößt */
+[data-fassung="a"] .sb-frage { position: absolute; left: 0; bottom: 0; padding: 1.5cqw 2.2cqw 0 0; background: var(--sb-grund); border-top-right-radius: var(--sb-rund); }
+[data-fassung="a"] .sb-frage::before, [data-fassung="a"] .sb-frage::after,
+[data-fassung="a"] .sb-kerbe::before, [data-fassung="a"] .sb-kerbe::after { content: ""; position: absolute; width: var(--sb-rund); height: var(--sb-rund); }
+[data-fassung="a"] .sb-frage::before, [data-fassung="a"] .sb-frage::after { background: radial-gradient(circle at 100% 0, transparent calc(var(--sb-rund) - .5px), var(--sb-grund) var(--sb-rund)); }
+[data-fassung="a"] .sb-frage::before { left: 0; bottom: 100%; }
+[data-fassung="a"] .sb-frage::after { left: 100%; bottom: 0; }
+
+/* Kerbe unten rechts: Platz für die helle Karte, die ein Stück ins Bild ragt */
+[data-fassung="a"] .sb-kerbe { position: absolute; right: calc(var(--sb-spalte) + 2cqw); bottom: 0; background: var(--sb-grund); border-top-left-radius: var(--sb-rund);
+  width: calc(var(--sb-karte-b) - var(--sb-spalte) - 2cqw + var(--sb-luft)); height: calc(var(--sb-karte-h) + var(--sb-luft)); }
+[data-fassung="a"] .sb-kerbe::before, [data-fassung="a"] .sb-kerbe::after { background: radial-gradient(circle at 0 0, transparent calc(var(--sb-rund) - .5px), var(--sb-grund) var(--sb-rund)); }
+[data-fassung="a"] .sb-kerbe::before { right: 100%; bottom: 0; }
+[data-fassung="a"] .sb-kerbe::after { right: 0; bottom: 100%; }
+
+/* Die helle Karte: bewusst hell im dunklen Umfeld (ihr Wunsch vom 06.12.2026: nicht durchgehend dunkel) */
+[data-fassung="a"] .sb-karte { position: absolute; right: 0; bottom: 0; width: var(--sb-karte-b); height: var(--sb-karte-h); box-sizing: border-box; padding: 1.5cqw 5.4cqw 1.4cqw 1.8cqw;
+  display: flex; flex-direction: column; justify-content: center; border-radius: var(--sb-rund); background: rgb(var(--offwhite-rgb)); color: var(--sb-grund); }
+.sb-karte strong { font: 600 max(1.5cqw, 18px)/1.15 var(--titel); letter-spacing: -.02em; }
+.sb-karte p { margin: .6cqw 0 0; font: 400 max(1.1cqw, 16px)/1.45 var(--lese); }
+.sb-karte .kreis { position: absolute; right: 1.5cqw; top: 1.5cqw; box-shadow: none; background: var(--prueflicht); color: var(--nacht); }
+
+[data-fassung="a"] .sb-wege { right: 0; top: 0; width: var(--sb-spalte); bottom: calc(var(--sb-karte-h) + var(--sb-luft)); gap: .8cqw; grid-auto-rows: 1fr; }
+[data-fassung="a"] .sb-weg { box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); background: rgba(var(--schrift-rgb), .04); }
+
+
+/* ===== Fassung B: Video füllt die Karte, Frage und Angebote als Glas darüber ===== */
+[data-fassung="b"] .sb-film { left: calc(-1 * var(--rand)); right: calc(-1 * var(--rand)); top: -14cqh; bottom: -9.5cqh; border-radius: 0; }
+[data-fassung="b"] .sb-film::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(var(--buehne-rgb), .92) 0%, rgba(var(--buehne-rgb), .7) 24%, rgba(var(--buehne-rgb), .12) 52%, rgba(var(--buehne-rgb), 0) 62%, rgba(var(--buehne-rgb), .4) 100%); }
+[data-fassung="b"] .sb-kerbe, [data-fassung="b"] .sb-karte { display: none; }
+[data-fassung="b"] .sb-frage { position: absolute; left: 0; bottom: calc(17cqh + 2.2cqw); }
+[data-fassung="b"] .sb-wege { left: 0; right: 0; bottom: 0; height: 17cqh; grid-template-columns: repeat(4, 1fr); gap: 1cqw; }
+[data-fassung="b"] .sb-weg { align-items: flex-end; padding: 0 1.3cqw 1.3cqw 1.7cqw; background: rgba(var(--buehne-rgb), .38); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: inset 0 0 0 1px rgba(var(--schrift-rgb), .22), 0 1.2cqw 2.4cqw -1cqw rgba(0, 0, 0, .6); }
+[data-fassung="b"] .sb-weg strong { font-size: max(1.8cqw, 20px); padding-bottom: .5cqw; }
+
+
+/* ===== Hochformat ===== */
+@media (max-aspect-ratio: 1/1) {
+  .sb { --sb-rund: 5cqw; top: 12.5cqh; bottom: 9cqh; }
+  .sb-frage h2 { font-size: min(7cqw, 3.8cqh); }
+  .sb-weg { padding: 0 3.6cqw 0 5cqw; }
+  .sb-weg strong { font-size: min(5.6cqw, 2.8cqh); }
+
+  /* A: oben das Bild mit der Frage in der Kerbe, darunter die vier Angebote als Zeilen. Die helle Karte entfällt: Für sie reicht die Höhe eines kurzen Handys nicht */
+  [data-fassung="a"] .sb-film { right: 0; bottom: auto; height: 40cqh; }
+  [data-fassung="a"] .sb-film img { object-position: 50% 30%; }
+  [data-fassung="a"] .sb-frage { bottom: auto; top: 40cqh; transform: translateY(-100%); padding: 3.4cqw 5cqw 0 0; }
+  [data-fassung="a"] .sb-kerbe, [data-fassung="a"] .sb-karte { display: none; }
+  [data-fassung="a"] .sb-wege { left: 0; width: auto; top: calc(40cqh + 3cqw); bottom: 0; gap: min(2.6cqw, 1.2cqh); }
+
+  /* B: die Frage und die vier Zeilen unten über dem Bild */
+  [data-fassung="b"] .sb-film { top: -12.5cqh; bottom: -9cqh; }
+  [data-fassung="b"] .sb-film::after { background: linear-gradient(0deg, rgba(var(--buehne-rgb), .94) 0%, rgba(var(--buehne-rgb), .78) 38%, rgba(var(--buehne-rgb), .1) 62%, rgba(var(--buehne-rgb), 0) 72%, rgba(var(--buehne-rgb), .45) 100%); }
+  [data-fassung="b"] .sb-wege { height: 36cqh; grid-template-columns: 1fr; gap: min(2.6cqw, 1.2cqh); }
+  [data-fassung="b"] .sb-weg { align-items: center; padding: 0 3.6cqw 0 5cqw; }
+  [data-fassung="b"] .sb-weg strong { padding-bottom: 0; }
+  [data-fassung="b"] .sb-frage { bottom: calc(36cqh + 5cqw); }
+}
