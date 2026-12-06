@@ -56,6 +56,7 @@
   --knopf-kreis: var(--nacht);
   --knopf-pfeil: var(--prueflicht);
   --flaeche: #04070A;                    /* die Fläche der Karten auf den Seiten mit Schalter (background: var(--flaeche)) */
+  --tiefe: rgba(0, 0, 0, .8);            /* Schatten unter einer Karte, die sich hebt (Antworten im Dialog, Modulkarten) */
 }
 @media (max-aspect-ratio: 1/1) {
   :root { --rand: 6cqw; }
@@ -69,7 +70,8 @@ html.hell { --schrift: var(--tinte); --schrift-rgb: var(--tinte-rgb); --gegen: v
             --knopf-grund: var(--tinte); --knopf-schrift: var(--offwhite); --knopf-kreis: var(--prueflicht); --knopf-pfeil: var(--nacht);
             /* Ein grauer Verlauf statt einer weißen Fläche: Off White (#F4F1F1) war ihr neben der dunklen Bühne "zu hell", ihr Wunsch: "einen gräulichen Verlauf legen" (04.12.2026).
                Oben in der Mitte am hellsten, zum Rand und nach unten grauer; dieselbe Form wie der Verlauf der Bühne (.fest). */
-            --flaeche: radial-gradient(120% 90% at 50% 0%, #F5F5F7 0%, #E9E9ED 50%, #D9DADF 100%); }
+            --flaeche: radial-gradient(120% 90% at 50% 0%, #F5F5F7 0%, #E9E9ED 50%, #D9DADF 100%);
+            --tiefe: rgba(var(--tinte-rgb), .22); }
 html.hell .himmel { display: none; }   /* der bläuliche Schein hebt im Dunkeln den Schatten der Leiste ab; auf heller Fläche ist der Schatten von selbst zu sehen */
 html.hell .menue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }   /* in der dunklen Lasche gelten die Farben für dunklen Grund */
 
