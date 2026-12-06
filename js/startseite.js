@@ -20,24 +20,20 @@
    Messen, ob es flüssig läuft: python pruefung/fluessig_unsichtbar.py <leerer Ordner> startseite-ein-take.html (ohne Fenster). */
 (function () {
   'use strict';
-  var PRUEF = window.CITECH_PRUEF || {};   // Prüfhilfen aus js/pruefhilfen.js (?p=, ?standbild=, ?take=); auf der fertigen Website gibt es sie nicht
+  var PRUEF = window.CITECH_PRUEF || {};   // Prüfhilfen aus js/pruefhilfen.js (?p=, ?standbild=); auf der fertigen Website gibt es sie nicht
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);                   // die Seite beginnt immer oben, auch nach dem Neuladen
 
 
   /* ===== 1. Einstellungen ===== */
 
-  /* Die Aufnahmen. Es gilt Seedance (Entscheidung des Auftraggebers vom 30.11.2026), die anderen zwei sind nur zum Vergleich über ?take= erreichbar.
-     grenzen: die fünf Abschnitte der Aufnahme in Sekunden (Bild für Bild bestimmt):
+  /* Die Aufnahme: Seedance (Entscheidung des Auftraggebers vom 30.11.2026). Der Name steht vorn in den Dateinamen in ein-take/ und in den Daten (window.FAHRTEN).
+     Die zwei Vergleichsaufnahmen (Kling, Kling + Seedance) sind seit 06.12.2026 nicht mehr eingebunden; sie liegen im Archiv (ein-take/), ihre Grenzen in der Sicherung vom 06.12.2026.
+     GRENZEN: die fünf Abschnitte der Aufnahme in Sekunden (Bild für Bild bestimmt):
               1 Papier · 2 aufstehen und durch die Tür · 3 Büro und Papierkorb · 4 zum Platz und hinsetzen · 5 Fahrt in den Bildschirm.
-     verbunden: Kling bis 9,2 s, dann 2,4 s Kamerafahrt an seinen Rücken, Wechsel im Dunkel bei 11,5 s, gelöst ab 12,5 s (Seedance-Zeiten liegen 2,83 s später).
      Wo der Mann waagerecht im Bild ist (für den Ausschnitt im Hochformat), steht in werkzeuge/hochvideo.py (SCHWENK): Der Ausschnitt ist ins Video gerechnet. */
-  var AUFNAHMEN = {
-    seedance:  { grenzen: [0, 5.8, 9.8, 13.2, 17.6, 20.0] },
-    kling:     { grenzen: [0, 7.2, 10.6, 13.4, 16.8, 20.0] },
-    verbunden: { grenzen: [0, 7.2, 12.63, 16.03, 20.43, 22.83] }
-  };
-  var STANDARD_AUFNAHME = 'seedance';
+  var AUFNAHME = 'seedance';
+  var GRENZEN = [0, 5.8, 9.8, 13.2, 17.6, 20.0];
   var BILDER_JE_SEKUNDE = 24;   // Originalbilder der Aufnahme
 
   /* Die zwei Fassungen des Videos. Beide zeigen dieselben Originalbilder, das Drehbuch unten gilt deshalb für beide.
@@ -134,8 +130,7 @@
 
 
   /* ===== 3. Video ===== */
-  var aufnahmeName = Object.prototype.hasOwnProperty.call(AUFNAHMEN, PRUEF.take) ? PRUEF.take : STANDARD_AUFNAHME;
-  var aufnahme = AUFNAHMEN[aufnahmeName], daten = window.FAHRTEN && window.FAHRTEN[aufnahmeName];
+  var daten = window.FAHRTEN && window.FAHRTEN[AUFNAHME];   // aus ein-take/<name>-daten.js: wie viel Bewegung in jedem Bild steckt (bahn)
 
   /* Zustand des Videos.
      spulbar: Die Eckdaten des Videos sind da (seine Länge), es wird gespult. Verliert das Video sie wieder, ruht das Spulen (siehe pruefeVideo).
@@ -155,10 +150,10 @@
     if (name === fassungName) return;
     fassungName = name; fassung = FASSUNGEN[name];
     var dieser = ++wechsel;
-    film.poster = PRUEF.standbild || 'ein-take/' + aufnahmeName + fassung.erstesBild;
+    film.poster = PRUEF.standbild || 'ein-take/' + AUFNAHME + fassung.erstesBild;
     if (PRUEF.standbild != null) return;                                          // Prüfhilfe: Standbild statt Video
     setzeVideo('', null);                                                         // nach dem Drehen: das alte Video sofort weg; bis das neue da ist, steht das Standbild
-    var adresse = 'ein-take/' + aufnahmeName + fassung.video;
+    var adresse = 'ein-take/' + AUFNAHME + fassung.video;
     /* Direkt vom Laufwerk geöffnet (file:) lässt der Browser das Holen in den Speicher nicht zu, dann lädt das Video wie im Querformat. */
     if (!fassung.ganzLaden || !window.fetch || location.protocol === 'file:') { setzeVideo(adresse, null); return; }
     window.fetch(adresse).then(function (antwort) { if (!antwort.ok) throw new Error('Video ' + antwort.status); return antwort.blob(); })
@@ -186,7 +181,7 @@
     if (p >= STATIONEN[ende]) return letzt;
     var k = 0; while (k < ende - 1 && p > STATIONEN[k + 1]) k++;
     var lokal = teil(p, STATIONEN[k], STATIONEN[k + 1]);
-    var a = Math.min(letzt, Math.round(aufnahme.grenzen[k] * BILDER_JE_SEKUNDE)), b = Math.min(letzt, Math.round(aufnahme.grenzen[k + 1] * BILDER_JE_SEKUNDE));
+    var a = Math.min(letzt, Math.round(GRENZEN[k] * BILDER_JE_SEKUNDE)), b = Math.min(letzt, Math.round(GRENZEN[k + 1] * BILDER_JE_SEKUNDE));
     var ziel = bahn[a] + lokal * (bahn[b] - bahn[a]), lo = a, hi = b;
     while (hi - lo > 1) { var m = (lo + hi) >> 1; if (bahn[m] < ziel) lo = m; else hi = m; }
     var spanne = bahn[hi] - bahn[lo];
@@ -354,6 +349,6 @@
   /* ===== 6. Zum Ablesen für die Prüfhilfen (js/pruefhilfen.js). Steuert nichts. ===== */
   window.CITECH = window.CITECH || {};
   window.CITECH.fahrt = {
-    stand: function () { return { aufnahme: aufnahmeName, fassung: fassungName, stelle: stelle / VA, spulbar: spulbar, bereit: bereit, gezeigt: gezeigt, ziel: zielBild, springt: springt, sprungMs: sprungMs }; }
+    stand: function () { return { aufnahme: AUFNAHME, fassung: fassungName, stelle: stelle / VA, spulbar: spulbar, bereit: bereit, gezeigt: gezeigt, ziel: zielBild, springt: springt, sprungMs: sprungMs }; }
   };
 })();

@@ -71,7 +71,7 @@
       liste.textContent = '';
       zeilen.forEach(function (z) {
         var li = document.createElement('li'), kurz = document.createElement('span'), text = document.createElement('strong');
-        kurz.textContent = z.kurz; text.textContent = z.text;
+        kurz.className = 'nur-vorlesen'; kurz.textContent = z.kurz; text.textContent = z.text;   // das Kurzwort ist nur für Vorleseprogramme da (Grund in css/erstgespraech.css)
         li.appendChild(kurz); li.appendChild(text); liste.appendChild(li);
       });
     }

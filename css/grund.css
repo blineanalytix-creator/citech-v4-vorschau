@@ -1,12 +1,12 @@
 /* CITECH AI · grund.css
-   Grundlagen für alle Seiten: Schriften, Farben, Grundregeln und die zwei Bausteine, die überall vorkommen
-   (Pfeil im Kreis, Hauptknopf).
+   Grundlagen für alle Seiten: Schriften, Farben, Grundregeln, die große Karte in ihrem Rahmen samt Schein, Licht und unterem Rand,
+   dazu die zwei Bausteine, die überall vorkommen (Pfeil im Kreis, Hauptknopf).
 
-   Reihenfolge in der Seite: grund.css, dann leiste.css, dann die Datei der Seite (startseite.css).
+   Reihenfolge in der Seite: grund.css, dann leiste.css, dann die Datei der Seite (startseite.css, erstgespraech.css).
    Diese Reihenfolge nicht ändern: Spätere Dateien bauen auf den früheren auf.
 
    Maße: Fast alles ist ein Anteil der großen Karte, nie feste Pixel (Regel A.1).
-         1cqw = 1 % der Kartenbreite, 1cqh = 1 % der Kartenhöhe. Die Karte selbst steht in der Datei der Seite (.karte).
+         1cqw = 1 % der Kartenbreite, 1cqh = 1 % der Kartenhöhe. Die Karte steht unten (.karte); ihre Fläche und ihre Farben setzt die Datei der Seite.
    Hochformat heißt überall dasselbe: @media (max-aspect-ratio: 1/1). Dieselbe Bedingung steht in js/startseite.js. */
 
 
@@ -50,6 +50,7 @@
   --schrift-rgb: var(--offwhite-rgb);
   --gegen: var(--nacht);                 /* Zeichen auf einer mit --schrift gefüllten Form (Pfeil im gefüllten Kreis) */
   --ring: var(--prueflicht);             /* Ring um das Element, das die Tastatur gerade hält */
+  --linie: rgba(191, 211, 221, .15);     /* die feine Linie am unteren Rand der Karte */
   --knopf-grund: var(--prueflicht);      /* Hauptknopf: Fläche, Schrift, Kreis, Pfeil im Kreis */
   --knopf-schrift: var(--nacht);
   --knopf-kreis: var(--nacht);
@@ -68,6 +69,43 @@ a, button { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 999px; }
 /* Sammlung der Symbole am Anfang der Seite (unsichtbar, die Symbole werden mit <use href="#name"> geholt) */
 .symbole { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+
+/* Nur für Vorleseprogramme und Suchmaschinen: steht im HTML, ist am Bildschirm nicht zu sehen */
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes ein { from { opacity: .002; } to { opacity: 1; } }   /* ruhiges Erscheinen beim Laden */
+
+
+/* ---------- Rahmen und Karte ----------
+   Jede Seite ist eine große Karte in einem festen dunklen Rahmen (.fest). Hier steht, was auf allen Seiten gleich ist.
+   Die Datei der Seite setzt an .karte ihre Fläche (background), ihre Farben und die Maße des unteren Rands:
+   --fuss-unten (Abstand vom unteren Rand der Karte), --fuss-luft (Abstand zwischen Linie und Angaben), --fuss-schrift (Schriftgröße der Angaben).
+   Keine helle Linie am Rand der Karte (06.12.2026, ihr Urteil: "sieht so nicht gut aus"): Flächen heben sich durch Tönung und Schatten ab. */
+.fest { height: 100vh; height: 100svh; padding: 1.4vw;
+        background: var(--grund) radial-gradient(120% 80% at 50% 0%, #181F29 0%, #10151C 30%, var(--nacht) 60%, var(--grund) 100%) no-repeat; }
+.karte { position: relative; height: 100%; container-type: size; border-radius: 2.2vw; overflow: hidden; isolation: isolate;
+         box-shadow: 0 2.4vw 6vw -1.6vw rgba(0, 0, 0, .75); }
+/* Bläulicher Schein oben in der Mitte der Karte: Gegen ihn hebt sich der Schatten der Leiste ab */
+.himmel { position: absolute; inset: 0; pointer-events: none;
+          background: radial-gradient(58% 30% at 50% 0%, rgba(38, 74, 102, .78) 0%, rgba(22, 44, 64, .34) 50%, rgba(10, 20, 30, 0) 100%); }
+/* Das eine Cyan-Licht (hinter den vier Wegen der Startseite, hinter den Antworten im Dialog). Wo es steht (left, top), sagt die Datei der Seite.
+   Ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (scale(4) ändert sich nie): Die große Fläche in voller Auflösung
+   ließ den Übergang der Startseite beim allerersten Besuch einmal 80 ms haken, ein weicher Verlauf braucht die Auflösung nicht.
+   Wer die Größe ändert, muss auch LICHT_ZIEL in js/startseite.js anpassen (dort steht die Mitte dieser Fläche auf der Startseite). */
+.licht { position: absolute; width: 25cqw; height: 31cqh; transform: scale(4); pointer-events: none;
+         background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .6) 0%, rgba(2, 176, 244, .4) 22%, rgba(var(--lichtblau-rgb), .2) 46%, rgba(var(--lichtblau-rgb), .07) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+/* Unterer Rand der Karte: eine feine Linie, auf der ein Strich mitwächst (.weit, die Länge setzt das Skript der Seite), darunter die Angaben */
+.fuss { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); bottom: var(--fuss-unten); }
+.fuss .linie { position: relative; height: 1px; background: var(--linie); overflow: hidden; }
+.fuss .weit { position: absolute; inset: 0; background: rgba(var(--schrift-rgb), .5); transform-origin: 0 50%; }
+.fuss .angaben { display: flex; justify-content: space-between; align-items: center; margin-top: var(--fuss-luft); font: 400 var(--fuss-schrift)/1 var(--lese); font-variant-numeric: tabular-nums; }
+@media (max-aspect-ratio: 1/1) {
+  .fest { padding: 2.4vw; }
+  .karte { border-radius: 6vw; }
+  .himmel { background: radial-gradient(90% 20% at 50% 0%, rgba(24, 52, 74, .55) 0%, rgba(10, 20, 30, 0) 100%); }
+  .licht { width: 47.5cqw; height: 40cqw;
+           background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .5) 0%, rgba(2, 176, 244, .3) 24%, rgba(var(--lichtblau-rgb), .14) 48%, rgba(var(--lichtblau-rgb), .05) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+}
 
 
 /* ---------- Baustein: Pfeil im Kreis ---------- */

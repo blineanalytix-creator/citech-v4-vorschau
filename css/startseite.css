@@ -8,12 +8,14 @@
      video.film     das Scroll-Video
      .dunkel        Dunkel über dem Video: im ersten Bildschirm fast schwarz, hebt sich beim Scrollen
      .oben          fester dunkler Verlauf von oben, damit Logo und Aktion immer lesbar sind
-     .himmel        bläulicher Schein oben in der Mitte: Gegen ihn hebt sich der Schatten der Leiste ab
+     .himmel        bläulicher Schein oben in der Mitte (grund.css)
      .ruhe          dunkle, ruhige Zone links hinter dem Titel
      .dunkel-ende   das Dunkel seines Bildschirms am Ende der Fahrt
-     .licht-ende, .licht-wege   das eine Cyan-Licht am Ende der Fahrt und hinter den vier Wegen
+     .licht-ende, .licht-wege   das eine Cyan-Licht am Ende der Fahrt und hinter den vier Wegen (.licht-wege ist die Fläche .licht aus grund.css)
      .schleier, .leiste         Kopf mit Menü (leiste.css)
      .aussage, .wege, .hinweis, .fuss   die Inhalte
+
+   Rahmen, Karte, Schein, Licht und unterer Rand stehen mit allem, was auf jeder Seite gleich ist, in grund.css. Hier steht nur, was die Startseite dazu braucht.
 
    Im ersten Bildschirm gibt es kein Licht mehr (Entscheidung des Auftraggebers vom 02.12.2026: "mir gefällt ohne Licht tatsächlich besser"). */
 
@@ -23,14 +25,10 @@
    460 für das Video, 100 für den Auftritt der vier Wege, 30 Ruhe am Ende. Dazu kommt die eine Bildschirmhöhe, die die Karte selbst füllt. */
 .geschichte { --weg-video: 460; --weg-auftritt: 100; --weg-ruhe: 30;
               position: relative; height: calc((var(--weg-video) + var(--weg-auftritt) + var(--weg-ruhe) + 100) * 1vh); }
-.fest { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 1.4vw;
-        background: var(--grund) radial-gradient(120% 80% at 50% 0%, #181F29 0%, #10151C 30%, var(--nacht) 60%, var(--grund) 100%) no-repeat; }
-.karte { position: relative; height: 100%; container-type: size; border-radius: 2.2vw; overflow: hidden; isolation: isolate; background: var(--buehne);
-         box-shadow: 0 2.4vw 6vw -1.6vw rgba(0, 0, 0, .75);   /* ohne helle Linie am Rand (06.12.2026, ihr Urteil: "sieht so nicht gut aus") */
-         /* Maße des unteren Rands: Der Scroll-Hinweis (.hinweis) rechnet damit, wo er über der Linie steht */
-         --fuss-unten: 4cqh;                    /* Abstand der Angaben vom unteren Rand der Karte */
-         --fuss-luft: 2.1cqh;                   /* Abstand zwischen Linie und Angaben */
-         --fuss-schrift: max(1.02cqw, 15px); }  /* Schriftgröße der Angaben */
+.fest { position: sticky; top: 0; }   /* die Karte bleibt stehen, solange die Geschichte scrollt */
+.karte { background: var(--buehne);
+         /* Maße des unteren Rands (erklärt in grund.css). Auch der Scroll-Hinweis (.hinweis) rechnet damit, wo er über der Linie steht */
+         --fuss-unten: 4cqh; --fuss-luft: 2.1cqh; --fuss-schrift: max(1.02cqw, 15px); }
 
 
 /* ---------- Ebenen hinter den Inhalten ---------- */
@@ -41,8 +39,7 @@
 /* dezenter dunkler Verlauf von oben, damit Logo und "Erstgespräch sichern" auch über hellem Bild lesbar sind (steht fest, ändert sich nie) */
 .oben { position: absolute; left: 0; right: 0; top: 0; height: 24cqh; pointer-events: none;
         background: linear-gradient(180deg, rgba(var(--buehne-rgb), .56) 0%, rgba(var(--buehne-rgb), .46) 22%, rgba(var(--buehne-rgb), .28) 48%, rgba(var(--buehne-rgb), .11) 76%, rgba(var(--buehne-rgb), 0) 100%); }
-.himmel { position: absolute; inset: 0; pointer-events: none; will-change: opacity;
-          background: radial-gradient(58% 30% at 50% 0%, rgba(38, 74, 102, .78) 0%, rgba(22, 44, 64, .34) 50%, rgba(10, 20, 30, 0) 100%); }
+.himmel { will-change: opacity; }   /* der Schein aus grund.css geht hier mit dem Dunkel, wenn es ins helle Büro geht */
 .ruhe { position: absolute; inset: 0; pointer-events: none; will-change: opacity;
         background: linear-gradient(90deg, rgba(var(--buehne-rgb), .9) 0%, rgba(var(--buehne-rgb), .82) 40%, rgba(var(--buehne-rgb), .4) 56%, rgba(var(--buehne-rgb), 0) 66%); }
 /* Am Ende des Videos: Das Dunkel seines Bildschirms deckt das Video zu, darin das eine Cyan-Licht (weich, in der Bildmitte).
@@ -52,13 +49,12 @@
    .licht-ende ist das kleine Licht in der Bildmitte am Ende des Videos, .licht-wege das große hinter den Kacheln.
    Beim Übergang wandern beide gemeinsam aus der Mitte nach rechts, das kleine geht, das große kommt: Es wirkt wie ein Licht, das wandert und wächst.
    Jede Fläche enthält ihren ganzen Verlauf, damit beim Verschieben nie eine Kante sichtbar wird.
-   Beide sind nur ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (scale(4) ändert sich nie): Die große Fläche in voller Auflösung
-   ließ den Übergang beim allerersten Besuch einmal 80 ms haken, ein weicher Verlauf braucht die Auflösung nicht.
-   Wer Lage oder Größe von .licht-wege ändert, muss auch LICHT_ZIEL in js/startseite.js anpassen (dort steht die Mitte dieser Fläche). */
+   Beide sind nur ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (Grund bei .licht in grund.css).
+   .licht-wege ist die Fläche .licht aus grund.css (Größe und Verlauf stehen dort), hier steht nur ihre Lage.
+   Wer die Lage von .licht-wege ändert, muss auch LICHT_ZIEL in js/startseite.js anpassen (dort steht die Mitte dieser Fläche). */
 .licht-ende { position: absolute; left: 41.5cqw; top: 40cqh; width: 17cqw; height: 20cqh; transform: scale(4); pointer-events: none; opacity: .002; will-change: opacity, transform;
               background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .34) 0%, rgba(var(--lichtblau-rgb), .17) 36%, rgba(var(--lichtblau-rgb), .05) 62%, rgba(var(--lichtblau-rgb), 0) 82%); }
-.licht-wege { position: absolute; left: 58.5cqw; top: 37.5cqh; width: 25cqw; height: 31cqh; transform: scale(4); pointer-events: none; opacity: .002; will-change: opacity, transform;
-              background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .6) 0%, rgba(2, 176, 244, .4) 22%, rgba(var(--lichtblau-rgb), .2) 46%, rgba(var(--lichtblau-rgb), .07) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+.licht-wege { left: 58.5cqw; top: 37.5cqh; opacity: .002; will-change: opacity, transform; }
 
 
 /* ---------- Erster Bildschirm: Titel, Text, Hauptknopf ---------- */
@@ -87,16 +83,13 @@ h1 .zeile { display: block; white-space: nowrap; }
 .kachel .kreis { margin-top: auto; align-self: flex-end; }
 
 
-/* ---------- Unterer Rand: Linie, KI-Hinweis, Zähler ---------- */
-.fuss { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); bottom: var(--fuss-unten); }
+/* ---------- Unterer Rand: Linie, KI-Hinweis, Zähler (Grundform in grund.css) ---------- */
 /* Linie unten: dezent (30.11.2026: "kann gerne dezenter sein, sonst wirkt das Startbildschirmdesign zu voll").
-   Schwache Schiene, der mitlaufende Strich halb durchscheinend, im ersten Bildschirm steht er noch nicht da und wächst erst beim Scrollen. */
-.fuss .linie { position: relative; height: 1px; background: rgba(191, 211, 221, .15); overflow: hidden; }
-.fuss .weit { position: absolute; inset: 0; background: rgba(var(--offwhite-rgb), .5); transform-origin: 0 50%; transform: scaleX(.001); will-change: transform; }
+   Der mitlaufende Strich steht im ersten Bildschirm noch nicht da und wächst erst beim Scrollen. */
+.fuss .weit { transform: scaleX(.001); will-change: transform; }
 /* KI-Hinweis: nennt genau, was KI-erzeugt ist (nicht pauschal), der Link zur KI-Transparenz steckt im Satz */
+.fuss .angaben { text-shadow: 0 1px 6px rgba(0, 0, 0, .55); }
 .fuss .angaben a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: rgba(var(--offwhite-rgb), .6); }
-.fuss .angaben { display: flex; justify-content: space-between; align-items: center; margin-top: var(--fuss-luft); font: 400 var(--fuss-schrift)/1 var(--lese); font-variant-numeric: tabular-nums;
-                 text-shadow: 0 1px 6px rgba(0, 0, 0, .55); }
 
 
 /* ---------- Scroll-Hinweis unten in der Mitte (steht 3 % der Kartenhöhe über der Linie) ---------- */
@@ -114,7 +107,6 @@ h1 .zeile { display: block; white-space: nowrap; }
 
 /* ---------- Erscheinen beim Laden: ruhig, Zeile für Zeile (Entscheidung 30.11.2026) ---------- */
 @keyframes auf { from { opacity: .002; transform: translateY(.22em); } to { opacity: 1; transform: none; } }
-@keyframes ein { from { opacity: .002; } to { opacity: 1; } }
 h1 .zeile { animation: auf .85s var(--weich) both; }
 h1 .zeile + .zeile { animation-delay: .12s; }
 .unterzeile, .knopf { animation: ein .8s ease .38s both; }
@@ -127,8 +119,7 @@ h1 .zeile + .zeile { animation-delay: .12s; }
 
 /* ---------- Hochformat: noch grob, wird später fürs Handy abgestimmt ---------- */
 @media (max-aspect-ratio: 1/1) {
-  .fest { padding: 2.4vw; }
-  .karte { border-radius: 6vw; --fuss-unten: 3cqh; --fuss-luft: 1.6cqh; --fuss-schrift: 13px; }
+  .karte { --fuss-unten: 3cqh; --fuss-luft: 1.6cqh; --fuss-schrift: 13px; }
   /* Das Hochformat hat ein eigenes, leichtes Video im Seitenverhältnis 3:4 (--film-hoch; gehört zu BREITE und HOEHE in werkzeuge/hochvideo.py).
      Der Mann steht darin schon in der Mitte, es wird nichts verschoben. Die Fläche hat selbst das Seitenverhältnis des Videos, deckt die Karte
      immer ganz und steht mittig: So sitzt auch das Standbild richtig, das nicht jeder Browser wie das Video einpasst. */
@@ -136,8 +127,7 @@ h1 .zeile + .zeile { animation-delay: .12s; }
           inset: auto; left: calc((100cqw - var(--film-breit)) / 2); top: calc((100cqh - var(--film-tief)) / 2); width: var(--film-breit); height: var(--film-tief); }
   .ruhe { background: linear-gradient(180deg, rgba(var(--buehne-rgb), .8) 0%, rgba(var(--buehne-rgb), .55) 45%, rgba(var(--buehne-rgb), .2) 70%, rgba(var(--buehne-rgb), .6) 100%); }
   .licht-ende { left: 32.5cqw; top: 42.5cqh; width: 35cqw; height: 15cqh; }
-  .licht-wege { left: 38.25cqw; top: 92cqw; width: 47.5cqw; height: 40cqw;
-                background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .5) 0%, rgba(2, 176, 244, .3) 24%, rgba(var(--lichtblau-rgb), .14) 48%, rgba(var(--lichtblau-rgb), .05) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+  .licht-wege { left: 38.25cqw; top: 92cqw; }
   .wege { top: 15cqh; bottom: 4cqh; display: block; }
   .frage h2 { font-size: 10.4cqw; }
   .frage h2 .zeile { white-space: normal; }
@@ -147,7 +137,6 @@ h1 .zeile + .zeile { animation-delay: .12s; }
   .kachel strong { font-size: max(5.4cqw, 20px); }
   .kachel .text { display: none; }
   .kachel .kreis { margin: 0 0 0 auto; align-self: center; height: 40px; }
-  .himmel { background: radial-gradient(90% 20% at 50% 0%, rgba(24, 52, 74, .55) 0%, rgba(10, 20, 30, 0) 100%); }
   .aussage { right: var(--rand); width: auto; top: 11cqh; bottom: 21cqh; justify-content: flex-start; padding-top: 7cqh; }
   h1 { margin: 0; font-size: 11.4cqw; line-height: 1.07; text-wrap: balance; }
   h1 .zeile { white-space: normal; }

@@ -10,9 +10,9 @@
   CITECH AI, Startseite (Entwurf). Diese Datei enthält nur den Inhalt: Texte, Links, Bilder. Alle Texte sind noch Lorem ipsum.
 
   Wo was steht:
-    css/grund.css        Schriften, Farben, Grundregeln, Hauptknopf, Pfeil im Kreis
+    css/grund.css        Schriften, Farben, Grundregeln, Rahmen und Karte mit Schein, Licht und unterem Rand, Hauptknopf, Pfeil im Kreis
     css/leiste.css       Kopf der Karte: Logo, Menü-Lasche mit Aufklappen, Aktion rechts
-    css/startseite.css   die Karte mit ihren Ebenen, Titel, die vier Wege, unterer Rand
+    css/startseite.css   die Ebenen dieser Seite hinter den Inhalten, Titel, die vier Wege, Scroll-Hinweis
     js/leiste.js         Form und Aufklappen der Menü-Lasche (Einstellungen der Zeiten stehen dort oben)
     js/startseite.js     die Fahrt beim Scrollen (das Drehbuch mit allen Zeitpunkten steht dort oben)
     js/pruefhilfen.js    Schalter zum Prüfen (?p=0.5, ?offen=2, ?selbsttest=1 ...). Nur im Entwurf, nicht auf der fertigen Website
@@ -28,28 +28,25 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=36">
-<link rel="stylesheet" href="css/leiste.css?v=36">
-<link rel="stylesheet" href="css/startseite.css?v=36">
+<link rel="stylesheet" href="css/grund.css?v=37">
+<link rel="stylesheet" href="css/leiste.css?v=37">
+<link rel="stylesheet" href="css/startseite.css?v=37">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=36" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
-<!-- Nur im Entwurf, vor dem Livegang diese drei Zeilen entfernen: die zwei Vergleichsaufnahmen für ?take= und die Prüfhilfen -->
-<script src="ein-take/kling-daten.js?v=36" defer blocking="render"></script>
-<script src="ein-take/verbunden-daten.js?v=36" defer blocking="render"></script>
-<script src="js/pruefhilfen.js?v=36" defer blocking="render"></script>
+<script src="ein-take/seedance-daten.js?v=37" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
+<script src="js/pruefhilfen.js?v=37" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=36" defer blocking="render"></script>
-<script src="js/startseite.js?v=36" defer blocking="render"></script>
+<script src="js/leiste.js?v=37" defer blocking="render"></script>
+<script src="js/startseite.js?v=37" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
 <svg class="symbole" aria-hidden="true">
   <defs>
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
-    <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
     <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
   </defs>
@@ -70,7 +67,7 @@
         <div class="ruhe" id="ruhe"></div>
         <div class="dunkel-ende" id="dunkelende"></div>
         <div class="licht-ende" id="lichtende"></div>
-        <div class="licht-wege" id="lichtwege"></div>
+        <div class="licht licht-wege" id="lichtwege"></div>
 
         <!-- Kopf: Logo, Menü, Aktion. Der Schleier dunkelt die Seite ab, solange ein Bereich des Menüs offen ist. -->
         <div class="schleier" id="schleier"></div>
@@ -79,7 +76,7 @@
 
           <!-- Menü: je Bereich ein Wort und direkt dahinter seine Fläche (so läuft die Tabulator-Taste vom Wort in seine Unterpunkte).
                Mit der Maus auf einem Wort öffnet sich die Fläche darunter, ein Klick auf das Wort führt zur Seite des Bereichs.
-               Die drei span am Anfang sind die geschlossene Lasche (Schatten, Unschärfe, Tönung mit Kante); die offenen Formen legt js/leiste.js an.
+               Die drei span am Anfang sind die geschlossene Lasche (Schatten, Unschärfe, Tönung); die offenen Formen legt js/leiste.js an.
                Unterpunkte und Bilder sind Platzhalter, die Zahl der Unterpunkte ist absichtlich verschieden (3, 2, 3, 4). -->
           <nav class="menue" id="menue" aria-label="Hauptnavigation">
             <span class="schatten zu" aria-hidden="true"></span>

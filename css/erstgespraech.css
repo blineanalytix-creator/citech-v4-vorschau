@@ -4,43 +4,28 @@
    Das Skript setzt nur Klassen (da, sofort) und den Versatz --dx. Geändert werden beim Wechsel nur Deckkraft und Verschiebung (Regel A.10).
 
    Ebenen der Karte von hinten nach vorn (Reihenfolge im HTML):
-     .himmel   bläulicher Schein oben in der Mitte: Gegen ihn hebt sich der Schatten der Leiste ab
-     .licht    das eine Cyan-Licht hinter den Antworten (dieselbe Fläche wie hinter den vier Wegen der Startseite)
+     .himmel   bläulicher Schein oben in der Mitte (grund.css)
+     .licht    das eine Cyan-Licht hinter den Antworten (grund.css, dieselbe Fläche wie hinter den vier Wegen der Startseite)
      .schleier, .leiste   Kopf mit Menü (leiste.css)
      .dialog, .fuss       die Inhalte
 
-   Noch doppelt vorhanden (03.12.2026): Rahmen und Karte (.fest, .karte), der Schein (.himmel), das Licht und der untere Rand (.fuss)
-   stehen mit denselben Werten auch in startseite.css. Sobald diese Seite bestätigt ist, wandern sie nach grund.css;
-   das berührt die Startseite und braucht den Bildpunkt-Vergleich (Regel B.6), deshalb nicht im ersten Entwurf. */
+   Rahmen, Karte, Schein, Licht und unterer Rand stehen mit allem, was auf jeder Seite gleich ist, in grund.css (seit 06.12.2026).
+   Hier steht nur, was diese Seite dazu braucht. */
 
 
-/* ---------- Rahmen und Karte (Werte wie startseite.css) ---------- */
-.fest { height: 100vh; height: 100svh; padding: 1.4vw;
-        background: var(--grund) radial-gradient(120% 80% at 50% 0%, #181F29 0%, #10151C 30%, var(--nacht) 60%, var(--grund) 100%) no-repeat; }
-.karte { position: relative; height: 100%; container-type: size; border-radius: 2.2vw; overflow: hidden; isolation: isolate; background: var(--flaeche); color: var(--schrift);
-         box-shadow: 0 2.4vw 6vw -1.6vw rgba(0, 0, 0, .75);   /* ohne helle Linie am Rand (06.12.2026, ihr Urteil: "sieht so nicht gut aus") */
+/* ---------- Die Karte dieser Seite: Fläche, Farben, Maße des unteren Rands ---------- */
+.karte { background: var(--flaeche); color: var(--schrift);
          /* Farben dieser Seite, hier für den Dunkelmodus; die Werte für den Hellmodus stehen am Ende der Datei */
          --flaeche: #04070A;                                /* die Fläche der Karte */
          --glas-karte: rgba(7, 13, 19, .4);                 /* Tönung der Antworten und des Kastens im letzten Bild */
          --tiefe: rgba(0, 0, 0, .8);                        /* Schatten unter Antworten und Kasten */
          --feld: rgba(var(--buehne-rgb), .55);              /* Grund des Textfelds */
-         --linie: rgba(191, 211, 221, .15);                 /* die feine Linie am unteren Rand */
          --hinweis: var(--prueflicht);                      /* Farbe des Hinweises unter den Antworten */
          --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A0F15' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E");   /* Haken in der Farbe --gegen, für die abgehakte Liste */
-         --fuss-unten: 4cqh;                    /* Abstand der Angaben vom unteren Rand der Karte */
-         --fuss-luft: 1.2cqh;                   /* Abstand zwischen Linie und Angaben */
-         --fuss-schrift: max(1.02cqw, 15px);    /* Schriftgröße der Angaben */
+         /* Maße des unteren Rands (erklärt in grund.css) */
+         --fuss-unten: 4cqh; --fuss-luft: 1.2cqh; --fuss-schrift: max(1.02cqw, 15px);
          --fuss-zeile: max(3.4cqh, 32px); }     /* Höhe der Zeile mit "Zurück" */
-/* Überschrift der Seite: für Vorleseprogramme und Suchmaschinen da, am Bildschirm nicht zu sehen (jedes Bild hat seine eigene Frage) */
-.nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-
-/* ---------- Ebenen hinter den Inhalten ---------- */
-.himmel { position: absolute; inset: 0; pointer-events: none;
-          background: radial-gradient(58% 30% at 50% 0%, rgba(38, 74, 102, .78) 0%, rgba(22, 44, 64, .34) 50%, rgba(10, 20, 30, 0) 100%); }
-/* Ein Viertel so groß gerechnet und fest vierfach vergrößert, wie auf der Startseite (ein weicher Verlauf braucht die Auflösung nicht) */
-.licht { position: absolute; left: 37.5cqw; top: 42cqh; width: 25cqw; height: 31cqh; transform: scale(4); pointer-events: none;
-         background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .6) 0%, rgba(2, 176, 244, .4) 22%, rgba(var(--lichtblau-rgb), .2) 46%, rgba(var(--lichtblau-rgb), .07) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+.licht { left: 37.5cqw; top: 42cqh; }           /* das Licht aus grund.css steht hier in der Mitte hinter den Antworten */
 
 
 /* ---------- Der Dialog ----------
@@ -114,14 +99,13 @@
 .auswahl-titel, .zusatz-frage { display: block; margin: 0; font: 400 max(min(1.35cqw, 3.6cqh), 17px)/1.3 var(--titel); }
 .zusatz-frage { margin-top: max(2.6cqh, 14px); }
 /* Die Antworten als abgehakte Liste: je Antwort ein heller Kreis mit Haken (wie der gefüllte Kreis einer gewählten Antwort) und ihr Wort.
-   Das Kurzwort davor ("Anliegen", "Ziel") steht nur für Vorleseprogramme da: Am Handy passen Kurzwort und Wort bei vielen Antworten
+   Das Kurzwort davor ("Anliegen", "Ziel") steht nur für Vorleseprogramme da (das Skript gibt ihm class="nur-vorlesen"): Am Handy passen Kurzwort und Wort bei vielen Antworten
    nicht in eine Zeile (gemessen 04.12.2026: zehn Fälle bei 360 Pixel), und die Überschrift sagt schon, was die Liste ist.
    Im Querformat zwei Spalten: Der Kasten bleibt niedrig und passt auch im flachen Fenster unter die Frage. */
 .auswahl { display: grid; grid-template-columns: 1fr 1fr; gap: max(1.4cqh, 8px) 2cqw; margin: max(2cqh, 12px) 0 0; padding: 0; list-style: none; }
 .auswahl li { display: flex; align-items: center; gap: max(.7cqw, 10px); min-width: 0; }
 .auswahl li::before { content: ""; flex: none; width: max(min(1.3cqw, 3.4cqh), 18px); aspect-ratio: 1; border-radius: 50%;
                       background: var(--schrift) var(--haken) center / 100% no-repeat; }
-.auswahl span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .auswahl strong { font: 400 max(min(1.2cqw, 3.2cqh), 16px)/1.3 var(--titel); }
 .abschluss .knopf { border: 0; cursor: pointer; }   /* der Hauptknopf aus grund.css, hier auch als <button> */
 .hinweis-entwurf { margin: max(1.8cqh, 12px) 0 0; font: 400 max(1.1cqw, 15px)/1.45 var(--lese); }
@@ -136,20 +120,16 @@
 @media (hover: hover) { .eingabe:hover { box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9); } }
 
 
-/* ---------- Unterer Rand: Linie (wächst mit jedem Bild) und Zurück (der Zähler ist nur für Vorleseprogramme da) ---------- */
-.fuss { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); bottom: var(--fuss-unten); }
-.fuss .linie { position: relative; height: 1px; background: var(--linie); overflow: hidden; }
-.fuss .weit { position: absolute; inset: 0; background: rgba(var(--schrift-rgb), .5); transform-origin: 0 50%; transform: scaleX(.25); transition: transform .4s var(--weich); }
-.fuss .angaben { display: flex; justify-content: space-between; align-items: center; height: var(--fuss-zeile); margin-top: var(--fuss-luft);
-                 font: 400 var(--fuss-schrift)/1 var(--lese); font-variant-numeric: tabular-nums; }
+/* ---------- Unterer Rand (Grundform in grund.css): Die Linie wächst mit jedem Bild, darunter "Zurück". Der Zähler ist nur für Vorleseprogramme da. ---------- */
+.fuss .weit { transform: scaleX(.25); transition: transform .4s var(--weich); }
+.fuss .angaben { height: var(--fuss-zeile); }
 .zurueck { display: inline-flex; align-items: center; gap: .6em; height: 100%; margin: 0; padding: 0 1em 0 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
 .zurueck svg { width: 1em; height: 1em; }
 .zurueck[hidden] { display: inline-flex; visibility: hidden; }   /* im ersten Bild nicht da, der Platz bleibt */
 @media (hover: hover) { .zurueck:hover { text-decoration: underline; text-underline-offset: .24em; } }
 
 
-/* ---------- Erscheinen beim Laden ---------- */
-@keyframes ein { from { opacity: .002; } to { opacity: 1; } }
+/* ---------- Einstellung "weniger Bewegung": alles schaltet sofort um ---------- */
 @media (prefers-reduced-motion: reduce) {
   .dialog { animation: none; }
   .bild, .bild.da, .fuss .weit, .antwort, .antwort .kreis { transition: none; }
@@ -158,11 +138,8 @@
 
 /* ---------- Hochformat (Handy): die Spalte über die ganze Breite, Frage linksbündig in zwei Zeilen ---------- */
 @media (max-aspect-ratio: 1/1) {
-  .fest { padding: 2.4vw; }
-  .karte { border-radius: 6vw; --fuss-unten: 2.4cqh; --fuss-luft: .6cqh; --fuss-schrift: 15px; --fuss-zeile: 44px; }
-  .himmel { background: radial-gradient(90% 20% at 50% 0%, rgba(24, 52, 74, .55) 0%, rgba(10, 20, 30, 0) 100%); }
-  .licht { left: 38.25cqw; top: 92cqw; width: 47.5cqw; height: 40cqw;
-           background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .5) 0%, rgba(2, 176, 244, .3) 24%, rgba(var(--lichtblau-rgb), .14) 48%, rgba(var(--lichtblau-rgb), .05) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
+  .karte { --fuss-unten: 2.4cqh; --fuss-luft: .6cqh; --fuss-schrift: 15px; --fuss-zeile: 44px; }
+  .licht { left: 38.25cqw; top: 92cqw; }
   .dialog { top: 15cqh; bottom: calc(var(--fuss-unten) + var(--fuss-zeile) + var(--fuss-luft) + 2cqh); }
   .bild { display: block; }
   .bild > * { width: auto; }

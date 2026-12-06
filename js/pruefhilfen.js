@@ -10,7 +10,6 @@
    Schalter            Wirkung                                                                  wirkt in
    ?p=0.5              fester Punkt statt Scrollen (0 bis 1: Video, 1 bis 2: Auftritt der Wege)  startseite.js
    ?standbild=Datei    zeigt ein Standbild statt des Videos                                     startseite.js
-   ?take=kling         Vergleichsaufnahme statt Seedance (kling oder verbunden)                 startseite.js
    ?offen=2            Bereich 1 bis 4 der Leiste ist von Anfang an offen                       leiste.js
    ?ohnewarm           Leiste: Vorbereiten der offenen Formen abschalten                        leiste.js
    ?ohne=id1,id2       blendet einzelne Ebenen ganz aus (Ursachen von Hängern eingrenzen)       hier
@@ -30,7 +29,6 @@
   window.CITECH_PRUEF = {
     p: adresse.has('p') ? parseFloat(adresse.get('p')) : null,
     standbild: adresse.has('standbild') ? adresse.get('standbild') : null,
-    take: adresse.get('take'),
     offen: adresse.has('offen') ? parseInt(adresse.get('offen'), 10) : null,
     ohneWarm: adresse.has('ohnewarm')
   };
