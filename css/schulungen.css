@@ -1,81 +1,12 @@
-/* Seite Schulungen. Der Aufbau ist bestätigt (06.12.2026). Texte sind Lorem ipsum, Bilder Platzhalter, nichts bewegt sich.
-   Aufbau von oben nach unten:
-     .karte      erster Bildschirm, geteilt: links Aussage und Knopf, rechts ein großes Bild (.auftakt)
-     .folge      die Abschnitte darunter, jeder eine eigene Karte (.block):
-       .module       die vier Module als Karten verschiedener Größe (Bento-Raster), das Paket aus allen dreien groß und hell
-       .ablauf       wenige Schritte, Bild und Text wechseln die Seite
-       .foerderung   Förderung in Kürze auf einer hellen Karte
-       .schluss      eine Frage und der Knopf zum Erstgespräch
-
-   Nicht durchgehend dunkel (ihr Wunsch vom 06.12.2026): Jeder Abschnitt hebt sich vom vorigen ab, durch ein Bild, eine Karte in der umgekehrten Farbe (.umgekehrt)
-   oder den Wechsel der Seiten. Rahmen, Karte, Schein, Knopf, Pfeil im Kreis und die Farben für hell und dunkel stehen in grund.css. */
-
-
-/* ---------- Farben, die nur diese Seite hat (dunkel; die Werte für hell stehen am Ende der Datei) ---------- */
-.karte, .block { background: var(--flaeche); color: var(--schrift);
-                 --ton: rgba(var(--offwhite-rgb), .06);           /* Tönung der kleinen Karten auf der Fläche */
-                 --linie: rgba(var(--schrift-rgb), .22);          /* Trennlinie in Listen */
-                 --um-flaeche: var(--offwhite); --um-schrift: var(--tinte); --um-schrift-rgb: var(--tinte-rgb);   /* Karte in der umgekehrten Farbe: hell im Dunkelmodus */
-                 --rund: 1.6cqw; }
-.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); --schrift: var(--um-schrift); --schrift-rgb: var(--um-schrift-rgb); --gegen: var(--um-flaeche); }
-
-h1, h2, h3, p { margin: 0; }
-h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
-
-
-/* ---------- Erster Bildschirm ---------- */
-.auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: 39cqw 1fr; gap: 3cqw; }
-.auftakt-text { align-self: center; }
-.auftakt h1 { font: 600 min(5.2cqw, 13cqh)/1.06 var(--titel); letter-spacing: -.03em; }
-.auftakt p { margin-top: min(2.2cqw, 4.4cqh); max-width: 30cqw; font: 400 max(1.35cqw, 17px)/1.5 var(--lese); text-wrap: balance; }
-.auftakt-bild { position: relative; overflow: hidden; border-radius: var(--rund); }
-.auftakt-bild img, .modul img, .schritt img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-
-/* ---------- Die Abschnitte unter dem ersten Bildschirm ----------
-   Jede Karte ist so breit wie die erste und misst ihre Inhalte an der eigenen Breite (cqw). */
-.folge { display: grid; gap: 1.4vw; padding: 0 1.4vw 1.4vw; background: var(--grund); }
-.block { container-type: inline-size; border-radius: 2.2vw; }
-.block-in { padding: 6.4cqw var(--rand); }
-.block h2 { font: 600 3.6cqw/1.08 var(--titel); letter-spacing: -.03em; }
-.block h3 { font: 600 2cqw/1.15 var(--titel); letter-spacing: -.02em; }
-.block p, .punkte li { font: 400 max(1.35cqw, 17px)/1.5 var(--lese); text-wrap: pretty; }
-
-/* Module */
-.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 19cqw); gap: 1cqw; margin-top: 3.6cqw; }
-.modul { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 1.8cqw; border-radius: var(--rund); background: var(--ton); color: inherit; text-decoration: none; }
-.modul.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); }
-.modul strong { font: 600 1.9cqw/1.1 var(--titel); letter-spacing: -.02em; }
-.modul .dauer { margin-top: .7cqw; font: 600 max(1.1cqw, 15px)/1.2 var(--lese); }
-.modul .text { margin-top: auto; max-width: 17cqw; font: 400 max(1.2cqw, 16px)/1.45 var(--lese); }
-.modul .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
-.modul.gross { grid-column: span 2; grid-row: span 2; padding: 2.4cqw; }
-.modul.gross strong { font-size: 3.2cqw; }
-.modul.gross .dauer { font-size: max(1.35cqw, 17px); }
-.modul.gross .text { margin-top: 1.6cqw; max-width: 26cqw; font-size: max(1.35cqw, 17px); }
-.modul.gross img { flex: 1 1 0; min-height: 0; margin-top: 2cqw; border-radius: calc(var(--rund) - .4cqw); }   /* das Bild nimmt die Höhe, die der Text übrig lässt */
-.modul.gross .kreis { right: 2cqw; top: 2cqw; }
-.modul.breit { grid-column: span 2; padding-right: 50%; }
-.modul.breit img { position: absolute; right: 0; top: 0; width: 46%; }
-.modul.breit .kreis { right: calc(46% + 1.4cqw); }
-
-/* Was sich anklicken lässt, antwortet am Rechner auf die Maus (ihr Wunsch vom 06.12.2026), in derselben Art wie die Antworten im Dialog:
-   Die Karte hebt sich ein Stück, bekommt Rand und Schatten, der Kreis mit dem Pfeil füllt sich. Am Handy gibt es das nicht (kein Zeiger).
-   Mit der Tastatur zeigt der Ring aus grund.css die Karte an; die Zeile mit border-radius hält dabei ihre Ecken (der Ring setzt sonst ganz runde). */
-.modul { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
-.modul .kreis, .weiter .kreis { transition: background-color .2s ease, color .2s ease; }
-.modul:focus-visible { border-radius: var(--rund); }
-@media (hover: hover) {
-  .modul:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
-  .modul:hover .kreis, .weiter:hover .kreis { background-color: var(--schrift); color: var(--gegen); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .modul, .modul .kreis, .weiter .kreis { transition: none; }
-  .modul:hover { transform: none; }
-}
+/* Seite Schulungen. Der Aufbau ist bestätigt (06.12.2026). Seit dem Umzug am 06.12.2026 kommt fast alles aus dem Baukasten (css/bausteine.css):
+   erster Bildschirm (.auftakt), Abschnitte (.block), das Raster der Module (.raster mit .fach), Liste (.punkte), Link mit Pfeil (.weiter), Abschluss (.schluss).
+   Hier steht nur, was allein diese Seite hat:
+     .schritte   der Ablauf: wenige Schritte, Bild und Text wechseln die Seite (der Blick läuft im Z)
+     .zwei       Förderung: zwei Spalten, links Titel und Satz, rechts die Liste
+   Größen und Abstände kommen aus der Schriftreihe und den Stufen in grund.css (--gr-..., --luft-...). */
 
 /* Ablauf: das Bild steht abwechselnd links und rechts */
-.schritte { display: grid; gap: 1cqw; margin-top: 3.6cqw; }
+.schritte { display: grid; gap: var(--luft-karten); margin-top: var(--luft-titel); }
 .schritt { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5cqw; }
 .schritt img { height: 21cqw; border-radius: var(--rund); }
 .schritt:nth-child(even) img { order: 2; }
@@ -83,67 +14,13 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 
 /* Förderung */
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: start; }
-.einleitung { margin-top: 1.8cqw; max-width: 30cqw; }
-.weiter { display: inline-flex; align-items: center; gap: 1.2cqw; margin-top: 2.6cqw; color: inherit; text-decoration: none; font: 600 max(1.35cqw, 17px)/1 var(--titel); }
-.punkte { margin: 0; padding: 0; list-style: none; }
-.punkte li { padding: 1.7cqw 0; border-top: 1px solid var(--linie); }
-.punkte li:last-child { border-bottom: 1px solid var(--linie); }
-.punkte strong { display: block; margin-bottom: .4cqw; font: 600 1.6cqw/1.2 var(--titel); letter-spacing: -.01em; }
 
-/* Abschluss: die Frage in der Mitte, dahinter das eine Cyan-Licht */
-.schluss { position: relative; overflow: hidden; isolation: isolate; text-align: center; }
-.schluss .block-in { padding-top: 9cqw; padding-bottom: 9cqw; }
-.schluss h2 { font-size: 4.6cqw; }
-.schluss-licht { position: absolute; z-index: -1; left: 20cqw; right: 20cqw; top: 46%; height: 44cqw; pointer-events: none;
-                 background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .42) 0%, rgba(2, 176, 244, .26) 24%, rgba(var(--lichtblau-rgb), .12) 48%, rgba(var(--lichtblau-rgb), 0) 80%); }
-
-
-/* ---------- Hochformat (Handy): alles in einer Spalte ---------- */
+/* Hochformat (Handy): alles in einer Spalte */
 @media (max-aspect-ratio: 1/1) {
-  .karte, .block { --rund: 5cqw; }
-  .auftakt { top: 13.5cqh; bottom: 3.4cqh; grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 7cqw; }
-  .auftakt h1 { font-size: min(10.4cqw, 6.4cqh); line-height: 1.07; }
-  .auftakt p { margin-top: 4.5cqw; max-width: 100%; font-size: max(4.4cqw, 16px); }
-  .auftakt-bild { order: 2; }
-  .auftakt-bild img { position: absolute; inset: 0; }
-
-  .folge { gap: 2.4vw; padding: 0 2.4vw 2.4vw; }
-  .block { border-radius: 6vw; }
-  .block-in { padding: 13cqw var(--rand); }
-  .block h2 { font-size: 8.6cqw; text-wrap: balance; }
-  .block h2 .zeile { white-space: normal; }   /* lange Titel dürfen am Handy selbst umbrechen (auch für die englische Fassung) */
-  .block h3 { font-size: 6cqw; }
-  .block p, .punkte li { font-size: max(4.4cqw, 16px); }
-
-  .zwei { grid-template-columns: 1fr; gap: 5cqw; }
-  .einleitung { max-width: 100%; margin-top: 5cqw; }
-  .bento { grid-template-columns: 1fr; grid-template-rows: none; gap: 2.6cqw; margin-top: 8cqw; }
-  .modul, .modul.gross, .modul.breit { grid-column: auto; grid-row: auto; padding: 5cqw; }
-  .modul strong { font-size: 6cqw; }
-  .modul.gross strong { font-size: 8.6cqw; }
-  .modul .dauer, .modul.gross .dauer { margin-top: 2cqw; font-size: max(4cqw, 15px); }
-  .modul .text, .modul.gross .text { margin-top: 4cqw; max-width: 100%; font-size: max(4.4cqw, 16px); }
-  .modul .kreis, .modul.gross .kreis, .modul.breit .kreis { right: 4cqw; top: 4cqw; height: 40px; }
-  .modul.gross img { flex: none; margin-top: 6cqw; height: 46cqw; border-radius: 3.6cqw; }
-  .modul.breit img { display: none; }
-
-  .schritte { gap: 10cqw; margin-top: 8cqw; }
-  .schritt { grid-template-columns: 1fr; gap: 5cqw; }
+  .schritte { gap: 10cqw; }
+  .schritt { grid-template-columns: 1fr; }
   .schritt img { height: 52cqw; }
   .schritt:nth-child(even) img { order: 0; }
   .schritt p { margin-top: 3cqw; max-width: 100%; }
-
-  .weiter { gap: 3.2cqw; margin-top: 7cqw; font-size: max(4.4cqw, 16px); }
-  .weiter .kreis { height: 40px; }
-  .punkte li { padding: 5cqw 0; }
-  .punkte strong { margin-bottom: 1.2cqw; font-size: 5.2cqw; }
-
-  .schluss .block-in { padding-top: 20cqw; padding-bottom: 20cqw; }
-  .schluss h2 { font-size: 9.4cqw; }
-  .schluss-licht { left: -10cqw; right: -10cqw; top: 52%; height: 100cqw; }
+  .zwei { grid-template-columns: 1fr; }
 }
-
-
-/* ---------- Hellmodus: die kleinen Karten heller, die umgekehrte Karte dunkel (alles Übrige wechselt in grund.css) ---------- */
-html.hell .karte, html.hell .block { --ton: rgba(255, 255, 255, .6); --um-flaeche: var(--tinte); --um-schrift: var(--offwhite); --um-schrift-rgb: var(--offwhite-rgb); }
-html.hell .schluss-licht { display: none; }   /* kein blaues Leuchten auf heller Fläche (ihr Urteil vom 04.12.2026) */

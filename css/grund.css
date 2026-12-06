@@ -46,7 +46,7 @@
   /* Schriftreihe (seit 06.12.2026, Regel aus REGELN-AUFBAU.md, Abschnitt 1): fünf Größen mit deutlichen Stufen. Neue Abschnitte nehmen nur diese;
      zwei Größen, die einen oder zwei Pixel auseinanderliegen, wirken wie ein Versehen. Der kleinste Wert hinter dem Komma gilt in schmalen Fenstern:
      Auch dort bleibt der Abstand zwischen klein (14) und Text (17) deutlich. Die Werte fürs Hochformat stehen gleich unter diesem Block.
-     Noch nicht umgestellt: Leiste, Hauptknopf, Dialog, Startseite und schulungen.css (dort stehen noch 15, 16 und 17 Pixel nebeneinander). */
+     Noch nicht umgestellt: Leiste, Hauptknopf, Dialog und Startseite. */
   --gr-klein: max(1.1cqw, 14px);         /* Angaben in Karten */
   --gr-text: max(1.35cqw, 17px);         /* Lesetext */
   --gr-kartentitel: max(1.9cqw, 21px);   /* Titel in Karten und Zeilen */
