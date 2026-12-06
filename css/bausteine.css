@@ -28,7 +28,8 @@
                  --um-flaeche: var(--offwhite); --um-schrift: var(--tinte); --um-schrift-rgb: var(--tinte-rgb);   /* umgekehrte Farbe: hell im Dunkelmodus */
                  --flach: #04070A;                                /* die Fläche als eine Farbe ohne Verlauf: Abschnitte mit Aussparung brauchen sie (.geteilt) */
                  --rund: 1.6cqw; }
-.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); --schrift: var(--um-schrift); --schrift-rgb: var(--um-schrift-rgb); --gegen: var(--um-flaeche); --flach: var(--um-flaeche); }
+.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); --schrift: var(--um-schrift); --schrift-rgb: var(--um-schrift-rgb); --gegen: var(--um-flaeche); --flach: var(--um-flaeche);
+             --ton: rgba(var(--um-schrift-rgb), .07); }   /* Karten auf einem umgekehrten Abschnitt: getönt mit seiner Schriftfarbe, sonst wären sie auf der hellen Fläche unsichtbar */
 
 
 /* ---------- 2. Schrift ---------- */
@@ -55,6 +56,9 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .auftakt h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
 .auftakt p { margin-top: min(2.2cqw, 4.4cqh); max-width: 30cqw; font: 400 var(--gr-text)/1.5 var(--lese); text-wrap: balance; }
 .auftakt-bild { position: relative; overflow: hidden; border-radius: var(--rund); }
+/* gespiegelt: das Bild links, die Aussage rechts (ihr Wunsch vom 06.12.2026: mehr Varianz zwischen gleich gebauten Seiten). Am Handy bleibt die Reihenfolge Aussage, dann Bild. */
+.auftakt.gespiegelt { grid-template-columns: 1fr 39cqw; }
+.auftakt.gespiegelt .auftakt-bild { order: -1; }
 
 
 /* ---------- 4. Abschnitte: jeder eine eigene Karte, so breit wie die erste; Inhalte messen sich an ihrer Breite (cqw) ---------- */
@@ -177,7 +181,8 @@ a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
   .auftakt h1 { line-height: 1.07; }
   .auftakt p { margin-top: 4.5cqw; max-width: 100%; }
   .auftakt .vorzeile { margin: 0 0 2.6cqw; }
-  .auftakt-bild { order: 2; }
+  .auftakt.gespiegelt { grid-template-columns: 1fr; }
+  .auftakt-bild, .auftakt.gespiegelt .auftakt-bild { order: 2; }
   .auftakt-bild img { position: absolute; inset: 0; }
 
   .folge { gap: 2.4vw; padding: 0 2.4vw 2.4vw; }
@@ -235,5 +240,5 @@ a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
 /* ---------- 8. Hellmodus: die Karten heller, die umgekehrte Karte dunkel (alles Übrige wechselt in grund.css) ---------- */
 html.hell .karte, html.hell .block { --ton: rgba(255, 255, 255, .6); --um-flaeche: var(--tinte); --um-schrift: var(--offwhite); --um-schrift-rgb: var(--offwhite-rgb);
                                      --flach: #E9E9ED; }   /* der mittlere Ton des grauen Verlaufs aus grund.css */
-html.hell .umgekehrt { --flach: var(--um-flaeche); }
+html.hell .umgekehrt { --flach: var(--um-flaeche); --ton: rgba(var(--um-schrift-rgb), .07); }
 html.hell .schluss-licht { display: none; }   /* kein blaues Leuchten auf heller Fläche (ihr Urteil vom 04.12.2026) */
