@@ -26,7 +26,7 @@
 .fest { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 1.4vw;
         background: var(--grund) radial-gradient(120% 80% at 50% 0%, #181F29 0%, #10151C 30%, var(--nacht) 60%, var(--grund) 100%) no-repeat; }
 .karte { position: relative; height: 100%; container-type: size; border-radius: 2.2vw; overflow: hidden; isolation: isolate; background: var(--buehne);
-         box-shadow: 0 2.4vw 6vw -1.6vw rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(191, 211, 221, .16);
+         box-shadow: 0 2.4vw 6vw -1.6vw rgba(0, 0, 0, .75);   /* ohne helle Linie am Rand (06.12.2026, ihr Urteil: "sieht so nicht gut aus") */
          /* Maße des unteren Rands: Der Scroll-Hinweis (.hinweis) rechnet damit, wo er über der Linie steht */
          --fuss-unten: 4cqh;                    /* Abstand der Angaben vom unteren Rand der Karte */
          --fuss-luft: 2.1cqh;                   /* Abstand zwischen Linie und Angaben */
