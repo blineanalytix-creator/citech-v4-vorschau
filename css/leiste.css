@@ -11,7 +11,7 @@
 /* ---------- Kopf: Logo und Aktion stehen auf einer Linie bei 5,3 % der Kartenhöhe, die Lasche hängt oben bündig am Rand der Karte ---------- */
 .leiste { position: absolute; z-index: 7; left: var(--rand); right: var(--rand); top: 0; height: 10.6cqh;   /* über dem Schleier (6), der die Seite abdunkelt, solange ein Bereich offen ist */
           display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-          --strich: rgba(var(--offwhite-rgb), .44); --glas: rgba(9, 15, 22, .5); --glas-offen: rgba(8, 13, 19, .72); --unscharf: blur(max(14px, .95cqw)) saturate(1.15);
+          --glas: rgba(9, 15, 22, .5); --glas-offen: rgba(8, 13, 19, .72); --unscharf: blur(max(14px, .95cqw)) saturate(1.15);
           --herein: cubic-bezier(.1, .4, .45, .9);
           --blende: .18s; }   /* Dauer der Überblendung beim Öffnen, Wechseln und Schließen (Stellschraube, zusammen mit den Ruhezeiten in js/leiste.js) */
 /* Schleier: dunkelt Bild und Titel ab, solange ein Bereich der Leiste offen ist. Immer gezeichnet, nur die Deckkraft ändert sich. */
@@ -23,9 +23,9 @@
 
 /* ---------- Lasche aus Glas ----------
    Oben bündig, oben nach außen geschwungen (--r), unten abgerundet (--R).
-   EINE Kontur je Form: Das Skript (lasche) rechnet sie aus den gemessenen Maßen und setzt sie als Maske (ein einziges Bild) und als Linie (.kante).
-   Die Linie ist doppelt so breit wie sichtbar, ihre äußere Hälfte schneidet die Maske ab.
-   Das Glas besteht aus zwei deckungsgleichen Lagen mit derselben Maske: .glas ist nur die Unschärfe, .ton die Tönung mit der hellen Kante
+   EINE Kontur je Form: Das Skript (lasche) rechnet sie aus den gemessenen Maßen und setzt sie als Maske (ein einziges Bild).
+   Die Form zeigt sich durch Tönung und Schatten; eine helle Linie an der Kante gibt es seit 06.12.2026 nicht mehr (Grund in js/leiste.js, "Form der Lasche").
+   Das Glas besteht aus zwei deckungsgleichen Lagen mit derselben Maske: .glas ist nur die Unschärfe, .ton die Tönung
    (Grund steht unten bei "Aufklappen"). Die beiden liegen übereinander, nie nebeneinander: Es gibt keine Naht.
    Drei frühere Bauweisen sind gescheitert und bleiben verboten:
    0. clip-path statt Maske: Chromium schneidet damit die Unschärfe nicht ab, sie bleibt als Rechteck neben den Schwüngen stehen.
@@ -42,7 +42,6 @@
 .menue .ton { background-color: var(--glas); }
 .menue.geformt .glas, .menue.geformt .ton { left: calc(-1 * var(--r)); right: calc(-1 * var(--r)); border-radius: 0;
                                             -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.menue .kante { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--strich); }
 /* Browser ohne Unschärfe und die Einstellung "weniger Durchsicht": das Glas dichter tönen, damit die Schrift lesbar bleibt */
 @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { .leiste { --glas: rgba(14, 22, 31, .78); --glas-offen: rgba(10, 16, 23, .95); } }
 @media (prefers-reduced-transparency: reduce) {
@@ -59,7 +58,7 @@
    Die Deckkraft liegt auf jeder Lage selbst: Auf einem Elternelement würde sie die Unschärfe vom Video dahinter abschneiden.
    Warum zwei Lagen: Die erste Fassung hatte Unschärfe und Tönung in einer Fläche und blendete zwei solche Flächen über. In der Mitte des Wechsels
    waren beide halb durchsichtig, das Glas wurde dünn und der Titel dahinter schien kurz scharf durch (in Zeitlupe gesehen). Jetzt gilt:
-   - Tönung, Kante und Schatten blenden über. Die alte Form geht gleichmäßig (linear), die neue kommt schnell (--herein): So bleibt die Tönung dort,
+   - Tönung und Schatten blenden über. Die alte Form geht gleichmäßig (linear), die neue kommt schnell (--herein): So bleibt die Tönung dort,
      wo beide Formen liegen, die ganze Zeit gleich (gerechnet für 72 % Tönung, Abweichung unter 1 %).
    - Unschärfe: Wo zwei Formen übereinander liegen, ist immer eine von beiden ganz da (zwei Unschärfen übereinander sieht man nicht, eine Lücke schon).
      Die Unschärfe der geschlossenen Lasche bleibt deshalb immer stehen. Beim Wechsel zu einer größeren Form blendet die neue ein und die alte bleibt,
@@ -150,12 +149,10 @@
    Logo, Aktion und der Knopf fürs Menü stehen auf der hellen Fläche und nehmen deren Schriftfarbe (--schrift). Die Lasche bleibt dunkel:
    Sie hängt am oberen Rand der Karte wie ein Stück der dunklen Bühne ("Die Bühne bleibt in beiden Modi dunkel", DESIGN.md 3), mit heller Schrift.
    Sie ist deckend im Ton der Bühne über der Karte: Durchscheinendes dunkles Glas wird über heller Fläche grau und trüb.
-   Ohne die helle Linie an der Kante: Zwischen dunkler Lasche und heller Fläche stand sie als grauer, unscharfer Saum (ihre Rückmeldung vom 04.12.2026:
-   "Dort sieht die Linie verschwommen aus"). Die Kante ist hier von selbst scharf. Der Schatten ist kürzer und schwächer als im Dunkeln. */
+   Die Kante ist hier von selbst scharf. Der Schatten ist kürzer und schwächer als im Dunkeln. */
 .hell .logo .fuer-dunkel { display: none; }
 .hell .logo .fuer-hell { display: block; }
 .hell .leiste { --glas: rgb(22, 27, 36); --glas-offen: rgb(22, 27, 36); }
-.hell .menue .kante { stroke: none; }
 .hell .menue { color: var(--offwhite); }
 .hell .menue .schatten { box-shadow: 0 1.1cqw 1.6cqw -.9cqw rgba(var(--tinte-rgb), .4); }
 .hell .aktion { text-shadow: none; }

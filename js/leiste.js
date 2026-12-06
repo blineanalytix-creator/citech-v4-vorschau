@@ -28,7 +28,6 @@
 
   /* ===== Einstellungen (Zeiten in Millisekunden) =====
      Wie schnell die Leiste reagiert. Die Dauer der Überblendung selbst steht im CSS (--blende in css/leiste.css). */
-  var STRICH = 1;   // Breite der hellen Linie an der Kante der Lasche in CSS-Pixeln, mindestens ein Gerätepixel (bis 06.12.2026: 1,5; ihr "pixelig, zu dick")
   var ZEIT = {
     oeffnen: 120,      // so lange muss der Zeiger auf einem Wort gewesen sein, bevor sich sein Bereich öffnet
     wechseln: 70,      // dasselbe, wenn schon ein Bereich offen ist (Wechsel zum Nachbarn)
@@ -45,14 +44,14 @@
   /* ===== Elemente =====
      Fünf Formen bei vier Bereichen, jede für sich EINE Kontur: Nummer 0 ist die geschlossene Lasche (steht im HTML, Klasse "zu"),
      danach je Bereich die Lasche samt seiner Fläche (Klasse "offen", hier angelegt). Jede Form hat einen Schatten und zwei
-     deckungsgleiche Lagen mit derselben Maske: Unschärfe (glaeser) und Tönung mit Kante (toene). */
+     deckungsgleiche Lagen mit derselben Maske: Unschärfe (glaeser) und Tönung (toene). */
   var bezug = menue.closest('.fest') || document.documentElement;   // der feste Rahmen: Auf ihn bezogen liegen alle Kanten auf ganzen Gerätepixeln
   var karte = menue.closest('.karte');
   var schleier = document.getElementById('schleier');
   var worte = [].slice.call(menue.querySelectorAll(':scope > a')), flaechen = [].slice.call(menue.querySelectorAll('.flaeche'));
   ['schatten', 'glas', 'ton'].forEach(function (art) {
     var zu = menue.querySelector('.' + art + '.zu'), formen = '';
-    worte.forEach(function () { formen += '<span class="' + art + ' offen" aria-hidden="true">' + (art === 'ton' ? '<svg class="kante"><path/></svg>' : '') + '</span>'; });
+    worte.forEach(function () { formen += '<span class="' + art + ' offen" aria-hidden="true"></span>'; });
     zu.insertAdjacentHTML('afterend', formen);
   });
   var glaeser = [].slice.call(menue.querySelectorAll('.glas')), toene = [].slice.call(menue.querySelectorAll('.ton')), schatten = [].slice.call(menue.querySelectorAll('.schatten'));
@@ -60,8 +59,10 @@
 
 
   /* ===== Form der Lasche =====
-     EINE Kontur für die Glasfläche (Maske) und für ihre Kante (Linie in derselben Fläche).
-     Alle Kanten liegen auf ganzen Gerätepixeln, damit die Linie scharf bleibt; links und rechts wird gleich gerechnet.
+     EINE Kontur für die Glasfläche (Maske). Alle Kanten liegen auf ganzen Gerätepixeln; links und rechts wird gleich gerechnet.
+     Eine helle Linie an der Kante gibt es seit 06.12.2026 nicht mehr (ihr Wunsch: "die schatten reichen doch vollkommen aus"). Sie war eine Linie auf der Kontur,
+     deren äußere Hälfte die Maske abschnitt; die Maske schnitt links und rechts verschieden viel ab (gemessen: in 7 von 8 Fenstergrößen ungleich hell).
+     Soll je wieder eine Linie her: als eigene Form ganz innerhalb der Kontur zeichnen, nie von der Maske beschneiden lassen.
      Wird nach jeder Größenänderung neu gerechnet und wenn die Schriften geladen sind (Breite des Menüs und Höhe der Flächen hängen an der Schrift). */
   var sonden = [0, 1].map(function () { var s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; return s; });
   var leinwand = document.createElement('canvas').getContext('2d');   // nur zum Messen der Schrift
@@ -69,7 +70,7 @@
     menue.classList.add('geformt');
     var mb = menue.getBoundingClientRect(); if (!mb.width) return;        // Hochformat: Menü ist ausgeblendet
     var fb = bezug.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-    var strich = Math.max(1, Math.round(STRICH * d)) / d, rund = parseFloat(getComputedStyle(schatten[0]).borderBottomLeftRadius) || 20;
+    var rund = parseFloat(getComputedStyle(schatten[0]).borderBottomLeftRadius) || 20;
     function pixel(v, v0) { return Math.round((v0 + v) * d) / d - v0; }
     function raster(y) { return Math.round((y - fb.top) * d) / d + fb.top; }   // eine Höhe im Fenster auf ganze Gerätepixel legen
     function z(v) { return v.toFixed(2); }
@@ -92,7 +93,7 @@
     hoehen.forEach(function (h, i) { flaecheHoch[i] = h; glaeser[i + 1].style.setProperty('--f', (h + 2).toFixed(2) + 'px'); toene[i + 1].style.setProperty('--f', (h + 2).toFixed(2) + 'px'); });
     var masse = glaeser.map(function (glas) { return glas.getBoundingClientRect(); });
     glaeser.forEach(function (glas, i) {
-      var gb = masse[i], ton = toene[i], kante = ton.firstElementChild;
+      var gb = masse[i], ton = toene[i];
       var x0 = gb.left - fb.left, y0 = gb.top - fb.top;                    // Lage im festen Rahmen (unabhängig vom Scrollstand)
       var r = mb.left - gb.left, l = pixel(r, x0), re = pixel(gb.width - r, x0), u = pixel(i ? mb.height + hoehen[i - 1] : gb.height, y0);
       var R = Math.min(rund, u - r, (re - l) / 2);
@@ -100,13 +101,11 @@
                 'A' + z(R) + ' ' + z(R) + ' 0 0 0 ' + z(l + R) + ' ' + z(u) + 'H' + z(re - R) +
                 'A' + z(R) + ' ' + z(R) + ' 0 0 0 ' + z(re) + ' ' + z(u - R) + 'V' + z(r) +
                 'A' + z(r) + ' ' + z(r) + ' 0 0 1 ' + z(re + r) + ' 0';
-      /* Die Form als Maske (ein einziges Bild), nicht als clip-path: Chromium schneidet mit clip-path nur Farbe und Linie ab,
+      /* Die Form als Maske (ein einziges Bild), nicht als clip-path: Chromium schneidet mit clip-path nur die Farbe ab,
          die Unschärfe (backdrop-filter) bliebe als Rechteck stehen (30.11.2026 über hellem Prüfbild gesehen). */
       var bild = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + z(gb.width) + '" height="' + z(gb.height) +
                  '" viewBox="0 0 ' + z(gb.width) + ' ' + z(gb.height) + '"><path d="' + weg + 'Z"/></svg>') + '")';
       glas.style.webkitMaskImage = bild; glas.style.maskImage = bild; ton.style.webkitMaskImage = bild; ton.style.maskImage = bild;
-      kante.firstElementChild.setAttribute('d', weg);
-      kante.style.strokeWidth = (2 * strich).toFixed(3) + 'px';
       if (i) schatten[i].style.setProperty('--f', (u - mb.height).toFixed(2) + 'px');   // der Schatten endet genau an der Kontur
     });
   }
