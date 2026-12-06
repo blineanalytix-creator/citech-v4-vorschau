@@ -30,7 +30,7 @@
          --fuss-unten: 4cqh;                    /* Abstand der Angaben vom unteren Rand der Karte */
          --fuss-luft: 1.2cqh;                   /* Abstand zwischen Linie und Angaben */
          --fuss-schrift: max(1.02cqw, 15px);    /* Schriftgröße der Angaben */
-         --fuss-zeile: max(3.4cqh, 32px); }     /* Höhe der Zeile mit "Zurück" und Zähler */
+         --fuss-zeile: max(3.4cqh, 32px); }     /* Höhe der Zeile mit "Zurück" */
 /* Überschrift der Seite: für Vorleseprogramme und Suchmaschinen da, am Bildschirm nicht zu sehen (jedes Bild hat seine eigene Frage) */
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -136,13 +136,12 @@
 @media (hover: hover) { .eingabe:hover { box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9); } }
 
 
-/* ---------- Unterer Rand: Linie (wächst mit jedem Bild), Zurück, Zähler ---------- */
+/* ---------- Unterer Rand: Linie (wächst mit jedem Bild) und Zurück (der Zähler ist nur für Vorleseprogramme da) ---------- */
 .fuss { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); bottom: var(--fuss-unten); }
 .fuss .linie { position: relative; height: 1px; background: var(--linie); overflow: hidden; }
 .fuss .weit { position: absolute; inset: 0; background: rgba(var(--schrift-rgb), .5); transform-origin: 0 50%; transform: scaleX(.25); transition: transform .4s var(--weich); }
 .fuss .angaben { display: flex; justify-content: space-between; align-items: center; height: var(--fuss-zeile); margin-top: var(--fuss-luft);
                  font: 400 var(--fuss-schrift)/1 var(--lese); font-variant-numeric: tabular-nums; }
-.fuss #zaehler { margin-left: auto; }
 .zurueck { display: inline-flex; align-items: center; gap: .6em; height: 100%; margin: 0; padding: 0 1em 0 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
 .zurueck svg { width: 1em; height: 1em; }
 .zurueck[hidden] { display: inline-flex; visibility: hidden; }   /* im ersten Bild nicht da, der Platz bleibt */

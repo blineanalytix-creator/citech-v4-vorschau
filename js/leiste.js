@@ -28,6 +28,7 @@
 
   /* ===== Einstellungen (Zeiten in Millisekunden) =====
      Wie schnell die Leiste reagiert. Die Dauer der Überblendung selbst steht im CSS (--blende in css/leiste.css). */
+  var STRICH = 1;   // Breite der hellen Linie an der Kante der Lasche in CSS-Pixeln, mindestens ein Gerätepixel (bis 06.12.2026: 1,5; ihr "pixelig, zu dick")
   var ZEIT = {
     oeffnen: 120,      // so lange muss der Zeiger auf einem Wort gewesen sein, bevor sich sein Bereich öffnet
     wechseln: 70,      // dasselbe, wenn schon ein Bereich offen ist (Wechsel zum Nachbarn)
@@ -68,7 +69,7 @@
     menue.classList.add('geformt');
     var mb = menue.getBoundingClientRect(); if (!mb.width) return;        // Hochformat: Menü ist ausgeblendet
     var fb = bezug.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-    var strich = Math.max(1, Math.round(1.5 * d)) / d, rund = parseFloat(getComputedStyle(schatten[0]).borderBottomLeftRadius) || 20;
+    var strich = Math.max(1, Math.round(STRICH * d)) / d, rund = parseFloat(getComputedStyle(schatten[0]).borderBottomLeftRadius) || 20;
     function pixel(v, v0) { return Math.round((v0 + v) * d) / d - v0; }
     function raster(y) { return Math.round((y - fb.top) * d) / d + fb.top; }   // eine Höhe im Fenster auf ganze Gerätepixel legen
     function z(v) { return v.toFixed(2); }
