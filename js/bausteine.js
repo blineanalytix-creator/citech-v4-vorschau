@@ -1,5 +1,5 @@
 /* CITECH AI · bausteine.js
-   Gehört zu css/bausteine.css. Einzige Aufgabe: die ruhigen Videos in Abschnitten der Art "Video" (.video).
+   Gehört zu css/bausteine.css. Einzige Aufgabe: die ruhigen Videos der Abschnitte (Art "Video" und Video in einer .form). Je Abschnitt (section) ein Video und sein Knopf zum Anhalten.
 
    Ein Video steht im HTML ohne Quelle, nur mit seinem ersten Bild (poster) und der Adresse in data-quelle.
    Geladen und gestartet wird es erst, wenn sein Abschnitt ins Bild kommt; außerhalb des Bilds hält es an.
@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  var videos = document.querySelectorAll('.video video[data-quelle]');
+  var videos = document.querySelectorAll('video[data-quelle]');
   if (!videos.length || !('IntersectionObserver' in window)) return;
 
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,7 +33,7 @@
 
   videos.forEach(function (video) {
     wache.observe(video);
-    var knopf = video.closest('.video').querySelector('.video-halt');
+    var knopf = video.closest('section').querySelector('.video-halt');
     if (!knopf) return;
     if (sparen || ruhig.matches) { video.dataset.halt = 'ja'; knopf.setAttribute('aria-pressed', 'true'); knopf.setAttribute('aria-label', knopf.dataset.weiter); }
     knopf.addEventListener('click', function () {

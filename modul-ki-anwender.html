@@ -6,23 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KI-Anwender, Modul 1 der KI-Weiterbildung, CITECH AI (Entwurf)</title>
 <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.">
-<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.">
 <!--
-  CITECH AI, Seite eines Moduls. Diese Seite (Modul 1, KI-Anwender) ist das MUSTER für alle vier Modulseiten (von ihr bestätigt am 06.12.2026);
-  die drei anderen haben denselben Inhalt in anderer Anordnung (ihr Wunsch: mehr Varianz).
-  Ganz aus dem Baukasten gebaut (css/bausteine.css), ohne eigene Stildatei. Aufbau: erster Bildschirm, Eckdaten (Raster), Lehrplan (geteilt),
-  nach der Weiterbildung (Video), Termine (gespiegelt, helle Karte), Abschluss. Regel 0b: nie zweimal dieselbe Art von Abschnitt hintereinander.
+  CITECH AI, Seite eines Moduls (Modul 1, KI-Anwender). Seit 06.12.2026 abends im Stil von Fassung A gebaut (ihr Favorit; Regel 0c in Projekt/REGELN-VOR-DEM-BAUEN.md):
+  Jeder Bildschirm ist EINE Komposition aus einem großen Foto mit Aussparungen, dem Titel in der Aussparung, schmalen Zeilen und einer Karte in der umgekehrten Farbe.
+  PROBE, wartet auf ihr Urteil. Die drei anderen Modulseiten sind noch im alten Aufbau (Abschnitte aus Kästen).
+  Alles kommt aus dem Baukasten (css/bausteine.css, Art 5 "Ansicht"), ohne eigene Stildatei. Vier Bildschirme, jeder anders gefügt:
+    1 Auftakt       Foto über die ganze Breite, Titel unten links, die Karte mit Kurzsatz und Knopf unten rechts
+    2 Lehrplan      gespiegelt: Stichworte links, Foto rechts, Titel unten rechts, die Karte mit der Dauer unten links
+    3 danach        ruhiges Video über die ganze Breite, Titel oben links, eine Zeile unten rechts
+    4 Termine       Foto links, Titel oben links, Termine als Zeilen rechts, die Karte mit Frage und Knopf unten rechts
   Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026).
-  Alles Übrige ist Lorem ipsum; die Titel der Abschnitte sind Arbeitstitel, die sagen, was dort hinkommt. Bilder und Video sind Platzhalter.
+  Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=58">
-<link rel="stylesheet" href="css/leiste.css?v=58">
-<link rel="stylesheet" href="css/bausteine.css?v=58">
+<link rel="stylesheet" href="css/grund.css?v=59">
+<link rel="stylesheet" href="css/leiste.css?v=59">
+<link rel="stylesheet" href="css/bausteine.css?v=59">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=58" defer blocking="render"></script>
-<script src="js/leiste.js?v=58" defer blocking="render"></script>
-<script src="js/bausteine.js?v=58" defer></script>
+<script src="js/modus.js?v=59" defer blocking="render"></script>
+<script src="js/leiste.js?v=59" defer blocking="render"></script>
+<script src="js/bausteine.js?v=59" defer></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -30,6 +33,7 @@
   <defs>
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
     <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
     <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
     <path id="pause" d="M5.6 4v8M10.4 4v8"/>
@@ -40,7 +44,7 @@
 
 <main>
   <div class="fest">
-    <div class="karte" id="karte">
+    <div class="karte flach" id="karte">
 
       <!-- Ebene hinter den Inhalten: bläulicher Schein oben -->
       <div class="himmel"></div>
@@ -103,17 +107,19 @@
         <button class="menue-knopf" type="button" aria-label="Menü öffnen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><use href="#menue-linien"/></svg></button>
       </header>
 
-      <!-- Erster Bildschirm: Nummer des Moduls als eigene Zeile (nie im Titel, nie mit Doppelpunkt), Name des Moduls als Titel, ein Satz, Knopf zum Erstgespräch.
-           Der Satz beginnt mit dem Kurztitel des Moduls aus dem Handout. Als Titel passte er am Rechner nicht in die Spalte ("sicher anwenden" ist zu lang);
-           der Titel gilt wie alle Titel als vorläufig. -->
-      <section class="auftakt">
-        <div class="auftakt-text">
-          <p class="vorzeile">Modul 1</p>
-          <h1><span class="zeile">KI-Anwender</span></h1>
-          <p>KI im Arbeitsalltag sicher anwenden. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-          <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      <!-- Bildschirm 1, Auftakt: das Foto über die ganze Breite. Unten links in der Aussparung die Nummer als eigene Zeile und der Name des Moduls,
+           unten rechts ragt die Karte mit dem Kurzsatz und dem Knopf zum Erstgespräch ins Bild. -->
+      <section class="ansicht ganz">
+        <div class="form"><img src="assets/platzhalter-abschnitt-2.webp" alt="" decoding="async">
+          <div class="ecke leer unten-rechts"></div>
+          <div class="ecke unten-links">
+            <p class="vorzeile">Modul 1</p>
+            <h1><span class="zeile">KI-Anwender</span></h1>
+          </div>
         </div>
-        <div class="auftakt-bild"><img src="assets/platzhalter-abschnitt-2.webp" alt="" decoding="async">
+        <div class="blickfang umgekehrt">
+          <strong>KI im Arbeitsalltag sicher anwenden</strong>
+          <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
         </div>
       </section>
     </div>
@@ -121,64 +127,49 @@
 
   <div class="folge">
 
-    <!-- Eckdaten (Art Raster): vier Zahlenkarten. Echt ist nur die Dauer; "00" ist ein Platzhalter. -->
-    <section class="block raster"><div class="block-in">
-      <h2><span class="zeile">Das Modul</span> <span class="zeile">auf einen Blick</span></h2>
-      <div class="bento">
-        <div class="fach zahl"><strong>Dauer</strong><span class="wert">13</span><span class="text">Werktage</span></div>
-        <div class="fach zahl"><strong>Lorem ipsum</strong><span class="wert">00</span><span class="text">Dolor sit amet</span></div>
-        <div class="fach zahl"><strong>Lorem ipsum</strong><span class="wert">00</span><span class="text">Dolor sit amet</span></div>
-        <div class="fach zahl"><strong>Lorem ipsum</strong><span class="wert">00</span><span class="text">Dolor sit amet</span></div>
+    <!-- Bildschirm 2, Lehrplan (gespiegelt): links die Themen als Stichworte (Haken statt Pfeil: nicht anklickbar), rechts das Foto mit dem Titel,
+         unten links die Karte mit der Dauer. Echt ist nur die Dauer. -->
+    <section class="block schirm"><div class="ansicht gespiegelt">
+      <div class="form"><img src="assets/platzhalter-raum-3.webp" alt="" loading="lazy" decoding="async">
+        <div class="ecke leer unten-links"></div>
+        <div class="ecke unten-rechts"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">hier lernt</span></h2></div>
       </div>
+      <ul class="reihen">
+        <li class="reihe"><strong>Lorem ipsum</strong><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg></li>
+        <li class="reihe"><strong>Dolor sit amet</strong><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg></li>
+        <li class="reihe"><strong>Consectetur</strong><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg></li>
+      </ul>
+      <div class="blickfang umgekehrt"><strong>Dauer</strong><span class="wert">13</span><span class="text">Werktage</span></div>
     </div></section>
 
-    <!-- Lehrplan (Art geteilt): links das Bild mit dem Titel in der Aussparung, rechts die Themen des Moduls als Liste -->
-    <section class="block geteilt"><div class="block-in">
-      <div class="bild-form"><img src="assets/platzhalter-raum-3.webp" alt="" loading="lazy" decoding="async">
-        <div class="titel-ecke"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">hier lernt</span></h2></div>
-      </div>
-      <div class="seite">
-        <p class="einleitung">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
-        <ul class="punkte">
-          <li><strong>Lorem ipsum</strong>Dolor sit amet, consectetur adipiscing elit.</li>
-          <li><strong>Sed do eiusmod</strong>Tempor incididunt ut labore et dolore.</li>
-          <li><strong>Ut enim ad minim</strong>Quis nostrud exercitation ullamco laboris.</li>
-        </ul>
-      </div>
-    </div></section>
-
-    <!-- Nach der Weiterbildung (Art Video): was das Team danach tut. PLATZHALTER: Video aus der Startseite. -->
-    <section class="block video">
-      <div class="video-grund">
+    <!-- Bildschirm 3, nach der Weiterbildung: ein ruhiges Video über die ganze Breite, ohne weitere Effekte. Titel oben links, unten rechts eine Zeile zu allen Modulen.
+         PLATZHALTER: Video aus der Startseite. -->
+    <section class="block schirm"><div class="ansicht ganz mit-zeile">
+      <div class="form">
         <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
-        <div class="tuch"></div>
+        <div class="ecke leer unten-rechts"></div>
+        <div class="ecke oben-links"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">danach kann</span></h2></div>
+        <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
       </div>
-      <div class="block-in">
-        <h2><span class="zeile">Was Ihr Team</span> <span class="zeile">danach kann</span></h2>
-        <p class="einleitung">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
-        <a class="weiter" href="schulungen.html">Alle Module ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-      </div>
-      <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
-    </section>
+      <a class="reihe eckzeile" href="schulungen.html"><strong>Alle Module ansehen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+    </div></section>
 
-    <!-- Termine (Art gespiegelt, in der umgekehrten Farbe): jede Zeile führt ins Erstgespräch. "00.00.0000" ist ein Platzhalter, es stehen keine erfundenen Termine auf der Seite.
-         Entscheidung aus PROJEKT.md: Termine führen in ein vorbelegtes Formular, vergangene Termine verschwinden. -->
-    <section class="block geteilt gespiegelt umgekehrt"><div class="block-in">
-      <div class="bild-form"><img src="assets/platzhalter-abschnitt-1.webp" alt="" loading="lazy" decoding="async">
-        <div class="titel-ecke"><h2><span class="zeile">Die nächsten</span> <span class="zeile">Starttermine</span></h2></div>
+    <!-- Bildschirm 4, Termine und Abschluss: links das Foto mit dem Titel oben, rechts die Termine als Zeilen (jede führt ins Erstgespräch),
+         unten rechts die Karte mit der Frage und dem Knopf. "00.00.0000" ist ein Platzhalter, es stehen keine erfundenen Termine auf der Seite. -->
+    <section class="block schirm"><div class="ansicht">
+      <div class="form"><img src="assets/platzhalter-abschnitt-1.webp" alt="" loading="lazy" decoding="async">
+        <div class="ecke leer unten-rechts"></div>
+        <div class="ecke oben-links"><h2><span class="zeile">Die nächsten</span> <span class="zeile">Starttermine</span></h2></div>
       </div>
       <div class="reihen">
-        <a class="reihe" href="erstgespraech.html"><strong>00.00.0000, lorem</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="reihe" href="erstgespraech.html"><strong>00.00.0000, lorem</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="reihe" href="erstgespraech.html"><strong>00.00.0000, lorem</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="reihe" href="erstgespraech.html"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="reihe" href="erstgespraech.html"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="reihe" href="erstgespraech.html"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
       </div>
-    </div></section>
-
-    <!-- Abschluss: eine Frage und der Knopf zum Erstgespräch -->
-    <section class="block schluss"><div class="block-in">
-      <div class="schluss-licht"></div>
-      <h2><span class="zeile">Lorem ipsum</span> <span class="zeile">dolor sit amet?</span></h2>
-      <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      <div class="blickfang umgekehrt">
+        <strong>Lorem ipsum dolor sit amet?</strong>
+        <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      </div>
     </div></section>
 
   </div>

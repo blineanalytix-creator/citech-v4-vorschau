@@ -13,6 +13,8 @@
           .video                ein ruhiges Video hinter allem, die Schrift steht auf einem Tuch
           .raster               Titel und Bento-Raster aus Karten
         dazu .schluss (eine Frage, ein Knopf)
+        .schirm mit .ansicht   NEU am 06.12.2026, Probe: ein Bildschirm als EINE Komposition im Stil von Fassung A (ihr Favorit, der Stil für die ganze Website).
+                               Auch der erste Bildschirm kann so gebaut sein (.ansicht direkt in .karte.flach). Erste Seite damit: modul-ki-anwender.html
      5. Karten               .fach im .bento; fünf Arten: .produkt, .vorteil, .zahl, .stimme, .profil; Größen .gross (2 × 2) und .breit (2 × 1)
      6. Antwort auf die Maus
      7. Hochformat (Handy)
@@ -29,7 +31,8 @@
                  --flach: #04070A;                                /* die Fläche als eine Farbe ohne Verlauf: Abschnitte mit Aussparung brauchen sie (.geteilt) */
                  --rund: 1.6cqw; }
 .umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); --schrift: var(--um-schrift); --schrift-rgb: var(--um-schrift-rgb); --gegen: var(--um-flaeche); --flach: var(--um-flaeche);
-             --ton: rgba(var(--um-schrift-rgb), .07); }   /* Karten auf einem umgekehrten Abschnitt: getönt mit seiner Schriftfarbe, sonst wären sie auf der hellen Fläche unsichtbar */
+             --ton: rgba(var(--um-schrift-rgb), .07);     /* Karten auf einem umgekehrten Abschnitt: getönt mit seiner Schriftfarbe, sonst wären sie auf der hellen Fläche unsichtbar */
+             --knopf-grund: var(--tinte); --knopf-schrift: var(--offwhite); --knopf-kreis: var(--prueflicht); --knopf-pfeil: var(--nacht); --ring: var(--tinte); }   /* Hauptknopf und Ring wie im Hellmodus: Die Fläche ist hell */
 
 
 /* ---------- 2. Schrift ---------- */
@@ -120,6 +123,65 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .schluss .block-in { padding-top: 9cqw; padding-bottom: 9cqw; }
 .schluss-licht { position: absolute; z-index: -1; left: 20cqw; right: 20cqw; top: 46%; height: 44cqw; pointer-events: none;
                  background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .42) 0%, rgba(2, 176, 244, .26) 24%, rgba(var(--lichtblau-rgb), .12) 48%, rgba(var(--lichtblau-rgb), 0) 80%); }
+
+/* Art 5, Ansicht (06.12.2026): ein Bildschirm als EINE Komposition, im Stil von Fassung A am Ende der Startseite. Ihr Urteil zu den Seiten aus Stapeln gleicher Kästen:
+   "ermüdung des besuchers ... weil alles gleich aussieht". Was Fassung A ausmacht, steht als Regel 0c in Projekt/REGELN-VOR-DEM-BAUEN.md.
+     .schirm     der Abschnitt, am Rechner so hoch wie das Fenster (am Handy so hoch wie sein Inhalt)
+     .ansicht    die Komposition darin. Sie kann auch direkt im ersten Bildschirm stehen (.karte.flach), dann beginnt sie unter der Leiste.
+     .form       das große Foto oder Video. Aussparungen (.ecke) sind Flächen in der Farbe des Abschnitts über dem Bild, zwei Eckstücke runden den Übergang
+                 (derselbe Bau wie .titel-ecke); deshalb braucht der Abschnitt eine Farbe ohne Verlauf (--flach). Wo eine Aussparung sitzt, sagt ihre Klasse
+                 (.unten-links, .unten-rechts, .oben-links, .oben-rechts). Sie trägt den Titel oder ist leer (.leer) und macht Platz für die Karte, die ins Bild ragt.
+     .reihen     schmale Zeilen neben dem Bild (a.reihe: eine Auswahl mit Pfeil; li.reihe: ein Stichwort mit Haken, nicht anklickbar)
+     .blickfang  die eine Karte in der umgekehrten Farbe (dazu .umgekehrt): der eine helle Punkt des Bildschirms. Sie ragt ein Stück ins Bild.
+     .eckzeile   statt der Karte: eine einzelne Zeile in der Aussparung (für den ruhigen Bildschirm mit Video)
+   Anordnung: ohne Zusatz steht die Spalte rechts; .gespiegelt: Spalte links; .ganz: keine Spalte, das Bild füllt die Breite. Die Karte sitzt immer unten auf der Seite der Spalte.
+   Die Varianz zwischen den Bildschirmen entsteht daraus, wo Bild, Aussparungen, Karte und Zeilen sitzen, nicht aus neuen Bauteilen. */
+.schirm { position: relative; container-type: size; height: max(34vw, calc(100svh - 2.8vw)); background: var(--flach); }   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
+.karte.flach { background: var(--flach); }
+.ansicht { --spalte: 20cqw;     /* Breite der Spalte mit den Zeilen */
+           --fuge: 2cqw;        /* Abstand zwischen Bild und Spalte */
+           --luft: 1.2cqw;      /* Abstand zwischen Bild und Karte */
+           --fang-b: 31cqw; --fang-h: 26cqh;   /* die Karte in der umgekehrten Farbe */
+           position: absolute; left: var(--rand); right: var(--rand); top: 14cqh; bottom: 6cqh; }
+.schirm > .ansicht { top: var(--rand); bottom: var(--rand); }
+.ansicht.ganz { --spalte: 0px; --fuge: 0px; }
+.ansicht.mit-zeile { --fang-b: 28cqw; --fang-h: 11cqh; }   /* Platz für die eine Zeile statt der Karte */
+.ansicht h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
+.ansicht h2 { font-size: min(var(--gr-titel), 8.6cqh); }
+.ansicht .vorzeile { margin: 0 0 .6cqw; font: 600 var(--gr-text)/1.2 var(--lese); }   /* etwa "Modul 1": Die Nummer steht nie im Titel und nie mit Doppelpunkt */
+
+.form { position: absolute; top: 0; bottom: 0; left: 0; right: calc(var(--spalte) + var(--fuge)); }
+.ansicht.gespiegelt > .form { left: calc(var(--spalte) + var(--fuge)); right: 0; }
+.form img, .form video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--rund); }   /* die Rundung am Bild, nicht am Rahmen (Grund bei .bild-form) */
+.ecke { position: absolute; background: var(--flach); }
+.ecke::before, .ecke::after { content: ""; position: absolute; width: var(--rund); height: var(--rund);
+                              background: radial-gradient(circle at var(--mitte), transparent calc(var(--rund) - .5px), var(--flach) var(--rund)); }
+.unten-links { left: 0; bottom: 0; padding: 1.5cqw 2.2cqw 0 0; border-top-right-radius: var(--rund); --mitte: 100% 0; }
+.unten-links::before { left: 0; bottom: 100%; }
+.unten-links::after { left: 100%; bottom: 0; }
+.unten-rechts { right: 0; bottom: 0; padding: 1.5cqw 0 0 2.2cqw; border-top-left-radius: var(--rund); --mitte: 0 0; }
+.unten-rechts::before { right: 0; bottom: 100%; }
+.unten-rechts::after { right: 100%; bottom: 0; }
+.oben-links { left: 0; top: 0; padding: 0 2.2cqw 1.5cqw 0; border-bottom-right-radius: var(--rund); --mitte: 100% 100%; }
+.oben-links::before { left: 0; top: 100%; }
+.oben-links::after { left: 100%; top: 0; }
+.oben-rechts { right: 0; top: 0; padding: 0 0 1.5cqw 2.2cqw; border-bottom-left-radius: var(--rund); --mitte: 0 100%; }
+.oben-rechts::before { right: 0; top: 100%; }
+.oben-rechts::after { right: 100%; top: 0; }
+/* leere Aussparung: so groß wie der Teil der Karte, der ins Bild ragt, plus die Luft um sie */
+.ecke.leer { padding: 0; width: calc(var(--fang-b) - var(--spalte) - var(--fuge) + var(--luft)); height: calc(var(--fang-h) + var(--luft)); }
+
+.ansicht > .reihen { position: absolute; right: 0; top: 0; bottom: calc(var(--fang-h) + var(--luft)); width: var(--spalte); margin: 0; padding: 0; list-style: none; }
+.reihe > svg { flex: none; width: max(1.5cqw, 18px); height: max(1.5cqw, 18px); }   /* Haken ohne Kreis: Der Kreis mit Pfeil bleibt das Zeichen für "anklickbar" */
+.blickfang, .eckzeile { position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: var(--fang-b); height: var(--fang-h); }
+.ansicht.gespiegelt > .reihen, .ansicht.gespiegelt > .blickfang, .ansicht.gespiegelt > .eckzeile { right: auto; left: 0; }
+.blickfang { display: flex; flex-direction: column; justify-content: center; padding: 1.6cqw 1.8cqw; border-radius: var(--rund); }
+.blickfang strong { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; text-wrap: balance; }
+.blickfang .wert { margin-top: .4cqw; font: 600 var(--gr-seitentitel)/1 var(--titel); letter-spacing: -.04em; }
+.blickfang .text { font: 400 var(--gr-text)/1.45 var(--lese); }
+.blickfang .knopf { align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }
+/* Video in der Form: der Knopf zum Anhalten unten links im Bild, in beiden Modi hell auf dem dunklen Video */
+.form .video-halt { right: auto; left: 1.4cqw; bottom: 1.4cqw; color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); }
 
 
 /* ---------- 5. Karten: ein Fach im Bento-Raster. Der Rang entsteht durch Größe und Platz, nicht durch Farbe. ---------- */
@@ -232,6 +294,28 @@ a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
   .portrait { flex: none; height: 46cqw; margin-bottom: 5cqw; border-radius: 3.6cqw; }
   .portrait svg { width: 13cqw; height: 13cqw; }
 
+  /* Ansicht: eine Spalte. Oben das Bild mit dem Titel in der Aussparung, darunter die Zeilen, dann die Karte in voller Breite (sie ragt hier nicht ins Bild).
+     Im ersten Bildschirm füllt das Bild die Höhe, die Leiste und Karte übrig lassen; in den folgenden hat es eine feste Höhe. */
+  .schirm { container-type: inline-size; height: auto; }
+  .ansicht { top: 12.5cqh; bottom: 3.4cqh; display: flex; flex-direction: column; gap: 3.4cqw; }
+  .schirm > .ansicht { position: static; padding: var(--rand); }
+  .form, .ansicht.gespiegelt > .form { position: relative; inset: auto; flex: 1 1 0; min-height: 0; }
+  .schirm .form, .schirm .ansicht.gespiegelt > .form { flex: none; height: 78cqw; }
+  .unten-links { padding: 3.4cqw 5cqw 0 0; }
+  .unten-rechts { padding: 3.4cqw 0 0 5cqw; }
+  .oben-links { padding: 0 5cqw 3.4cqw 0; }
+  .oben-rechts { padding: 0 0 3.4cqw 5cqw; }
+  .ecke.leer { display: none; }
+  .ecke h2 .zeile { white-space: nowrap; }
+  .ansicht .vorzeile { margin-bottom: 1.6cqw; }
+  .ansicht > .reihen, .ansicht.gespiegelt > .reihen, .blickfang, .ansicht.gespiegelt > .blickfang, .eckzeile, .ansicht.gespiegelt > .eckzeile { position: static; width: auto; height: auto; }
+  .eckzeile { height: 17cqw; }
+  .reihe > svg { width: 22px; height: 22px; margin-right: 9px; }   /* der Haken steht mittig unter den Kreisen der anklickbaren Zeilen */
+  .blickfang { padding: var(--luft-innen); }
+  .blickfang .wert { margin-top: 1.4cqw; }
+  .blickfang .knopf { margin-top: 4.4cqw; }
+  .form .video-halt { left: 3.4cqw; bottom: 3.4cqw; }
+
   .schluss .block-in { padding-top: 20cqw; padding-bottom: 20cqw; }
   .schluss-licht { left: -10cqw; right: -10cqw; top: 52%; height: 100cqw; }
 }
@@ -240,5 +324,6 @@ a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
 /* ---------- 8. Hellmodus: die Karten heller, die umgekehrte Karte dunkel (alles Übrige wechselt in grund.css) ---------- */
 html.hell .karte, html.hell .block { --ton: rgba(255, 255, 255, .6); --um-flaeche: var(--tinte); --um-schrift: var(--offwhite); --um-schrift-rgb: var(--offwhite-rgb);
                                      --flach: #E9E9ED; }   /* der mittlere Ton des grauen Verlaufs aus grund.css */
-html.hell .umgekehrt { --flach: var(--um-flaeche); --ton: rgba(var(--um-schrift-rgb), .07); }
+html.hell .umgekehrt { --flach: var(--um-flaeche); --ton: rgba(var(--um-schrift-rgb), .07);
+                       --knopf-grund: var(--prueflicht); --knopf-schrift: var(--nacht); --knopf-kreis: var(--nacht); --knopf-pfeil: var(--prueflicht); --ring: var(--prueflicht); }   /* hier ist die umgekehrte Fläche dunkel */
 html.hell .schluss-licht { display: none; }   /* kein blaues Leuchten auf heller Fläche (ihr Urteil vom 04.12.2026) */
