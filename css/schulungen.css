@@ -1,26 +1,68 @@
 /* Seite Schulungen. Der Aufbau ist bestätigt (06.12.2026). Seit dem Umzug am 06.12.2026 kommt fast alles aus dem Baukasten (css/bausteine.css):
    erster Bildschirm (.auftakt), Abschnitte (.block), das Raster der Module (.raster mit .fach), Liste (.punkte), Link mit Pfeil (.weiter), Abschluss (.schluss).
    Hier steht nur, was allein diese Seite hat:
-     .schritte   der Ablauf: wenige Schritte, Bild und Text wechseln die Seite (der Blick läuft im Z)
-     .zwei       Förderung: zwei Spalten, links Titel und Satz, rechts die Liste
+     .raum   der begehbare Schulungsraum (entschieden am 28.11.2026): eine Bühne, die beim Scrollen stehen bleibt, mit Stationen. Bedienung: js/raum.js
+     .zwei   Förderung: zwei Spalten, links Titel und Satz, rechts die Liste
    Größen und Abstände kommen aus der Schriftreihe und den Stufen in grund.css (--gr-..., --luft-...). */
 
-/* Ablauf: das Bild steht abwechselnd links und rechts */
-.schritte { display: grid; gap: var(--luft-karten); margin-top: var(--luft-titel); }
-.schritt { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5cqw; }
-.schritt img { height: 21cqw; border-radius: var(--rund); }
-.schritt:nth-child(even) img { order: 2; }
-.schritt p { margin-top: 1.2cqw; max-width: 30cqw; }
 
-/* Förderung */
+/* ---------- Der Schulungsraum ----------
+   Stand 06.12.2026: PLATZHALTER. Jede Station hat ein Standbild aus dem Video der Startseite; der Gang selbst (Kamerafahrt beim Scrollen) fehlt noch und braucht ein eigenes Video.
+   Ohne Skript (.raum ohne .begehbar): ein Abschnitt wie die Art "Video" im Baukasten, das erste Bild hinten, die drei Stationen untereinander.
+   Mit Skript (.raum.begehbar): Der Abschnitt ist um den Weg länger, die Bühne füllt das Fenster und bleibt stehen; je Stück Weg wechseln Bild und Station.
+   Der Abschnitt ist in beiden Modi dunkel (die Bilder sind seine Fläche), wie die Art "Video". */
+.raum { --zahl: 3;       /* Zahl der Stationen: muss zur Liste im HTML passen */
+        --weg: 80svh;    /* Scrollweg von einer Station zur nächsten */
+        overflow: clip;  /* schneidet die Bühne an den runden Ecken ab und lässt sie trotzdem stehen bleiben (overflow: hidden verhinderte das) */
+        background: var(--buehne); color: var(--offwhite);
+        --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }
+.raum-buehne { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 46cqw; }
+.raum-bilder { position: absolute; inset: 0; z-index: -1; }
+.raum-bild { position: absolute; inset: 0; display: block; }
+.raum-bild + .raum-bild { display: none; }
+.raum-text { max-width: 46cqw; padding: var(--luft-block) var(--rand); }
+.stationen { display: grid; gap: 2.6cqw; margin: var(--luft-titel) 0 0; padding: 0; list-style: none; }
+.station .stand { display: block; font: 600 var(--gr-klein)/1.2 var(--lese); }   /* Fortschritt "01/03": den gibt es nur im Schulungsraum (Entscheidung vom 28.11.2026) */
+.station h3 { margin-top: .6cqw; }
+.station p { margin-top: 1cqw; max-width: 30cqw; }
+.raum-fuss { display: none; }
+
+.raum.begehbar { height: calc(100svh + (var(--zahl) - 1) * var(--weg)); }
+.raum.begehbar .raum-buehne { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.raum.begehbar .raum-bild { display: block; opacity: 0; transition: opacity .6s ease; }
+.raum.begehbar .stationen { gap: 0; }
+.raum.begehbar .station { grid-area: 1 / 1; opacity: 0; transition: opacity .35s ease; }   /* alle Stationen im selben Feld: Die Höhe richtet sich nach der längsten, nichts springt */
+.raum.begehbar .raum-bild.da, .raum.begehbar .station.da { opacity: 1; }
+/* Fuß der Bühne: links die Stationen zum Anspringen, rechts der Hinweis, dass Scrollen durch den Raum führt (ihr Wunsch: "klar offensichtlich", ohne klicken zu müssen) */
+.raum.begehbar .raum-fuss { position: absolute; left: var(--rand); right: var(--rand); bottom: 3.4cqw; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+.raum-wahl { display: flex; gap: .8cqw; }
+.raum-wahl a { font: 600 var(--gr-klein)/1 var(--titel); transition: background-color .2s ease, color .2s ease; }
+.raum-wahl a.da { background-color: var(--schrift); color: var(--gegen); }
+.raum .raum-hinweis { display: flex; align-items: center; gap: .8cqw; font: 600 var(--gr-klein)/1.2 var(--lese); }
+.raum-hinweis svg { width: 1.3em; height: 1.3em; }
+@media (hover: hover) { .raum-wahl a:hover { background-color: var(--schrift); color: var(--gegen); } }
+@media (prefers-reduced-motion: reduce) { .raum.begehbar .raum-bild, .raum.begehbar .station, .raum-wahl a { transition: none; } }
+
+
+/* ---------- Förderung ---------- */
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: start; }
 
-/* Hochformat (Handy): alles in einer Spalte */
+
+/* ---------- Hochformat (Handy) ---------- */
 @media (max-aspect-ratio: 1/1) {
-  .schritte { gap: 10cqw; }
-  .schritt { grid-template-columns: 1fr; }
-  .schritt img { height: 52cqw; }
-  .schritt:nth-child(even) img { order: 0; }
-  .schritt p { margin-top: 3cqw; max-width: 100%; }
+  /* Raum: das Bild oben frei, die Schrift unten auf dem Tuch (hier deckt es früher als im Baukasten, weil mehr Text darauf steht) */
+  .raum-buehne { align-items: end; min-height: 150cqw; }
+  .raum .tuch { background: linear-gradient(180deg, rgba(var(--buehne-rgb), .1) 0%, rgba(var(--buehne-rgb), .2) 20%, rgba(var(--buehne-rgb), .93) 38%, rgba(var(--buehne-rgb), .96) 100%); }
+  .raum-bild { bottom: 40%; }   /* das Bild nur im oberen Teil: So bleibt fast das ganze Hochformat-Bild zu sehen, statt nur sein oberer Rand */
+  .raum-text { max-width: none; }
+  .stationen { gap: 8cqw; }
+  .station h3 { margin-top: 1.6cqw; }
+  .station p { margin-top: 3cqw; max-width: 100%; }
+  .raum.begehbar .raum-text { padding-bottom: 36cqw; }
+  .raum.begehbar .raum-fuss { bottom: 7cqw; flex-wrap: wrap; gap: 4cqw; }
+  .raum-wahl { gap: 2.4cqw; }
+  .raum-wahl a { height: 40px; }
+  .raum .raum-hinweis { gap: 2cqw; }
+
   .zwei { grid-template-columns: 1fr; }
 }

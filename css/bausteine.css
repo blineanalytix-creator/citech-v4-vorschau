@@ -121,6 +121,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .fach { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: var(--luft-innen); border-radius: var(--rund); background: var(--ton); color: inherit; }
 .fach.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); }
 .fach strong { font: 600 var(--gr-kartentitel)/1.1 var(--titel); letter-spacing: -.02em; }
+.fach .vorzeile { margin-bottom: .5cqw; font: 600 var(--gr-klein)/1.2 var(--lese); }   /* kurze Zeile über dem Namen, etwa "Modul 1": Die Nummer steht nie im Titel und nie mit Doppelpunkt (ihre Vorgabe vom 06.12.2026) */
 .fach .angabe { margin-top: .7cqw; font: 600 var(--gr-klein)/1.2 var(--lese); }
 .fach .text { margin-top: auto; font: 400 var(--gr-text)/1.45 var(--lese); }
 .fach > .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
@@ -206,6 +207,7 @@ a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
 
   .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .fach, .fach.gross, .fach.breit { grid-column: auto; grid-row: auto; padding: var(--luft-innen); }
+  .fach .vorzeile { margin-bottom: 1.4cqw; }
   .fach .angabe { margin-top: 2cqw; }
   .fach .text, .fach.gross .text { margin-top: 4cqw; max-width: 100%; }
   .fach > .kreis, .fach.gross > .kreis, .fach.mit-bild > .kreis { right: 4cqw; top: 4cqw; height: 40px; }
