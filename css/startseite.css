@@ -1,16 +1,17 @@
 /* CITECH AI · startseite.css
    Die Startseite: eine große Karte, die beim Scrollen stehen bleibt. Dahinter spult das Video vor und zurück,
-   davor liegt der Titel (erster Bildschirm). Am Ende wird das Video zur kleinen Fläche links, rechts daneben erscheinen die vier Wege.
+   davor liegen der Titel (erster Bildschirm), am Ende der Abschnitt mit den vier Wegen.
    Was beim Scrollen wann geschieht, steuert js/startseite.js (dort steht das Drehbuch mit allen Zeitpunkten).
-   Das Skript ändert an den Ebenen nur Deckkraft und transform (Verschieben, am Ende das Verkleinern des Videos), nie Layout-Größe, Filter oder Masken (Regel A.10).
+   Das Skript ändert an den Ebenen nur Deckkraft und Verschiebung, nie Größe, Filter oder Masken (Regel A.10).
 
    Ebenen der Karte von hinten nach vorn (Reihenfolge im HTML):
-     .licht-wege    das eine Cyan-Licht hinter den vier Wegen (die Fläche .licht aus grund.css). Liegt unter dem Video und wird sichtbar, wenn es schrumpft
-     .film-rahmen > .film-innen > video.film   das Scroll-Video in seinen zwei Hüllen (siehe "Das Video schrumpft")
+     video.film     das Scroll-Video
      .dunkel        Dunkel über dem Video: im ersten Bildschirm fast schwarz, hebt sich beim Scrollen
      .oben          fester dunkler Verlauf von oben, damit Logo und Aktion immer lesbar sind
      .himmel        bläulicher Schein oben in der Mitte (grund.css)
      .ruhe          dunkle, ruhige Zone links hinter dem Titel
+     .dunkel-ende   das Dunkel seines Bildschirms am Ende der Fahrt
+     .licht-ende, .licht-wege   das eine Cyan-Licht am Ende der Fahrt und hinter den vier Wegen (.licht-wege ist die Fläche .licht aus grund.css)
      .schleier, .leiste         Kopf mit Menü (leiste.css)
      .aussage, .wege, .hinweis, .fuss   die Inhalte
 
@@ -21,9 +22,8 @@
 
 /* ---------- Bühne: Scrollweg, fester Rahmen, Karte ---------- */
 /* Scrollweg in Bildschirmhöhen (vh). Das Skript liest diese drei Zahlen, sie stehen nur hier:
-   400 für das Video, 100 für das Schrumpfen des Videos und den Auftritt der vier Wege, 30 Ruhe am Ende. Dazu kommt die eine Bildschirmhöhe, die die Karte selbst füllt.
-   (Bis 06.12.2026 460 für das Video: Der letzte Abschnitt, die Fahrt in seinen Bildschirm, wird nicht mehr gespielt.) */
-.geschichte { --weg-video: 400; --weg-auftritt: 100; --weg-ruhe: 30;
+   460 für das Video, 100 für den Auftritt der vier Wege, 30 Ruhe am Ende. Dazu kommt die eine Bildschirmhöhe, die die Karte selbst füllt. */
+.geschichte { --weg-video: 460; --weg-auftritt: 100; --weg-ruhe: 30;
               position: relative; height: calc((var(--weg-video) + var(--weg-auftritt) + var(--weg-ruhe) + 100) * 1vh); }
 .fest { position: sticky; top: 0; }   /* die Karte bleibt stehen, solange die Geschichte scrollt */
 .karte { background: var(--buehne);
@@ -32,25 +32,29 @@
 
 
 /* ---------- Ebenen hinter den Inhalten ---------- */
-/* Das Video schrumpft (06.12.2026, von ihr gewählt): Am Ende der Fahrt wird es zur Fläche .film-ziel neben den vier Wegen.
-   .film-rahmen schneidet aus und wird vom Skript verschoben und verkleinert (transform), .film-innen gleicht darin aus, damit das Bild unverzerrt bleibt
-   und seine Fläche füllt (die Bildmitte bleibt in der Mitte). Die Rundung setzt das Skript mit. */
-.film-rahmen { position: absolute; inset: 0; overflow: hidden; transform-origin: 0 0; will-change: transform; }
-.film-innen { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
 .film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 50%; background: var(--buehne);
         will-change: transform; }
 /* Wie dunkel der erste Bildschirm ist (87 %). Das Skript liest diesen Wert und hebt das Dunkel von hier aus. */
 .dunkel { position: absolute; inset: 0; background: var(--buehne); opacity: .87; will-change: opacity; }
-/* dezenter dunkler Verlauf von oben, damit Logo und "Erstgespräch sichern" auch über hellem Bild lesbar sind. Steht während des Videos fest und geht erst,
-   wenn das Video schrumpft. Deckkraft nie genau 1 und will-change: Sonst legt der Browser die Ebene erst in dem Augenblick an, in dem das Schrumpfen beginnt
-   (gemessen 06.12.2026: zwei Bilder von 80 ms an dieser Stelle). */
-.oben { position: absolute; left: 0; right: 0; top: 0; height: 24cqh; pointer-events: none; opacity: .998; will-change: opacity;
+/* dezenter dunkler Verlauf von oben, damit Logo und "Erstgespräch sichern" auch über hellem Bild lesbar sind (steht fest, ändert sich nie) */
+.oben { position: absolute; left: 0; right: 0; top: 0; height: 24cqh; pointer-events: none;
         background: linear-gradient(180deg, rgba(var(--buehne-rgb), .56) 0%, rgba(var(--buehne-rgb), .46) 22%, rgba(var(--buehne-rgb), .28) 48%, rgba(var(--buehne-rgb), .11) 76%, rgba(var(--buehne-rgb), 0) 100%); }
 .himmel { will-change: opacity; }   /* der Schein aus grund.css geht hier mit dem Dunkel, wenn es ins helle Büro geht */
 .ruhe { position: absolute; inset: 0; pointer-events: none; will-change: opacity;
         background: linear-gradient(90deg, rgba(var(--buehne-rgb), .9) 0%, rgba(var(--buehne-rgb), .82) 40%, rgba(var(--buehne-rgb), .4) 56%, rgba(var(--buehne-rgb), 0) 66%); }
-/* Das Licht hinter den vier Wegen: die Fläche .licht aus grund.css (Größe und Verlauf stehen dort), hier steht nur ihre Lage. Es blendet ein, während das Video schrumpft. */
-.licht-wege { left: 58.5cqw; top: 37.5cqh; opacity: .002; will-change: opacity; }
+/* Am Ende des Videos: Das Dunkel seines Bildschirms deckt das Video zu, darin das eine Cyan-Licht (weich, in der Bildmitte).
+   Für den nächsten Abschnitt bleibt es dieselbe Fläche: Das Licht wandert hinter die Kacheln und wird dabei größer und kräftiger. */
+.dunkel-ende { position: absolute; inset: 0; pointer-events: none; opacity: .002; will-change: opacity; background: #04070A; }
+/* Zwei Lichtflächen, beide nur verschoben und in der Deckkraft geändert (keine Größenänderung: mit scale() hakte es hier 70 bis 80 ms).
+   .licht-ende ist das kleine Licht in der Bildmitte am Ende des Videos, .licht-wege das große hinter den Kacheln.
+   Beim Übergang wandern beide gemeinsam aus der Mitte nach rechts, das kleine geht, das große kommt: Es wirkt wie ein Licht, das wandert und wächst.
+   Jede Fläche enthält ihren ganzen Verlauf, damit beim Verschieben nie eine Kante sichtbar wird.
+   Beide sind nur ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (Grund bei .licht in grund.css).
+   .licht-wege ist die Fläche .licht aus grund.css (Größe und Verlauf stehen dort), hier steht nur ihre Lage.
+   Wer die Lage von .licht-wege ändert, muss auch LICHT_ZIEL in js/startseite.js anpassen (dort steht die Mitte dieser Fläche). */
+.licht-ende { position: absolute; left: 41.5cqw; top: 40cqh; width: 17cqw; height: 20cqh; transform: scale(4); pointer-events: none; opacity: .002; will-change: opacity, transform;
+              background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .34) 0%, rgba(var(--lichtblau-rgb), .17) 36%, rgba(var(--lichtblau-rgb), .05) 62%, rgba(var(--lichtblau-rgb), 0) 82%); }
+.licht-wege { left: 58.5cqw; top: 37.5cqh; opacity: .002; will-change: opacity, transform; }
 
 
 /* ---------- Erster Bildschirm: Titel, Text, Hauptknopf ---------- */
@@ -63,18 +67,14 @@ h1 .zeile { display: block; white-space: nowrap; }
 @container (min-aspect-ratio: 2.3) { .unterzeile { max-width: 56cqw; } }   /* sehr breite, flache Fenster: der Text darf breiter laufen */
 
 
-/* ---------- Abschnitt nach dem Video: links das klein gewordene Video und darunter die Frage, rechts vier Kacheln mit schmalen Fugen ----------
-   (Kacheln nach dem Standbild standbild-abschnitt-wege.html im Archiv, Vorbild Modern Minimalism.)
-   .film-ziel ist nur der Platz für das Video: selbst leer, das Skript misst ihn und fährt das Video dorthin. Im Querformat hat er die Form der Karte
-   (gleicher Anteil von Breite und Höhe): Das Video wird dann nur kleiner und nicht beschnitten. Seine Rundung ist die der Kacheln; das Skript liest sie hier.
+/* ---------- Abschnitt nach dem Video: links die Frage, rechts vier Kacheln mit schmalen Fugen ----------
+   (Standbild standbild-abschnitt-wege.html im Archiv, Vorbild Modern Minimalism.)
    Die Kacheln sind getöntes Glas OHNE Unschärfe: Dahinter liegt nur der weiche Lichtverlauf, Unschärfe sähe man dort nicht, sie würde aber während des ganzen Videos mitrechnen. */
-.wege { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); top: 14cqh; bottom: 9.5cqh; display: grid; grid-template-columns: 42cqw 1fr; align-items: center; column-gap: 4cqw; pointer-events: none; }
-.links { display: flex; flex-direction: column; gap: 3.4cqh; }
-.film-ziel { width: 42cqw; height: 42cqh; border-radius: 1.6cqw; }
+.wege { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); top: 14cqh; bottom: 8cqh; display: grid; grid-template-columns: 40cqw 1fr; align-items: center; column-gap: 4cqw; pointer-events: none; }
 .frage { opacity: .002; will-change: opacity, transform; }
-.frage h2 { margin: 0; font: 600 min(3.4cqw, 9cqh)/1.08 var(--titel); letter-spacing: -.03em; }
+.frage h2 { margin: 0; font: 600 min(5.2cqw, 14cqh)/1.08 var(--titel); letter-spacing: -.03em; }
 .frage h2 .zeile { display: block; white-space: nowrap; }
-.frage p { margin: min(1.2cqw, 2.4cqh) 0 0; max-width: 34cqw; font: 400 max(1.35cqw, 17px)/1.5 var(--lese); text-wrap: balance; }
+.frage p { margin: min(2cqw, 4cqh) 0 0; max-width: 30cqw; font: 400 max(1.35cqw, 17px)/1.5 var(--lese); text-wrap: balance; }
 .kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
 .kachel { position: relative; display: flex; flex-direction: column; min-height: 30cqh; padding: 2cqw 2cqw 1.6cqw 2.2cqw; border-radius: 1.6cqw; opacity: .002; will-change: opacity, transform;
           background: rgba(7, 13, 19, .4); box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .44), 0 2cqw 2.4cqw -1.3cqw rgba(0, 0, 0, .8); }
@@ -126,20 +126,14 @@ h1 .zeile + .zeile { animation-delay: .12s; }
   .film { --film-hoch: .75; --film-breit: max(100cqw, 100cqh * var(--film-hoch)); --film-tief: max(100cqh, 100cqw / var(--film-hoch));
           inset: auto; left: calc((100cqw - var(--film-breit)) / 2); top: calc((100cqh - var(--film-tief)) / 2); width: var(--film-breit); height: var(--film-tief); }
   .ruhe { background: linear-gradient(180deg, rgba(var(--buehne-rgb), .8) 0%, rgba(var(--buehne-rgb), .55) 45%, rgba(var(--buehne-rgb), .2) 70%, rgba(var(--buehne-rgb), .6) 100%); }
+  .licht-ende { left: 32.5cqw; top: 42.5cqh; width: 35cqw; height: 15cqh; }
   .licht-wege { left: 38.25cqw; top: 92cqw; }
-  /* Nach dem Video: oben links das Video als kleines Hochformat-Bild, rechts daneben die Frage, darunter die vier Wege als Zeilen.
-     Das Bild hat das Seitenverhältnis des Hochformat-Videos (3:4, --film-hoch): So ist das ganze Bild zu sehen. Ein breiter Streifen über die ganze Breite
-     (erste Probe, 06.12.2026) zeigte nur den dunklen Bildschirm, und Bild, Frage und vier Zeilen untereinander passen auf ein kurzes Handy (360 × 640) nicht.
-     Der Text unter der Frage entfällt hier aus demselben Grund. Neben dem Bild ist Platz für Wörter bis etwa 13 Buchstaben je Zeile: bei den echten Texten prüfen.
-     Größen nach der Breite, begrenzt durch die Höhe, wie im Dialog der Seite Erstgespräch. */
-  .wege { top: 13cqh; bottom: 9cqh; display: block; }
-  .links { flex-direction: row; align-items: center; gap: 5cqw; }
-  .film-ziel { flex: none; width: 32cqw; height: auto; aspect-ratio: .75; border-radius: 4cqw; }
-  .frage h2 { font-size: min(6.6cqw, 3.9cqh); }
+  .wege { top: 15cqh; bottom: 4cqh; display: block; }
+  .frage h2 { font-size: 10.4cqw; }
   .frage h2 .zeile { white-space: normal; }
-  .frage p { display: none; }
-  .kacheln { grid-template-columns: 1fr; gap: min(3cqw, 1.4cqh); margin-top: min(6cqw, 2.8cqh); }
-  .kachel { min-height: 0; flex-direction: row; align-items: center; gap: 4cqw; padding: min(4.6cqw, 2cqh) 4cqw min(4.6cqw, 2cqh) 5.4cqw; border-radius: 5cqw; }
+  .frage p { max-width: 100%; margin-top: 4.5cqw; font-size: max(4.4cqw, 16px); }
+  .kacheln { grid-template-columns: 1fr; gap: 3cqw; margin-top: 9cqw; }
+  .kachel { min-height: 0; flex-direction: row; align-items: center; gap: 4cqw; padding: 5cqw 4cqw 5cqw 5.4cqw; border-radius: 5cqw; }
   .kachel strong { font-size: max(5.4cqw, 20px); }
   .kachel .text { display: none; }
   .kachel .kreis { margin: 0 0 0 auto; align-self: center; height: 40px; }

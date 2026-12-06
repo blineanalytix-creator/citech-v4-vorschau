@@ -20,7 +20,7 @@
                          (erzeugt von werkzeuge/spulvideo.py, daraus quervideo.py und hochvideo.py; welche Fassung lädt, entscheidet js/startseite.js)
 
   Ablauf: erster Bildschirm mit Titel (dunkel, ohne Licht), beim Scrollen spult das Video vor und zurück,
-  am Ende wird das Video zur kleinen Fläche links, rechts daneben erscheinen die vier Wege (Schulungen, Förderung, Beratung, KI-Lösungen).
+  am Ende kommen aus dem Dunkel seines Bildschirms die vier Wege (Schulungen, Förderung, Beratung, KI-Lösungen).
   Im Hochformat gibt es die Leiste nicht; das Menü fürs Handy ist noch nicht gebaut, das Hochformat insgesamt noch grob.
 
   Vor jedem Umbau den Stand sichern: python werkzeuge/stand_sichern.py <name>
@@ -28,19 +28,19 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=39">
-<link rel="stylesheet" href="css/leiste.css?v=39">
-<link rel="stylesheet" href="css/startseite.css?v=39">
+<link rel="stylesheet" href="css/grund.css?v=40">
+<link rel="stylesheet" href="css/leiste.css?v=40">
+<link rel="stylesheet" href="css/startseite.css?v=40">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=39" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=40" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=39" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=40" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=39" defer blocking="render"></script>
-<script src="js/startseite.js?v=39" defer blocking="render"></script>
+<script src="js/leiste.js?v=40" defer blocking="render"></script>
+<script src="js/startseite.js?v=40" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -59,16 +59,15 @@
 
         <!-- Ebenen hinter den Inhalten, von hinten nach vorn (erklärt in css/startseite.css).
              Das Video bekommt seine Datei von js/startseite.js. poster ist das erste Bild fürs Querformat, im Hochformat setzt das Skript das hochkante. -->
-        <div class="licht licht-wege" id="lichtwege"></div>
-        <!-- Das Video steckt in zwei Hüllen: Am Ende der Fahrt verkleinert js/startseite.js die äußere zur Fläche neben den vier Wegen, die innere hält das Bild darin unverzerrt -->
-        <div class="film-rahmen" id="filmrahmen"><div class="film-innen" id="filminnen">
-          <video class="film" id="film" muted playsinline preload="auto" disablepictureinpicture poster="ein-take/seedance-erstes-bild.webp"
-                 aria-label="Ein Kollege wälzt im dunklen Hinterzimmer Papier, nimmt den Stapel, geht durch die Glastür ins helle Büro, wirft die Ausdrucke in den Papierkorb und setzt sich an seinen Platz."></video>
-        </div></div>
+        <video class="film" id="film" muted playsinline preload="auto" disablepictureinpicture poster="ein-take/seedance-erstes-bild.webp"
+               aria-label="Ein Kollege wälzt im dunklen Hinterzimmer Papier, nimmt den Stapel, geht durch die Glastür ins helle Büro, wirft die Ausdrucke in den Papierkorb, setzt sich an seinen Platz, und die Kamera fährt in seinen Bildschirm."></video>
         <div class="dunkel" id="dunkel"></div>
-        <div class="oben" id="oben"></div>
+        <div class="oben"></div>
         <div class="himmel" id="himmel"></div>
         <div class="ruhe" id="ruhe"></div>
+        <div class="dunkel-ende" id="dunkelende"></div>
+        <div class="licht-ende" id="lichtende"></div>
+        <div class="licht licht-wege" id="lichtwege"></div>
 
         <!-- Kopf: Logo, Menü, Aktion. Der Schleier dunkelt die Seite ab, solange ein Bereich des Menüs offen ist. -->
         <div class="schleier" id="schleier"></div>
@@ -137,14 +136,11 @@
           <a class="knopf" id="hauptknopf" href="#">Zu den Angeboten <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-runter"/></svg></span></a>
         </div>
 
-        <!-- Abschnitt nach dem Video: links der Platz, an den das Video schrumpft (film-ziel, selbst leer), darunter die Frage; rechts die vier Wege. Die vier Namen sind die Menüpunkte. -->
+        <!-- Abschnitt nach dem Video: kommt aus dem Dunkel seines Bildschirms. Die vier Namen sind die Menüpunkte. -->
         <div class="wege" id="wege">
-          <div class="links">
-            <div class="film-ziel" id="filmziel"></div>
-            <div class="frage" id="frage">
-              <h2><span class="zeile">Consectetur</span> <span class="zeile">adipiscing elit</span></h2>
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
-            </div>
+          <div class="frage" id="frage">
+            <h2><span class="zeile">Consectetur</span> <span class="zeile">adipiscing elit</span></h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
           </div>
           <div class="kacheln">
             <a class="kachel" id="kachel0" href="#">
