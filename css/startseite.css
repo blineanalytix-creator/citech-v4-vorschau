@@ -83,7 +83,7 @@ h1 .zeile { display: block; white-space: nowrap; }
 .kachel .kreis { margin-top: auto; align-self: flex-end; }
 
 
-/* ---------- Unterer Rand: Linie, KI-Hinweis, Zähler (Grundform in grund.css) ---------- */
+/* ---------- Unterer Rand: Linie und KI-Hinweis (Grundform in grund.css) ---------- */
 /* Linie unten: dezent (30.11.2026: "kann gerne dezenter sein, sonst wirkt das Startbildschirmdesign zu voll").
    Der mitlaufende Strich steht im ersten Bildschirm noch nicht da und wächst erst beim Scrollen. */
 .fuss .weit { transform: scaleX(.001); will-change: transform; }

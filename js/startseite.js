@@ -53,7 +53,7 @@
 
   /* Drehbuch, Teil 1: Anteile am Weg des Videos (0 = Anfang, 1 = Ende des Videos).
      STATIONEN: Bis zur ersten Station hebt sich nur das Dunkel, zwischen den Stationen läuft je einer der fünf Abschnitte der Aufnahme, nach der letzten steht das Schlussbild.
-     Innerhalb eines Abschnitts richtet sich das Tempo nach der gemessenen Bewegung im Bild (bahn in den Daten). Der Zähler unten zeigt die Abschnitte 1 bis 4. */
+     Innerhalb eines Abschnitts richtet sich das Tempo nach der gemessenen Bewegung im Bild (bahn in den Daten). */
   var STATIONEN = [0.05, 0.25, 0.43, 0.60, 0.78, 0.93];
   var WANN = {
     dunkelHebtSich: [0, 0.05],     // erster Scroll: Das Dunkel hebt sich, das Bild kommt aus dem fast Schwarzen
@@ -61,7 +61,7 @@
     insHelle:       [0.26, 0.42],  // durch die Tür ins helle Büro: Dunkel und Schein oben gehen ganz
     titelGeht:      [0.28, 0.37],  // Titel, Text, Knopf und die ruhige Zone gehen, wenn er aufsteht
     hinweisGeht:    [0, 0.03],     // der Scroll-Hinweis
-    endeKommt:      [0.91, 0.985]  // das Dunkel seines Bildschirms deckt das Video zu, KI-Hinweis, Zähler und Linie gehen mit der Szene
+    endeKommt:      [0.91, 0.985]  // das Dunkel seines Bildschirms deckt das Video zu, KI-Hinweis und Linie gehen mit der Szene
   };
   /* Wie dunkel das Bild ist (Deckkraft der Ebene .dunkel). Der Anfangswert steht im CSS (.dunkel in css/startseite.css, 87 %) und wird von dort gelesen. */
   var DUNKEL = { nachErstemScroll: 0.45, endeHinterzimmer: 0.35 };   // im hellen Büro: 0
@@ -84,7 +84,6 @@
   var WEGE_NACH_KLICK = 900;      // Millisekunden: So lange dauert der Auftritt der vier Wege nach dem Klick auf den Knopf im ersten Bildschirm
   var NACHLAUF = 160;             // Millisekunden: So weich gleitet die Bewegung dem Scrollen nach
   var LICHT_VORWAERMEN = 1500;    // Millisekunden nach dem Laden, in denen die Lichtflächen wirklich gezeichnet werden (siehe zeichneEnde)
-  var ABSCHNITTE = 4;             // der Zähler unten rechts: "01 / 04"
 
 
   /* ===== 2. Elemente und Maße ===== */
@@ -93,7 +92,7 @@
   var dunkel = hole('dunkel'), himmel = hole('himmel'), ruhe = hole('ruhe'), aussage = hole('aussage'), hinweis = hole('hinweis');
   var dunkelende = hole('dunkelende'), lichtende = hole('lichtende'), lichtwege = hole('lichtwege');
   var wege = hole('wege'), frage = hole('frage'), kacheln = [].slice.call(wege.querySelectorAll('.kachel'));
-  var fuss = hole('fuss'), weit = hole('weit'), zaehler = hole('zaehler');
+  var fuss = hole('fuss'), weit = hole('weit');
   var hoch = window.matchMedia('(max-aspect-ratio: 1/1)');   // Hochformat, dieselbe Bedingung wie in den Stil-Dateien
 
   /* Scrollweg: Die Längen stehen im CSS (.geschichte in css/startseite.css) und werden hier nur gelesen.
@@ -187,7 +186,6 @@
     var spanne = bahn[hi] - bahn[lo];
     return lo + (spanne > 0 ? (ziel - bahn[lo]) / spanne : 0);
   }
-  function abschnitt(p) { for (var nr = 1; nr < ABSCHNITTE; nr++) if (p < STATIONEN[nr]) return nr; return ABSCHNITTE; }
 
   /* Spulen: immer nur ein Sprung zur Zeit. Ist er fertig, geht es gleich zum neuesten Ziel weiter.
      Meldet das Video einen Sprung nicht als fertig (auf Handys kommt das vor, etwa nach dem Wechsel in eine andere App), gilt er nach
@@ -241,7 +239,7 @@
   function zeichneEnde(p, w, boden) {
     var e = weich(zwischen(p, WANN.endeKommt));
     setze(dunkelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // nie ganz 1: sonst baut der Browser an dieser Stelle die Ebenen um
-    setze(fuss, 'opacity', Math.max(0.002, 1 - e).toFixed(3));          // KI-Hinweis, Zähler und Linie gehören zur Szene und gehen mit ihr
+    setze(fuss, 'opacity', Math.max(0.002, 1 - e).toFixed(3));          // KI-Hinweis und Linie gehören zur Szene und gehen mit ihr
     var m = weich(zwischen(w, WEGE_WANN.lichtWandert));
     var lx = hoch.matches ? LICHT_ZIEL.hoch.x : LICHT_ZIEL.quer.x, ly = hoch.matches ? LICHT_ZIEL.hoch.yInBreiten * mass.kw / mass.kh : LICHT_ZIEL.quer.y;
     var wx = (lx - 0.5) * mass.kw, wy = (ly - 0.5) * mass.kh;           // Weg des Lichts aus der Mitte der Karte, in Pixeln
@@ -264,13 +262,8 @@
     setze(wege, 'pointerEvents', w > WEGE_WANN.bedienbarAb ? 'auto' : 'none');
   }
 
-  /* Unterer Rand: Der Strich auf der Linie wächst mit dem Video, der Zähler nennt den Abschnitt */
-  var zuletztAbschnitt = 1;
-  function zeichneFuss(p) {
-    setze(weit, 'transform', 'scaleX(' + Math.max(0.001, p).toFixed(4) + ')');
-    var nr = abschnitt(p);
-    if (nr !== zuletztAbschnitt) { zuletztAbschnitt = nr; zaehler.textContent = '0' + nr + ' / 0' + ABSCHNITTE; }
-  }
+  /* Unterer Rand: Der Strich auf der Linie wächst mit dem Video */
+  function zeichneFuss(p) { setze(weit, 'transform', 'scaleX(' + Math.max(0.001, p).toFixed(4) + ')'); }
 
   /* Der Takt: einmal je Bild der Anzeige.
      roh und stelle: Anteil am ganzen Scrollweg, wie er wirklich steht und weich nachgeführt. Daraus p für das Video (0 bis 1) und w für den Auftritt der vier Wege (0 bis 1).
