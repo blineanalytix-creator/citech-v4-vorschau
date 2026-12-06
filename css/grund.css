@@ -90,8 +90,7 @@ a, button { color: inherit; text-decoration: none; }
           background: radial-gradient(58% 30% at 50% 0%, rgba(38, 74, 102, .78) 0%, rgba(22, 44, 64, .34) 50%, rgba(10, 20, 30, 0) 100%); }
 /* Das eine Cyan-Licht (hinter den vier Wegen der Startseite, hinter den Antworten im Dialog). Wo es steht (left, top), sagt die Datei der Seite.
    Ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (scale(4) ändert sich nie): Die große Fläche in voller Auflösung
-   ließ den Übergang der Startseite beim allerersten Besuch einmal 80 ms haken, ein weicher Verlauf braucht die Auflösung nicht.
-   Wer die Größe ändert, muss auch LICHT_ZIEL in js/startseite.js anpassen (dort steht die Mitte dieser Fläche auf der Startseite). */
+   ließ den Übergang der Startseite beim allerersten Besuch einmal 80 ms haken, ein weicher Verlauf braucht die Auflösung nicht. */
 .licht { position: absolute; width: 25cqw; height: 31cqh; transform: scale(4); pointer-events: none;
          background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .6) 0%, rgba(2, 176, 244, .4) 22%, rgba(var(--lichtblau-rgb), .2) 46%, rgba(var(--lichtblau-rgb), .07) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
 /* Unterer Rand der Karte: eine feine Linie, auf der ein Strich mitwächst (.weit, die Länge setzt das Skript der Seite), darunter die Angaben */

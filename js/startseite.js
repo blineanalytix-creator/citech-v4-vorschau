@@ -1,6 +1,6 @@
 /* CITECH AI · startseite.js
    Die Fahrt der Startseite: Beim Scrollen spult das Video vor und zurück, die Ebenen davor blenden ein und aus,
-   am Ende kommt der Abschnitt mit den vier Wegen aus dem Dunkel seines Bildschirms.
+   am Ende wird das Video zur kleinen Fläche, daneben erscheinen die vier Wege.
 
    Aufbau dieser Datei:
      1. Einstellungen   alles, was man verstellen kann (Aufnahme, Drehbuch mit allen Zeitpunkten)
@@ -10,7 +10,8 @@
      5. Start
      6. Zum Ablesen für die Prüfhilfen
 
-   Grundsätze (Regel A.10, gemessen): Beim Scrollen ändern sich nur Deckkraft und Verschiebung, nie Größe, Filter oder Masken.
+   Grundsätze (Regel A.10, gemessen): Beim Scrollen ändern sich nur Deckkraft und transform, nie Layout-Größe, Filter oder Masken.
+   Solange das Video spult, wird es nie verkleinert oder verschoben; es schrumpft erst, wenn es auf seinem letzten Bild steht.
    Elemente bleiben immer gezeichnet (Deckkraft nie genau 0 oder 1, sondern 0,002 bis 0,998). Maße werden einmal gemessen, nicht in jedem Bild.
    Die Bewegung gleitet dem Scrollen weich nach und hängt nie eins zu eins am Mausrad.
 
@@ -29,11 +30,13 @@
 
   /* Die Aufnahme: Seedance (Entscheidung des Auftraggebers vom 30.11.2026). Der Name steht vorn in den Dateinamen in ein-take/ und in den Daten (window.FAHRTEN).
      Die zwei Vergleichsaufnahmen (Kling, Kling + Seedance) sind seit 06.12.2026 nicht mehr eingebunden; sie liegen im Archiv (ein-take/), ihre Grenzen in der Sicherung vom 06.12.2026.
-     GRENZEN: die fünf Abschnitte der Aufnahme in Sekunden (Bild für Bild bestimmt):
-              1 Papier · 2 aufstehen und durch die Tür · 3 Büro und Papierkorb · 4 zum Platz und hinsetzen · 5 Fahrt in den Bildschirm.
+     GRENZEN: die vier gespielten Abschnitte der Aufnahme in Sekunden (Bild für Bild bestimmt):
+              1 Papier · 2 aufstehen und durch die Tür · 3 Büro und Papierkorb · 4 zum Platz und hinsetzen.
+              Bei 17,6 s sitzt er am Platz, vor ihm der Bildschirm mit dem Licht: Auf diesem Bild bleibt das Video stehen und schrumpft (seit 06.12.2026).
+              Der fünfte Abschnitt der Aufnahme (Fahrt in den Bildschirm, bis 20,0 s) wird nicht mehr gespielt; er steckt noch in den Videodateien.
      Wo der Mann waagerecht im Bild ist (für den Ausschnitt im Hochformat), steht in werkzeuge/hochvideo.py (SCHWENK): Der Ausschnitt ist ins Video gerechnet. */
   var AUFNAHME = 'seedance';
-  var GRENZEN = [0, 5.8, 9.8, 13.2, 17.6, 20.0];
+  var GRENZEN = [0, 5.8, 9.8, 13.2, 17.6];
   var BILDER_JE_SEKUNDE = 24;   // Originalbilder der Aufnahme
 
   /* Die zwei Fassungen des Videos. Beide zeigen dieselben Originalbilder, das Drehbuch unten gilt deshalb für beide.
@@ -52,47 +55,44 @@
   var SPRUNG_VERLOREN_NACH = 1000;   // Millisekunden: Meldet das Video einen Sprung so lange nicht als fertig, gilt er als verloren (siehe spule)
 
   /* Drehbuch, Teil 1: Anteile am Weg des Videos (0 = Anfang, 1 = Ende des Videos).
-     STATIONEN: Bis zur ersten Station hebt sich nur das Dunkel, zwischen den Stationen läuft je einer der fünf Abschnitte der Aufnahme, nach der letzten steht das Schlussbild.
+     STATIONEN: Bis zur ersten Station hebt sich nur das Dunkel, zwischen den Stationen läuft je einer der vier Abschnitte der Aufnahme, nach der letzten steht das Schlussbild.
      Innerhalb eines Abschnitts richtet sich das Tempo nach der gemessenen Bewegung im Bild (bahn in den Daten). */
-  var STATIONEN = [0.05, 0.25, 0.43, 0.60, 0.78, 0.93];
+  var STATIONEN = [0.06, 0.29, 0.50, 0.70, 0.92];
   var WANN = {
-    dunkelHebtSich: [0, 0.05],     // erster Scroll: Das Dunkel hebt sich, das Bild kommt aus dem fast Schwarzen
-    hinterzimmer:   [0.05, 0.25],  // im Hinterzimmer wird es gleichmäßig noch etwas heller
-    insHelle:       [0.26, 0.42],  // durch die Tür ins helle Büro: Dunkel und Schein oben gehen ganz
-    titelGeht:      [0.28, 0.37],  // Titel, Text, Knopf und die ruhige Zone gehen, wenn er aufsteht
-    hinweisGeht:    [0, 0.03],     // der Scroll-Hinweis
-    endeKommt:      [0.91, 0.985]  // das Dunkel seines Bildschirms deckt das Video zu, KI-Hinweis und Linie gehen mit der Szene
+    dunkelHebtSich: [0, 0.06],     // erster Scroll: Das Dunkel hebt sich, das Bild kommt aus dem fast Schwarzen
+    hinterzimmer:   [0.06, 0.29],  // im Hinterzimmer wird es gleichmäßig noch etwas heller
+    insHelle:       [0.30, 0.49],  // durch die Tür ins helle Büro: Dunkel und Schein oben gehen ganz
+    titelGeht:      [0.32, 0.43],  // Titel, Text, Knopf und die ruhige Zone gehen, wenn er aufsteht
+    hinweisGeht:    [0, 0.035]     // der Scroll-Hinweis
   };
   /* Wie dunkel das Bild ist (Deckkraft der Ebene .dunkel). Der Anfangswert steht im CSS (.dunkel in css/startseite.css, 87 %) und wird von dort gelesen. */
   var DUNKEL = { nachErstemScroll: 0.45, endeHinterzimmer: 0.35 };   // im hellen Büro: 0
   var TITEL_HEBT_SICH = 3;        // beim Gehen wandert der Titel so viele Prozent der Kartenhöhe nach oben
 
-  /* Drehbuch, Teil 2: Auftritt der vier Wege (0 = Video zu Ende, 1 = alles steht). */
+  /* Drehbuch, Teil 2: Das Video schrumpft, die vier Wege treten auf (0 = Video zu Ende, 1 = alles steht). */
   var WEGE_WANN = {
-    lichtWandert: [0, 0.6],       // das Licht wandert aus der Bildmitte hinter die Kacheln
-    frage:        [0.22, 0.6],    // die Frage links
-    ersteKachel:  [0.36, 0.72],   // die erste Kachel ...
+    videoSchrumpft: [0, 0.58],    // das Video wird zur kleinen Fläche links (Lage und Größe: .film-ziel im CSS)
+    licht:        [0.12, 0.62],   // das Licht hinter den Kacheln blendet ein
+    frage:        [0.34, 0.68],   // die Frage unter dem Video
+    ersteKachel:  [0.40, 0.76],   // die erste Kachel ...
     versatz:      0.07,           // ... jede weitere so viel später
     bedienbarAb:  0.7             // ab hier lassen sich die Kacheln anklicken
   };
   var FRAGE_KOMMT_VON = 2.2, KACHEL_KOMMT_VON = 2.4;   // sie kommen so viele Prozent der Kartenhöhe von unten (wird in messe() auf ganze Bildpunkte gerundet)
-  /* Wohin das Licht wandert: die Mitte der Fläche .licht-wege als Anteil der Karte. Gehört zu Lage und Größe von .licht-wege im CSS.
-     Im Hochformat steht die Fläche in Kartenbreiten von oben (dort ist das Layout nach der Breite gerechnet). */
-  var LICHT_ZIEL = { quer: { x: 0.71, y: 0.53 }, hoch: { x: 0.62, yInBreiten: 1.12 } };
-  var LICHT_VIERFACH = ' scale(4)';   // die Lichtflächen sind im CSS ein Viertel groß gerechnet und fest vierfach vergrößert, das bleibt in jeder Verschiebung stehen
 
-  var WEGE_NACH_KLICK = 900;      // Millisekunden: So lange dauert der Auftritt der vier Wege nach dem Klick auf den Knopf im ersten Bildschirm
+  var WEGE_NACH_KLICK = 1400;     // Millisekunden: So lange dauern Schrumpfen und Auftritt der vier Wege nach dem Klick auf den Knopf im ersten Bildschirm
+  var SPRUNG_BLENDE = 450;        // Millisekunden: So lange blendet nach diesem Klick der erste Bildschirm aus (siehe zuDenWegen)
   var NACHLAUF = 160;             // Millisekunden: So weich gleitet die Bewegung dem Scrollen nach
-  var LICHT_VORWAERMEN = 1500;    // Millisekunden nach dem Laden, in denen die Lichtflächen wirklich gezeichnet werden (siehe zeichneEnde)
 
 
   /* ===== 2. Elemente und Maße ===== */
   function hole(id) { return document.getElementById(id); }
   var geschichte = hole('geschichte'), karte = hole('karte'), film = hole('film');
-  var dunkel = hole('dunkel'), himmel = hole('himmel'), ruhe = hole('ruhe'), aussage = hole('aussage'), hinweis = hole('hinweis');
-  var dunkelende = hole('dunkelende'), lichtende = hole('lichtende'), lichtwege = hole('lichtwege');
+  var filmrahmen = hole('filmrahmen'), filminnen = hole('filminnen'), filmziel = hole('filmziel');
+  var dunkel = hole('dunkel'), oben = hole('oben'), himmel = hole('himmel'), ruhe = hole('ruhe'), aussage = hole('aussage'), hinweis = hole('hinweis');
+  var lichtwege = hole('lichtwege');
   var wege = hole('wege'), frage = hole('frage'), kacheln = [].slice.call(wege.querySelectorAll('.kachel'));
-  var fuss = hole('fuss'), weit = hole('weit');
+  var weit = hole('weit');
   var hoch = window.matchMedia('(max-aspect-ratio: 1/1)');   // Hochformat, dieselbe Bedingung wie in den Stil-Dateien
 
   /* Scrollweg: Die Längen stehen im CSS (.geschichte in css/startseite.css) und werden hier nur gelesen.
@@ -108,16 +108,23 @@
   function zwischen(x, spanne) { return teil(x, spanne[0], spanne[1]); }   // dasselbe für eine Spanne aus dem Drehbuch
   function weich(t) { return t * t * (3 - 2 * t); }                        // sanft anfahren und abbremsen
 
-  /* Maße einmal messen, nicht in jedem Bild: Anfang und Länge des Scrollwegs, Breite und Höhe der Karte */
-  var mass = { oben: 0, weg: 1, kw: 1, kh: 1, frageWeg: 0, kachelWeg: 0 };
+  /* Maße einmal messen, nicht in jedem Bild: Anfang und Länge des Scrollwegs, Breite und Höhe der Karte,
+     ziel: wohin das Video am Ende schrumpft (Lage in der Karte, Breite, Höhe und Rundung von .film-ziel; die Kanten auf ganzen Bildpunkten des Geräts),
+     fb und fh: Breite und Höhe des Videos selbst (im Querformat die der Karte, im Hochformat ragt es links und rechts über die Karte hinaus) */
+  var mass = { oben: 0, weg: 1, kw: 1, kh: 1, fb: 1, fh: 1, frageWeg: 0, kachelWeg: 0, ziel: { x: 0, y: 0, b: 1, h: 1, rund: 0 } };
   /* Wege von Frage und Kacheln in Pixeln, auf ganze Bildpunkte des Geräts gerundet. Grund: Der Browser rastert die Schrift einer bewegten
      Ebene nur einmal, und zwar dort, wo sie zuerst steht. Beginnt sie auf einem Bruchteil eines Bildpunkts (2,2 % von 686 Pixeln sind 15,09),
      bleibt die Schrift auch am Ziel unscharf. Mit einem ganzen Weg liegen Anfang und Ziel beide auf ganzen Bildpunkten (gemessen 02.12.2026). */
   function ganzePixel(prozentDerHoehe, hoehe) { var d = window.devicePixelRatio || 1; return Math.round(prozentDerHoehe / 100 * hoehe * d) / d; }
   function messe() {
-    var r = geschichte.getBoundingClientRect(), kh = karte.clientHeight;
-    mass = { oben: r.top + window.scrollY, weg: Math.max(1, r.height - window.innerHeight), kw: karte.clientWidth, kh: kh,
-             frageWeg: ganzePixel(FRAGE_KOMMT_VON, kh), kachelWeg: ganzePixel(KACHEL_KOMMT_VON, kh) };
+    var r = geschichte.getBoundingClientRect(), k = karte.getBoundingClientRect(), z = filmziel.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    function kante(v) { return Math.round(v * d) / d; }
+    function vomFilm(v, karte) { return v && Math.abs(v - karte) >= 1 ? v : Math.max(1, karte); }   // offsetWidth rundet auf ganze Pixel: Füllt das Video die Karte, gilt ihr genaues Maß
+    mass = { oben: r.top + window.scrollY, weg: Math.max(1, r.height - window.innerHeight), kw: Math.max(1, k.width), kh: Math.max(1, k.height),
+             fb: vomFilm(film.offsetWidth, k.width), fh: vomFilm(film.offsetHeight, k.height),
+             frageWeg: ganzePixel(FRAGE_KOMMT_VON, k.height), kachelWeg: ganzePixel(KACHEL_KOMMT_VON, k.height),
+             ziel: { x: kante(z.left) - k.left, y: kante(z.top) - k.top, b: Math.max(1, kante(z.right) - kante(z.left)), h: Math.max(1, kante(z.bottom) - kante(z.top)),
+                     rund: parseFloat(getComputedStyle(filmziel).borderTopLeftRadius) || 0 } };
   }
   function scrollAnteil() { return grenze((window.scrollY - mass.oben) / mass.weg, 0, 1); }
 
@@ -177,7 +184,7 @@
   function quellbild(p) {
     var bahn = daten.bahn, letzt = bahn.length - 1, ende = STATIONEN.length - 1;
     if (p <= STATIONEN[0]) return 0;
-    if (p >= STATIONEN[ende]) return letzt;
+    if (p >= STATIONEN[ende]) return Math.min(letzt, Math.round(GRENZEN[ende] * BILDER_JE_SEKUNDE));   // das Schlussbild: Ende des letzten gespielten Abschnitts
     var k = 0; while (k < ende - 1 && p > STATIONEN[k + 1]) k++;
     var lokal = teil(p, STATIONEN[k], STATIONEN[k + 1]);
     var a = Math.min(letzt, Math.round(GRENZEN[k] * BILDER_JE_SEKUNDE)), b = Math.min(letzt, Math.round(GRENZEN[k + 1] * BILDER_JE_SEKUNDE));
@@ -214,39 +221,37 @@
     spule();
   }
 
-  /* Erster Bildschirm: fast schwarz, im Hinterzimmer gedämpft, im hellen Büro ganz weg. Titel und ruhige Zone gehen, wenn er aufsteht. */
+  /* Erster Bildschirm: fast schwarz, im Hinterzimmer gedämpft, im hellen Büro ganz weg. Titel und ruhige Zone gehen, wenn er aufsteht.
+     blende (1 bis 0): nur nach dem Klick auf den Knopf im ersten Bildschirm. Der erste Bildschirm blendet dann aus, statt hart zu verschwinden (siehe zuDenWegen). */
   var gescrollt = false;
-  function zeichneAnfang(p) {
+  function zeichneAnfang(p, blende) {
     var d = dunkelAnfang - (dunkelAnfang - DUNKEL.nachErstemScroll) * weich(zwischen(p, WANN.dunkelHebtSich))
                          - (DUNKEL.nachErstemScroll - DUNKEL.endeHinterzimmer) * zwischen(p, WANN.hinterzimmer)
                          - DUNKEL.endeHinterzimmer * weich(zwischen(p, WANN.insHelle));
-    setze(dunkel, 'opacity', Math.max(0.002, d).toFixed(3));
-    setze(himmel, 'opacity', Math.max(0.002, 1 - weich(zwischen(p, WANN.insHelle))).toFixed(3));
+    setze(dunkel, 'opacity', Math.max(0.002, d, dunkelAnfang * blende).toFixed(3));
+    setze(himmel, 'opacity', Math.max(0.002, 1 - weich(zwischen(p, WANN.insHelle)), blende).toFixed(3));
     var weg = weich(zwischen(p, WANN.titelGeht));
-    setze(aussage, 'opacity', Math.max(0.002, 1 - weg).toFixed(3));
+    setze(aussage, 'opacity', Math.max(0.002, 1 - weg, blende).toFixed(3));
     setze(aussage, 'transform', 'translate3d(0,' + (-weg * TITEL_HEBT_SICH).toFixed(2) + 'cqh,0)');
-    setze(ruhe, 'opacity', Math.max(0.002, 1 - weg).toFixed(3));
+    setze(ruhe, 'opacity', Math.max(0.002, 1 - weg, blende).toFixed(3));
     if (!gescrollt && window.scrollY > 4) gescrollt = true;
     setze(hinweis, 'opacity', (gescrollt || p > 0.01) ? Math.max(0.002, 1 - zwischen(p, WANN.hinweisGeht)).toFixed(3) : '1');
   }
 
-  /* Ende des Videos: Das Dunkel seines Bildschirms deckt das Video zu, darin das eine Cyan-Licht. Daraus kommt der nächste Abschnitt:
-     Das Licht wandert aus der Bildmitte hinter die Kacheln und wird dabei größer und kräftiger
-     (zwei Flächen auf demselben Weg, die kleine geht, die große kommt; nur Verschieben und Deckkraft).
-     Vorwärmen (Regel A.10): Kurz nach dem Laden werden die beiden Lichtflächen mit 3 % Deckkraft wirklich gezeichnet, danach mit 0,2 %
-     nur noch am Leben gehalten (boden). Sonst hakte der Übergang beim allerersten Besuch einmal (79 ms gemessen).
-     Nur die Lichtflächen: Schrift wäre mit 3 % im ersten Bildschirm als Geisterschrift zu sehen (im Prüfbild aufgefallen). */
-  function zeichneEnde(p, w, boden) {
-    var e = weich(zwischen(p, WANN.endeKommt));
-    setze(dunkelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // nie ganz 1: sonst baut der Browser an dieser Stelle die Ebenen um
-    setze(fuss, 'opacity', Math.max(0.002, 1 - e).toFixed(3));          // KI-Hinweis und Linie gehören zur Szene und gehen mit ihr
-    var m = weich(zwischen(w, WEGE_WANN.lichtWandert));
-    var lx = hoch.matches ? LICHT_ZIEL.hoch.x : LICHT_ZIEL.quer.x, ly = hoch.matches ? LICHT_ZIEL.hoch.yInBreiten * mass.kw / mass.kh : LICHT_ZIEL.quer.y;
-    var wx = (lx - 0.5) * mass.kw, wy = (ly - 0.5) * mass.kh;           // Weg des Lichts aus der Mitte der Karte, in Pixeln
-    setze(lichtende, 'opacity', grenze(e * (1 - m), boden, 0.998).toFixed(3));
-    setze(lichtende, 'transform', 'translate3d(' + (wx * m).toFixed(1) + 'px,' + (wy * m).toFixed(1) + 'px,0)' + LICHT_VIERFACH);
-    setze(lichtwege, 'opacity', grenze(e * m, boden, 0.998).toFixed(3));
-    setze(lichtwege, 'transform', 'translate3d(' + (-wx * (1 - m)).toFixed(1) + 'px,' + (-wy * (1 - m)).toFixed(1) + 'px,0)' + LICHT_VIERFACH);
+  /* Ende des Videos: Es steht auf seinem letzten Bild und wird zur kleinen Fläche neben den vier Wegen (von ihr gewählt am 06.12.2026).
+     Der Rahmen (.film-rahmen) wandert an den Platz von .film-ziel und wird so breit und hoch wie er; nur transform, kein Layout.
+     Hat das Ziel eine andere Form als die Karte (Hochformat: ein kleines Bild im Format des Videos), würde das Bild dabei gestaucht: Die innere Hülle (.film-innen)
+     gleicht das aus, das Bild bleibt unverzerrt und füllt die Fläche gerade eben (wie object-fit: cover, gerechnet auf das ganze Video). Die Rundung wächst mit und wird gegen die Verkleinerung gerechnet,
+     damit sie am Ziel so groß ist wie die der Kacheln. Der dunkle Verlauf von oben (.oben) geht, sonst läge er über der oberen Hälfte der kleinen Fläche.
+     Das Licht hinter den Kacheln liegt unter dem Video und blendet ein, während das Video den Platz freigibt. */
+  function zeichneEnde(w) {
+    var t = weich(zwischen(w, WEGE_WANN.videoSchrumpft)), z = mass.ziel;
+    var sx = 1 + (z.b / mass.kw - 1) * t, sy = 1 + (z.h / mass.kh - 1) * t, fuellt = 1 + (Math.max(z.b / mass.fb, z.h / mass.fh) - 1) * t;
+    setze(filmrahmen, 'transform', 'translate3d(' + (z.x * t).toFixed(2) + 'px,' + (z.y * t).toFixed(2) + 'px,0) scale(' + sx.toFixed(5) + ',' + sy.toFixed(5) + ')');
+    setze(filminnen, 'transform', 'scale(' + (fuellt / sx).toFixed(5) + ',' + (fuellt / sy).toFixed(5) + ')');
+    setze(filmrahmen, 'borderRadius', (z.rund * t / sx).toFixed(2) + 'px / ' + (z.rund * t / sy).toFixed(2) + 'px');
+    setze(oben, 'opacity', grenze(1 - t, 0.002, 0.998).toFixed(3));
+    setze(lichtwege, 'opacity', grenze(weich(zwischen(w, WEGE_WANN.licht)), 0.002, 0.998).toFixed(3));
   }
 
   /* Die vier Wege: erst die Frage, dann die Kacheln kurz nacheinander. Nur Deckkraft und ein kleines Stück nach oben (Weg in ganzen Bildpunkten, siehe messe). */
@@ -269,7 +274,15 @@
      roh und stelle: Anteil am ganzen Scrollweg, wie er wirklich steht und weich nachgeführt. Daraus p für das Video (0 bis 1) und w für den Auftritt der vier Wege (0 bis 1).
      Prüfhilfe ?p=: fester Punkt statt Scrollen, 0 bis 1 ist das Video, 1 bis 2 der Auftritt der vier Wege. */
   var festerPunkt = PRUEF.p != null ? PRUEF.p : null;
-  var stelle = 0, letzteZeit = 0, lichtWarmBis = 0;
+  var stelle = 0, letzteZeit = 0, sprungZeit = 0;   // sprungZeit: Zeitpunkt des Klicks auf den Knopf im ersten Bildschirm (0: keiner)
+  /* Vorwärmen der Grafikkarte: Der Browser übersetzt das Zeichenprogramm (Shader) für das verkleinerte, runde Video erst in dem Augenblick, in dem er es zum
+     ersten Mal so zeichnet. Das dauerte genau dort, wo das Schrumpfen beginnt, einmalig rund 160 ms: ein sichtbarer Ruck (gemessen 06.12.2026 mit einem Trace,
+     Wartezeit in SkiaOutputSurfaceImplOnGpu::FinishPaintRenderPass). Darum zeichnet die Seite das Video einmal vorab ein kleines Stück verkleinert: für
+     VORWAERMEN.bilder Bilder, gleich nachdem sein erstes Bild gezeichnet ist, und nur solange der erste Bildschirm noch dunkel ist (dort fällt es nicht auf).
+     w: Stelle im Auftritt, die dabei gezeichnet wird; unter etwa 0.04 reicht die Verkleinerung nicht, der Ruck bleibt.
+     Grenze: Startet der Browser erst mit dieser Seite (so misst pruefung/fluessig_unsichtbar.py), greift das Vorwärmen nicht, dort bleibt ein Bild von 80 ms.
+     Läuft der Browser schon und öffnet dann die Seite, ist die Stelle glatt (Edge und Chrome, längstes Bild um 30 ms). */
+  var VORWAERMEN = { bilder: 3, w: 0.07 }, vorwaermen = 0;
   function takt(zeit) {
     window.requestAnimationFrame(takt);   // zuerst das nächste Bild bestellen: Wirft unten einmal etwas einen Fehler, läuft die Seite beim nächsten Bild weiter
     var dt = letzteZeit ? Math.min(80, zeit - letzteZeit) : 16; letzteZeit = zeit;
@@ -277,11 +290,13 @@
     if (festerPunkt !== null) stelle = roh;
     else { stelle += (roh - stelle) * (1 - Math.exp(-dt / NACHLAUF)); if (Math.abs(roh - stelle) < 0.0002 * VA) stelle = roh; }
     var pRoh = Math.min(1, roh / VA), p = Math.min(1, stelle / VA), w = grenze((stelle - VA) / WA, 0, 1);
+    var blende = sprungZeit ? Math.max(0, 1 - (zeit - sprungZeit) / SPRUNG_BLENDE) : 0;
+    if (!blende) sprungZeit = 0;
     pruefeVideo();
-    if (!lichtWarmBis) lichtWarmBis = zeit + LICHT_VORWAERMEN;
     zeichneVideo(p, pRoh);
-    zeichneAnfang(p);
-    zeichneEnde(p, w, zeit < lichtWarmBis ? 0.03 : 0.002);
+    zeichneAnfang(p, blende);
+    if (vorwaermen > 0) vorwaermen--;
+    zeichneEnde(vorwaermen > 0 && p < WANN.hinweisGeht[1] ? Math.max(w, VORWAERMEN.w) : w);
     zeichneWege(w);
     zeichneFuss(p);
   }
@@ -301,21 +316,26 @@
     }
     if (!bereit && film.readyState >= 2) {
       bereit = true; messe();
+      if (!film.requestVideoFrameCallback) vorwaermen = VORWAERMEN.bilder + 1;
       document.documentElement.setAttribute('data-geladen', 'ja');   // Zeichen für die Leiste (js/leiste.js) und die Prüfhilfen: Das Video ist bereit
     }
   }
   film.addEventListener('loadedmetadata', pruefeVideo);
   film.addEventListener('loadeddata', pruefeVideo);
+  /* Vorwärmen (siehe VORWAERMEN) beginnt, sobald der Browser meldet, dass er ein Bild des Videos wirklich gezeichnet hat. Vorher zeichnet er noch das
+     Standbild (poster), und das Vorwärmen liefe ins Leere. Browser ohne diese Meldung: sobald das erste Bild geladen ist (siehe pruefeVideo). */
+  if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(function () { vorwaermen = VORWAERMEN.bilder + 1; });
   messe();
   waehleFassung();
   window.addEventListener('resize', messe);
   window.addEventListener('resize', waehleFassung);   // Handy gedreht oder Fenster vom Quer- ins Hochformat gezogen
   if (window.ResizeObserver) new ResizeObserver(messe).observe(karte);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(messe);   // der Platz des kleinen Videos hängt an der Höhe der Frage, also an der Schrift
   window.requestAnimationFrame(takt);
 
 
-  /* Der Knopf im ersten Bildschirm überspringt das Video: Die Seite springt ans Ende des Videos (dort ist das Bild schon dunkel), dann treten
-     die vier Wege auf wie beim Scrollen von Hand, nur von selbst. Eine Fahrt durch das ganze Video war zu lang (6 Sekunden, verworfen am 03.12.2026).
+  /* Der Knopf im ersten Bildschirm überspringt das Video: Die Seite springt ans Ende des Videos, der erste Bildschirm blendet dabei kurz aus (SPRUNG_BLENDE,
+     sonst stünde von einem Bild aufs nächste das helle Büro da), dann schrumpft das Video und die vier Wege treten auf wie beim Scrollen von Hand, nur von selbst. Eine Fahrt durch das ganze Video war zu lang (6 Sekunden, verworfen am 03.12.2026).
      stelle wird beim Sprung mitgesetzt, sonst liefe das Video im Nachlauf einmal im Zeitraffer durch. Wer selbst scrollt, tippt oder eine Taste
      drückt, übernimmt wieder. */
   var fahrtNr = 0, wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -323,6 +343,7 @@
     ereignis.preventDefault();
     var von = mass.oben + VA * mass.weg, bis = mass.oben + (VA + WA) * mass.weg, beginn = 0, diese = ++fahrtNr;
     if (window.scrollY >= bis) return;
+    if (!wenigBewegung.matches && window.scrollY < von) sprungZeit = performance.now();   // der erste Bildschirm blendet aus, statt hart zu verschwinden
     window.scrollTo(0, wenigBewegung.matches ? bis : Math.max(von, window.scrollY));
     stelle = scrollAnteil();
     if (wenigBewegung.matches) return;
