@@ -1,6 +1,6 @@
 /* CITECH AI · startseite.js
    Die Fahrt der Startseite: Beim Scrollen spult das Video vor und zurück, die Ebenen davor blenden ein und aus,
-   am Ende kommt der Abschnitt mit den vier Wegen aus dem Dunkel seines Bildschirms.
+   am Ende erscheint der Abschnitt nach dem Video (Bild, Frage, helle Karte, vier Zeilen) aus dem Dunkel seines Bildschirms.
 
    Aufbau dieser Datei:
      1. Einstellungen   alles, was man verstellen kann (Aufnahme, Drehbuch mit allen Zeitpunkten)
@@ -67,31 +67,28 @@
   var DUNKEL = { nachErstemScroll: 0.45, endeHinterzimmer: 0.35 };   // im hellen Büro: 0
   var TITEL_HEBT_SICH = 3;        // beim Gehen wandert der Titel so viele Prozent der Kartenhöhe nach oben
 
-  /* Drehbuch, Teil 2: Auftritt der vier Wege (0 = Video zu Ende, 1 = alles steht). */
+  /* Drehbuch, Teil 2: Auftritt des Abschnitts nach dem Video, im Code "die Wege" (0 = Video zu Ende, 1 = alles steht). */
   var WEGE_WANN = {
-    lichtWandert: [0, 0.6],       // das Licht wandert aus der Bildmitte hinter die Kacheln
-    frage:        [0.22, 0.6],    // die Frage links
-    ersteKachel:  [0.36, 0.72],   // die erste Kachel ...
-    versatz:      0.07,           // ... jede weitere so viel später
-    bedienbarAb:  0.7             // ab hier lassen sich die Kacheln anklicken
+    lichtGeht:    [0, 0.2],       // das Licht in der Bildmitte geht, bevor das Bild erscheint
+    bild:         [0.12, 0.5],    // das große Bild mit seinen Aussparungen und der Frage
+    karte:        [0.4, 0.7],     // die helle Karte unten rechts
+    ersteKachel:  [0.5, 0.8],     // die erste der vier Zeilen ...
+    versatz:      0.05,           // ... jede weitere so viel später
+    bedienbarAb:  0.7             // ab hier lässt sich der Abschnitt anklicken
   };
-  var FRAGE_KOMMT_VON = 2.2, KACHEL_KOMMT_VON = 2.4;   // sie kommen so viele Prozent der Kartenhöhe von unten (wird in messe() auf ganze Bildpunkte gerundet)
-  /* Wohin das Licht wandert: die Mitte der Fläche .licht-wege als Anteil der Karte. Gehört zu Lage und Größe von .licht-wege im CSS.
-     Im Hochformat steht die Fläche in Kartenbreiten von oben (dort ist das Layout nach der Breite gerechnet). */
-  var LICHT_ZIEL = { quer: { x: 0.71, y: 0.53 }, hoch: { x: 0.62, yInBreiten: 1.12 } };
-  var LICHT_VIERFACH = ' scale(4)';   // die Lichtflächen sind im CSS ein Viertel groß gerechnet und fest vierfach vergrößert, das bleibt in jeder Verschiebung stehen
+  var KACHEL_KOMMT_VON = 2.4;     // helle Karte und Zeilen kommen so viele Prozent der Kartenhöhe von unten (wird in messe() auf ganze Bildpunkte gerundet)
 
   var WEGE_NACH_KLICK = 900;      // Millisekunden: So lange dauert der Auftritt der vier Wege nach dem Klick auf den Knopf im ersten Bildschirm
   var NACHLAUF = 160;             // Millisekunden: So weich gleitet die Bewegung dem Scrollen nach
-  var LICHT_VORWAERMEN = 1500;    // Millisekunden nach dem Laden, in denen die Lichtflächen wirklich gezeichnet werden (siehe zeichneEnde)
+  var LICHT_VORWAERMEN = 1500;    // Millisekunden nach dem Laden, in denen die Lichtfläche wirklich gezeichnet wird (siehe zeichneEnde)
 
 
   /* ===== 2. Elemente und Maße ===== */
   function hole(id) { return document.getElementById(id); }
   var geschichte = hole('geschichte'), karte = hole('karte'), film = hole('film');
   var dunkel = hole('dunkel'), himmel = hole('himmel'), ruhe = hole('ruhe'), aussage = hole('aussage'), hinweis = hole('hinweis');
-  var dunkelende = hole('dunkelende'), lichtende = hole('lichtende'), lichtwege = hole('lichtwege');
-  var wege = hole('wege'), frage = hole('frage'), kacheln = [].slice.call(wege.querySelectorAll('.kachel'));
+  var dunkelende = hole('dunkelende'), lichtende = hole('lichtende');
+  var wege = hole('wege'), schau = hole('schau'), hell = hole('hell'), kacheln = [].slice.call(wege.querySelectorAll('.kachel'));
   var fuss = hole('fuss'), weit = hole('weit');
   var hoch = window.matchMedia('(max-aspect-ratio: 1/1)');   // Hochformat, dieselbe Bedingung wie in den Stil-Dateien
 
@@ -109,15 +106,15 @@
   function weich(t) { return t * t * (3 - 2 * t); }                        // sanft anfahren und abbremsen
 
   /* Maße einmal messen, nicht in jedem Bild: Anfang und Länge des Scrollwegs, Breite und Höhe der Karte */
-  var mass = { oben: 0, weg: 1, kw: 1, kh: 1, frageWeg: 0, kachelWeg: 0 };
-  /* Wege von Frage und Kacheln in Pixeln, auf ganze Bildpunkte des Geräts gerundet. Grund: Der Browser rastert die Schrift einer bewegten
+  var mass = { oben: 0, weg: 1, kw: 1, kh: 1, kachelWeg: 0 };
+  /* Weg von heller Karte und Zeilen in Pixeln, auf ganze Bildpunkte des Geräts gerundet. Grund: Der Browser rastert die Schrift einer bewegten
      Ebene nur einmal, und zwar dort, wo sie zuerst steht. Beginnt sie auf einem Bruchteil eines Bildpunkts (2,2 % von 686 Pixeln sind 15,09),
      bleibt die Schrift auch am Ziel unscharf. Mit einem ganzen Weg liegen Anfang und Ziel beide auf ganzen Bildpunkten (gemessen 02.12.2026). */
   function ganzePixel(prozentDerHoehe, hoehe) { var d = window.devicePixelRatio || 1; return Math.round(prozentDerHoehe / 100 * hoehe * d) / d; }
   function messe() {
     var r = geschichte.getBoundingClientRect(), kh = karte.clientHeight;
     mass = { oben: r.top + window.scrollY, weg: Math.max(1, r.height - window.innerHeight), kw: karte.clientWidth, kh: kh,
-             frageWeg: ganzePixel(FRAGE_KOMMT_VON, kh), kachelWeg: ganzePixel(KACHEL_KOMMT_VON, kh) };
+             kachelWeg: ganzePixel(KACHEL_KOMMT_VON, kh) };
   }
   function scrollAnteil() { return grenze((window.scrollY - mass.oben) / mass.weg, 0, 1); }
 
@@ -230,35 +227,28 @@
     setze(hinweis, 'opacity', (gescrollt || p > 0.01) ? Math.max(0.002, 1 - zwischen(p, WANN.hinweisGeht)).toFixed(3) : '1');
   }
 
-  /* Ende des Videos: Das Dunkel seines Bildschirms deckt das Video zu, darin das eine Cyan-Licht. Daraus kommt der nächste Abschnitt:
-     Das Licht wandert aus der Bildmitte hinter die Kacheln und wird dabei größer und kräftiger
-     (zwei Flächen auf demselben Weg, die kleine geht, die große kommt; nur Verschieben und Deckkraft).
-     Vorwärmen (Regel A.10): Kurz nach dem Laden werden die beiden Lichtflächen mit 3 % Deckkraft wirklich gezeichnet, danach mit 0,2 %
+  /* Ende des Videos: Das Dunkel seines Bildschirms deckt das Video zu, darin das eine Cyan-Licht. Aus diesem Dunkel kommt der nächste Abschnitt;
+     das Licht geht vorher, sonst stünde es hinter den Aussparungen des Bildes heller als darin.
+     Vorwärmen (Regel A.10): Kurz nach dem Laden wird die Lichtfläche mit 3 % Deckkraft wirklich gezeichnet, danach mit 0,2 %
      nur noch am Leben gehalten (boden). Sonst hakte der Übergang beim allerersten Besuch einmal (79 ms gemessen).
-     Nur die Lichtflächen: Schrift wäre mit 3 % im ersten Bildschirm als Geisterschrift zu sehen (im Prüfbild aufgefallen). */
+     Nur die Lichtfläche: Schrift wäre mit 3 % im ersten Bildschirm als Geisterschrift zu sehen (im Prüfbild aufgefallen). */
   function zeichneEnde(p, w, boden) {
     var e = weich(zwischen(p, WANN.endeKommt));
     setze(dunkelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // nie ganz 1: sonst baut der Browser an dieser Stelle die Ebenen um
     setze(fuss, 'opacity', Math.max(0.002, 1 - e).toFixed(3));          // KI-Hinweis und Linie gehören zur Szene und gehen mit ihr
-    var m = weich(zwischen(w, WEGE_WANN.lichtWandert));
-    var lx = hoch.matches ? LICHT_ZIEL.hoch.x : LICHT_ZIEL.quer.x, ly = hoch.matches ? LICHT_ZIEL.hoch.yInBreiten * mass.kw / mass.kh : LICHT_ZIEL.quer.y;
-    var wx = (lx - 0.5) * mass.kw, wy = (ly - 0.5) * mass.kh;           // Weg des Lichts aus der Mitte der Karte, in Pixeln
-    setze(lichtende, 'opacity', grenze(e * (1 - m), boden, 0.998).toFixed(3));
-    setze(lichtende, 'transform', 'translate3d(' + (wx * m).toFixed(1) + 'px,' + (wy * m).toFixed(1) + 'px,0)' + LICHT_VIERFACH);
-    setze(lichtwege, 'opacity', grenze(e * m, boden, 0.998).toFixed(3));
-    setze(lichtwege, 'transform', 'translate3d(' + (-wx * (1 - m)).toFixed(1) + 'px,' + (-wy * (1 - m)).toFixed(1) + 'px,0)' + LICHT_VIERFACH);
+    setze(lichtende, 'opacity', grenze(e * (1 - weich(zwischen(w, WEGE_WANN.lichtGeht))), boden, 0.998).toFixed(3));
   }
 
-  /* Die vier Wege: erst die Frage, dann die Kacheln kurz nacheinander. Nur Deckkraft und ein kleines Stück nach oben (Weg in ganzen Bildpunkten, siehe messe). */
+  /* Der Abschnitt nach dem Video: erst das große Bild (mit Aussparungen und Frage, eine Ebene, nur Deckkraft: Sie enthält Schrift und bewegt sich nicht),
+     dann die helle Karte, dann die vier Zeilen kurz nacheinander (Deckkraft und ein kleines Stück nach oben, Weg in ganzen Bildpunkten, siehe messe). */
+  function kommt(el, t) {
+    setze(el, 'opacity', grenze(t, 0.002, 0.998).toFixed(3));
+    setze(el, 'transform', 'translate3d(0,' + ((1 - t) * mass.kachelWeg).toFixed(3) + 'px,0)');
+  }
   function zeichneWege(w) {
-    var tf = weich(zwischen(w, WEGE_WANN.frage));
-    setze(frage, 'opacity', grenze(tf, 0.002, 0.998).toFixed(3));
-    setze(frage, 'transform', 'translate3d(0,' + ((1 - tf) * mass.frageWeg).toFixed(3) + 'px,0)');
-    for (var i = 0; i < kacheln.length; i++) {
-      var tk = weich(teil(w, WEGE_WANN.ersteKachel[0] + i * WEGE_WANN.versatz, WEGE_WANN.ersteKachel[1] + i * WEGE_WANN.versatz));
-      setze(kacheln[i], 'opacity', grenze(tk, 0.002, 0.998).toFixed(3));
-      setze(kacheln[i], 'transform', 'translate3d(0,' + ((1 - tk) * mass.kachelWeg).toFixed(3) + 'px,0)');
-    }
+    setze(schau, 'opacity', grenze(weich(zwischen(w, WEGE_WANN.bild)), 0.002, 0.998).toFixed(3));
+    kommt(hell, weich(zwischen(w, WEGE_WANN.karte)));
+    for (var i = 0; i < kacheln.length; i++) kommt(kacheln[i], weich(teil(w, WEGE_WANN.ersteKachel[0] + i * WEGE_WANN.versatz, WEGE_WANN.ersteKachel[1] + i * WEGE_WANN.versatz)));
     setze(wege, 'pointerEvents', w > WEGE_WANN.bedienbarAb ? 'auto' : 'none');
   }
 

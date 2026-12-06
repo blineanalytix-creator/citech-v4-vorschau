@@ -20,7 +20,7 @@
                          (erzeugt von werkzeuge/spulvideo.py, daraus quervideo.py und hochvideo.py; welche Fassung lädt, entscheidet js/startseite.js)
 
   Ablauf: erster Bildschirm mit Titel (dunkel, ohne Licht), beim Scrollen spult das Video vor und zurück,
-  am Ende kommen aus dem Dunkel seines Bildschirms die vier Wege (Schulungen, Förderung, Beratung, KI-Lösungen).
+  am Ende erscheint aus dem Dunkel seines Bildschirms der nächste Abschnitt: ein großes Bild in einer Form mit zwei Aussparungen (Frage, helle Karte), daneben vier Zeilen.
   Im Hochformat gibt es die Leiste nicht; das Menü fürs Handy ist noch nicht gebaut, das Hochformat insgesamt noch grob.
 
   Vor jedem Umbau den Stand sichern: python werkzeuge/stand_sichern.py <name>
@@ -28,19 +28,19 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=41">
-<link rel="stylesheet" href="css/leiste.css?v=41">
-<link rel="stylesheet" href="css/startseite.css?v=41">
+<link rel="stylesheet" href="css/grund.css?v=42">
+<link rel="stylesheet" href="css/leiste.css?v=42">
+<link rel="stylesheet" href="css/startseite.css?v=42">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=41" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=42" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=41" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=42" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=41" defer blocking="render"></script>
-<script src="js/startseite.js?v=41" defer blocking="render"></script>
+<script src="js/leiste.js?v=42" defer blocking="render"></script>
+<script src="js/startseite.js?v=42" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -67,7 +67,6 @@
         <div class="ruhe" id="ruhe"></div>
         <div class="dunkel-ende" id="dunkelende"></div>
         <div class="licht-ende" id="lichtende"></div>
-        <div class="licht licht-wege" id="lichtwege"></div>
 
         <!-- Kopf: Logo, Menü, Aktion. Der Schleier dunkelt die Seite ab, solange ein Bereich des Menüs offen ist. -->
         <div class="schleier" id="schleier"></div>
@@ -136,33 +135,24 @@
           <a class="knopf" id="hauptknopf" href="#">Zu den Angeboten <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-runter"/></svg></span></a>
         </div>
 
-        <!-- Abschnitt nach dem Video: kommt aus dem Dunkel seines Bildschirms. Die vier Namen sind die Menüpunkte. -->
+        <!-- Abschnitt nach dem Video: kommt aus dem Dunkel seines Bildschirms -->
         <div class="wege" id="wege">
-          <div class="frage" id="frage">
-            <h2><span class="zeile">Consectetur</span> <span class="zeile">adipiscing elit</span></h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+          <!-- Das Bild steht in einer Form mit zwei Aussparungen (Vorbild Ideen/Mensch/IMG_1651.PNG, von ihr gewählt am 06.12.2026): unten links die Frage,
+               unten rechts Platz für die helle Karte. Bild, Aussparungen und Frage sind EINE Ebene und erscheinen gemeinsam.
+               PLATZHALTERBILD: Das Motiv steht noch nicht fest (gedacht: das Nachher, etwa eine Schulung). Ist das endgültige Bild mit KI erzeugt, braucht es seinen eigenen Hinweis. -->
+          <div class="schau" id="schau">
+            <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/platzhalter-ende-hoch.webp"><img src="assets/platzhalter-ende-quer.webp" alt="" decoding="async"></picture>
+            <div class="kerbe"></div>
+            <div class="frage"><h2><span class="zeile">Consectetur</span> <span class="zeile">adipiscing elit</span></h2></div>
           </div>
+          <!-- Helle Karte in der rechten Aussparung (im Hochformat entfällt sie) -->
+          <a class="hell" id="hell" href="#"><strong>Lorem ipsum dolor</strong><span class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+          <!-- Vier Zeilen rechts neben dem Bild. Nur Platzhaltertext (ihr Wunsch vom 06.12.2026): Die vier Bereiche stehen schon oben in der Leiste -->
           <div class="kacheln">
-            <a class="kachel" id="kachel0" href="#">
-              <strong>Schulungen</strong>
-              <span class="text">Lorem ipsum dolor sit amet consectetur.</span>
-              <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span>
-            </a>
-            <a class="kachel" id="kachel1" href="#">
-              <strong>Förderung</strong>
-              <span class="text">Sed do eiusmod tempor incididunt ut labore.</span>
-              <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span>
-            </a>
-            <a class="kachel" id="kachel2" href="#">
-              <strong>Beratung</strong>
-              <span class="text">Ut enim ad minim veniam quis nostrud.</span>
-              <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span>
-            </a>
-            <a class="kachel" id="kachel3" href="#">
-              <strong>KI-Lösungen</strong>
-              <span class="text">Duis aute irure dolor in reprehenderit.</span>
-              <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span>
-            </a>
+            <a class="kachel" id="kachel0" href="#"><strong>Lorem ipsum</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+            <a class="kachel" id="kachel1" href="#"><strong>Dolor sit amet</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+            <a class="kachel" id="kachel2" href="#"><strong>Consectetur</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+            <a class="kachel" id="kachel3" href="#"><strong>Adipiscing elit</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
           </div>
         </div>
 
