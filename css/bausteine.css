@@ -20,7 +20,7 @@
      7. Hochformat (Handy)
      8. Hellmodus
 
-   Seiten aus dem Baukasten: schulungen.html (seit 06.12.2026). Noch mit eigenen Größen: Startseite, Dialog der Seite Erstgespräch, Leiste, Hauptknopf. */
+   Seiten aus dem Baukasten: schulungen.html und die vier Modulseiten (seit 06.12.2026; modul-ki-anwender.html als einzige schon mit Art 5 "Ansicht"). Noch mit eigenen Größen: Startseite, Dialog der Seite Erstgespräch, Leiste, Hauptknopf. */
 
 
 /* ---------- 1. Flächen und Farben (dunkel; die Werte für hell stehen am Ende der Datei) ---------- */
@@ -130,7 +130,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
      .ansicht    die Komposition darin. Sie kann auch direkt im ersten Bildschirm stehen (.karte.flach), dann beginnt sie unter der Leiste.
      .form       das große Foto oder Video. Aussparungen (.ecke) sind Flächen in der Farbe des Abschnitts über dem Bild, zwei Eckstücke runden den Übergang
                  (derselbe Bau wie .titel-ecke); deshalb braucht der Abschnitt eine Farbe ohne Verlauf (--flach). Wo eine Aussparung sitzt, sagt ihre Klasse
-                 (.unten-links, .unten-rechts, .oben-links, .oben-rechts). Sie trägt den Titel oder ist leer (.leer) und macht Platz für die Karte, die ins Bild ragt.
+                 (.unten-links, .unten-rechts, .oben-links; oben rechts gibt es noch nicht, weil keine Seite es braucht). Sie trägt den Titel oder ist leer (.leer) und macht Platz für die Karte, die ins Bild ragt.
      .reihen     schmale Zeilen neben dem Bild (a.reihe: eine Auswahl mit Pfeil; li.reihe: ein Stichwort mit Haken, nicht anklickbar)
      .blickfang  die eine Karte in der umgekehrten Farbe (dazu .umgekehrt): der eine helle Punkt des Bildschirms. Sie ragt ein Stück ins Bild.
      .eckzeile   statt der Karte: eine einzelne Zeile in der Aussparung (für den ruhigen Bildschirm mit Video)
@@ -141,11 +141,12 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .ansicht { --spalte: 20cqw;     /* Breite der Spalte mit den Zeilen */
            --fuge: 2cqw;        /* Abstand zwischen Bild und Spalte */
            --luft: 1.2cqw;      /* Abstand zwischen Bild und Karte */
-           --fang-b: 31cqw; --fang-h: 26cqh;   /* die Karte in der umgekehrten Farbe */
-           position: absolute; left: var(--rand); right: var(--rand); top: 14cqh; bottom: 6cqh; }
+           --fang-b: max(31cqw, 290px); --fang-h: max(26cqh, 12.5cqw, 150px);   /* die Karte in der umgekehrten Farbe. Die Untergrenzen gelten in flachen Fenstern
+                                                                                  (Handy quer, breites niedriges Fenster): Dort bräuchte ihr Inhalt sonst mehr Höhe, als sie hat */
+           position: absolute; left: var(--rand); right: var(--rand); top: max(14cqh, 72px); bottom: 6cqh; }   /* 72px: Die Leiste wird nicht niedriger, das Bild beginnt immer unter ihr */
 .schirm > .ansicht { top: var(--rand); bottom: var(--rand); }
 .ansicht.ganz { --spalte: 0px; --fuge: 0px; }
-.ansicht.mit-zeile { --fang-b: 28cqw; --fang-h: 11cqh; }   /* Platz für die eine Zeile statt der Karte */
+.ansicht.mit-zeile { --fang-b: max(28cqw, 310px); --fang-h: max(11cqh, 56px); }   /* Platz für die eine Zeile statt der Karte */
 .ansicht h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
 .ansicht h2 { font-size: min(var(--gr-titel), 8.6cqh); }
 .ansicht .vorzeile { margin: 0 0 .6cqw; font: 600 var(--gr-text)/1.2 var(--lese); }   /* etwa "Modul 1": Die Nummer steht nie im Titel und nie mit Doppelpunkt */
@@ -165,9 +166,6 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .oben-links { left: 0; top: 0; padding: 0 2.2cqw 1.5cqw 0; border-bottom-right-radius: var(--rund); --mitte: 100% 100%; }
 .oben-links::before { left: 0; top: 100%; }
 .oben-links::after { left: 100%; top: 0; }
-.oben-rechts { right: 0; top: 0; padding: 0 0 1.5cqw 2.2cqw; border-bottom-left-radius: var(--rund); --mitte: 0 100%; }
-.oben-rechts::before { right: 0; top: 100%; }
-.oben-rechts::after { right: 100%; top: 0; }
 /* leere Aussparung: so groß wie der Teil der Karte, der ins Bild ragt, plus die Luft um sie */
 .ecke.leer { padding: 0; width: calc(var(--fang-b) - var(--spalte) - var(--fuge) + var(--luft)); height: calc(var(--fang-h) + var(--luft)); }
 
@@ -179,7 +177,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .blickfang strong { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; text-wrap: balance; }
 .blickfang .wert { margin-top: .4cqw; font: 600 var(--gr-seitentitel)/1 var(--titel); letter-spacing: -.04em; }
 .blickfang .text { font: 400 var(--gr-text)/1.45 var(--lese); }
-.blickfang .knopf { align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }
+.blickfang .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }   /* flex: none: Der Knopf wird nie gestaucht */
 /* Video in der Form: der Knopf zum Anhalten unten links im Bild, in beiden Modi hell auf dem dunklen Video */
 .form .video-halt { right: auto; left: 1.4cqw; bottom: 1.4cqw; color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); }
 
@@ -304,7 +302,6 @@ a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
   .unten-links { padding: 3.4cqw 5cqw 0 0; }
   .unten-rechts { padding: 3.4cqw 0 0 5cqw; }
   .oben-links { padding: 0 5cqw 3.4cqw 0; }
-  .oben-rechts { padding: 0 0 3.4cqw 5cqw; }
   .ecke.leer { display: none; }
   .ecke h2 .zeile { white-space: nowrap; }
   .ansicht .vorzeile { margin-bottom: 1.6cqw; }
