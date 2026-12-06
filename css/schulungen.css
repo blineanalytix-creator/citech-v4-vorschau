@@ -42,7 +42,6 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .block p, .punkte li { font: 400 max(1.35cqw, 17px)/1.5 var(--lese); text-wrap: pretty; }
 
 /* Module */
-.module-kopf { display: grid; grid-template-columns: 1fr 30cqw; align-items: end; gap: 3cqw; }
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 19cqw); gap: 1cqw; margin-top: 3.6cqw; }
 .modul { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 1.8cqw; border-radius: var(--rund); background: var(--ton); color: inherit; text-decoration: none; }
 .modul.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); }
@@ -85,7 +84,6 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 /* Förderung */
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: start; }
 .einleitung { margin-top: 1.8cqw; max-width: 30cqw; }
-.module-kopf .einleitung { margin-top: 0; }
 .weiter { display: inline-flex; align-items: center; gap: 1.2cqw; margin-top: 2.6cqw; color: inherit; text-decoration: none; font: 600 max(1.35cqw, 17px)/1 var(--titel); }
 .punkte { margin: 0; padding: 0; list-style: none; }
 .punkte li { padding: 1.7cqw 0; border-top: 1px solid var(--linie); }
@@ -117,7 +115,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
   .block h3 { font-size: 6cqw; }
   .block p, .punkte li { font-size: max(4.4cqw, 16px); }
 
-  .module-kopf, .zwei { grid-template-columns: 1fr; gap: 5cqw; }
+  .zwei { grid-template-columns: 1fr; gap: 5cqw; }
   .einleitung { max-width: 100%; margin-top: 5cqw; }
   .bento { grid-template-columns: 1fr; grid-template-rows: none; gap: 2.6cqw; margin-top: 8cqw; }
   .modul, .modul.gross, .modul.breit { grid-column: auto; grid-row: auto; padding: 5cqw; }
