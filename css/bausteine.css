@@ -51,6 +51,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 /* ---------- 3. Erster Bildschirm ---------- */
 .auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: 39cqw 1fr; gap: 3cqw; }
 .auftakt-text { align-self: center; }
+.auftakt .vorzeile { margin: 0 0 1cqw; max-width: none; font: 600 var(--gr-text)/1.2 var(--lese); }   /* kurze Zeile über dem Titel, etwa "Modul 1, KI-Anwender": Die Nummer steht nie im Titel */
 .auftakt h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
 .auftakt p { margin-top: min(2.2cqw, 4.4cqh); max-width: 30cqw; font: 400 var(--gr-text)/1.5 var(--lese); text-wrap: balance; }
 .auftakt-bild { position: relative; overflow: hidden; border-radius: var(--rund); }
@@ -175,6 +176,7 @@ a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
   .auftakt { top: 13.5cqh; bottom: 3.4cqh; grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 7cqw; }
   .auftakt h1 { line-height: 1.07; }
   .auftakt p { margin-top: 4.5cqw; max-width: 100%; }
+  .auftakt .vorzeile { margin: 0 0 2.6cqw; }
   .auftakt-bild { order: 2; }
   .auftakt-bild img { position: absolute; inset: 0; }
 
