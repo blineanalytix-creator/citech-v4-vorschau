@@ -1,0 +1,235 @@
+/* CITECH AI · bausteine.css
+   Der Baukasten (Design-System, seit 06.12.2026): feste Bausteine, aus denen die Seiten zusammengesetzt werden. Eine neue Seite ordnet sie an und bringt nur ihren Inhalt mit.
+   Reihenfolge in der Seite: grund.css, leiste.css, bausteine.css, dann, falls nötig, die Datei der Seite.
+   Übersicht aller Bausteine zum Ansehen: baukasten.html. Die Regeln dahinter: Projekt/REGELN-AUFBAU.md und Regel 0b in Projekt/REGELN-VOR-DEM-BAUEN.md.
+
+   Inhalt:
+     1. Flächen und Farben   .karte, .block, .umgekehrt (Karte in der umgekehrten Farbe: hell im Dunkelmodus)
+     2. Schrift              Titel, Lesetext, Liste, Link mit Pfeil (Größen: --gr-..., Abstände: --luft-..., beide in grund.css)
+     3. Erster Bildschirm    .auftakt (Aussage und Knopf links, Bild rechts)
+     4. Abschnitte           .folge mit .block; vier Arten, die sich abwechseln (Regel 0b: nie zweimal dieselbe hintereinander):
+          .geteilt              wie der Schluss der Startseite ("Fassung A"): Bild in der Form mit Aussparung, Titel in der Aussparung, daneben Zeilen oder Text
+          .geteilt.gespiegelt   dasselbe mit dem Bild rechts
+          .video                ein ruhiges Video hinter allem, die Schrift steht auf einem Tuch
+          .raster               Titel und Bento-Raster aus Karten
+        dazu .schluss (eine Frage, ein Knopf)
+     5. Karten               .fach im .bento; fünf Arten: .produkt, .vorteil, .zahl, .stimme, .profil; Größen .gross (2 × 2) und .breit (2 × 1)
+     6. Antwort auf die Maus
+     7. Hochformat (Handy)
+     8. Hellmodus
+
+   Noch nicht umgezogen: schulungen.css enthält dieselben Bausteine unter älteren Namen (.modul statt .fach). Die Seite Schulungen zieht um, sobald sie den Baukasten gesehen hat. */
+
+
+/* ---------- 1. Flächen und Farben (dunkel; die Werte für hell stehen am Ende der Datei) ---------- */
+.karte, .block { background: var(--flaeche); color: var(--schrift);
+                 --ton: rgba(var(--offwhite-rgb), .06);           /* Tönung der Karten auf der Fläche */
+                 --linie: rgba(var(--schrift-rgb), .22);          /* Trennlinie in Listen */
+                 --um-flaeche: var(--offwhite); --um-schrift: var(--tinte); --um-schrift-rgb: var(--tinte-rgb);   /* umgekehrte Farbe: hell im Dunkelmodus */
+                 --flach: #04070A;                                /* die Fläche als eine Farbe ohne Verlauf: Abschnitte mit Aussparung brauchen sie (.geteilt) */
+                 --rund: 1.6cqw; }
+.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); --schrift: var(--um-schrift); --schrift-rgb: var(--um-schrift-rgb); --gegen: var(--um-flaeche); --flach: var(--um-flaeche); }
+
+
+/* ---------- 2. Schrift ---------- */
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
+.block h2 { font: 600 var(--gr-titel)/1.08 var(--titel); letter-spacing: -.03em; }
+.block h3 { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
+.block p, .punkte li { font: 400 var(--gr-text)/1.5 var(--lese); text-wrap: pretty; }
+.einleitung { margin-top: var(--luft-text); max-width: 30cqw; }   /* kurze Zeilen: höchstens rund 60 Zeichen */
+/* Link mit Pfeil im Kreis: der zweite Weg neben dem Hauptknopf */
+.weiter { display: inline-flex; align-items: center; gap: 1.2cqw; margin-top: 2.6cqw; font: 600 var(--gr-text)/1 var(--titel); }
+/* Liste mit feinen Linien: je Punkt ein Stichwort und ein Satz */
+.punkte { margin: 0; padding: 0; list-style: none; }
+.punkte li { padding: 1.7cqw 0; border-top: 1px solid var(--linie); }
+.punkte li:last-child { border-bottom: 1px solid var(--linie); }
+.punkte strong { display: block; margin-bottom: .4cqw; font: 600 var(--gr-kartentitel)/1.2 var(--titel); letter-spacing: -.01em; }
+.block img, .auftakt img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+
+/* ---------- 3. Erster Bildschirm ---------- */
+.auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: 39cqw 1fr; gap: 3cqw; }
+.auftakt-text { align-self: center; }
+.auftakt h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
+.auftakt p { margin-top: min(2.2cqw, 4.4cqh); max-width: 30cqw; font: 400 var(--gr-text)/1.5 var(--lese); text-wrap: balance; }
+.auftakt-bild { position: relative; overflow: hidden; border-radius: var(--rund); }
+
+
+/* ---------- 4. Abschnitte: jeder eine eigene Karte, so breit wie die erste; Inhalte messen sich an ihrer Breite (cqw) ---------- */
+.folge { display: grid; gap: 1.4vw; padding: 0 1.4vw 1.4vw; background: var(--grund); }
+.block { container-type: inline-size; border-radius: 2.2vw; }
+.block-in { padding: var(--luft-block) var(--rand); }
+
+/* Art 1 und 2, geteilt: Bild in der Form mit Aussparung, der Titel steht in der Aussparung, daneben Zeilen (.reihen) oder Text (.seite).
+   Die Aussparung ist eine Fläche in der Farbe des Abschnitts über dem Bild, zwei kleine Eckstücke runden das Bild dort, wo es an sie stößt
+   (derselbe Bau wie am Schluss der Startseite). Deshalb hat dieser Abschnitt eine Farbe ohne Verlauf (--flach). */
+.geteilt { background: var(--flach); }
+.geteilt .block-in { --spalte: 30cqw;      /* Breite der Spalte neben dem Bild */
+                     --bild-hoch: 38cqw;   /* Höhe des Bilds */
+                     display: grid; grid-template-columns: 1fr var(--spalte); gap: 2cqw; padding: var(--rand); }
+.gespiegelt .block-in { grid-template-columns: var(--spalte) 1fr; }
+.gespiegelt .bild-form { order: 2; }
+/* Die Rundung sitzt am Bild, nicht am Rahmen: Der Rahmen schnitte sonst auch die Aussparung rund, und an ihrer äußeren Ecke bliebe ein feiner Bogen stehen */
+.bild-form { position: relative; height: var(--bild-hoch); }
+.bild-form img { position: absolute; inset: 0; border-radius: var(--rund); }
+.titel-ecke { position: absolute; left: 0; bottom: 0; padding: 1.5cqw 2.2cqw 0 0; background: var(--flach); border-top-right-radius: var(--rund); }
+.titel-ecke::before, .titel-ecke::after { content: ""; position: absolute; width: var(--rund); height: var(--rund);
+                                          background: radial-gradient(circle at 100% 0, transparent calc(var(--rund) - .5px), var(--flach) var(--rund)); }
+.titel-ecke::before { left: 0; bottom: 100%; }
+.titel-ecke::after { left: 100%; bottom: 0; }
+.gespiegelt .titel-ecke { left: auto; right: 0; padding: 1.5cqw 0 0 2.2cqw; border-radius: var(--rund) 0 0 0; }
+.gespiegelt .titel-ecke::before, .gespiegelt .titel-ecke::after { background: radial-gradient(circle at 0 0, transparent calc(var(--rund) - .5px), var(--flach) var(--rund)); }
+.gespiegelt .titel-ecke::before { left: auto; right: 0; }
+.gespiegelt .titel-ecke::after { left: auto; right: 100%; }
+/* Zeilen neben dem Bild: teilen sich seine Höhe */
+.reihen { display: grid; grid-auto-rows: 1fr; gap: var(--luft-karten); }
+.reihe { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: 0 1.4cqw 0 1.8cqw; border-radius: var(--rund);
+         background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
+.reihe strong { font: 600 var(--gr-kartentitel)/1.1 var(--titel); letter-spacing: -.02em; }
+.reihe .kreis { flex: none; }
+/* Text neben dem Bild */
+.seite { align-self: center; }
+.seite .einleitung { margin-top: 0; }
+.seite .punkte { margin-top: var(--luft-text); }
+
+/* Art 3, Video: ein ruhiges Video hinter allem, ohne weitere Effekte. Die Schrift steht links auf einem fast deckenden Tuch, rechts bleibt das Video frei.
+   Der Abschnitt ist in beiden Modi dunkel (das Video ist seine Fläche). Geladen und gestartet wird das Video erst, wenn der Abschnitt ins Bild kommt (js/bausteine.js);
+   bis dahin und bei "weniger Bewegung" steht sein erstes Bild. Der kleine Knopf hält es an. */
+.video { position: relative; overflow: hidden; isolation: isolate; display: grid; align-items: center; min-height: 46cqw; background: var(--buehne); color: var(--offwhite);
+         --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }
+.video-grund { position: absolute; inset: 0; z-index: -1; }
+.video-grund video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tuch { position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(var(--buehne-rgb), .96) 0%, rgba(var(--buehne-rgb), .96) 34%, rgba(var(--buehne-rgb), .5) 52%, rgba(var(--buehne-rgb), 0) 70%); }
+.video .block-in { max-width: 46cqw; }
+.video-halt { position: absolute; right: var(--rand); bottom: var(--rand); margin: 0; padding: 0; border: 0; background: rgba(var(--buehne-rgb), .5); color: inherit; }
+.video-halt .an, .video-halt[aria-pressed="true"] .aus { display: none; }
+.video-halt[aria-pressed="true"] .an { display: block; }
+
+/* Art 4, Raster: der Titel, darunter Karten verschiedener Größe (die Karten stehen in Teil 5) */
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 19cqw; gap: var(--luft-karten); margin-top: var(--luft-titel); }
+
+/* Abschluss: die Frage in der Mitte, dahinter das eine Cyan-Licht */
+.schluss { position: relative; overflow: hidden; isolation: isolate; text-align: center; }
+.schluss .block-in { padding-top: 9cqw; padding-bottom: 9cqw; }
+.schluss-licht { position: absolute; z-index: -1; left: 20cqw; right: 20cqw; top: 46%; height: 44cqw; pointer-events: none;
+                 background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .42) 0%, rgba(2, 176, 244, .26) 24%, rgba(var(--lichtblau-rgb), .12) 48%, rgba(var(--lichtblau-rgb), 0) 80%); }
+
+
+/* ---------- 5. Karten: ein Fach im Bento-Raster. Der Rang entsteht durch Größe und Platz, nicht durch Farbe. ---------- */
+.fach { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: var(--luft-innen); border-radius: var(--rund); background: var(--ton); color: inherit; }
+.fach.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); }
+.fach strong { font: 600 var(--gr-kartentitel)/1.1 var(--titel); letter-spacing: -.02em; }
+.fach .angabe { margin-top: .7cqw; font: 600 var(--gr-klein)/1.2 var(--lese); }
+.fach .text { margin-top: auto; font: 400 var(--gr-text)/1.45 var(--lese); }
+.fach > .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
+.fach.gross { grid-column: span 2; grid-row: span 2; padding: 2.4cqw; }
+.fach.gross strong { font-size: var(--gr-titel); }
+.fach.gross .text { margin-top: 1.6cqw; max-width: 26cqw; }
+.fach.gross img { flex: 1 1 0; min-height: 0; margin-top: 2cqw; border-radius: calc(var(--rund) - .4cqw); }   /* das Bild nimmt die Höhe, die der Text übrig lässt */
+.fach.gross > .kreis { right: 2cqw; top: 2cqw; }
+.fach.breit { grid-column: span 2; }
+.fach.mit-bild { padding-right: 50%; }
+.fach.mit-bild img { position: absolute; right: 0; top: 0; width: 46%; }
+.fach.mit-bild > .kreis { right: calc(46% + 1.4cqw); }
+
+/* Vorteilskarte: ein Nutzen. Symbol, Stichwort, kurzer Satz, Pfeil */
+.zeichen { display: grid; place-items: center; width: 3.6cqw; aspect-ratio: 1; border-radius: .9cqw; background: rgba(var(--schrift-rgb), .1); }
+.zeichen svg { width: 46%; height: 46%; }
+.vorteil strong { margin-top: auto; }
+.vorteil .text { margin-top: .7cqw; }
+/* Zahlenkarte: eine Zahl, groß, darunter, was sie zählt */
+.zahl .wert { margin-top: auto; font: 600 var(--gr-seitentitel)/1 var(--titel); letter-spacing: -.04em; }
+.zahl .text { margin-top: .5cqw; }
+/* Kundenstimme: Sterne, Zitat, wer es sagt */
+.sterne { display: flex; gap: .3cqw; }
+.sterne svg { width: 1.5cqw; height: 1.5cqw; }
+.stimme blockquote { margin-top: 1.2cqw; font: 400 var(--gr-text)/1.5 var(--lese); }
+.stimme figcaption { display: grid; margin-top: auto; }
+/* Profilkarte: Foto, Name, Rolle */
+.portrait { flex: 1 1 0; min-height: 0; display: grid; place-items: center; margin-bottom: 1.3cqw; border-radius: calc(var(--rund) - .4cqw); background: rgba(var(--schrift-rgb), .08); }
+.portrait svg { width: 4.4cqw; height: 4.4cqw; }
+
+
+/* ---------- 6. Antwort auf die Maus (ihr Wunsch vom 06.12.2026) ----------
+   Nur was sich anklicken lässt (a.fach, a.reihe, .weiter), in derselben Art wie die Antworten im Dialog: Die Karte hebt sich ein Stück, bekommt Rand und Schatten,
+   der Kreis mit dem Pfeil füllt sich. Am Handy gibt es das nicht (kein Zeiger). Mit der Tastatur zeigt der Ring aus grund.css die Karte an. */
+a.fach, a.reihe { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
+a.fach > .kreis, .reihe .kreis, .weiter .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
+a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
+@media (hover: hover) {
+  a.fach:hover, a.reihe:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
+  a.fach:hover > .kreis, a.reihe:hover .kreis, .weiter:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.fach, a.reihe, a.fach > .kreis, .reihe .kreis, .weiter .kreis, .video-halt { transition: none; }
+  a.fach:hover, a.reihe:hover { transform: none; }
+}
+
+
+/* ---------- 7. Hochformat (Handy): alles in einer Spalte ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .karte, .block { --rund: 5cqw; }
+  .auftakt { top: 13.5cqh; bottom: 3.4cqh; grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 7cqw; }
+  .auftakt h1 { line-height: 1.07; }
+  .auftakt p { margin-top: 4.5cqw; max-width: 100%; }
+  .auftakt-bild { order: 2; }
+  .auftakt-bild img { position: absolute; inset: 0; }
+
+  .folge { gap: 2.4vw; padding: 0 2.4vw 2.4vw; }
+  .block { border-radius: 6vw; }
+  .block h2 { text-wrap: balance; }
+  .block h2 .zeile { white-space: normal; }   /* lange Titel dürfen am Handy selbst umbrechen (auch für die englische Fassung) */
+  .einleitung { max-width: 100%; }
+  .weiter { gap: 3.2cqw; margin-top: 7cqw; }
+  .weiter .kreis { height: 40px; }
+  .punkte li { padding: 5cqw 0; }
+  .punkte strong { margin-bottom: 1.2cqw; }
+
+  /* geteilt: oben das Bild mit dem Titel in der Aussparung, darunter Zeilen oder Text. Links und rechts gibt es nicht; gespiegelt heißt hier: Der Titel steht in der rechten Ecke. */
+  .geteilt .block-in, .gespiegelt .block-in { --bild-hoch: 74cqw; grid-template-columns: 1fr; gap: 3.4cqw; }
+  .gespiegelt .bild-form { order: 0; }
+  .titel-ecke { padding: 3.4cqw 5cqw 0 0; }
+  .gespiegelt .titel-ecke { padding: 3.4cqw 0 0 5cqw; }
+  .titel-ecke h2 .zeile { white-space: nowrap; }
+  .reihen { grid-auto-rows: 17cqw; }
+  .reihe { gap: 4cqw; padding: 0 4cqw 0 5.4cqw; }
+  .reihe .kreis { height: 40px; }
+  .seite { padding: 4cqw 0 3cqw; }
+
+  /* Video: Das Tuch deckt von unten, oben bleibt das Video frei; die Schrift steht unten */
+  .video { align-items: end; min-height: 140cqw; }
+  .tuch { background: linear-gradient(180deg, rgba(var(--buehne-rgb), .1) 0%, rgba(var(--buehne-rgb), .2) 30%, rgba(var(--buehne-rgb), .93) 52%, rgba(var(--buehne-rgb), .96) 100%); }
+  .video .block-in { max-width: none; padding-bottom: 24cqw; }
+  .video-halt { height: 40px; }
+
+  .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .fach, .fach.gross, .fach.breit { grid-column: auto; grid-row: auto; padding: var(--luft-innen); }
+  .fach .angabe { margin-top: 2cqw; }
+  .fach .text, .fach.gross .text { margin-top: 4cqw; max-width: 100%; }
+  .fach > .kreis, .fach.gross > .kreis, .fach.mit-bild > .kreis { right: 4cqw; top: 4cqw; height: 40px; }
+  .fach.gross img { flex: none; margin-top: 6cqw; height: 46cqw; border-radius: 3.6cqw; }
+  .fach.mit-bild img { display: none; }
+  .zeichen { width: 12cqw; border-radius: 3cqw; }
+  .vorteil strong { margin-top: 7cqw; }
+  .vorteil .text { margin-top: 2cqw; }
+  .zahl .wert { margin-top: 5cqw; }
+  .zahl .text { margin-top: 1.5cqw; }
+  .sterne { gap: 1cqw; }
+  .sterne svg { width: 5cqw; height: 5cqw; }
+  .stimme blockquote { margin-top: 4cqw; }
+  .stimme figcaption { margin-top: 5cqw; }
+  .portrait { flex: none; height: 46cqw; margin-bottom: 5cqw; border-radius: 3.6cqw; }
+  .portrait svg { width: 13cqw; height: 13cqw; }
+
+  .schluss .block-in { padding-top: 20cqw; padding-bottom: 20cqw; }
+  .schluss-licht { left: -10cqw; right: -10cqw; top: 52%; height: 100cqw; }
+}
+
+
+/* ---------- 8. Hellmodus: die Karten heller, die umgekehrte Karte dunkel (alles Übrige wechselt in grund.css) ---------- */
+html.hell .karte, html.hell .block { --ton: rgba(255, 255, 255, .6); --um-flaeche: var(--tinte); --um-schrift: var(--offwhite); --um-schrift-rgb: var(--offwhite-rgb);
+                                     --flach: #E9E9ED; }   /* der mittlere Ton des grauen Verlaufs aus grund.css */
+html.hell .umgekehrt { --flach: var(--um-flaeche); }
+html.hell .schluss-licht { display: none; }   /* kein blaues Leuchten auf heller Fläche (ihr Urteil vom 04.12.2026) */

@@ -1,0 +1,16 @@
+/* CITECH AI · baukasten.css
+   Nur für die Übersicht baukasten.html: die Tafel, die die fünf Schriftgrößen zeigt. Alle Bausteine selbst stehen in bausteine.css. */
+
+.stufen { margin: var(--luft-titel) 0 0; padding: 0; list-style: none; }
+.stufen li { display: grid; grid-template-columns: 1fr 30cqw; align-items: baseline; gap: 3cqw; padding: 1.6cqw 0; border-top: 1px solid var(--linie); }
+.stufen li:last-child { border-bottom: 1px solid var(--linie); }
+.stufen .wo { font: 400 var(--gr-text)/1.4 var(--lese); }
+.stufe-5 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
+.stufe-4 { font: 600 var(--gr-titel)/1.08 var(--titel); letter-spacing: -.03em; }
+.stufe-3 { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
+.stufe-2 { font: 400 var(--gr-text)/1.5 var(--lese); }
+.stufe-1 { font: 600 var(--gr-klein)/1.2 var(--lese); }
+
+@media (max-aspect-ratio: 1/1) {
+  .stufen li { grid-template-columns: 1fr; gap: 1.5cqw; padding: 4.4cqw 0; }
+}

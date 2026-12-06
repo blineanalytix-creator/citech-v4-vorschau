@@ -43,6 +43,23 @@
 
   --rand: 4.6cqw;          /* Abstand des Inhalts vom linken und rechten Rand der Karte */
 
+  /* Schriftreihe (seit 06.12.2026, Regel aus REGELN-AUFBAU.md, Abschnitt 1): fünf Größen mit deutlichen Stufen. Neue Abschnitte nehmen nur diese;
+     zwei Größen, die einen oder zwei Pixel auseinanderliegen, wirken wie ein Versehen. Der kleinste Wert hinter dem Komma gilt in schmalen Fenstern:
+     Auch dort bleibt der Abstand zwischen klein (14) und Text (17) deutlich. Die Werte fürs Hochformat stehen gleich unter diesem Block.
+     Noch nicht umgestellt: Leiste, Hauptknopf, Dialog, Startseite und schulungen.css (dort stehen noch 15, 16 und 17 Pixel nebeneinander). */
+  --gr-klein: max(1.1cqw, 14px);         /* Angaben in Karten */
+  --gr-text: max(1.35cqw, 17px);         /* Lesetext */
+  --gr-kartentitel: max(1.9cqw, 21px);   /* Titel in Karten und Zeilen */
+  --gr-titel: 3.6cqw;                    /* Titel eines Abschnitts */
+  --gr-seitentitel: min(5.2cqw, 13cqh);  /* Titel im ersten Bildschirm (Regel A.1: 5,2 % der Kartenbreite) */
+
+  /* Abstände (seit 06.12.2026): fünf Stufen. Was zusammengehört, steht nah; zwischen Gruppen liegt die nächste Stufe (Regel der Nähe). */
+  --luft-karten: 1cqw;     /* zwischen Karten und Zeilen */
+  --luft-innen: 1.8cqw;    /* Innenabstand einer Karte */
+  --luft-text: 1.8cqw;     /* vom Titel zum Satz darunter */
+  --luft-titel: 3.6cqw;    /* vom Titel eines Abschnitts zu seinem Inhalt */
+  --luft-block: 6.4cqw;    /* Innenabstand eines Abschnitts oben und unten */
+
   /* Farben nach ihrer Aufgabe. Hier stehen die Werte für dunklen Grund; eine Seite mit heller Fläche setzt sie für den Hellmodus neu
      (class="hell" am html-Element, gesetzt von js/modus.js; die Werte stehen gleich unter diesem Block). Wer eine Farbe für Text, Linien oder den Hauptknopf braucht,
      nimmt diese Namen und nicht --offwhite oder --prueflicht direkt: Dann wechselt die Stelle von selbst mit. */
@@ -59,7 +76,9 @@
   --tiefe: rgba(0, 0, 0, .8);            /* Schatten unter einer Karte, die sich hebt (Antworten im Dialog, Modulkarten) */
 }
 @media (max-aspect-ratio: 1/1) {
-  :root { --rand: 6cqw; }
+  :root { --rand: 6cqw;
+          --gr-klein: max(3.7cqw, 14px); --gr-text: max(4.4cqw, 17px); --gr-kartentitel: 6cqw; --gr-titel: 8.6cqw; --gr-seitentitel: min(10.4cqw, 6.4cqh);
+          --luft-karten: 2.6cqw; --luft-innen: 5cqw; --luft-text: 5cqw; --luft-titel: 8cqw; --luft-block: 13cqw; }
 }
 
 /* Hellmodus, was auf jeder Seite mit Schalter gleich ist (Seiten: Erstgespräch, Schulungen). Entschieden am 28.11.2026 (DESIGN.md 3):
