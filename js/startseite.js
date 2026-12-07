@@ -87,7 +87,7 @@
   function hole(id) { return document.getElementById(id); }
   var geschichte = hole('geschichte'), karte = hole('karte'), film = hole('film');
   var dunkel = hole('dunkel'), himmel = hole('himmel'), ruhe = hole('ruhe'), aussage = hole('aussage'), hinweis = hole('hinweis');
-  var dunkelende = hole('dunkelende'), lichtende = hole('lichtende');
+  var dunkelende = hole('dunkelende'), himmelende = hole('himmelende'), lichtende = hole('lichtende');
   var wege = hole('wege'), schau = hole('schau'), hell = hole('hell'), kacheln = [].slice.call(wege.querySelectorAll('.kachel'));
   var fuss = hole('fuss'), weit = hole('weit');
   var hoch = window.matchMedia('(max-aspect-ratio: 1/1)');   // Hochformat, dieselbe Bedingung wie in den Stil-Dateien
@@ -235,6 +235,7 @@
   function zeichneEnde(p, w, boden) {
     var e = weich(zwischen(p, WANN.endeKommt));
     setze(dunkelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // nie ganz 1: sonst baut der Browser an dieser Stelle die Ebenen um
+    setze(himmelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // der Schein oben kommt mit dem Dunkel zurück (STANDBILD vom 07.12.2026)
     setze(fuss, 'opacity', Math.max(0.002, 1 - e).toFixed(3));          // KI-Hinweis und Linie gehören zur Szene und gehen mit ihr
     setze(lichtende, 'opacity', grenze(e * (1 - weich(zwischen(w, WEGE_WANN.lichtGeht))), boden, 0.998).toFixed(3));
   }
