@@ -200,14 +200,14 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .zellen.hoch { bottom: 0; }
 .zellen.stufen { grid-template: "gross gross" minmax(0, 1.35fr) "vorschau klein" minmax(0, 1fr) "flach flach" minmax(0, .75fr) / minmax(0, 1fr) minmax(0, 1.35fr); }
 .zellen.kopf { grid-template: "gross gross" minmax(0, 1.6fr) "klein klein-2" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
-.zelle { position: relative; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; padding: 1.5cqw 1.7cqw; border-radius: var(--rund); color: inherit;
+.zelle { position: relative; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; padding: min(1.5cqw, 2.6cqh) 1.7cqw; border-radius: var(--rund); color: inherit;   /* oben und unten enger, wenn das Fenster niedrig ist */
          background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
 .zelle.gross { grid-area: gross; }
 .zelle.klein { grid-area: klein; }
 .zelle.klein ~ .zelle.klein { grid-area: klein-2; }
 .zelle.flach { grid-area: flach; }
 .zelle.vorschau { grid-area: vorschau; padding: 0; background: none; box-shadow: none; }
-.zelle.vorschau img { position: absolute; inset: 0; border-radius: var(--rund); }
+.zelle.vorschau img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--rund); }   /* Maße hier: Im ersten Bildschirm steht das Feld in keinem .block */
 .zelle strong { font: 600 var(--gr-kartentitel)/1.12 var(--titel); letter-spacing: -.02em; }
 .zelle.klein strong { font-size: var(--gr-text); letter-spacing: -.01em; }   /* kleines Feld, kleine Schrift: Ein Datum passt so auch bei 1024 Pixel Fensterbreite in eine Zeile */
 .zelle .text { margin-top: .6cqw; font: 400 var(--gr-text)/1.45 var(--lese); text-wrap: pretty; }
@@ -217,10 +217,48 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .zelle > svg { width: max(1.5cqw, 18px); height: max(1.5cqw, 18px); }
 .form > .blickfang { right: auto; bottom: auto; left: 1.6cqw; top: 1.6cqw; width: max(17cqw, 190px); height: auto;
                      box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel */
+.zelle.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); box-shadow: none; }   /* ein Feld als der eine helle Punkt des Bildschirms */
+
+/* Weitere Anordnungen (07.12.2026, Modul 2). Ihre Vorgabe: "es darf kein sich wiederholendes muster zu erkennen sein". Jede steht für eine andere Fügung von Bild und Feldern:
+     .zellen.saeule         schmale Säule aus drei Feldern, jedes anders hoch (dazu .ansicht.mit-saeule: die Spalte ist schmal)
+     .zellen.oben-gross     zwei Felder untereinander, das obere größer;  .zellen.unten-gross: das untere größer
+     .ansicht.mitte         das Bild steht in der Mitte, links (.zellen.links) und rechts je eine Spalte
+     .ansicht.band          das Bild steht oben, darunter ein Band aus Feldern (.zellen.quer); die Karte unten rechts ist höher als das Band und greift ins Bild
+     .ecke.oben-rechts      die vierte Ecke für eine Aussparung
+     .ecke.ueber-text mit .beitext   eine große Aussparung unten rechts: oben der Titel, darunter ein kurzer Text (das Bild bekommt die Form eines L)
+     .form > .blickfang.unten        die schwebende Karte sitzt unten links auf dem Bild statt oben */
+.ansicht.mit-saeule { --spalte: 15cqw; --fuge: var(--luft); }
+.zellen.saeule { grid-template: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1fr) / minmax(0, 1fr); }
+.zellen.oben-gross { grid-template: minmax(0, 1.5fr) minmax(0, 1fr) / minmax(0, 1fr); }
+.zellen.unten-gross { grid-template: minmax(0, 1fr) minmax(0, 1.5fr) / minmax(0, 1fr); }
+.zellen:is(.saeule, .oben-gross, .unten-gross) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
+.ansicht.mitte { --spalte: 21cqw; --fuge: var(--luft); }
+.ansicht.mitte > .form { left: calc(var(--spalte) + var(--fuge)); }
+.ansicht.mitte > .zellen.links { right: auto; left: 0; }
+.ansicht.band { --spalte: 0px; --fuge: 0px; --band: max(24cqh, 150px); --fang-b: max(30cqw, 330px); --fang-h: calc(var(--band) + 9cqh); }
+.ansicht.band > .form { bottom: calc(var(--band) + var(--luft)); }
+.ansicht.band .ecke.leer { height: calc(var(--fang-h) - var(--band)); }
+.zellen.quer { top: auto; bottom: 0; left: 0; right: calc(var(--fang-b) + var(--luft)); width: auto; height: var(--band);
+               grid-template: "gross klein klein-2" minmax(0, 1fr) / minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); }
+.oben-rechts { right: 0; top: 0; padding: 0 0 1.5cqw 2.2cqw; border-bottom-left-radius: var(--rund); --mitte: 0 100%; }
+.oben-rechts::before { right: 0; top: 100%; }
+.oben-rechts::after { right: 100%; top: 0; }
+.ansicht { --bei-b: max(36cqw, 380px); --bei-h: max(30cqh, 210px); }   /* Breite der großen Aussparung und Höhe ihres Textes */
+.ecke.ueber-text { bottom: var(--bei-h); width: var(--bei-b); box-sizing: border-box; }
+.ecke.ueber-text::after { bottom: calc(-1 * var(--bei-h)); }   /* das Eckstück sitzt am unteren Rand des Bilds, nicht unter dem Titel */
+.beitext { position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: var(--bei-b); height: var(--bei-h); padding: 1.6cqw 0 0 2.2cqw; background: var(--flach); }
+.beitext ul { margin: 0; padding: 0; list-style: none; }
+.beitext li { display: flex; align-items: center; gap: 1cqw; padding: .7cqw 0; font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
+.beitext li svg { flex: none; width: max(1.5cqw, 18px); height: max(1.5cqw, 18px); }
+.beitext .weiter { margin-top: min(1.6cqw, 2.4cqh); }
+.form > .blickfang.unten { top: auto; bottom: 1.6cqw; width: max(27cqw, 300px); }
+
 /* Flache Fenster (Handy quer, breites niedriges Fenster): Der Satz im großen Feld entfällt, die Felder werden enger */
 @container (max-height: 520px) {
-  .zelle { padding: 1cqw 1.4cqw; }
-  .zelle .text { display: none; }
+  .zelle { padding: 1cqw 1.2cqw; }
+  .zelle strong:not(.wert) + .text { display: none; }   /* nur der Satz unter einem Stichwort; was eine Zahl benennt ("Werktage"), bleibt */
+  .zelle .wert { font-size: var(--gr-kartentitel); }
+  .zellen.quer { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
   .zelle > svg, .zelle > .kreis { right: 1cqw; top: 1cqw; }
   .zelle.klein > .kreis { display: none; }   /* neben dem Datum ist dort kein Platz für den Kreis; das Feld bleibt als Ganzes anklickbar */
   .form > .blickfang { padding: 1cqw 1.4cqw; }
@@ -280,17 +318,19 @@ a.fach:focus-visible, a.reihe:focus-visible, a.zelle:focus-visible { border-radi
    js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
    "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
 @keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
-html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang) { opacity: 0; }
-html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .beitext > *) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .beitext > *) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
 :is(.zellen, .reihen) > :nth-child(2) { --platz: 1; }
 :is(.zellen, .reihen) > :nth-child(3) { --platz: 2; }
 :is(.zellen, .reihen) > :nth-child(4) { --platz: 3; }
+.zellen ~ .zellen > *, .beitext > .weiter { --platz: 2; }   /* die zweite Spalte (Bild in der Mitte) folgt auf die erste */
+.zellen ~ .zellen > :nth-child(2) { --platz: 3; }
 .schirm .blickfang, .schirm .eckzeile { --platz: 4; }
 
 @media (prefers-reduced-motion: reduce) {
   a.fach, a.reihe, a.zelle, a.fach > .kreis, .reihe .kreis, .zelle > .kreis, .weiter .kreis, .video-halt { transition: none; }
   a.fach:hover, a.reihe:hover, a.zelle:hover { transform: none; }
-  html.auftritt .schirm :is(.zelle, .reihe, .blickfang) { opacity: 1; animation: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .beitext > *) { opacity: 1; animation: none; }
 }
 
 
@@ -383,6 +423,23 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang) { animation: auftritt .
   .zelle > svg { width: 22px; height: 22px; }
   .zelle > .kreis { height: 40px; }
   .form > .blickfang { position: absolute; left: 3.4cqw; top: 3.4cqw; width: 40cqw; padding: 3.6cqw 4.4cqw; box-shadow: 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
+  /* Weitere Anordnungen am Handy. Die Säule liegt quer (drei Felder nebeneinander), die zwei Spalten der Mitte stehen untereinander, das Band wird ein kleines Raster,
+     der Text der großen Aussparung steht unter dem Bild; die Karte mit dem Knopf schwebt unten auf dem Bild, fast so breit wie das Bild. */
+  .ansicht.mitte > .zellen.links, .zellen.quer { position: static; width: auto; height: auto; }
+  .zellen.saeule { grid-template: 30cqw / minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); }
+  .zellen.saeule > .zelle { padding: 4cqw; }
+  .zellen.oben-gross { grid-template-rows: 30cqw 17cqw; }
+  .zellen.unten-gross { grid-template-rows: 17cqw 34cqw; }
+  .zellen.quer { grid-template: "klein klein-2" 30cqw "gross gross" 34cqw / minmax(0, 1fr) minmax(0, 1fr); }   /* die zwei kleinen oben, der große darunter (in .kopf ist es umgekehrt) */
+  .oben-rechts { padding: 0 0 3.4cqw 5cqw; }
+  .ecke.ueber-text { bottom: 0; width: auto; }
+  .ecke.ueber-text::after { bottom: 0; }
+  .beitext { position: static; width: auto; height: auto; padding: 0; background: none; }
+  .beitext li { gap: 3.4cqw; padding: 2.4cqw 0; }
+  .beitext li svg { width: 22px; height: 22px; }
+  .form > .blickfang.unten { top: auto; bottom: 3.4cqw; right: 3.4cqw; width: auto; padding: var(--luft-innen); }
+  .ansicht.mitte > .form { left: auto; }
+  .ansicht.band > .form { bottom: auto; }
 
   .schluss .block-in { padding-top: 20cqw; padding-bottom: 20cqw; }
   .schluss-licht { left: -10cqw; right: -10cqw; top: 52%; height: 100cqw; }
