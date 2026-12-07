@@ -1,5 +1,8 @@
 /* CITECH AI · bausteine.js
-   Gehört zu css/bausteine.css. Einzige Aufgabe: die ruhigen Videos der Abschnitte (Art "Video" und Video in einer .form). Je Abschnitt (section) ein Video und sein Knopf zum Anhalten.
+   Gehört zu css/bausteine.css. Zwei Aufgaben:
+   1. Auftritt: Kommt ein Bildschirm (.schirm) ins Bild, bekommt er einmal das Merkmal "da"; die Stile lassen dann seine Felder und seine Karte erscheinen.
+      Das html-Element bekommt dafür "auftritt". Ohne dieses Skript und bei der Geräte-Einstellung "weniger Bewegung" ist alles sofort da.
+   2. Die ruhigen Videos der Abschnitte (Art "Video" und Video in einer .form). Je Abschnitt (section) ein Video und sein Knopf zum Anhalten.
 
    Ein Video steht im HTML ohne Quelle, nur mit seinem ersten Bild (poster) und der Adresse in data-quelle.
    Geladen und gestartet wird es erst, wenn sein Abschnitt ins Bild kommt; außerhalb des Bilds hält es an.
@@ -10,10 +13,23 @@
 (function () {
   'use strict';
 
-  var videos = document.querySelectorAll('video[data-quelle]');
-  if (!videos.length || !('IntersectionObserver' in window)) return;
-
+  if (!('IntersectionObserver' in window)) return;
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ----- 1. Auftritt -----
+  var schirme = document.querySelectorAll('.schirm');
+  if (schirme.length && !ruhig.matches) {
+    document.documentElement.classList.add('auftritt');
+    var blick = new IntersectionObserver(function (treffer) {
+      treffer.forEach(function (t) { if (t.isIntersecting) { t.target.classList.add('da'); blick.unobserve(t.target); } });
+    }, { rootMargin: '0px 0px -28% 0px' });   // erst, wenn der Bildschirm gut ein Viertel weit ins Fenster ragt: Dann sieht man den Auftritt auch
+    schirme.forEach(function (s) { blick.observe(s); });
+  }
+
+  // ----- 2. Videos -----
+  var videos = document.querySelectorAll('video[data-quelle]');
+  if (!videos.length) return;
+
   var sparen = !!(navigator.connection && navigator.connection.saveData);
 
   function darf(video) { return !sparen && !ruhig.matches && video.dataset.halt !== 'ja'; }

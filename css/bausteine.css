@@ -15,6 +15,8 @@
         dazu .schluss (eine Frage, ein Knopf)
         .schirm mit .ansicht   NEU am 06.12.2026, Probe: ein Bildschirm als EINE Komposition im Stil von Fassung A (ihr Favorit, der Stil für die ganze Website).
                                Auch der erste Bildschirm kann so gebaut sein (.ansicht direkt in .karte.flach). Erste Seite damit: modul-ki-anwender.html
+                               Seit 07.12.2026 dazu .zellen (Felder verschiedener Größe statt gleicher Zeilen) und die Karte, die auf dem Bild schwebt:
+                               ihr Style Guide "Organic Bento UI" (Projekt/Webdesign_Style_Guide.md, Regel 0d).
      5. Karten               .fach im .bento; fünf Arten: .produkt, .vorteil, .zahl, .stimme, .profil; Größen .gross (2 × 2) und .breit (2 × 1)
      6. Antwort auf die Maus
      7. Hochformat (Handy)
@@ -181,6 +183,49 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 /* Video in der Form: der Knopf zum Anhalten unten links im Bild, in beiden Modi hell auf dem dunklen Video */
 .form .video-halt { right: auto; left: 1.4cqw; bottom: 1.4cqw; color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); }
 
+/* Zellen (07.12.2026): neben dem Bild stehen Felder verschiedener Größe statt gleich hoher Zeilen. Ihr Style Guide verlangt ein asymmetrisches Raster,
+   Vorschaubilder und Karten, die auf dem Bild schweben ("Keine monotone Anordnung gleichförmiger rechteckiger Karten", Regel 0d).
+     .ansicht.mit-zellen   die Spalte ist breiter, und zwischen Bild und Spalte liegt dieselbe schmale Fuge wie zwischen den Feldern
+     .zellen               die Spalte als kleines Raster. Zwei Anordnungen:
+        .stufen              drei Stufen, jede anders hoch: ein großes Feld, darunter Vorschaubild und kleines Feld, darunter ein flaches Feld
+        .kopf                ein großes Feld, darunter zwei kleine nebeneinander
+        .hoch                die Spalte geht bis ganz unten (wenn die Karte nicht unter ihr sitzt, sondern auf dem Bild schwebt)
+     .zelle                ein Feld: .gross, .klein, .flach (Text unten links, Zeichen oben rechts) oder .vorschau (ein abgerundetes Bild).
+                           a.zelle ist anklickbar und trägt den Pfeil im Kreis, li.zelle ist ein Stichwort mit Haken.
+     .form > .blickfang    die Karte in der umgekehrten Farbe liegt auf dem Bild, oben in der Ecke zur Spalte hin, mit weichem Schatten (statt in einer Aussparung) */
+.ansicht.mit-zellen { --spalte: 29cqw; --fuge: var(--luft); --fang-b: max(38cqw, 330px); }
+.zellen { position: absolute; right: 0; top: 0; bottom: calc(var(--fang-h) + var(--luft)); box-sizing: border-box; width: var(--spalte); margin: 0; padding: 0; list-style: none;
+          display: grid; gap: var(--luft); }
+.ansicht.gespiegelt > .zellen { right: auto; left: 0; }
+.zellen.hoch { bottom: 0; }
+.zellen.stufen { grid-template: "gross gross" minmax(0, 1.35fr) "vorschau klein" minmax(0, 1fr) "flach flach" minmax(0, .75fr) / minmax(0, 1fr) minmax(0, 1.35fr); }
+.zellen.kopf { grid-template: "gross gross" minmax(0, 1.6fr) "klein klein-2" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+.zelle { position: relative; display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; padding: 1.5cqw 1.7cqw; border-radius: var(--rund); color: inherit;
+         background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
+.zelle.gross { grid-area: gross; }
+.zelle.klein { grid-area: klein; }
+.zelle.klein ~ .zelle.klein { grid-area: klein-2; }
+.zelle.flach { grid-area: flach; }
+.zelle.vorschau { grid-area: vorschau; padding: 0; background: none; box-shadow: none; }
+.zelle.vorschau img { position: absolute; inset: 0; border-radius: var(--rund); }
+.zelle strong { font: 600 var(--gr-kartentitel)/1.12 var(--titel); letter-spacing: -.02em; }
+.zelle.klein strong { font-size: var(--gr-text); letter-spacing: -.01em; }   /* kleines Feld, kleine Schrift: Ein Datum passt so auch bei 1024 Pixel Fensterbreite in eine Zeile */
+.zelle .text { margin-top: .6cqw; font: 400 var(--gr-text)/1.45 var(--lese); text-wrap: pretty; }
+.zelle .vorzeile { margin: 0 0 .5cqw; }
+.zelle .wert { font: 600 min(var(--gr-titel), 8.6cqh)/1 var(--titel); letter-spacing: -.03em; }
+.zelle > svg, .zelle > .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
+.zelle > svg { width: max(1.5cqw, 18px); height: max(1.5cqw, 18px); }
+.form > .blickfang { right: auto; bottom: auto; left: 1.6cqw; top: 1.6cqw; width: max(17cqw, 190px); height: auto;
+                     box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel */
+/* Flache Fenster (Handy quer, breites niedriges Fenster): Der Satz im großen Feld entfällt, die Felder werden enger */
+@container (max-height: 520px) {
+  .zelle { padding: 1cqw 1.4cqw; }
+  .zelle .text { display: none; }
+  .zelle > svg, .zelle > .kreis { right: 1cqw; top: 1cqw; }
+  .zelle.klein > .kreis { display: none; }   /* neben dem Datum ist dort kein Platz für den Kreis; das Feld bleibt als Ganzes anklickbar */
+  .form > .blickfang { padding: 1cqw 1.4cqw; }
+}
+
 
 /* ---------- 5. Karten: ein Fach im Bento-Raster. Der Rang entsteht durch Größe und Platz, nicht durch Farbe. ---------- */
 .fach { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: var(--luft-innen); border-radius: var(--rund); background: var(--ton); color: inherit; }
@@ -221,16 +266,31 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 /* ---------- 6. Antwort auf die Maus (ihr Wunsch vom 06.12.2026) ----------
    Nur was sich anklicken lässt (a.fach, a.reihe, .weiter), in derselben Art wie die Antworten im Dialog: Die Karte hebt sich ein Stück, bekommt Rand und Schatten,
    der Kreis mit dem Pfeil füllt sich. Am Handy gibt es das nicht (kein Zeiger). Mit der Tastatur zeigt der Ring aus grund.css die Karte an. */
-a.fach, a.reihe { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
-a.fach > .kreis, .reihe .kreis, .weiter .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
-a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
+a.fach, a.reihe, a.zelle { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
+a.fach > .kreis, .reihe .kreis, .zelle > .kreis, .weiter .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
+a.fach:focus-visible, a.reihe:focus-visible, a.zelle:focus-visible { border-radius: var(--rund); }
 @media (hover: hover) {
-  a.fach:hover, a.reihe:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
-  a.fach:hover > .kreis, a.reihe:hover .kreis, .weiter:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
+  a.fach:hover, a.reihe:hover, a.zelle:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
+  a.fach:hover > .kreis, a.reihe:hover .kreis, a.zelle:hover > .kreis, .weiter:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
+  a.fach:active, a.reihe:active, a.zelle:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
 }
+
+/* Auftritt beim Scrollen (07.12.2026, Style Guide: "Scroll Reveal", dezent): Kommt ein Bildschirm (.schirm) ins Bild, erscheinen seine Felder und seine Karte
+   nacheinander, einmal, nur über Deckkraft und einen kurzen Weg nach oben. Das Bild und der Titel in der Aussparung stehen von Anfang an.
+   js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
+   "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
+@keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+:is(.zellen, .reihen) > :nth-child(2) { --platz: 1; }
+:is(.zellen, .reihen) > :nth-child(3) { --platz: 2; }
+:is(.zellen, .reihen) > :nth-child(4) { --platz: 3; }
+.schirm .blickfang, .schirm .eckzeile { --platz: 4; }
+
 @media (prefers-reduced-motion: reduce) {
-  a.fach, a.reihe, a.fach > .kreis, .reihe .kreis, .weiter .kreis, .video-halt { transition: none; }
-  a.fach:hover, a.reihe:hover { transform: none; }
+  a.fach, a.reihe, a.zelle, a.fach > .kreis, .reihe .kreis, .zelle > .kreis, .weiter .kreis, .video-halt { transition: none; }
+  a.fach:hover, a.reihe:hover, a.zelle:hover { transform: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang) { opacity: 1; animation: none; }
 }
 
 
@@ -312,6 +372,17 @@ a.fach:focus-visible, a.reihe:focus-visible { border-radius: var(--rund); }
   .blickfang .wert { margin-top: 1.4cqw; }
   .blickfang .knopf { margin-top: 4.4cqw; }
   .form .video-halt { left: 3.4cqw; bottom: 3.4cqw; }
+  /* Zellen: das Raster bleibt auch am Handy (zwei Spalten, Felder verschieden hoch), die Karte schwebt weiter auf dem Bild (Style Guide: Formensprache auch am Handy erhalten) */
+  .zellen, .ansicht.gespiegelt > .zellen { position: static; width: auto; gap: var(--luft-karten); }
+  .zellen.stufen { grid-template-rows: 36cqw 40cqw 17cqw; }
+  .zellen.kopf { grid-template-rows: 40cqw 28cqw; }
+  .zelle { padding: 4.4cqw 5cqw; }
+  .zelle .text { margin-top: 1.6cqw; }
+  .zelle .vorzeile { margin-bottom: 1.4cqw; }
+  .zelle > svg, .zelle > .kreis { right: 4cqw; top: 4cqw; }
+  .zelle > svg { width: 22px; height: 22px; }
+  .zelle > .kreis { height: 40px; }
+  .form > .blickfang { position: absolute; left: 3.4cqw; top: 3.4cqw; width: 40cqw; padding: 3.6cqw 4.4cqw; box-shadow: 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
 
   .schluss .block-in { padding-top: 20cqw; padding-bottom: 20cqw; }
   .schluss-licht { left: -10cqw; right: -10cqw; top: 52%; height: 100cqw; }
