@@ -152,7 +152,7 @@ h1 .zeile + .zeile { animation-delay: .12s; }
 }
 
 
-/* ---------- Hochformat: noch grob, wird später fürs Handy abgestimmt ---------- */
+/* ---------- Hochformat (Handy und Tablet hochkant; geprüft am 07.12.2026 bei 390 × 844, 768 × 1024 und 820 × 1180, nicht auf echten Geräten) ---------- */
 @media (max-aspect-ratio: 1/1) {
   .karte { --fuss-unten: 3cqh; --fuss-luft: 1.6cqh; --fuss-schrift: 13px; }
   /* Das Hochformat hat ein eigenes, leichtes Video im Seitenverhältnis 3:4 (--film-hoch; gehört zu BREITE und HOEHE in werkzeuge/hochvideo.py).
@@ -187,7 +187,7 @@ h1 .zeile + .zeile { animation-delay: .12s; }
    Der Titel steht deshalb mittig zwischen Lasche und Linie unten, ist etwas kleiner, und der Satz darunter läuft breiter (zwei statt drei Zeilen).
    Nach dem Video beginnt der Abschnitt unter der Lasche, und die helle Karte entfällt wie im Hochformat: Neben ihr wurden die vier Zeilen so eng,
    dass die Wörter umbrachen und der Text aus der Karte ragte. Die Spalte mit den Zeilen ist breiter, damit jedes Wort in einer Zeile steht.
-   Gemessen von 640 × 360 bis 1024 × 500 (ältere Handys mit 320 Pixel Höhe sind zu niedrig für Titel, Satz und Knopf). */
+   Gemessen von 640 × 360 bis 1024 × 500 (ältere Handys mit 320 Pixel Höhe sind zu niedrig für Titel, Satz und Knopf). Von ihr bestätigt am 07.12.2026 ("ja passt"). */
 @media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
   .aussage { top: max(13cqh, 64px); bottom: 10.5cqh; }   /* 10,5 %: dort beginnt die Linie unten */
   h1 { margin-top: 0; font-size: min(7.5cqw, 12cqh); }
