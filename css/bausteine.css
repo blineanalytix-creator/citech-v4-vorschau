@@ -527,29 +527,32 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
 /* ---------- 8. Seitenfuß (zweite Fassung nach dem Vorbild im Ordner Regeln, bestätigt am 07.12.2026: "ja passt") ----------
    Eine Karte unter dem letzten Bildschirm, so breit wie die Bildschirme und so hoch wie ihr Inhalt. Steht außerhalb von main (footer). Auf allen Seiten außer Erstgespräch, überall derselbe:
    nur auf der Startseite ändern, dann mit werkzeuge/fuss_abgleichen.py übertragen.
-     .fuss-kopf      oben: links ein großer Satz mit dem Hauptknopf, rechts der Newsletter als die eine Karte in der umgekehrten Farbe (.fuss-brief),
-                     darin das Feld für die E-Mail-Adresse mit dem Knopf (.fuss-feld)
+     .fuss-kopf      oben: ein großer Satz, darunter in einer Reihe die zwei Wege (.fuss-wege): der Hauptknopf zum Erstgespräch und gleich daneben
+                     der Newsletter (.fuss-brief), das Feld für die E-Mail-Adresse mit seinem Knopf (.fuss-feld) und darunter eine Zeile mit Namen und Datenschutz (.fuss-hinweis)
      .fuss-spalten   über einer feinen Linie die Seiten der Website: je Bereich der Leiste eine Spalte, dazu CITECH AI und der Kontakt
      .fuss-marke     der Name groß und blass über die ganze Breite (nur Schmuck, für Vorleseprogramme verborgen)
      .fuss-zeile     unten: Firma, die Pflichtseiten, die Sprache
    Bedienelemente wie überall (Regel 0b): Hauptknopf, Links mit Unterstrich beim Zeigen. Texte Lorem ipsum. */
 .seitenfuss { padding: 0 1.4vw 1.4vw; background: var(--grund); }
 .fuss-block { overflow: hidden; padding: 4.6cqw var(--rand) 1.6cqw; }
-.fuss-kopf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33cqw); align-items: end; gap: 4cqw; }
-.fuss-aussage .knopf { margin-top: var(--luft-text); }
-.fuss-brief { padding: var(--luft-innen); border-radius: var(--rund); }
-.fuss-brief .vorzeile { font: 600 var(--gr-text)/1.2 var(--lese); }
-.fuss-brief .vorzeile + p { margin-top: .5cqw; }
-.fuss-feld { display: flex; align-items: center; gap: .5cqw; margin-top: 1.4cqw; padding: .35cqw; border-radius: 999px;
+/* Der Newsletter gehört zum großen Satz und steht gleich neben dem Hauptknopf (07.12.2026). Vorher war er eine helle Karte am rechten Rand (ihr Urteil: "komplett fehlpositioniert");
+   als Zeile unter den Spalten, Text links und Feld rechts, gefiel er ihr auch nicht ("Die Pille zum Eintragen ist ganz rechts und links steht was über Newsletter",
+   dann: "Bau das doch dort einfach ein"). Was zusammengehört, steht beieinander (REGELN-AUFBAU.md, Abschnitt 3): Feld und Zeile darunter sind eine Gruppe.
+   Das Feld ist so hoch wie der Hauptknopf und steht mit ihm auf einer Linie. Sein Knopf ist hell, nicht Cyan: Cyan bleibt dem Hauptknopf (Regel A.1). */
+.fuss-wege { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.4cqw; margin-top: var(--luft-text); }
+.fuss-wege .knopf { flex: none; margin-top: 0; }
+.fuss-brief { flex: 0 1 max(30cqw, 300px); min-width: 0; }
+.fuss-feld { display: flex; align-items: center; gap: 4px; height: max(5.6cqh, 48px); padding: 4px; border-radius: 999px;   /* Höhe wie .knopf (grund.css) */
              background: rgba(var(--schrift-rgb), .07); box-shadow: inset 0 0 0 1px rgba(var(--schrift-rgb), .22); }
 .fuss-feld:focus-within { box-shadow: inset 0 0 0 2px var(--ring); }   /* der Ring liegt am ganzen Feld, nicht nur am Text */
-.fuss-feld input { flex: 1 1 auto; min-width: 0; height: max(3.2cqw, 44px); padding: 0 0 0 1.2cqw; border: 0; background: none; color: inherit;
-                   font: 400 var(--gr-text)/1 var(--lese); cursor: text; }   /* hier wird wirklich geschrieben: der Strich bleibt (grund.css) */
+.fuss-feld input { flex: 1 1 auto; min-width: 0; height: 100%; padding: 0 0 0 max(1.2cqw, 16px); border: 0; background: none; color: inherit;
+                   font: 400 max(1.22cqw, 16px)/1 var(--lese); cursor: text; }   /* hier wird wirklich geschrieben: der Strich bleibt (grund.css). Nie unter 16 Pixel: Darunter vergrößert das iPhone beim Antippen die ganze Seite */
 .fuss-feld input::placeholder { color: rgba(var(--schrift-rgb), .66); opacity: 1; }
 .fuss-feld input:focus-visible { outline: none; }
-.fuss-feld button { flex: none; height: max(3.2cqw, 44px); padding: 0 1.8cqw; border: 0; border-radius: 999px;
-                    background: var(--knopf-grund); color: var(--knopf-schrift); font: 400 max(1.22cqw, 16px)/1 var(--titel); }   /* in der hellen Karte dunkel, wie der Hauptknopf auf heller Fläche */
-.block .fuss-hinweis { margin-top: .9cqw; font-size: var(--gr-klein); }
+.fuss-feld button { flex: none; height: 100%; padding: 0 1.6cqw; border: 0; border-radius: 999px; background: var(--schrift); color: var(--gegen); font: 400 max(1.22cqw, 16px)/1 var(--titel); }
+.fuss-feld button:focus-visible { outline-color: var(--gegen); outline-offset: -5px; }   /* der Ring liegt im Knopf: Außen stieße er an den Ring des Feldes (gesehen am 07.12.2026) */
+.block .fuss-hinweis { margin: 8px 0 0 calc(max(1.2cqw, 16px) + 4px); font: 400 13px/1.5 var(--lese); }   /* beginnt, wo die Schrift im Feld beginnt; 13 Pixel wie die untere Zeile */
+.fuss-hinweis strong { margin-right: .3em; font-weight: 600; }
 .fuss-hinweis a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 /* Spalten und untere Zeile in festen, kleineren Größen (07.12.2026, ihr Urteil: "Auch von den Dingen, die in der Fußleiste zu sehen sind. Alles viel zu groß, die Schrift.").
    Vorher wuchsen sie mit der Breite wie der Lesetext (am Rechner mit 1920 Pixeln rund 25 Pixel). Zwei Größen: 15 in den Spalten, 13 in der unteren Zeile.
@@ -570,7 +573,6 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
 .fuss-sprache [aria-current] { font-weight: 600; }
 /* schmale Querfenster (etwa ein gedrehtes Handy, kleine Laptops): sechs Spalten wären zu eng, die Wörter brächen um */
 @container (max-width: 1200px) {
-  .fuss-kopf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .fuss-spalten { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 3cqw; }
 }
 @media (hover: hover) {
@@ -579,12 +581,12 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
 @media (max-aspect-ratio: 1/1) {
   .seitenfuss { padding: 0 2.4vw 2.4vw; }
   .fuss-block { padding: 10cqw var(--rand) 4cqw; }
-  .fuss-kopf { grid-template-columns: minmax(0, 1fr); gap: 9cqw; }
-  .fuss-brief .vorzeile + p { margin-top: 1.6cqw; }
-  .fuss-feld { gap: 1.6cqw; margin-top: 4.4cqw; padding: 1.2cqw; }
-  .fuss-feld input { height: 48px; padding-left: 3.4cqw; }
-  .fuss-feld button { height: 48px; padding: 0 5cqw; font-size: max(4.2cqw, 16px); }
-  .block .fuss-hinweis { margin-top: 3cqw; }
+  .fuss-wege { flex-direction: column; gap: 6cqw; }   /* untereinander: erst der Hauptknopf, dann das Feld über die ganze Breite; der Abstand ist größer als der vom Feld zu seiner Zeile */
+  .fuss-brief { flex: none; width: 100%; }
+  .fuss-feld { height: 56px; }   /* der Knopf darin ist 48 Pixel hoch: Tippfläche (REGELN-AUFBAU.md, Abschnitt 4) */
+  .fuss-feld input { padding-left: 4cqw; font-size: max(4.2cqw, 16px); }
+  .fuss-feld button { padding: 0 5cqw; font-size: max(4.2cqw, 16px); }
+  .block .fuss-hinweis { margin: 2.4cqw 0 0 calc(4cqw + 4px); }
   .fuss-spalten { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9cqw 6cqw; margin-top: 11cqw; padding-top: 9cqw; }
   .fuss-spalten ul { margin-top: 2cqw; }
   .fuss-spalten li a, .fuss-zeile a { min-height: 48px; }   /* Tippflächen am Handy (REGELN-AUFBAU.md, Abschnitt 4) */
