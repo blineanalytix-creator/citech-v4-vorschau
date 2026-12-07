@@ -211,7 +211,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
    mit der Idee (modul-ki-projektleiter.html):
      .ecke in .auftakt-bild                   erster Bildschirm aus Teil 3 (Aussage links, Bild rechts), im Bild eine Aussparung mit einem Link
      .klappen                                 Liste zum Aufklappen (details und summary, ohne Skript) neben dem Bild
-     .blickfang.tafel.breit mit .zellen.drei  links die große Karte mit Titel, Satz und Knopf, rechts drei Felder untereinander, das erste höher
+     .blickfang.tafel.breit mit .zellen.drei  links die große Karte mit Titel, Satz und Knopf, rechts drei Felder untereinander, das erste höher (mit .gespiegelt: Felder links, Karte rechts)
    Die vier Felder im Zickzack (.zellen.zickzack) sind am 07.12.2026 mit ihrer Zustimmung gestrichen: viel Form, wenig Inhalt.
    .dauer   die Dauer des Moduls (große Zahl, darunter "Werktage") schwebt oben links auf dem Bild des ersten Bildschirms. Seit 07.12.2026 steht die Dauer
             auf jeder Modulseite im ersten Bildschirm, immer in dieser Form (in Modul 2 als Feld in der Säule): Die Formen der Bildschirme wechseln, feste Angaben
@@ -256,6 +256,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .ansicht.gespiegelt .form .video-halt { left: auto; right: 1.4cqw; }   /* unten links sitzt dort die Zeile */
 .blickfang.tafel { top: 0; width: var(--spalte); height: auto; justify-content: space-between; padding: 2.2cqw 2.4cqw; }
 .blickfang.tafel.breit { left: 0; right: calc(var(--spalte) + var(--fuge)); width: auto; }
+.ansicht.gespiegelt > .blickfang.tafel.breit { left: calc(var(--spalte) + var(--fuge)); right: 0; }   /* gespiegelt: die Felder links (.zellen), die Karte rechts (Modul 3, Bildschirm 4) */
 .tafel .einleitung { margin-top: var(--luft-text); }
 .termine { margin: 0; padding: 0; list-style: none; }
 .termine a { display: flex; align-items: center; justify-content: space-between; padding: 1cqw 0; border-top: 1px solid rgba(var(--schrift-rgb), .22); color: inherit;

@@ -20,14 +20,14 @@
   Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026).
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=78">
-<link rel="stylesheet" href="css/leiste.css?v=78">
-<link rel="stylesheet" href="css/bausteine.css?v=78">
+<link rel="stylesheet" href="css/grund.css?v=79">
+<link rel="stylesheet" href="css/leiste.css?v=79">
+<link rel="stylesheet" href="css/bausteine.css?v=79">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=78" defer blocking="render"></script>
-<script src="js/leiste.js?v=78" defer blocking="render"></script>
-<script src="js/bausteine.js?v=78" defer></script>
+<script src="js/modus.js?v=79" defer blocking="render"></script>
+<script src="js/leiste.js?v=79" defer blocking="render"></script>
+<script src="js/bausteine.js?v=79" defer></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -133,7 +133,19 @@
 
   <div class="folge">
 
-    <!-- Bildschirm 2, Lehrplan (gespiegelt): rechts das Foto mit dem Titel unten rechts (die Karte mit der Dauer, die hier bis 07.12.2026 schwebte, steht jetzt im Auftakt).
+    <!-- Bildschirm 2, nach der Weiterbildung: ein ruhiges Video über die ganze Breite, ohne weitere Effekte. Titel oben links, unten rechts eine Zeile zu allen Modulen.
+         PLATZHALTER: Video aus der Startseite. -->
+    <section class="block schirm"><div class="ansicht ganz mit-zeile">
+      <div class="form">
+        <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="ecke leer unten-rechts"></div>
+        <div class="ecke oben-links"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">danach kann</span></h2></div>
+        <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
+      </div>
+      <a class="reihe eckzeile" href="schulungen.html"><strong>Alle Module ansehen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+    </div></section>
+
+    <!-- Bildschirm 3, Lehrplan (gespiegelt): rechts das Foto mit dem Titel unten rechts (die Karte mit der Dauer, die hier bis 07.12.2026 schwebte, steht jetzt im Auftakt).
          Links ein Raster aus vier Feldern, jedes anders groß: ein Thema mit Satz, ein Vorschaubild, zwei weitere Themen (Haken statt Pfeil: nicht anklickbar). -->
     <section class="block schirm"><div class="ansicht gespiegelt mit-zellen">
       <div class="form"><img src="assets/platzhalter-raum-3.webp" alt="" loading="lazy" decoding="async">
@@ -145,18 +157,6 @@
         <li class="zelle klein"><strong>Dolor sit amet</strong><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg></li>
         <li class="zelle flach"><strong>Consectetur</strong><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg></li>
       </ul>
-    </div></section>
-
-    <!-- Bildschirm 3, nach der Weiterbildung: ein ruhiges Video über die ganze Breite, ohne weitere Effekte. Titel oben links, unten rechts eine Zeile zu allen Modulen.
-         PLATZHALTER: Video aus der Startseite. -->
-    <section class="block schirm"><div class="ansicht ganz mit-zeile">
-      <div class="form">
-        <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
-        <div class="ecke leer unten-rechts"></div>
-        <div class="ecke oben-links"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">danach kann</span></h2></div>
-        <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
-      </div>
-      <a class="reihe eckzeile" href="schulungen.html"><strong>Alle Module ansehen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
     </div></section>
 
     <!-- Bildschirm 4, Termine und Abschluss: links das Foto mit dem Titel oben. Rechts der nächste Termin als großes Feld, darunter zwei weitere als kleine Felder
