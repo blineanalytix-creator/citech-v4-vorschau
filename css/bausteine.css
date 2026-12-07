@@ -14,15 +14,16 @@
      5. Antwort auf die Maus
      6. Hochformat (Handy)
      7. Hellmodus
+     8. Seitenfuß            .seitenfuss (STANDBILD vom 07.12.2026, bisher nur auf der Startseite; gedacht für alle Seiten)
 
-   Seiten aus dem Baukasten: schulungen.html und die vier Modulseiten. Die alten Abschnittsarten aus der Zeit vor Fassung A (.geteilt, .video, .raster, .schluss)
+   Seiten aus dem Baukasten: schulungen.html und die vier Modulseiten; die Startseite nutzt ihn seit 07.12.2026 für alles unter Fassung A. Die alten Abschnittsarten aus der Zeit vor Fassung A (.geteilt, .video, .raster, .schluss)
    und die Karten (.fach) sind am 07.12.2026 gestrichen, nachdem keine Seite sie mehr nutzte (der letzte Stand mit ihnen: Commit 61bf92f im privaten Repo).
    Noch mit eigenen Größen: Startseite, Dialog der Seite Erstgespräch, Leiste, Hauptknopf. */
 
 
 /* ---------- 1. Flächen und Farben (dunkel; die Werte für hell stehen am Ende der Datei) ---------- */
+.block { --linie: rgba(var(--schrift-rgb), .22); }   /* Trennlinie in Listen. Nur in den Abschnitten: In der ersten Karte der Startseite meint --linie die Linie am unteren Rand (grund.css) */
 .karte, .block { background: var(--flaeche); color: var(--schrift);
-                 --linie: rgba(var(--schrift-rgb), .22);          /* Trennlinie in Listen */
                  --um-flaeche: var(--offwhite); --um-schrift: var(--tinte); --um-schrift-rgb: var(--tinte-rgb);   /* umgekehrte Farbe: hell im Dunkelmodus */
                  --flach: #04070A;                                /* die Fläche als eine Farbe ohne Verlauf: Bildschirme mit Aussparung brauchen sie (.schirm, .ansicht) */
                  --rund: 1.6cqw; }
@@ -178,7 +179,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .zellen.saeule { grid-template: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.oben-gross { grid-template: minmax(0, 1.5fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.unten-gross { grid-template: minmax(0, 1fr) minmax(0, 1.5fr) / minmax(0, 1fr); }
-.zellen:is(.saeule, .oben-gross, .unten-gross, .treppe, .versatz, .module) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
+.zellen:is(.saeule, .oben-gross, .unten-gross, .treppe, .versatz, .module, .beleg) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
 .ansicht.mitte { --spalte: 21cqw; --fuge: var(--luft); }
 .ansicht.mitte > .form { left: calc(var(--spalte) + var(--fuge)); }
 .ansicht.mitte > .zellen.links { right: auto; left: 0; }
@@ -294,6 +295,24 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .unten-mitte::after { left: 100%; bottom: 0; --mitte: 100% 0; }
 .unten-mitte .knopf { margin-top: min(1.6cqw, 3cqh); }
 
+/* Belege (07.12.2026, Startseite unter Fassung A, STANDBILD): was ein Besucher selbst prüfen kann. Nach Regel 0b folgt auf Fassung A die gespiegelte Art, mit eigener Fügung:
+   links das Zertifikat als Blatt über seinen Angaben, rechts das Bild mit dem Titel in der Aussparung oben rechts, unten rechts auf dem Bild schwebt die Bewertung bei Google
+   (Vorbild Dentora: die Bewertung als kleine Karte auf dem Bild). Der eine helle Punkt ist hier das Blatt; die Bewertung ist deshalb dunkel und deckend wie .dauer.
+     .ansicht.beleg mit .zellen.beleg   die Spalte: oben das Blatt (.zelle.dokument, ein Bild ohne Link), darunter die Angaben mit dem Link zum Zertifikat
+     .form > .bewertung                 die schwebende Karte mit Sternen, Wert und Link zu den Bewertungen */
+.ansicht.beleg { --spalte: 26cqw; --fuge: var(--luft); }
+.zellen.beleg { grid-template: minmax(0, 2fr) minmax(0, 1fr) / minmax(0, 1fr); }
+.zelle.dokument { padding: min(1.6cqw, 2.8cqh); }
+.zelle.dokument img { flex: 1 1 0; min-height: 0; object-fit: contain; filter: drop-shadow(0 .8cqw 1.2cqw rgba(0, 0, 0, .55)); }   /* das Blatt behält seine Form; der Schatten folgt dem Blatt, nicht dem Feld */
+.form > .bewertung { position: absolute; right: 1.6cqw; bottom: 1.6cqw; z-index: 1; display: flex; flex-direction: column; box-sizing: border-box; width: max(17cqw, 200px);
+                     padding: 1.4cqw 1.6cqw; border-radius: var(--rund); background: var(--flach); color: inherit;
+                     box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* deckend wie die Felder, Schatten wie die schwebende Karte */
+.bewertung .sterne { display: flex; gap: .25cqw; }
+.bewertung .sterne svg { width: max(1.25cqw, 16px); height: max(1.25cqw, 16px); }
+.bewertung .wert { margin-top: .9cqw; font: 600 min(var(--gr-titel), 8.6cqh)/1 var(--titel); letter-spacing: -.03em; }
+.bewertung .text { margin-top: .5cqw; font: 400 var(--gr-text)/1.35 var(--lese); }
+.bewertung > .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
+
 /* Flache Fenster (Handy quer, breites niedriges Fenster): Der Satz im großen Feld entfällt, die Felder werden enger */
 @container (max-height: 520px) {
   .zelle { padding: 1cqw 1.2cqw; }
@@ -316,6 +335,8 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
   .ansicht.foerder .blickfang p, .ansicht > .punkte span { display: none; }
   .ansicht > .punkte li { padding: .5cqw 0; }
   .blickfang .weiter { margin-top: 0; }
+  .form > .bewertung { padding: 1cqw 1.4cqw; }
+  .bewertung .text { display: none; }
 }
 /* Sehr breite, flache Fenster (etwa 1920 × 700): Die eingerückten Felder bekommen die volle Höhe, der Kurztitel darin entfällt */
 @container (min-aspect-ratio: 12/5) {
@@ -324,20 +345,22 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
   .zellen.module .text { display: none; }
   .ansicht.foerder { --fang-h: max(30cqh, 180px); }   /* 15cqw wäre hier zu hoch: Die Liste darüber hätte keinen Platz */
   .ansicht > .punkte span { display: none; }
+  .ansicht.beleg { --spalte: 20cqw; }   /* das Blatt richtet sich nach der Höhe; eine breitere Spalte bliebe links und rechts leer */
+  .zellen.beleg { grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }   /* die Angaben brauchen hier mehr von der geringen Höhe */
 }
 
 
 /* ---------- 5. Antwort auf die Maus (ihr Wunsch vom 06.12.2026) ----------
-   Nur was sich anklicken lässt (a.zelle, a.blickfang, a.reihe, .weiter), in derselben Art wie die Antworten im Dialog: Die Karte hebt sich ein Stück, bekommt Rand und Schatten,
+   Nur was sich anklicken lässt (a.zelle, a.blickfang, a.bewertung, a.reihe, .weiter), in derselben Art wie die Antworten im Dialog: Die Karte hebt sich ein Stück, bekommt Rand und Schatten,
    der Kreis mit dem Pfeil füllt sich. Am Handy gibt es das nicht (kein Zeiger). Mit der Tastatur zeigt der Ring aus grund.css die Karte an. */
-a.reihe, a.zelle, a.blickfang { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
-.reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
-a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible { border-radius: var(--rund); }
+a.reihe, a.zelle, a.blickfang, a.bewertung { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
+.reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
+a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewertung:focus-visible { border-radius: var(--rund); }
 @media (hover: hover) {
   a.reihe:hover, a.zelle:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
-  a.blickfang:hover { transform: translate3d(0, -.5cqw, 0); }   /* die Karte auf dem Bild hebt sich nur; ihren Schatten hat sie schon */
-  a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .klappen summary:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
-  a.reihe:active, a.zelle:active, a.blickfang:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
+  a.blickfang:hover, a.bewertung:hover { transform: translate3d(0, -.5cqw, 0); }   /* die Karte auf dem Bild hebt sich nur; ihren Schatten hat sie schon */
+  a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, a.bewertung:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .klappen summary:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
+  a.reihe:active, a.zelle:active, a.blickfang:active, a.bewertung:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
 }
 
 /* Auftritt beim Scrollen (07.12.2026, Style Guide: "Scroll Reveal", dezent): Kommt ein Bildschirm (.schirm) ins Bild, erscheinen seine Felder und seine Karte
@@ -355,8 +378,8 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *,
 .schirm .blickfang, .schirm .eckzeile { --platz: 4; }
 
 @media (prefers-reduced-motion: reduce) {
-  a.reihe, a.zelle, a.blickfang, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .klappen summary .kreis svg, .video-halt { transition: none; }
-  a.reihe:hover, a.zelle:hover, a.blickfang:hover { transform: none; }
+  a.reihe, a.zelle, a.blickfang, a.bewertung, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .klappen summary .kreis svg, .video-halt { transition: none; }
+  a.reihe:hover, a.zelle:hover, a.blickfang:hover, a.bewertung:hover { transform: none; }
   html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
 }
 
@@ -473,6 +496,21 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *,
   .unten-mitte h2 .zeile { display: inline; white-space: normal; }   /* die Frage bricht als ein Satz um, gleichmäßig verteilt (text-wrap: balance am Titel) */
   .unten-mitte .knopf { margin-top: 5cqw; }
   .ansicht.abschluss .form .video-halt { top: 3.4cqw; bottom: auto; }   /* unten steht die Aussparung mit dem Knopf */
+  /* Belege: oben das Bild mit dem Titel in der Aussparung und der schwebenden Bewertung, darunter Blatt und Angaben nebeneinander.
+     Der Titel bricht in der Aussparung um, damit links daneben noch Bild bleibt (sonst bliebe dort nur ein schmaler Streifen); die Bewertung schwebt deshalb unten links. */
+  .schirm .ansicht.beleg > .form { height: 96cqw; }
+  .ansicht.beleg .ecke { max-width: 66%; }
+  .ansicht.beleg .ecke h2 .zeile { display: inline; white-space: normal; }
+  .ansicht.beleg .form > .bewertung { right: auto; left: 3.4cqw; }
+  .zellen.beleg { grid-template: 66cqw / minmax(0, .85fr) minmax(0, 1.15fr); }   /* die Angaben etwas breiter: "TÜV NORD CERT" bleibt so in einer Zeile */
+  .zellen.beleg .text { font-size: var(--gr-klein); }   /* Nummer und Datum sind Angaben in einer Karte (Schriftreihe in grund.css); so bleibt Platz unter dem Kreis */
+  .zelle.dokument { padding: 3.4cqw; }
+  .form > .bewertung { right: 3.4cqw; bottom: 3.4cqw; width: 50cqw; padding: 3.4cqw 4cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
+  .bewertung .sterne { gap: .8cqw; }
+  .bewertung .sterne svg { width: 15px; height: 15px; }
+  .bewertung .wert { margin-top: 2.2cqw; font-size: var(--gr-titel); }
+  .bewertung .text { margin-top: 1cqw; }
+  .bewertung > .kreis { right: 3cqw; top: 3cqw; height: 40px; }
 }
 
 
@@ -481,3 +519,49 @@ html.hell .karte, html.hell .block { --um-flaeche: var(--tinte); --um-schrift: v
                                      --flach: #E9E9ED; }   /* der mittlere Ton des grauen Verlaufs aus grund.css */
 html.hell .umgekehrt { --flach: var(--um-flaeche);
                        --knopf-grund: var(--prueflicht); --knopf-schrift: var(--nacht); --knopf-kreis: var(--nacht); --knopf-pfeil: var(--prueflicht); --ring: var(--prueflicht); }   /* hier ist die umgekehrte Fläche dunkel */
+
+
+/* ---------- 8. Seitenfuß (STANDBILD vom 07.12.2026, ihr "ja, bau das als standbild"; bisher nur auf der Startseite, gedacht für alle Seiten) ----------
+   Eine Karte unter dem letzten Bildschirm, so breit wie die Bildschirme und so hoch wie ihr Inhalt. Steht außerhalb von main (footer).
+     .fuss-raster    zwei Felder verschiedener Breite: der Newsletter (.fuss-brief: Vorschaubild, Satz, Link) und das Gespräch
+                     (.fuss-gespraech: die eine Karte in der umgekehrten Farbe, mit Kontakt und dem Hauptknopf)
+     .fuss-leiste    darunter über einer feinen Linie: Logo, die vier Bereiche mit denselben Wörtern wie in der Leiste, rechts Impressum und Datenschutz
+   Bedienelemente wie überall (Regel 0b): Pfeil im Kreis, Hauptknopf. Texte Lorem ipsum, nur die Wörter der Leiste und die Namen der Pflichtseiten sind echt. */
+.seitenfuss { padding: 0 1.4vw 1.4vw; background: var(--grund); }
+.fuss-block { padding: 3.4cqw var(--rand) 2.6cqw; }
+.fuss-raster { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--luft-karten); }
+.fuss-brief, .fuss-gespraech { position: relative; box-sizing: border-box; min-height: 17cqw; padding: var(--luft-innen); border-radius: var(--rund); }
+.fuss-brief { display: grid; grid-template-columns: 14cqw minmax(0, 1fr); align-items: center; gap: 2.4cqw;
+              background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
+.fuss-bild { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--rund); }
+.fuss-brief strong, .fuss-gespraech strong { display: block; font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
+.fuss-brief .text { display: block; max-width: 40ch; margin-top: .7cqw; font: 400 var(--gr-text)/1.45 var(--lese); }
+.fuss-brief .weiter { margin-top: 1.6cqw; }
+.fuss-gespraech { display: flex; flex-direction: column; justify-content: space-between; }
+.fuss-kontakt { margin: .9cqw 0 0; padding: 0; list-style: none; font: 400 var(--gr-text)/1.6 var(--lese); }
+.fuss-kontakt a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.fuss-gespraech .knopf { align-self: flex-start; }
+.fuss-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4cqw 5cqw; margin-top: 3.4cqw; padding-top: 2.2cqw; border-top: 1px solid var(--linie); }
+.fuss-leiste .logo img { width: auto; height: max(2cqw, 24px); }   /* .block img gälte sonst auch hier (volle Breite) */
+.fuss-bereiche { display: flex; gap: 2.2cqw; margin-left: auto; font: 400 var(--gr-text)/1 var(--titel); }
+.fuss-recht { display: flex; gap: 2.2cqw; font: 400 var(--gr-text)/1 var(--lese); }
+.fuss-bereiche a, .fuss-recht a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }   /* passt die Reihe nicht, rückt Rechtliches in eine eigene Zeile */
+@media (hover: hover) {
+  .fuss-bereiche a:hover, .fuss-recht a:hover, .fuss-kontakt a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: currentColor; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .seitenfuss { padding: 0 2.4vw 2.4vw; }
+  .fuss-block { padding: 6cqw var(--rand) 4cqw; }
+  .fuss-raster { grid-template-columns: minmax(0, 1fr); }
+  .fuss-brief, .fuss-gespraech { min-height: 0; }
+  .fuss-brief { grid-template-columns: 24cqw minmax(0, 1fr); align-items: start; gap: 4.4cqw; }
+  .fuss-brief .text { margin-top: 1.6cqw; }
+  .fuss-brief .weiter { margin-top: 3.4cqw; }
+  .fuss-kontakt { margin-top: 2.6cqw; }
+  .fuss-leiste { flex-wrap: wrap; gap: 4cqw 6cqw; margin-top: 8cqw; padding-top: 6cqw; }
+  .fuss-leiste .logo { flex-basis: 100%; }
+  .fuss-leiste .logo img { height: max(6.4cqw, 22px); }
+  .fuss-bereiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 6cqw; flex-basis: 100%; margin-left: 0; }
+  .fuss-bereiche a, .fuss-recht a { min-height: 48px; }   /* Tippflächen am Handy (REGELN-AUFBAU.md, Abschnitt 4) */
+  .fuss-recht { gap: 6cqw; }
+}

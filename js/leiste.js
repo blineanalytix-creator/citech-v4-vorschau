@@ -271,10 +271,12 @@
       ebeneZeigen(0, true);
       hm.inert = false; hm.classList.add('da'); hmLeiste.classList.add('hm-offen'); wurzel.classList.add('hm-offen');
       hmKnopf.setAttribute('aria-expanded', 'true'); hmKnopf.setAttribute('aria-label', nameZu);
-      var fest = karte.parentNode;
       stumm = [].filter.call(karte.children, function (el) { return el !== hm && el !== hmLeiste; });
-      if (fest.parentNode) stumm = stumm.concat([].filter.call(fest.parentNode.children, function (el) { return el !== fest; }));
-      stumm = stumm.filter(function (el) { return !el.inert; });
+      // dazu auf jeder Stufe von der Karte bis zum body alles daneben: die Bildschirme darunter und der Seitenfuß außerhalb von main (seit 07.12.2026)
+      for (var teil = karte.parentNode; teil && teil.parentNode && teil !== document.body; teil = teil.parentNode) {
+        stumm = stumm.concat([].filter.call(teil.parentNode.children, function (el) { return el !== teil; }));
+      }
+      stumm = stumm.filter(function (el) { return !el.inert && el.tagName !== 'SCRIPT'; });
       stumm.forEach(function (el) { el.inert = true; });
       if (zeilen[0]) zeilen[0].focus({ preventScroll: true });
     }

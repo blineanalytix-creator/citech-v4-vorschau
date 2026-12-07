@@ -12,6 +12,7 @@
   Wo was steht:
     css/grund.css        Schriften, Farben, Grundregeln, Rahmen und Karte mit Schein, Licht und unterem Rand, Hauptknopf, Pfeil im Kreis
     css/leiste.css       Kopf der Karte: Logo, Menü-Lasche mit Aufklappen, Aktion rechts
+    css/bausteine.css    der Baukasten der übrigen Seiten: hier für den Bildschirm mit Belegen und den Seitenfuß unter Fassung A (STANDBILD, 07.12.2026)
     css/startseite.css   die Ebenen dieser Seite hinter den Inhalten, Titel, die vier Wege, Scroll-Hinweis
     js/leiste.js         Form und Aufklappen der Menü-Lasche (Einstellungen der Zeiten stehen dort oben)
     js/startseite.js     die Fahrt beim Scrollen (das Drehbuch mit allen Zeitpunkten steht dort oben)
@@ -21,6 +22,7 @@
 
   Ablauf: erster Bildschirm mit Titel (dunkel, ohne Licht), beim Scrollen spult das Video vor und zurück,
   am Ende erscheint aus dem Dunkel seines Bildschirms der nächste Abschnitt: ein großes Bild in einer Form mit zwei Aussparungen (Frage, helle Karte), daneben vier Zeilen.
+  Darunter (STANDBILD seit 07.12.2026, ohne Bewegung): ein Bildschirm mit Belegen (Zertifikat, Bewertung bei Google) und der Seitenfuß.
   Im Hochformat gibt es die Leiste nicht; dort öffnet der runde Knopf das Menü fürs Handy (seit 07.12.2026, js/leiste.js). Das Hochformat ist insgesamt noch grob.
 
   Vor jedem Umbau den Stand sichern: python werkzeuge/stand_sichern.py <name>
@@ -28,19 +30,20 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=71">
-<link rel="stylesheet" href="css/leiste.css?v=71">
-<link rel="stylesheet" href="css/startseite.css?v=71">
+<link rel="stylesheet" href="css/grund.css?v=72">
+<link rel="stylesheet" href="css/leiste.css?v=72">
+<link rel="stylesheet" href="css/bausteine.css?v=72">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=72">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=71" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=72" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=71" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=72" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=71" defer blocking="render"></script>
-<script src="js/startseite.js?v=71" defer blocking="render"></script>
+<script src="js/leiste.js?v=72" defer blocking="render"></script>
+<script src="js/startseite.js?v=72" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -52,6 +55,7 @@
     <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
     <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
     <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+    <path id="stern" d="M8 1.4l1.95 4.2 4.6.5-3.45 3.1 1 4.5L8 11.4l-4.1 2.3 1-4.5-3.45-3.1 4.6-.5z"/>
   </defs>
 </svg>
 
@@ -178,6 +182,51 @@
       </div>
     </div>
   </section>
+
+  <!-- Unter Fassung A (STANDBILD vom 07.12.2026, ihr "ja, bau das als standbild"). Fassung A selbst ist unverändert; was hier steht, kommt aus css/bausteine.css.
+       Mit Absicht ohne Skript: Der Auftritt beim Scrollen (js/bausteine.js) kommt erst, wenn sie den Aufbau bestätigt hat. Texte Lorem ipsum. -->
+  <div class="folge">
+
+    <!-- Belege (Regel 0b: auf Fassung A folgt die gespiegelte Art, mit eigener Fügung): was ein Besucher selbst prüfen kann.
+         Links das AZAV-Zertifikat als Blatt (PLATZHALTER, das echte Bild fehlt noch) und darunter seine Angaben, rechts das Bild mit dem Titel oben rechts;
+         die Bewertung bei Google schwebt unten rechts auf dem Bild. Die Angaben zum Zertifikat sind echt (Projekt/PROJEKT.md, Abschnitt 1).
+         Der Wert der Bewertung ist ein Platzhalter (X,X): Zahlen erst, wenn sie sie nennt; gezeigt wird später ein gespeicherter Wert, nichts wird beim Besuch von Google geladen. -->
+    <section class="block schirm"><div class="ansicht gespiegelt beleg">
+      <div class="form"><img src="assets/platzhalter-menue-1.webp" alt="" loading="lazy" decoding="async">
+        <div class="ecke oben-rechts"><h2><span class="zeile">Lorem ipsum dolor</span> <span class="zeile">sit amet elit</span></h2></div>
+        <a class="bewertung" href="#"><span class="sterne" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg></span><span class="wert">X,X</span><span class="text">Lorem ipsum dolor sit</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+      </div>
+      <div class="zellen beleg hoch">
+        <div class="zelle dokument"><img src="assets/platzhalter-zertifikat.svg" alt="" loading="lazy" decoding="async"></div>
+        <a class="zelle" href="#"><span class="vorzeile">TÜV NORD CERT</span><strong>AZAV</strong><span class="text">Zertifikat 44&nbsp;727&nbsp;251914<br>gültig bis 28.12.2030</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+      </div>
+    </div></section>
+
+  </div>
 </main>
+
+<!-- Seitenfuß (STANDBILD vom 07.12.2026; bisher nur hier, gedacht für alle Seiten). Aufbau und Stile: css/bausteine.css, Abschnitt 8.
+     Echt sind nur die Wörter der Leiste und die Namen der Pflichtseiten; Texte, Kontakt und Linkziele sind Platzhalter. -->
+<footer class="seitenfuss">
+  <div class="block fuss-block">
+    <div class="fuss-raster">
+      <div class="fuss-brief">
+        <span class="fuss-bild"><img src="assets/platzhalter-menue-4.webp" alt="" loading="lazy" decoding="async"></span>
+        <div><strong>Lorem ipsum dolor sit amet</strong><span class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</span>
+          <a class="weiter" href="#">Lorem ipsum <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a></div>
+      </div>
+      <div class="fuss-gespraech umgekehrt">
+        <div><strong>Lorem ipsum dolor</strong>
+          <ul class="fuss-kontakt"><li><a href="#">Lorem ipsum dolor</a></li><li><a href="#">Consectetur adipiscing</a></li></ul></div>
+        <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      </div>
+    </div>
+    <div class="fuss-leiste">
+      <a class="logo" href="./"><img class="fuer-dunkel" src="assets/logo-quer.png" alt="CITECH AI, zur Startseite" loading="lazy"><img class="fuer-hell" src="assets/logo-quer-hell.png" alt="CITECH AI, zur Startseite" loading="lazy"></a>
+      <nav class="fuss-bereiche" aria-label="Bereiche"><a href="schulungen.html">Schulungen</a><a href="#">Förderung</a><a href="#">Beratung</a><a href="#">KI-Lösungen</a></nav>
+      <nav class="fuss-recht" aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
