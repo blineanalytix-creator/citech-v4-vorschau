@@ -8,42 +8,36 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.">
 <!--
-  CITECH AI, Übersicht des Baukastens (intern, keine Seite der Website). Sie zeigt jeden Baustein einmal: die fünf Schriftgrößen, die vier Arten von Abschnitten,
-  die fünf Kartenarten, den Abschluss. Titel nennen den Baustein, alle übrigen Texte sind Lorem ipsum, alle Bilder und das Video Platzhalter.
+  CITECH AI, Übersicht des Baukastens (intern, keine Seite der Website). Seit 07.12.2026: die fünf Schriftgrößen und eine Liste aller Anordnungen von Bildschirmen
+  (Art 5 "Ansicht", Stil von Fassung A, Regeln 0c und 0d) mit der Seite, auf der jede steht. Die Seiten selbst sind die Beispiele; so gibt es jede Anordnung nur einmal im Code.
+  Die alte Übersicht mit den gestrichenen Abschnittsarten liegt im Archiv (baukasten-vor-art5-07-12.html).
 
   Wo was steht:
     css/grund.css       Schriften, Farben, Schriftreihe (--gr-...), Abstände (--luft-...), Rahmen und Karte, Hauptknopf, Pfeil im Kreis
     css/leiste.css      Kopf der Karte
     css/bausteine.css   alle Bausteine (gilt für jede Seite, die aus dem Baukasten gebaut wird)
-    css/baukasten.css   nur die Tafel mit den Schriftgrößen auf dieser Übersicht
-    js/bausteine.js     startet und hält das ruhige Video
+    css/baukasten.css   nur die zwei Listen auf dieser Übersicht
+    js/bausteine.js     Auftritt der Felder beim Scrollen, ruhiges Video (auf den Seiten, nicht hier)
 
-  Eine Seite aus dem Baukasten bauen: Abschnitte (section class="block ...") aus dieser Datei kopieren, anordnen, Texte und Bilder einsetzen.
-  Regel 0b: nie zweimal dieselbe Art hintereinander.
+  Einen neuen Bildschirm bauen: eine Anordnung aus der Liste auf ihrer Seite ansehen, den Abschnitt (section class="block schirm") kopieren und neu fügen.
+  Regel 0b: nie zweimal dieselbe Anordnung hintereinander; Regel 0d: kein wiederkehrendes Muster über Seiten derselben Art.
 -->
-<link rel="stylesheet" href="css/grund.css?v=68">
-<link rel="stylesheet" href="css/leiste.css?v=68">
-<link rel="stylesheet" href="css/bausteine.css?v=68">
-<link rel="stylesheet" href="css/baukasten.css?v=68">
+<link rel="stylesheet" href="css/grund.css?v=69">
+<link rel="stylesheet" href="css/leiste.css?v=69">
+<link rel="stylesheet" href="css/bausteine.css?v=69">
+<link rel="stylesheet" href="css/baukasten.css?v=69">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=68" defer blocking="render"></script>
-<script src="js/leiste.js?v=68" defer blocking="render"></script>
-<script src="js/bausteine.js?v=68" defer></script>
+<script src="js/modus.js?v=69" defer blocking="render"></script>
+<script src="js/leiste.js?v=69" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
 <svg class="symbole" aria-hidden="true">
   <defs>
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
-    <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
-    <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
     <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
-    <path id="stern" d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>
-    <path id="person" d="M8 8.2a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8M2.8 14c.5-2.6 2.6-4.1 5.2-4.1s4.7 1.5 5.2 4.1"/>
-    <path id="pause" d="M5.6 4v8M10.4 4v8"/>
-    <path id="abspielen" d="M5.6 3.8l6.4 4.2-6.4 4.2z"/>
     <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
   </defs>
 </svg>
@@ -117,7 +111,7 @@
       <section class="auftakt">
         <div class="auftakt-text">
           <h1><span class="zeile">Ein Baukasten</span> <span class="zeile">für jede Seite</span></h1>
-          <p>Fünf Schriftgrößen, vier Arten von Abschnitten und fünf Kartenarten. Daraus wird jede Seite zusammengesetzt.</p>
+          <p>Fünf Schriftgrößen und Bildschirme, die jeder eine eigene Komposition sind. Die Liste unten zeigt, welche Anordnung auf welcher Seite steht.</p>
         </div>
         <div class="auftakt-bild"><img src="assets/platzhalter-ende-quer.webp" alt="" decoding="async">
         </div>
@@ -139,68 +133,32 @@
       </ul>
     </div></section>
 
-    <!-- Art 1, geteilt (wie der Schluss der Startseite): Bild mit dem Titel in der Aussparung, daneben Zeilen zum Anklicken -->
-    <section class="block geteilt"><div class="block-in">
-      <div class="bild-form"><img src="assets/platzhalter-abschnitt-2.webp" alt="" loading="lazy" decoding="async">
-        <div class="titel-ecke"><h2><span class="zeile">Art 1: geteilt</span> <span class="zeile">wie Fassung A</span></h2></div>
-      </div>
-      <div class="reihen">
-        <a class="reihe" href="#"><strong>Lorem ipsum</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="reihe" href="#"><strong>Dolor sit amet</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="reihe" href="#"><strong>Consectetur</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="reihe" href="#"><strong>Adipiscing elit</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-      </div>
-    </div></section>
-
-    <!-- Art 2, gespiegelt: das Bild rechts, daneben Text. Hier in der umgekehrten Farbe (hell im Dunkelmodus) -->
-    <section class="block geteilt gespiegelt umgekehrt"><div class="block-in">
-      <div class="bild-form"><img src="assets/platzhalter-abschnitt-1.webp" alt="" loading="lazy" decoding="async">
-        <div class="titel-ecke"><h2><span class="zeile">Art 2: dasselbe</span> <span class="zeile">gespiegelt</span></h2></div>
-      </div>
-      <div class="seite">
-        <p class="einleitung">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
-        <ul class="punkte">
-          <li><strong>Lorem ipsum</strong>Dolor sit amet, consectetur adipiscing elit.</li>
-          <li><strong>Sed do eiusmod</strong>Tempor incididunt ut labore et dolore.</li>
-        </ul>
-        <a class="weiter" href="#">Lorem ipsum dolor <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-      </div>
-    </div></section>
-
-    <!-- Art 3, Video: ein ruhiges Video hinter allem. Es lädt erst, wenn der Abschnitt ins Bild kommt (js/bausteine.js); ohne Skript steht sein erstes Bild.
-         PLATZHALTER: vier Sekunden aus dem Video der Startseite, vor und zurück. -->
-    <section class="block video">
-      <div class="video-grund">
-        <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
-        <div class="tuch"></div>
-      </div>
-      <div class="block-in">
-        <h2><span class="zeile">Art 3: ruhiges Video</span> <span class="zeile">im Hintergrund</span></h2>
-        <p class="einleitung">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
-        <a class="weiter" href="#">Lorem ipsum dolor <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-      </div>
-      <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
-    </section>
-
-    <!-- Art 4, Raster: Titel und Bento-Raster. Hier mit allen fünf Kartenarten; der Titel jeder Karte nennt ihre Art. -->
-    <section class="block raster"><div class="block-in">
-      <h2><span class="zeile">Art 4: Bento-Raster</span> <span class="zeile">mit fünf Kartenarten</span></h2>
-      <div class="bento">
-        <a class="fach produkt gross umgekehrt" href="#"><span class="vorzeile">Zeile über dem Namen</span><strong>Produktkarte</strong><span class="angabe">Lorem ipsum, dolor sit</span><span class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</span><img src="assets/platzhalter-menue-1.webp" alt="" loading="lazy" decoding="async"><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="fach vorteil" href="#"><span class="zeichen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg></span><strong>Vorteilskarte</strong><span class="text">Lorem ipsum dolor sit amet.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <div class="fach zahl"><strong>Zahlenkarte</strong><span class="wert">00</span><span class="text">Lorem ipsum dolor</span></div>
-        <figure class="fach stimme breit"><div class="sterne" role="img" aria-label="Platzhalter für die Sterne einer Bewertung"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#stern"/></svg></div><blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</blockquote><figcaption><strong>Kundenstimme</strong><span class="angabe">Vorname Nachname, Rolle</span></figcaption></figure>
-        <div class="fach profil"><span class="portrait"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#person"/></svg></span><strong>Profilkarte</strong><span class="angabe">Rolle, Schwerpunkt</span></div>
-        <a class="fach vorteil" href="#"><span class="zeichen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg></span><strong>Vorteilskarte</strong><span class="text">Lorem ipsum dolor sit amet.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="fach produkt breit mit-bild" href="#"><strong>Produktkarte</strong><span class="angabe">Lorem ipsum</span><span class="text">Lorem ipsum dolor sit amet.</span><img src="assets/platzhalter-menue-3.webp" alt="" loading="lazy" decoding="async"><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-      </div>
-    </div></section>
-
-    <!-- Abschluss: eine Frage und der Knopf zum Erstgespräch, dahinter das eine Cyan-Licht -->
-    <section class="block schluss"><div class="block-in">
-      <div class="schluss-licht"></div>
-      <h2><span class="zeile">Abschluss:</span> <span class="zeile">eine Frage, ein Knopf</span></h2>
-      <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+    <!-- Die Anordnungen der Bildschirme (Art 5 "Ansicht"): je eine Zeile, links was sie ausmacht, rechts wo sie steht und mit welchen Klassen.
+         Bei jeder neuen Anordnung hier eine Zeile ergänzen, bei jeder gestrichenen die Zeile löschen. Stand 07.12.2026. -->
+    <section class="block"><div class="block-in">
+      <h2><span class="zeile">Anordnungen</span> <span class="zeile">und wo sie stehen</span></h2>
+      <ul class="stufen anordnungen">
+        <li><span class="stufe-3">Aussage und Knopf links, Bild rechts</span><span class="wo"><a href="schulungen.html">Schulungen, Bildschirm 1</a>; mit Aussparung und Link im Bild: <a href="modul-ki-projektleiter.html">Modul 3, Bildschirm 1</a><code>.auftakt</code></span></li>
+        <li><span class="stufe-3">Bild über die ganze Breite, Titel unten links, helle Karte in der Aussparung unten rechts, Dauer schwebt oben links</span><span class="wo"><a href="modul-ki-anwender.html">Modul 1, Bildschirm 1</a><code>.ansicht.ganz, .ecke, .blickfang, .dauer</code></span></li>
+        <li><span class="stufe-3">Felder verschiedener Größe links, Bild rechts mit Titel unten rechts</span><span class="wo"><a href="modul-ki-anwender.html">Modul 1, Bildschirm 2</a><code>.ansicht.gespiegelt.mit-zellen, .zellen.stufen</code></span></li>
+        <li><span class="stufe-3">Ruhiges Video, Titel oben links, eine Zeile in der Aussparung</span><span class="wo"><a href="modul-ki-anwender.html">Modul 1, Bildschirm 3</a><code>.ansicht.ganz.mit-zeile, .eckzeile</code></span></li>
+        <li><span class="stufe-3">Bild links mit Titel oben links, rechts ein großes und zwei kleine Felder, helle Karte ragt ins Bild</span><span class="wo"><a href="modul-ki-anwender.html">Modul 1, Bildschirm 4</a><code>.ansicht.mit-zellen, .zellen.kopf</code></span></li>
+        <li><span class="stufe-3">Schmale Säule aus drei Feldern rechts, helle Karte schwebt unten links auf dem Bild</span><span class="wo"><a href="modul-ki-spezialist.html">Modul 2, Bildschirm 1</a><code>.ansicht.mit-saeule, .zellen.saeule, .blickfang.unten</code></span></li>
+        <li><span class="stufe-3">Bild in der Mitte, links und rechts je zwei Felder über Kreuz</span><span class="wo"><a href="modul-ki-spezialist.html">Modul 2, Bildschirm 2</a><code>.ansicht.mitte, .zellen.oben-gross, .zellen.unten-gross</code></span></li>
+        <li><span class="stufe-3">Video in der Form eines L, große Aussparung unten rechts mit Titel und Liste</span><span class="wo"><a href="modul-ki-spezialist.html">Modul 2, Bildschirm 3</a><code>.ecke.ueber-text, .beitext</code></span></li>
+        <li><span class="stufe-3">Bild oben, darunter ein Band aus Feldern, helle Karte greift ins Bild</span><span class="wo"><a href="modul-ki-spezialist.html">Modul 2, Bildschirm 4</a><code>.ansicht.band, .zellen.quer</code></span></li>
+        <li><span class="stufe-3">Bild links mit Titel unten links, rechts eine Liste zum Aufklappen</span><span class="wo"><a href="modul-ki-projektleiter.html">Modul 3, Bildschirm 2</a><code>.ansicht.halb, .klappen</code></span></li>
+        <li><span class="stufe-3">Video über die ganze Breite, Titel in der Kerbe oben in der Mitte</span><span class="wo"><a href="modul-ki-projektleiter.html">Modul 3, Bildschirm 3</a><code>.ecke.oben-mitte</code></span></li>
+        <li><span class="stufe-3">Große helle Karte links mit Titel und Knopf, rechts drei Felder untereinander</span><span class="wo"><a href="modul-ki-projektleiter.html">Modul 3, Bildschirm 4</a><code>.blickfang.tafel.breit, .zellen.drei</code></span></li>
+        <li><span class="stufe-3">Bild oben, drei Felder verschiedener Höhe ragen unter ihm heraus</span><span class="wo"><a href="modul-ki-manager.html">KI-Manager, Bildschirm 1</a><code>.ansicht.ueberlappt, .zellen.treppe</code></span></li>
+        <li><span class="stufe-3">Video über die ganze Breite, darunter drei Stichworte ohne Kästen</span><span class="wo"><a href="modul-ki-manager.html">KI-Manager, Bildschirm 2</a><code>.ansicht.kino, .stichzeile</code></span></li>
+        <li><span class="stufe-3">Drei Felder rechts, jedes weiter eingerückt, über dem Rand des Bilds</span><span class="wo"><a href="modul-ki-manager.html">KI-Manager, Bildschirm 3</a><code>.ansicht.versetzt, .zellen.versatz</code></span></li>
+        <li><span class="stufe-3">Bild links, große helle Karte rechts mit Terminen als Zeilen</span><span class="wo"><a href="modul-ki-manager.html">KI-Manager, Bildschirm 4</a><code>.blickfang.tafel, .termine</code></span></li>
+        <li><span class="stufe-3">Bild links, rechts drei Felder, jedes so hoch, wie das Modul lang ist; helle Karte schwebt daneben auf dem Bild</span><span class="wo"><a href="schulungen.html">Schulungen, Bildschirm 2</a><code>.ansicht.module, .zellen.module</code></span></li>
+        <li><span class="stufe-3">Begehbarer Schulungsraum: die Bühne bleibt stehen, beim Scrollen wechseln Bild und Station</span><span class="wo"><a href="schulungen.html">Schulungen, Bildschirm 3</a><code>.raum (css/schulungen.css, js/raum.js)</code></span></li>
+        <li><span class="stufe-3">Liste links, darunter helle Karte, die ins Bild ragt; Titel oben rechts</span><span class="wo"><a href="schulungen.html">Schulungen, Bildschirm 4</a><code>.ansicht.gespiegelt.foerder, .punkte</code></span></li>
+        <li><span class="stufe-3">Ruhiges Video, Aussparung unten in der Mitte mit Frage und Knopf</span><span class="wo"><a href="schulungen.html">Schulungen, Bildschirm 5</a><code>.ansicht.abschluss, .ecke.unten-mitte</code></span></li>
+      </ul>
     </div></section>
 
   </div>

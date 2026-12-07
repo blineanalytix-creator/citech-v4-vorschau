@@ -6,9 +6,9 @@
 
 /* ---------- Der Schulungsraum ----------
    Stand 06.12.2026: PLATZHALTER. Jede Station hat ein Standbild aus dem Video der Startseite; der Gang selbst (Kamerafahrt beim Scrollen) fehlt noch und braucht ein eigenes Video.
-   Ohne Skript (.raum ohne .begehbar): ein Abschnitt wie die Art "Video" im Baukasten, das erste Bild hinten, die drei Stationen untereinander.
+   Ohne Skript (.raum ohne .begehbar): das erste Bild hinten, darauf links auf einem Tuch die drei Stationen untereinander.
    Mit Skript (.raum.begehbar): Der Abschnitt ist um den Weg länger, die Bühne füllt das Fenster und bleibt stehen; je Stück Weg wechseln Bild und Station.
-   Der Abschnitt ist in beiden Modi dunkel (die Bilder sind seine Fläche), wie die Art "Video". */
+   Der Abschnitt ist in beiden Modi dunkel (die Bilder sind seine Fläche). */
 .raum { --zahl: 3;       /* Zahl der Stationen: muss zur Liste im HTML passen */
         --weg: 80svh;    /* Scrollweg von einer Station zur nächsten */
         overflow: clip;  /* schneidet die Bühne an den runden Ecken ab und lässt sie trotzdem stehen bleiben (overflow: hidden verhinderte das) */
@@ -18,6 +18,9 @@
 .raum-bilder { position: absolute; inset: 0; z-index: -1; }
 .raum-bild { position: absolute; inset: 0; display: block; }
 .raum-bild + .raum-bild { display: none; }
+/* das Tuch: links fast deckend, damit die Schrift auf ruhigem Grund steht, rechts bleibt das Bild frei (am Handy deckt es von unten, siehe unten) */
+.tuch { position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(var(--buehne-rgb), .96) 0%, rgba(var(--buehne-rgb), .96) 34%, rgba(var(--buehne-rgb), .5) 52%, rgba(var(--buehne-rgb), 0) 70%); }
 .raum-text { max-width: 46cqw; padding: var(--luft-block) var(--rand); }
 .stationen { display: grid; gap: 2.6cqw; margin: var(--luft-titel) 0 0; padding: 0; list-style: none; }
 .station .stand { display: block; font: 600 var(--gr-klein)/1.2 var(--lese); }   /* Fortschritt "01/03": den gibt es nur im Schulungsraum (Entscheidung vom 28.11.2026) */
