@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="297" viewBox="0 0 210 297">
+  <!-- PLATZHALTER (07.12.2026) für das echte AZAV-Zertifikat: ein leeres Blatt im Format A4, nur Linien, kein fremdes Logo -->
+  <rect width="210" height="297" rx="5" fill="#F4F1F1"/>
+  <g fill="#0B2A38">
+    <rect x="26" y="40" width="88" height="10" rx="2"/>
+    <rect x="26" y="60" width="132" height="5" rx="2" fill-opacity=".45"/>
+    <rect x="26" y="96" width="158" height="4" rx="2" fill-opacity=".28"/>
+    <rect x="26" y="108" width="150" height="4" rx="2" fill-opacity=".28"/>
+    <rect x="26" y="120" width="158" height="4" rx="2" fill-opacity=".28"/>
+    <rect x="26" y="132" width="112" height="4" rx="2" fill-opacity=".28"/>
+    <rect x="26" y="156" width="158" height="4" rx="2" fill-opacity=".28"/>
+    <rect x="26" y="168" width="140" height="4" rx="2" fill-opacity=".28"/>
+    <rect x="26" y="180" width="96" height="4" rx="2" fill-opacity=".28"/>
+    <rect x="26" y="246" width="64" height="1.5" fill-opacity=".55"/>
+    <rect x="26" y="253" width="44" height="3" rx="1.5" fill-opacity=".3"/>
+  </g>
+  <g fill="none" stroke="#0B2A38">
+    <circle cx="160" cy="240" r="21" stroke-opacity=".5" stroke-width="2"/>
+    <circle cx="160" cy="240" r="15" stroke-opacity=".28" stroke-width="1"/>
+  </g>
+</svg>
