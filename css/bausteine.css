@@ -14,7 +14,7 @@
      5. Antwort auf die Maus
      6. Hochformat (Handy)
      7. Hellmodus
-     8. Seitenfuß            .seitenfuss (STANDBILD vom 07.12.2026, bisher nur auf der Startseite; gedacht für alle Seiten)
+     8. Seitenfuß            .seitenfuss (bestätigt am 07.12.2026, bisher nur auf der Startseite; gedacht für alle Seiten)
 
    Seiten aus dem Baukasten: schulungen.html und die vier Modulseiten; die Startseite nutzt ihn seit 07.12.2026 für alles unter Fassung A. Die alten Abschnittsarten aus der Zeit vor Fassung A (.geteilt, .video, .raster, .schluss)
    und die Karten (.fach) sind am 07.12.2026 gestrichen, nachdem keine Seite sie mehr nutzte (der letzte Stand mit ihnen: Commit 61bf92f im privaten Repo).
@@ -521,7 +521,7 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
                        --knopf-grund: var(--prueflicht); --knopf-schrift: var(--nacht); --knopf-kreis: var(--nacht); --knopf-pfeil: var(--prueflicht); --ring: var(--prueflicht); }   /* hier ist die umgekehrte Fläche dunkel */
 
 
-/* ---------- 8. Seitenfuß (STANDBILD vom 07.12.2026; zweite Fassung nach ihrem "der fuß gefällt mir noch nicht", Aufbau nach dem Vorbild in Regeln/) ----------
+/* ---------- 8. Seitenfuß (zweite Fassung nach dem Vorbild im Ordner Regeln, bestätigt am 07.12.2026: "ja passt") ----------
    Eine Karte unter dem letzten Bildschirm, so breit wie die Bildschirme und so hoch wie ihr Inhalt. Steht außerhalb von main (footer). Bisher nur auf der Startseite.
      .fuss-kopf      oben: links ein großer Satz mit dem Hauptknopf, rechts der Newsletter als die eine Karte in der umgekehrten Farbe (.fuss-brief),
                      darin das Feld für die E-Mail-Adresse mit dem Knopf (.fuss-feld)
@@ -555,8 +555,9 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
 .fuss-kontakt h3 { margin-bottom: .8cqw; }
 .fuss-kontakt .gross { font: 400 var(--gr-kartentitel)/1.2 var(--titel); letter-spacing: -.01em; }
 .fuss-kontakt address { margin-top: 1cqw; font: 400 var(--gr-text)/1.5 var(--lese); font-style: normal; }
-.block .fuss-marke { margin: 3cqw 0 -3.4cqw; font: 600 26.7cqw/.8 var(--titel); letter-spacing: -.05em; white-space: nowrap; text-wrap: nowrap; user-select: none; pointer-events: none;
-                     background: linear-gradient(180deg, rgba(var(--schrift-rgb), .14) 15%, rgba(var(--schrift-rgb), 0) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.block .fuss-marke { margin: calc(3cqw - .22em) 0 -3.4cqw; padding-top: .22em; font: 600 26.7cqw/.8 var(--titel); letter-spacing: -.05em; white-space: nowrap; user-select: none; pointer-events: none;
+                     background: linear-gradient(180deg, rgba(var(--schrift-rgb), .14) 33%, rgba(var(--schrift-rgb), 0) 94%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* padding-top: Die Füllung (background-clip: text) reicht nur so weit wie die Fläche des Elements; bei der engen Zeilenhöhe lag der i-Punkt darüber und war oben abgeschnitten (ihr Hinweis vom 07.12.2026) */
 .fuss-zeile { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4cqw 3cqw; font: 400 var(--gr-klein)/1 var(--lese); }
 .fuss-recht, .fuss-sprache { display: flex; flex-wrap: wrap; gap: 0 2cqw; }
 .fuss-zeile a { display: inline-flex; align-items: center; min-height: 40px; }
@@ -584,7 +585,7 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
   .fuss-kontakt { grid-column: 1 / -1; }   /* über die ganze Breite: Die Zeilen des Kontakts brechen in der halben Spalte um */
   .fuss-kontakt h3 { margin-bottom: 2cqw; }
   .fuss-kontakt address { margin-top: 2.6cqw; }
-  .block .fuss-marke { margin: 9cqw 0 -1.4cqw; font-size: 26.5cqw; }   /* Firma und Pflichtseiten stehen darunter, nicht auf den Buchstaben */
+  .block .fuss-marke { margin: calc(9cqw - .22em) 0 -1.4cqw; font-size: 26.5cqw; }   /* Firma und Pflichtseiten stehen darunter, nicht auf den Buchstaben */
   .fuss-zeile { flex-direction: column; align-items: flex-start; gap: 3cqw; }
   .fuss-recht { gap: 0 6cqw; }
   .fuss-sprache { gap: 0 6cqw; }

@@ -12,7 +12,7 @@
   Wo was steht:
     css/grund.css        Schriften, Farben, Grundregeln, Rahmen und Karte mit Schein, Licht und unterem Rand, Hauptknopf, Pfeil im Kreis
     css/leiste.css       Kopf der Karte: Logo, Menü-Lasche mit Aufklappen, Aktion rechts
-    css/bausteine.css    der Baukasten der übrigen Seiten: hier für den Bildschirm mit Belegen und den Seitenfuß unter Fassung A (STANDBILD, 07.12.2026)
+    css/bausteine.css    der Baukasten der übrigen Seiten: hier für den Bildschirm mit Belegen und den Seitenfuß unter Fassung A (seit 07.12.2026)
     css/startseite.css   die Ebenen dieser Seite hinter den Inhalten, Titel, die vier Wege, Scroll-Hinweis
     js/leiste.js         Form und Aufklappen der Menü-Lasche (Einstellungen der Zeiten stehen dort oben)
     js/startseite.js     die Fahrt beim Scrollen (das Drehbuch mit allen Zeitpunkten steht dort oben)
@@ -22,7 +22,7 @@
 
   Ablauf: erster Bildschirm mit Titel (dunkel, ohne Licht), beim Scrollen spult das Video vor und zurück,
   am Ende erscheint aus dem Dunkel seines Bildschirms der nächste Abschnitt: ein großes Bild in einer Form mit zwei Aussparungen (Frage, helle Karte), daneben vier Zeilen.
-  Darunter (STANDBILD seit 07.12.2026, ohne Bewegung): ein Bildschirm mit Belegen (Zertifikat, Bewertung bei Google) und der Seitenfuß.
+  Darunter (seit 07.12.2026, ohne Bewegung): ein Bildschirm mit Belegen (Zertifikat, Bewertung bei Google) und der Seitenfuß (von ihr bestätigt am 07.12.2026).
   Im Hochformat gibt es die Leiste nicht; dort öffnet der runde Knopf das Menü fürs Handy (seit 07.12.2026, js/leiste.js). Das Hochformat ist insgesamt noch grob.
 
   Vor jedem Umbau den Stand sichern: python werkzeuge/stand_sichern.py <name>
@@ -30,20 +30,20 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=73">
-<link rel="stylesheet" href="css/leiste.css?v=73">
-<link rel="stylesheet" href="css/bausteine.css?v=73">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=73">
+<link rel="stylesheet" href="css/grund.css?v=74">
+<link rel="stylesheet" href="css/leiste.css?v=74">
+<link rel="stylesheet" href="css/bausteine.css?v=74">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=74">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=73" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=74" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=73" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=74" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=73" defer blocking="render"></script>
-<script src="js/startseite.js?v=73" defer blocking="render"></script>
+<script src="js/leiste.js?v=74" defer blocking="render"></script>
+<script src="js/startseite.js?v=74" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -205,7 +205,7 @@
   </div>
 </main>
 
-<!-- Seitenfuß (STANDBILD vom 07.12.2026, zweite Fassung nach ihrem "der fuß gefällt mir noch nicht": Aufbau nach dem Vorbild in Regeln/, Bild 59 der Durchsicht).
+<!-- Seitenfuß (zweite Fassung, von ihr bestätigt am 07.12.2026: "ja passt"; Aufbau nach dem einzigen Seitenfuß unter den Bildern im Ordner Regeln).
      Bisher nur hier, gedacht für alle Seiten. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
      Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten, Firma und Adresse (Projekt/PROJEKT.md, Abschnitt 1).
      Platzhalter: Texte, Telefon, E-Mail und alle Linkziele mit "#". Das Feld für den Newsletter sendet noch nichts (Anmeldung mit Bestätigung per E-Mail kommt mit dem Bau). -->
