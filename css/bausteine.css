@@ -181,7 +181,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .blickfang .text { font: 400 var(--gr-text)/1.45 var(--lese); }
 .blickfang .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }   /* flex: none: Der Knopf wird nie gestaucht */
 /* Video in der Form: der Knopf zum Anhalten unten links im Bild, in beiden Modi hell auf dem dunklen Video */
-.form .video-halt, .zelle .video-halt { right: auto; left: 1.4cqw; bottom: 1.4cqw; color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); }
+.form .video-halt { right: auto; left: 1.4cqw; bottom: 1.4cqw; color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); }
 
 /* Zellen (07.12.2026): neben dem Bild stehen Felder verschiedener Größe statt gleich hoher Zeilen. Ihr Style Guide verlangt ein asymmetrisches Raster,
    Vorschaubilder und Karten, die auf dem Bild schweben ("Keine monotone Anordnung gleichförmiger rechteckiger Karten", Regel 0d).
@@ -207,7 +207,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .zelle.klein ~ .zelle.klein { grid-area: klein-2; }
 .zelle.flach { grid-area: flach; }
 .zelle.vorschau { grid-area: vorschau; padding: 0; background: none; box-shadow: none; }
-.zelle.vorschau :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--rund); }   /* Maße hier: Im ersten Bildschirm steht das Feld in keinem .block */
+.zelle.vorschau img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--rund); }   /* Maße hier: Im ersten Bildschirm steht das Feld in keinem .block */
 .zelle strong { font: 600 var(--gr-kartentitel)/1.12 var(--titel); letter-spacing: -.02em; }
 .zelle.klein strong { font-size: var(--gr-text); letter-spacing: -.01em; }   /* kleines Feld, kleine Schrift: Ein Datum passt so auch bei 1024 Pixel Fensterbreite in eine Zeile */
 .zelle .text { margin-top: .6cqw; font: 400 var(--gr-text)/1.45 var(--lese); text-wrap: pretty; }
@@ -263,8 +263,16 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
    mit der Idee (modul-ki-projektleiter.html):
      .ecke in .auftakt-bild                   erster Bildschirm aus Teil 3 (Aussage links, Bild rechts), im Bild eine Aussparung mit einem Link
      .klappen                                 Liste zum Aufklappen (details und summary, ohne Skript) neben dem Bild
-     .zellen.zickzack                         vier Felder über die ganze Breite, oben breit und schmal, unten schmal und breit
-     .blickfang.tafel.breit mit .zellen.drei  links die große Karte mit Titel, Satz und Knopf, rechts drei Felder untereinander, das erste höher */
+     .blickfang.tafel.breit mit .zellen.drei  links die große Karte mit Titel, Satz und Knopf, rechts drei Felder untereinander, das erste höher
+   Die vier Felder im Zickzack (.zellen.zickzack) sind am 07.12.2026 mit ihrer Zustimmung gestrichen: viel Form, wenig Inhalt.
+   .dauer   die Dauer des Moduls (große Zahl, darunter "Werktage") schwebt oben links auf dem Bild des ersten Bildschirms. Seit 07.12.2026 steht die Dauer
+            auf jeder Modulseite im ersten Bildschirm, immer in dieser Form (in Modul 2 als Feld in der Säule): Die Formen der Bildschirme wechseln, feste Angaben
+            haben feste Plätze (Regel 0d, Zusatz). */
+.dauer { position: absolute; left: 1.6cqw; top: 1.6cqw; z-index: 1; box-sizing: border-box; min-width: max(10cqw, 120px); margin: 0; padding: 1.2cqw 1.6cqw;
+         border-radius: var(--rund); background: var(--flach);
+         box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* deckend wie die Felder, Schatten wie die schwebende Karte */
+.dauer .wert { display: block; font: 600 min(var(--gr-titel), 8.6cqh)/1 var(--titel); letter-spacing: -.03em; }
+.dauer .text { display: block; margin-top: .4cqw; font: 400 var(--gr-text)/1.3 var(--lese); }
 .ansicht.halb { --spalte: 38cqw; --fuge: var(--luft); }
 .zelle .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }
 .ansicht.ueberlappt { --ueber: 13cqh; }   /* so weit ragen die Felder unter dem Bild heraus */
@@ -303,13 +311,6 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .klappen summary .kreis svg { transition: transform .28s var(--weich); }
 .klappen details[open] summary .kreis svg { transform: rotate(45deg); }   /* aus dem Plus wird ein Kreuz */
 .klappen details p { padding: 0 3cqw 1.6cqw 0; }
-.zellen.zickzack { left: 0; width: auto; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);   /* einzeln: in der Kurzform grid-template ist repeat() neben Flächennamen nicht erlaubt */
-                   grid-template-areas: "a a a a a a a b b b b b" "c c c c c d d d d d d d"; }
-.zellen.zickzack > :nth-child(1) { grid-area: a; }
-.zellen.zickzack > :nth-child(2) { grid-area: b; }
-.zellen.zickzack > :nth-child(3) { grid-area: c; }
-.zellen.zickzack > :nth-child(4) { grid-area: d; }
-.zelle > .video-halt { top: auto; }   /* der Knopf zum Anhalten sitzt unten, nicht oben wie die Kreise der Felder */
 .zellen.drei { grid-template: "gross" minmax(0, 1.4fr) "klein" minmax(0, 1fr) "klein-2" minmax(0, 1fr) / minmax(0, 1fr); }   /* mit Namen: .zelle.gross und .klein bringen ihren Platz mit */
 
 /* Flache Fenster (Handy quer, breites niedriges Fenster): Der Satz im großen Feld entfällt, die Felder werden enger */
@@ -514,7 +515,8 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *)
   .zellen.versatz > :nth-child(3) { margin-left: 12cqw; }
   .oben-mitte { padding: 0 5cqw 3.4cqw; }
   .ansicht.gespiegelt .form .video-halt { right: 3.4cqw; }
-  .zelle > .video-halt { top: auto; left: 3.4cqw; bottom: 3.4cqw; }
+  .dauer { left: 3.4cqw; top: 3.4cqw; min-width: 0; padding: 3cqw 4.4cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
+  .dauer .text { margin-top: 1cqw; }
   .blickfang.tafel, .blickfang.tafel.breit, .klappen { position: static; width: auto; }
   .blickfang.tafel { gap: 6cqw; padding: var(--luft-innen); }
   .termine a { padding: 3.4cqw 0; }
@@ -522,7 +524,6 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *)
   .klappen { padding: 1cqw 5cqw; }
   .klappen summary { gap: 4cqw; padding: 4.4cqw 0; }
   .klappen details p { padding: 0 0 5cqw; }
-  .zellen.zickzack { grid-template: "a" 62cqw "b" 30cqw "c" 34cqw "d" 46cqw / minmax(0, 1fr); }
   .zellen.drei { grid-template-rows: 34cqw 22cqw 22cqw; }
 
   .schluss .block-in { padding-top: 20cqw; padding-bottom: 20cqw; }
