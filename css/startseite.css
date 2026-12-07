@@ -79,8 +79,10 @@ h1 .zeile { display: block; white-space: nowrap; }
         --fuge: 2cqw;         /* Abstand zwischen Bild und rechter Spalte */
         --hell-b: 31cqw; --hell-h: 24cqh;   /* die helle Karte unten rechts */
         position: absolute; z-index: 5; left: var(--rand); right: var(--rand); top: 14cqh; bottom: 9.5cqh; pointer-events: none; }
-.schau { position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--spalte) + var(--fuge)); overflow: hidden; border-radius: var(--rund); opacity: .002; will-change: opacity; }
-.schau img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.schau { position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--spalte) + var(--fuge)); opacity: .002; will-change: opacity; }
+/* die Rundung am Bild, nicht am Rahmen (wie auf den Modulseiten): Der runde Rahmen schnitt die Schrift in der Aussparung an,
+   unten links das "a" und unten die Unterlänge des "g" (gesehen am 07.12.2026 am Tablet und Handy im Hochformat) */
+.schau img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--rund); }
 
 /* Aussparung unten links mit der Frage: Die obere rechte Ecke der Fläche ist rund; ::before und ::after runden das Bild dort, wo es an die Fläche stößt */
 .frage { position: absolute; left: 0; bottom: 0; padding: 1.5cqw 2.2cqw 0 0; background: var(--ende); border-top-right-radius: var(--rund); }
@@ -141,7 +143,10 @@ h1 .zeile { animation: auf .85s var(--weich) both; }
 h1 .zeile + .zeile { animation-delay: .12s; }
 .unterzeile, .knopf { animation: ein .8s ease .38s both; }
 .hinweis-innen { animation: ein .8s ease .6s both; }
+/* "Bewegung reduzieren": ein Standbild statt der Fahrt (js/startseite.js). Ohne Fahrt reichen 160 statt 460 Bildschirmhöhen für den Teil des Videos:
+   Das Bild hellt sich auf, der Titel geht, das Dunkel kommt, dann die vier Wege. Das Skript liest die Zahl beim Laden. */
 @media (prefers-reduced-motion: reduce) {
+  .geschichte { --weg-video: 160; }
   h1 .zeile, .unterzeile, .knopf, .hinweis-innen { animation: none; }
   .hinweis .punkt { animation: none; transform: translateY(60%); }
 }
@@ -175,6 +180,21 @@ h1 .zeile + .zeile { animation-delay: .12s; }
   .hinweis { gap: 1cqh; }
   .hinweis .maus { width: 24px; }
   .hinweis .wort { font-size: 13px; }
+}
+
+/* ---------- Niedriges Querformat: Handy quer, Fenster unter 500 Pixel Höhe (07.12.2026) ----------
+   Die Lasche der Leiste wird nicht niedriger als 64 Pixel (von der Oberkante der Karte an) und hing hier in den Titel und in die oberste der vier Zeilen.
+   Der Titel steht deshalb mittig zwischen Lasche und Linie unten, ist etwas kleiner, und der Satz darunter läuft breiter (zwei statt drei Zeilen).
+   Nach dem Video beginnt der Abschnitt unter der Lasche, und die helle Karte entfällt wie im Hochformat: Neben ihr wurden die vier Zeilen so eng,
+   dass die Wörter umbrachen und der Text aus der Karte ragte. Die Spalte mit den Zeilen ist breiter, damit jedes Wort in einer Zeile steht.
+   Gemessen von 640 × 360 bis 1024 × 500 (ältere Handys mit 320 Pixel Höhe sind zu niedrig für Titel, Satz und Knopf). */
+@media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
+  .aussage { top: max(13cqh, 64px); bottom: 10.5cqh; }   /* 10,5 %: dort beginnt die Linie unten */
+  h1 { margin-top: 0; font-size: min(7.5cqw, 12cqh); }
+  .unterzeile { max-width: 54cqw; margin-top: 3cqh; }
+  .wege { --spalte: max(29cqw, 205px); top: max(14cqh, 76px); }
+  .kerbe, .hell { display: none; }
+  .kacheln { bottom: 0; }
 }
 /* Geräte mit Finger statt Maus: "Wischen" statt "Scrollen", der Punkt läuft nach oben */
 @media (pointer: coarse) {

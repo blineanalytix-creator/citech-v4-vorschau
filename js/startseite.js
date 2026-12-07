@@ -91,6 +91,10 @@
   var wege = hole('wege'), schau = hole('schau'), hell = hole('hell'), kacheln = [].slice.call(wege.querySelectorAll('.kachel'));
   var fuss = hole('fuss'), weit = hole('weit');
   var hoch = window.matchMedia('(max-aspect-ratio: 1/1)');   // Hochformat, dieselbe Bedingung wie in den Stil-Dateien
+  /* "Bewegung reduzieren" (Einstellung im Gerät): ein Standbild statt der Fahrt (Entscheidung W16 vom 28.11.2026, gebaut am 07.12.2026).
+     Das Video wird dann gar nicht geladen, das erste Bild bleibt stehen. Die Ebenen blenden beim Scrollen nur noch ein und aus, nichts wandert;
+     der Scrollweg ist kürzer (css/startseite.css, Abschnitt "Erscheinen beim Laden"). */
+  var wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Scrollweg: Die Längen stehen im CSS (.geschichte in css/startseite.css) und werden hier nur gelesen.
      VA ist der Anteil des Videos am ganzen Scrollweg, WA der Anteil des Auftritts der vier Wege, der Rest ist Ruhe am Ende. */
@@ -114,7 +118,7 @@
   function messe() {
     var r = geschichte.getBoundingClientRect(), kh = karte.clientHeight;
     mass = { oben: r.top + window.scrollY, weg: Math.max(1, r.height - window.innerHeight), kw: karte.clientWidth, kh: kh,
-             kachelWeg: ganzePixel(KACHEL_KOMMT_VON, kh) };
+             kachelWeg: wenigBewegung.matches ? 0 : ganzePixel(KACHEL_KOMMT_VON, kh) };
   }
   function scrollAnteil() { return grenze((window.scrollY - mass.oben) / mass.weg, 0, 1); }
 
@@ -148,6 +152,7 @@
     var dieser = ++wechsel;
     film.poster = PRUEF.standbild || 'ein-take/' + AUFNAHME + fassung.erstesBild;
     if (PRUEF.standbild != null) return;                                          // Prüfhilfe: Standbild statt Video
+    if (wenigBewegung.matches) { document.documentElement.setAttribute('data-geladen', 'ja'); return; }   // Standbild statt Fahrt; "geladen" gilt für die Leiste sofort
     setzeVideo('', null);                                                         // nach dem Drehen: das alte Video sofort weg; bis das neue da ist, steht das Standbild
     var adresse = 'ein-take/' + AUFNAHME + fassung.video;
     /* Direkt vom Laufwerk geöffnet (file:) lässt der Browser das Holen in den Speicher nicht zu, dann lädt das Video wie im Querformat. */
@@ -221,7 +226,7 @@
     setze(himmel, 'opacity', Math.max(0.002, 1 - weich(zwischen(p, WANN.insHelle))).toFixed(3));
     var weg = weich(zwischen(p, WANN.titelGeht));
     setze(aussage, 'opacity', Math.max(0.002, 1 - weg).toFixed(3));
-    setze(aussage, 'transform', 'translate3d(0,' + (-weg * TITEL_HEBT_SICH).toFixed(2) + 'cqh,0)');
+    setze(aussage, 'transform', 'translate3d(0,' + (wenigBewegung.matches ? 0 : -weg * TITEL_HEBT_SICH).toFixed(2) + 'cqh,0)');
     setze(ruhe, 'opacity', Math.max(0.002, 1 - weg).toFixed(3));
     if (!gescrollt && window.scrollY > 4) gescrollt = true;
     setze(hinweis, 'opacity', (gescrollt || p > 0.01) ? Math.max(0.002, 1 - zwischen(p, WANN.hinweisGeht)).toFixed(3) : '1');
@@ -309,7 +314,7 @@
      die vier Wege auf wie beim Scrollen von Hand, nur von selbst. Eine Fahrt durch das ganze Video war zu lang (6 Sekunden, verworfen am 03.12.2026).
      stelle wird beim Sprung mitgesetzt, sonst liefe das Video im Nachlauf einmal im Zeitraffer durch. Wer selbst scrollt, tippt oder eine Taste
      drückt, übernimmt wieder. */
-  var fahrtNr = 0, wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fahrtNr = 0;
   function zuDenWegen(ereignis) {
     ereignis.preventDefault();
     var von = mass.oben + VA * mass.weg, bis = mass.oben + (VA + WA) * mass.weg, beginn = 0, diese = ++fahrtNr;
