@@ -297,7 +297,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 
 /* Belege (07.12.2026, Startseite unter Fassung A, STANDBILD): was ein Besucher selbst prüfen kann. Nach Regel 0b folgt auf Fassung A die gespiegelte Art, mit eigener Fügung:
    links das Zertifikat als Blatt über seinen Angaben, rechts das Bild mit dem Titel in der Aussparung oben rechts, unten rechts auf dem Bild schwebt die Bewertung bei Google
-   (Vorbild Dentora: die Bewertung als kleine Karte auf dem Bild). Der eine helle Punkt ist hier das Blatt; die Bewertung ist deshalb dunkel und deckend wie .dauer.
+   (wie in einem der drei verbindlichen Vorbilder: die Bewertung als kleine Karte auf dem Bild). Der eine helle Punkt ist hier das Blatt; die Bewertung ist deshalb dunkel und deckend wie .dauer.
      .ansicht.beleg mit .zellen.beleg   die Spalte: oben das Blatt (.zelle.dokument, ein Bild ohne Link), darunter die Angaben mit dem Link zum Zertifikat
      .form > .bewertung                 die schwebende Karte mit Sternen, Wert und Link zu den Bewertungen */
 .ansicht.beleg { --spalte: 26cqw; --fuge: var(--luft); }
