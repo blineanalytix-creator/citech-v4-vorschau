@@ -254,12 +254,13 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .form > .blickfang.unten { top: auto; bottom: 1.6cqw; width: max(27cqw, 300px); }
 
 /* Weitere Anordnungen (07.12.2026, Modul 3, zwei Fassungen zum Vergleich: ohne und mit der Anordnung aus ihrer Ideen-Datei).
-   ohne die Idee (modul-ki-projektleiter.html):
+   Sie wählte die Fassung mit der Idee und dazu den Video-Bildschirm (.ecke.oben-mitte) aus der Fassung ohne Idee; die liegt im Archiv (modul-ki-projektleiter-ohne-idee.html).
+   ohne die Idee (Treppe, Versatz und Tafel mit .termine nutzt gerade keine Seite; Kandidaten für den KI-Manager, danach Unbenutztes löschen):
      .ansicht.ueberlappt mit .zellen.treppe   das Bild steht oben, drei Felder verschiedener Höhe stehen vor seiner Unterkante und ragen darunter heraus
      .ansicht.versetzt mit .zellen.versatz    drei Felder rechts, jedes ein Stück weiter eingerückt; sie liegen über dem rechten Rand des Bilds
      .ecke.oben-mitte                         eine Aussparung oben in der Mitte (Kerbe) für den Titel
      .ansicht.halb mit .blickfang.tafel       das Bild links, rechts eine große Karte in der umgekehrten Farbe über die ganze Höhe (.termine: Liste von Terminen darin)
-   mit der Idee (modul-ki-projektleiter-idee.html):
+   mit der Idee (modul-ki-projektleiter.html):
      .ecke in .auftakt-bild                   erster Bildschirm aus Teil 3 (Aussage links, Bild rechts), im Bild eine Aussparung mit einem Link
      .klappen                                 Liste zum Aufklappen (details und summary, ohne Skript) neben dem Bild
      .zellen.zickzack                         vier Felder über die ganze Breite, oben breit und schmal, unten schmal und breit
