@@ -125,6 +125,10 @@
 .zurueck svg { width: 1em; height: 1em; }
 .zurueck[hidden] { display: inline-flex; visibility: hidden; }   /* im ersten Bild nicht da, der Platz bleibt */
 @media (hover: hover) { .zurueck:hover { text-decoration: underline; text-underline-offset: .24em; } }
+/* Rechts in derselben Zeile: Impressum und Datenschutz, statt eines Seitenfußes (07.12.2026). So hoch wie die Zeile, damit sie gut zu treffen sind. */
+.recht { display: flex; gap: 1.6em; height: 100%; margin-left: auto; }
+.recht a { display: inline-flex; align-items: center; height: 100%; }
+@media (hover: hover) { .recht a:hover { text-decoration: underline; text-underline-offset: .24em; } }
 
 
 /* ---------- Einstellung "weniger Bewegung": alles schaltet sofort um ---------- */

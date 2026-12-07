@@ -14,7 +14,7 @@
      5. Antwort auf die Maus
      6. Hochformat (Handy)
      7. Hellmodus
-     8. Seitenfuß            .seitenfuss (bestätigt am 07.12.2026, bisher nur auf der Startseite; gedacht für alle Seiten)
+     8. Seitenfuß            .seitenfuss (bestätigt am 07.12.2026, auf allen Seiten außer Erstgespräch)
 
    Seiten aus dem Baukasten: schulungen.html und die vier Modulseiten; die Startseite nutzt ihn seit 07.12.2026 für alles unter Fassung A. Die alten Abschnittsarten aus der Zeit vor Fassung A (.geteilt, .video, .raster, .schluss)
    und die Karten (.fach) sind am 07.12.2026 gestrichen, nachdem keine Seite sie mehr nutzte (der letzte Stand mit ihnen: Commit 61bf92f im privaten Repo).
@@ -522,7 +522,8 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
 
 
 /* ---------- 8. Seitenfuß (zweite Fassung nach dem Vorbild im Ordner Regeln, bestätigt am 07.12.2026: "ja passt") ----------
-   Eine Karte unter dem letzten Bildschirm, so breit wie die Bildschirme und so hoch wie ihr Inhalt. Steht außerhalb von main (footer). Bisher nur auf der Startseite.
+   Eine Karte unter dem letzten Bildschirm, so breit wie die Bildschirme und so hoch wie ihr Inhalt. Steht außerhalb von main (footer). Auf allen Seiten außer Erstgespräch, überall derselbe:
+   nur auf der Startseite ändern, dann mit werkzeuge/fuss_abgleichen.py übertragen.
      .fuss-kopf      oben: links ein großer Satz mit dem Hauptknopf, rechts der Newsletter als die eine Karte in der umgekehrten Farbe (.fuss-brief),
                      darin das Feld für die E-Mail-Adresse mit dem Knopf (.fuss-feld)
      .fuss-spalten   über einer feinen Linie die Seiten der Website: je Bereich der Leiste eine Spalte, dazu CITECH AI und der Kontakt

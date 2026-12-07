@@ -30,20 +30,20 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=74">
-<link rel="stylesheet" href="css/leiste.css?v=74">
-<link rel="stylesheet" href="css/bausteine.css?v=74">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=74">
+<link rel="stylesheet" href="css/grund.css?v=75">
+<link rel="stylesheet" href="css/leiste.css?v=75">
+<link rel="stylesheet" href="css/bausteine.css?v=75">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=75">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=74" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=75" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=74" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=75" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=74" defer blocking="render"></script>
-<script src="js/startseite.js?v=74" defer blocking="render"></script>
+<script src="js/leiste.js?v=75" defer blocking="render"></script>
+<script src="js/startseite.js?v=75" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -206,7 +206,7 @@
 </main>
 
 <!-- Seitenfuß (zweite Fassung, von ihr bestätigt am 07.12.2026: "ja passt"; Aufbau nach dem einzigen Seitenfuß unter den Bildern im Ordner Regeln).
-     Bisher nur hier, gedacht für alle Seiten. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
+     Steht gleich auf allen Seiten außer Erstgespräch. NUR HIER ÄNDERN, dann übertragen mit: python -I werkzeuge/fuss_abgleichen.py. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
      Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten, Firma und Adresse (Projekt/PROJEKT.md, Abschnitt 1).
      Platzhalter: Texte, Telefon, E-Mail und alle Linkziele mit "#". Das Feld für den Newsletter sendet noch nichts (Anmeldung mit Bestätigung per E-Mail kommt mit dem Bau). -->
 <footer class="seitenfuss">
