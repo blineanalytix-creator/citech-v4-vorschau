@@ -11,7 +11,7 @@
      .himmel        bläulicher Schein oben in der Mitte (grund.css)
      .ruhe          dunkle, ruhige Zone links hinter dem Titel
      .dunkel-ende   das Dunkel seines Bildschirms am Ende der Fahrt
-     .himmel-ende   derselbe bläuliche Schein oben, am Ende über dem Dunkel (STANDBILD vom 07.12.2026)
+     .himmel-ende   derselbe bläuliche Schein oben, am Ende über dem Dunkel
      .licht-ende    das eine Cyan-Licht in der Bildmitte am Ende der Fahrt
      .schleier, .leiste         Kopf mit Menü (leiste.css)
      .aussage, .wege, .hinweis, .fuss   die Inhalte
@@ -47,9 +47,10 @@
 /* Am Ende des Videos: Das Dunkel seines Bildschirms deckt das Video zu, darin das eine Cyan-Licht (weich, in der Bildmitte).
    Aus diesem Dunkel erscheint der nächste Abschnitt. */
 .dunkel-ende { position: absolute; inset: 0; pointer-events: none; opacity: .002; will-change: opacity; background: var(--ende); }
-/* STANDBILD vom 07.12.2026, ihr Wunsch vom 06.12.2026: am Ende der Startsequenz "ein dezentes blaues Leuchten [...] unter der navigationsleiste [...] aber wirklich nur dezent".
+/* Ihr Wunsch vom 06.12.2026, bestätigt am 07.12.2026 ("ja gefällt mir"): am Ende der Startsequenz "ein dezentes blaues Leuchten [...] unter der navigationsleiste [...] aber wirklich nur dezent".
    Derselbe Schein wie auf der Seite Erstgespräch (.himmel aus grund.css, gleiche Form und Stärke), eine eigene Ebene über dem Dunkel: Der Schein vom Anfang liegt darunter
-   und wäre am Ende zugedeckt. Er kommt mit dem Dunkel (js: zeichneEnde) und hebt die Lasche der Leiste ab; das Bild darunter deckt ihn, er reicht nicht bis zu den Aussparungen unten. */
+   und wäre am Ende zugedeckt. Er kommt mit dem Dunkel (js: zeichneEnde) und hebt die Lasche der Leiste ab; das Bild darunter deckt ihn, er reicht nicht bis zu den Aussparungen unten.
+   Ein CSS-Verlauf wie die beiden anderen Scheine: Stark vergrößert zeigt er das feine Punktraster des Browsers (Regel A.10), mit bloßem Auge nicht. Soll das weg, alle drei Scheine zusammen in eine Leinwand rechnen. */
 .himmel-ende { opacity: .002; }
 /* Das kleine Licht in der Bildmitte am Ende des Videos. Es geht, bevor das Bild des nächsten Abschnitts erscheint (js: WEGE_WANN.lichtGeht).
    Nur die Deckkraft ändert sich. Ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (Grund bei .licht in grund.css). */

@@ -235,7 +235,7 @@
   function zeichneEnde(p, w, boden) {
     var e = weich(zwischen(p, WANN.endeKommt));
     setze(dunkelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // nie ganz 1: sonst baut der Browser an dieser Stelle die Ebenen um
-    setze(himmelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // der Schein oben kommt mit dem Dunkel zurück (STANDBILD vom 07.12.2026)
+    setze(himmelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // der Schein oben kommt mit dem Dunkel zurück (ihr Wunsch, bestätigt am 07.12.2026)
     setze(fuss, 'opacity', Math.max(0.002, 1 - e).toFixed(3));          // KI-Hinweis und Linie gehören zur Szene und gehen mit ihr
     setze(lichtende, 'opacity', grenze(e * (1 - weich(zwischen(w, WEGE_WANN.lichtGeht))), boden, 0.998).toFixed(3));
   }

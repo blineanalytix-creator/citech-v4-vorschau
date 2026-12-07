@@ -295,7 +295,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .unten-mitte::after { left: 100%; bottom: 0; --mitte: 100% 0; }
 .unten-mitte .knopf { margin-top: min(1.6cqw, 3cqh); }
 
-/* Belege (07.12.2026, Startseite unter Fassung A, STANDBILD): was ein Besucher selbst prüfen kann. Nach Regel 0b folgt auf Fassung A die gespiegelte Art, mit eigener Fügung:
+/* Belege (07.12.2026, Startseite unter Fassung A, ohne Einwand geblieben, mit Auftritt beim Scrollen): was ein Besucher selbst prüfen kann. Nach Regel 0b folgt auf Fassung A die gespiegelte Art, mit eigener Fügung:
    links das Zertifikat als Blatt über seinen Angaben, rechts das Bild mit dem Titel in der Aussparung oben rechts, unten rechts auf dem Bild schwebt die Bewertung bei Google
    (wie in einem der drei verbindlichen Vorbilder: die Bewertung als kleine Karte auf dem Bild). Der eine helle Punkt ist hier das Blatt; die Bewertung ist deshalb dunkel und deckend wie .dauer.
      .ansicht.beleg mit .zellen.beleg   die Spalte: oben das Blatt (.zelle.dokument, ein Bild ohne Link), darunter die Angaben mit dem Link zum Zertifikat
