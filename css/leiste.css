@@ -244,9 +244,9 @@
   .hm-zurueck svg { width: 1em; height: 1em; }
   .hm-titel { display: flex; align-items: center; justify-content: space-between; gap: 4cqw; font: 600 var(--gr-titel)/1.08 var(--titel); letter-spacing: -.03em; }
   .hm-titel > .kreis { flex: none; height: 44px; }
-  .hm-bild { position: relative; display: block; height: 38cqw; margin: 4cqw 0; overflow: hidden; border-radius: 5cqw; }
+  .hm-bild { position: relative; display: block; height: 38cqw; margin-top: 4cqw; overflow: hidden; border-radius: 5cqw; }
   .hm-bild img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-  .hm-titel + .hm-unter { margin-top: 4cqw; }   /* ohne Bild (niedriges Fenster) */
+  .hm-unter { margin-top: 4cqw; }   /* auch ohne Bild (niedriges Fenster): Ein ausgeblendetes Bild bleibt im HTML, "Titel + Liste" griffe dort nicht */
   .hm-text { display: grid; gap: 1cqw; min-width: 0; }
   .hm-text strong { font: 600 max(4.6cqw, 18px)/1.2 var(--titel); letter-spacing: -.01em; }
   .hm-text span { font: 400 var(--gr-text)/1.35 var(--lese); }

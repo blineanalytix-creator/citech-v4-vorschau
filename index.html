@@ -21,26 +21,26 @@
 
   Ablauf: erster Bildschirm mit Titel (dunkel, ohne Licht), beim Scrollen spult das Video vor und zurück,
   am Ende erscheint aus dem Dunkel seines Bildschirms der nächste Abschnitt: ein großes Bild in einer Form mit zwei Aussparungen (Frage, helle Karte), daneben vier Zeilen.
-  Im Hochformat gibt es die Leiste nicht; das Menü fürs Handy ist noch nicht gebaut, das Hochformat insgesamt noch grob.
+  Im Hochformat gibt es die Leiste nicht; dort öffnet der runde Knopf das Menü fürs Handy (seit 07.12.2026, js/leiste.js). Das Hochformat ist insgesamt noch grob.
 
   Vor jedem Umbau den Stand sichern: python werkzeuge/stand_sichern.py <name>
   legt die Seite ins Archiv und daneben einen gleichnamigen Ordner mit ihren Stilen und Skripten.
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=70">
-<link rel="stylesheet" href="css/leiste.css?v=70">
-<link rel="stylesheet" href="css/startseite.css?v=70">
+<link rel="stylesheet" href="css/grund.css?v=71">
+<link rel="stylesheet" href="css/leiste.css?v=71">
+<link rel="stylesheet" href="css/startseite.css?v=71">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=70" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=71" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=70" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=71" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=70" defer blocking="render"></script>
-<script src="js/startseite.js?v=70" defer blocking="render"></script>
+<script src="js/leiste.js?v=71" defer blocking="render"></script>
+<script src="js/startseite.js?v=71" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
