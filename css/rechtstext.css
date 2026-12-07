@@ -1,50 +1,54 @@
 /* CITECH AI · rechtstext.css
-   Seiten mit Rechtstext: Impressum und Datenschutz (gebaut am 07.12.2026 nach ihrem "ja, bau es so"; später auch AGB und KI-Transparenz).
-   Wer hierher kommt, sucht eine Angabe: kein Foto, keine Bühne, gut lesbarer Text.
+   Seiten mit Rechtstext: Impressum und Datenschutz (gebaut am 07.12.2026; später auch AGB und KI-Transparenz).
+   Schlicht auf ihren Wunsch vom selben Tag, wörtlich: "Datenschutz muss nicht zwingenderweise noch ein Erstgespräch CTA sein. Generell darf der Datenschutz
+   ein wenig weniger Design bekommen, also muss jetzt nicht so krass aussehen." Deshalb: kein erster Bildschirm, kein großer Titel, keine helle Karte,
+   der Text beginnt direkt unter der Leiste; der Seitenfuß hat keinen Aufruf (werkzeuge/fuss_abgleichen.py, RECHTSSEITEN). Stand davor: Commit 2f2adcd.
    Reihenfolge in der Seite: grund.css, leiste.css, bausteine.css, rechtstext.css.
 
-     .recht-auftakt   erster Bildschirm. Die Karte bleibt so hoch wie das Fenster, wie auf allen Seiten: Das Aufklappmenü der Leiste braucht rund 450 Pixel Höhe,
-                      und am Handy füllt das Menü die ganze Karte (der Plan einer halb so hohen Karte scheiterte daran, 07.12.2026).
-                      Links unten Stand, Titel, ein Satz und der Link zum Text; rechts unten die eine helle Karte mit Firma und Anschrift (.anbieter).
-                      Wenige Teile auf dem Weg des Z-Musters (Regel 0.9 in REGELN-VOR-DEM-BAUEN.md).
-     .rechtsblock     die Karte darunter (.block); darin .rechtstext, der Text. Die Spalten stehen am inneren Rahmen, nicht an der Karte selbst:
-                      Maße in cqw rechnen sich an der Karte nach dem Fenster, erst in ihr nach ihrer Breite (erster Bau: 3 % zu breit, 07.12.2026).
-                      Am Rechner zwei Spalten, rechts der Text mit höchstens rund 65 Zeichen je Zeile (REGELN-AUFBAU.md, Abschnitt 1):
+     .fest.nur-kopf   Kopf: Die Karte trägt nur die Leiste und liegt in Fenstergröße durchsichtig über dem Anfang der Textkarte.
+                      Warum so und nicht eine niedrige Karte: Die Leiste rechnet in der Größe ihrer Karte (cqh), das Aufklappmenü braucht rund 450 Pixel Höhe,
+                      und am Handy füllt das Menü die ganze Karte. So bleibt alles davon wie auf den übrigen Seiten.
+     .rechtsblock     die Textkarte (.block); darin der Schein oben (.himmel, wie in der Karte der übrigen Seiten) und .rechtstext, der Text.
+                      Die Spalten stehen am inneren Rahmen, nicht an der Karte selbst: Maße in cqw rechnen sich an der Karte nach dem Fenster, erst in ihr nach ihrer Breite.
+     .rechtstext      oben Titel und Stand (.recht-kopf), darunter am Rechner zwei Spalten, rechts der Text mit rund 65 bis 72 Zeichen je Zeile (REGELN-AUFBAU.md, Abschnitt 1):
                         mit details.inhalt   links das Inhaltsverzeichnis, das beim Lesen stehen bleibt (Datenschutz; js/rechtstext.js öffnet es am Rechner)
                         mit .abschnitt       links die Überschrift jedes Abschnitts, rechts sein Text (Impressum: kurz, ohne Verzeichnis)
                       Am Handy eine Spalte; das Verzeichnis steht oben zum Aufklappen.
-   Bedienelemente wie überall (Regel 0b): Link mit Pfeil im Kreis (.weiter), Kreis mit Plus wie in der Liste zum Aufklappen (.klappen). Texte Lorem ipsum. */
+   Texte Lorem ipsum. */
 
 
-/* ---------- Erster Bildschirm ---------- */
-.recht-auftakt { position: absolute; left: var(--rand); right: var(--rand); top: max(14cqh, 72px); bottom: 6cqh;   /* derselbe Rahmen wie .ansicht im ersten Bildschirm */
-                 display: grid; grid-template-columns: minmax(0, 1fr) max(31cqw, 300px); align-items: end; gap: 4cqw; }
-.recht-auftakt .vorzeile { margin: 0 0 1cqw; font: 600 var(--gr-text)/1.2 var(--lese); }
-.recht-auftakt h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
-.recht-auftakt .satz { margin-top: min(2.2cqw, 4.4cqh); max-width: 30cqw; font: 400 var(--gr-text)/1.5 var(--lese); text-wrap: pretty; }
-.recht-auftakt .weiter { margin-top: min(2.6cqw, 4.4cqh); }
-.anbieter { padding: var(--luft-innen); border-radius: var(--rund); }
-.anbieter .vorzeile { margin: 0 0 .5cqw; }
-.anbieter strong { display: block; font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
-.anbieter address { margin-top: .6cqw; font: 400 var(--gr-text)/1.5 var(--lese); font-style: normal; }
-.anbieter .text { margin-top: 1.2cqw; padding-top: 1.2cqw; border-top: 1px solid rgba(var(--schrift-rgb), .22); font: 400 var(--gr-text)/1.5 var(--lese); }
+/* ---------- Kopf: die Karte trägt nur die Leiste ----------
+   Die Karte bleibt so groß wie überall (grund.css) und liegt über der Textkarte (z-index 3 über 1). Der Rahmen um die Karte (.fest) behält seinen Verlauf und liegt darunter.
+   Zeiger gehen durch die Karte hindurch auf den Text; nur Leiste und Menü fürs Handy nehmen sie an. */
+.fest.nur-kopf { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; }
+.nur-kopf .karte { z-index: 3; background: none; box-shadow: none; }
+.nur-kopf :is(.leiste, .handymenue) { pointer-events: auto; }
+.nur-kopf + .folge { position: relative; z-index: 1; padding-top: 1.4vw; background: none; }   /* die Textkarte beginnt dort, wo sonst die Karte beginnt */
+/* Der Schleier (abgedunkelt, solange ein Bereich der Leiste offen ist) steht hier außerhalb der Karte und deckt das ganze Fenster, zwischen Text (1) und Karte (3).
+   In der Karte deckte er nur ihren Bereich: Darunter blieb der Text hell, mit harter Kante quer durch eine Zeile (gesehen am 07.12.2026). */
+main > .schleier { position: fixed; z-index: 2; }
 
 
-/* ---------- Der Text ---------- */
-.rechtstext { --spalten: minmax(0, 21cqw) minmax(0, 46cqw);   /* 46cqw: rund 65 Zeichen in der Größe des Lesetexts */
+/* ---------- Die Textkarte ---------- */
+.rechtsblock { position: relative; isolation: isolate; }
+.rechtsblock > .himmel { z-index: -1; bottom: auto; height: calc(100svh - 2.8vw); border-radius: 2.2vw 2.2vw 0 0; }   /* so groß wie die Karte darüber, hinter dem Text */
+.rechtstext { --spalten: minmax(0, 21cqw) minmax(0, 46cqw);   /* 46cqw: rund 65 bis 72 Zeichen in der Größe des Lesetexts */
               --zwischen: 8cqw;
-              display: grid; grid-template-columns: var(--spalten); column-gap: var(--zwischen); align-items: start; padding: var(--luft-block) var(--rand); }
-.rechtsblock { scroll-margin-top: 1.4vw; }   /* der Link "zum Text" hält die Karte so weit vom oberen Rand wie den Rahmen */
+              display: grid; grid-template-columns: var(--spalten); column-gap: var(--zwischen); align-items: start;
+              padding: max(calc(.14 * (100svh - 2.8vw)), 72px) var(--rand) var(--luft-block); }   /* oben wie .ansicht im ersten Bildschirm (14 % der Karte): frei unter der Leiste */
+.recht-kopf { grid-column: 1 / -1; margin-bottom: var(--luft-titel); }
+.recht-kopf h1 { font: 600 var(--gr-titel)/1.08 var(--titel); letter-spacing: -.03em; }   /* so groß wie der Titel eines Abschnitts, nicht wie ein Seitentitel */
+.recht-kopf .stand { margin-top: var(--luft-karten); }
 .rechtstext h2 { font: 600 var(--gr-kartentitel)/1.2 var(--titel); letter-spacing: -.02em; }   /* kleiner als der Titel eines Bildschirms (.block h2): hier gliedert er nur */
 .rechtstext h3 { margin-top: 1.8cqw; font: 600 var(--gr-text)/1.3 var(--titel); letter-spacing: -.01em; }
 .rechtstext p { margin-top: .9cqw; }
 .rechtstext ul { margin: .9cqw 0 0; padding-left: 1.2em; }
 .rechtstext li { font: 400 var(--gr-text)/1.5 var(--lese); }
 .rechtstext li + li { margin-top: .4cqw; }
-.rechtstext .text a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }   /* Links im Lesetext sind unterstrichen, sonst fände man sie nicht */
+.rechtstext .text a, .abschnitt a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }   /* Links im Lesetext sind unterstrichen, sonst fände man sie nicht */
+.rechtstext .text { grid-column: 2; }
 .rechtstext .text > section { scroll-margin-top: 2.8vw; }
 .rechtstext .text > section + section { margin-top: var(--luft-titel); padding-top: var(--luft-titel); border-top: 1px solid var(--linie); }
-.rechtstext .text { grid-column: 2; }
 
 /* Inhaltsverzeichnis (Datenschutz): am Rechner offen und beim Lesen links stehend; höher als das Fenster wird es nie, sonst wäre sein Ende nicht erreichbar */
 .inhalt { position: sticky; top: 2.8vw; max-height: calc(100svh - 5.6vw); overflow: auto; }
@@ -67,11 +71,14 @@
 
 /* Abschnitte als Zeilen (Impressum): links die Überschrift, rechts der Text, getrennt von feinen Linien */
 .abschnitt { grid-column: 1 / -1; display: grid; grid-template-columns: var(--spalten); column-gap: var(--zwischen); align-items: baseline; padding: 2.4cqw 0; border-top: 1px solid var(--linie); }   /* Überschrift und erste Zeile auf einer Linie */
-.abschnitt:first-child { padding-top: 0; border-top: 0; }
+.recht-kopf + .abschnitt { padding-top: 0; border-top: 0; }
 .abschnitt p:first-child { margin-top: 0; }
 
+/* Seitenfuß ohne seinen oberen Teil (Aufruf und Newsletter, siehe oben): Die Spalten stehen dann zuoberst, ohne Linie darüber */
+.seitenfuss .fuss-spalten:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
 @media (hover: hover) {
-  .inhalt li a:hover, .rechtstext .text a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+  .inhalt li a:hover, .rechtstext .text a:hover, .abschnitt a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
   .inhalt summary:hover .kreis { background-color: var(--schrift); color: var(--gegen); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -81,15 +88,10 @@
 
 /* ---------- Hochformat (Handy): eine Spalte ---------- */
 @media (max-aspect-ratio: 1/1) {
-  .recht-auftakt { top: 13.5cqh; bottom: 3.4cqh; grid-template-columns: minmax(0, 1fr); align-content: end; align-items: start; gap: 9cqw; }   /* alles unten wie am Rechner: Mit Abstand dazwischen klaffte in der Mitte eine Lücke */
-  .recht-auftakt .vorzeile { margin-bottom: 2.6cqw; }
-  .recht-auftakt .satz { margin-top: 4.5cqw; max-width: none; }
-  .recht-auftakt .weiter { margin-top: 6cqw; }
-  .anbieter .vorzeile { margin-bottom: 1.4cqw; }
-  .anbieter address { margin-top: 1.6cqw; }
-  .anbieter .text { margin-top: 3.4cqw; padding-top: 3.4cqw; }
-
-  .rechtstext { grid-template-columns: minmax(0, 1fr); row-gap: 9cqw; }
+  .nur-kopf + .folge { padding-top: 2.4vw; }
+  .rechtsblock > .himmel { height: calc(100svh - 4.8vw); border-radius: 6vw 6vw 0 0; }
+  .rechtstext { grid-template-columns: minmax(0, 1fr); padding-top: max(calc(.125 * (100svh - 4.8vw)), 64px); }   /* oben wie .ansicht am Handy */
+  .recht-kopf, .inhalt { margin-bottom: 9cqw; }   /* Abstand nur nach Titel und Verzeichnis: Die Zeilen des Impressums bringen ihren eigenen mit */
   .rechtstext h3 { margin-top: 5cqw; }
   .rechtstext p, .rechtstext ul { margin-top: 3cqw; }
   .rechtstext li + li { margin-top: 1.4cqw; }
@@ -103,4 +105,5 @@
   .inhalt ol { margin: 0; padding-bottom: 3cqw; }
   .inhalt li a { display: flex; align-items: center; min-height: 48px; padding: 1cqw 0; }   /* Tippflächen am Handy (REGELN-AUFBAU.md, Abschnitt 4) */
   .abschnitt { grid-template-columns: minmax(0, 1fr); row-gap: 3cqw; padding: 7cqw 0; }
+  .recht-kopf + .abschnitt { padding-top: 0; }
 }
