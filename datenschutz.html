@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datenschutzerklärung, CITECH AI (Entwurf)</title>
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.">
+<!--
+  CITECH AI, Datenschutzerklärung. Gebaut am 07.12.2026 nach ihrem "ja, bau es so" (Aufbau im Chat abgestimmt): eine ruhige Textseite im Stil der Website,
+  mit Leiste und Seitenfuß, am Rechner und am Handy. Aussehen: css/rechtstext.css (dieselbe Bauart wie das Impressum), Verhalten: js/rechtstext.js.
+    1 Erster Bildschirm   links Stand, Titel, ein Satz und der Link zum Text; rechts die eine helle Karte mit Firma und Anschrift (die Verantwortliche)
+    2 Der Text            links das Inhaltsverzeichnis (beim Lesen stehend, am Handy zum Aufklappen), rechts der Text
+  Die Karte oben ist so hoch wie das Fenster, nicht halb so hoch wie vorgeschlagen: Das Aufklappmenü der Leiste und das Menü fürs Handy brauchen die Höhe.
+  Echt sind nur Firma und Anschrift (wie im Seitenfuß). Alles Übrige ist Lorem ipsum: Die echten Texte kommen von ihr oder dem Datenschutzberater,
+  die rechtliche Prüfung liegt bei der Firma (Projekt/RECHT-KRITISCH.md).
+-->
+<link rel="stylesheet" href="css/grund.css?v=83">
+<link rel="stylesheet" href="css/leiste.css?v=83">
+<link rel="stylesheet" href="css/bausteine.css?v=83">
+<link rel="stylesheet" href="css/rechtstext.css?v=83">
+
+<!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
+<script src="js/modus.js?v=83" defer blocking="render"></script>
+<script src="js/leiste.js?v=83" defer blocking="render"></script>
+<script src="js/rechtstext.js?v=83" defer blocking="render"></script>
+</head>
+<body>
+<!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
+<svg class="symbole" aria-hidden="true">
+  <defs>
+    <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
+    <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
+    <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+    <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
+    <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
+    <path id="pfeil-unten" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="plus" d="M8 3.5v9M3.5 8h9"/>
+  </defs>
+</svg>
+
+<main>
+  <div class="fest">
+    <div class="karte" id="karte">
+
+      <!-- Ebene hinter den Inhalten: bläulicher Schein oben -->
+      <div class="himmel"></div>
+
+      <!-- Kopf: Logo, Menü, Aktion. Derselbe Aufbau wie auf der Startseite. -->
+      <div class="schleier" id="schleier"></div>
+      <header class="leiste mit-schalter">
+        <a class="logo" href="./"><img class="fuer-dunkel" src="assets/logo-quer.png" alt="CITECH AI, zur Startseite"><img class="fuer-hell" src="assets/logo-quer-hell.png" alt="CITECH AI, zur Startseite"></a>
+
+        <nav class="menue" id="menue" aria-label="Hauptnavigation">
+          <span class="schatten zu" aria-hidden="true"></span>
+          <span class="glas zu" aria-hidden="true"></span>
+          <span class="ton zu" aria-hidden="true"></span>
+
+          <a href="schulungen.html" aria-expanded="false" aria-controls="flaeche1">Schulungen</a>
+          <div class="flaeche" id="flaeche1" inert>
+            <ul>
+              <li><a href="#"><strong>Lorem ipsum</strong><span>Dolor sit amet consectetur elit.</span></a></li>
+              <li><a href="#"><strong>Sed do eiusmod</strong><span>Tempor incididunt ut labore.</span></a></li>
+              <li><a href="#"><strong>Ut enim ad minim</strong><span>Quis nostrud exercitation ullamco.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche2">Förderung</a>
+          <div class="flaeche" id="flaeche2" inert>
+            <ul>
+              <li><a href="#"><strong>Duis aute irure</strong><span>Dolor in reprehenderit voluptate.</span></a></li>
+              <li><a href="#"><strong>Excepteur sint</strong><span>Occaecat cupidatat non proident.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche3">Beratung</a>
+          <div class="flaeche" id="flaeche3" inert>
+            <ul>
+              <li><a href="#"><strong>Nisi ut aliquip</strong><span>Ex ea commodo consequat duis.</span></a></li>
+              <li><a href="#"><strong>Velit esse cillum</strong><span>Dolore eu fugiat nulla pariatur.</span></a></li>
+              <li><a href="#"><strong>Sunt in culpa</strong><span>Qui officia deserunt mollit anim.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
+          <div class="flaeche" id="flaeche4" inert>
+            <ul>
+              <li><a href="#"><strong>Magna aliqua</strong><span>Ut enim ad minim veniam quis.</span></a></li>
+              <li><a href="#"><strong>Consectetur elit</strong><span>Sed do eiusmod tempor incididunt.</span></a></li>
+              <li><a href="#"><strong>Labore et dolore</strong><span>Lorem ipsum dolor sit amet.</span></a></li>
+              <li><a href="#"><strong>Nulla pariatur</strong><span>Excepteur sint occaecat cupidatat.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
+          </div>
+        </nav>
+
+        <a class="aktion" href="erstgespraech.html">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        <!-- Schalter für hell und dunkel (js/modus.js). Die zwei Beschriftungen stehen hier im HTML: Das Skript setzt die jeweils passende als Namen des Knopfs ein. -->
+        <button class="modus-knopf" type="button" data-modus-knopf data-zu-hell="Zur hellen Ansicht wechseln" data-zu-dunkel="Zur dunklen Ansicht wechseln" aria-label="Zur hellen Ansicht wechseln"><svg class="zu-hell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sonne"/></svg><svg class="zu-dunkel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mond"/></svg></button>
+        <!-- Knopf für das Menü fürs Handy (nur Hochformat). Das Menü baut js/leiste.js aus der Leiste; hier stehen nur seine zwei eigenen Beschriftungen (data-schliessen, data-zurueck). -->
+        <button class="menue-knopf" type="button" aria-label="Menü öffnen" data-schliessen="Menü schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg></button>
+      </header>
+
+      <!-- Erster Bildschirm (css/rechtstext.css): links Stand, Titel, ein Satz und der Link zum Text; rechts die eine helle Karte mit Firma und Anschrift.
+           Firma und Anschrift wie im Seitenfuß; alles Übrige ist Lorem ipsum, bis die echten Texte da sind. -->
+      <section class="recht-auftakt">
+        <div>
+          <p class="vorzeile">Stand 00.00.0000</p>
+          <h1>Datenschutz</h1>
+          <p class="satz">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+          <a class="weiter" href="#text">Lorem ipsum dolor <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-unten"/></svg></span></a>
+        </div>
+        <div class="anbieter umgekehrt">
+          <p class="vorzeile">Lorem ipsum</p>
+          <strong>CITECH AI GmbH</strong>
+          <address>Katernberger Str. 107<br>45327 Essen</address>
+          <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="folge">
+    <!-- Der Text: links das Inhaltsverzeichnis, das beim Lesen stehen bleibt (am Handy oben zum Aufklappen; js/rechtstext.js öffnet es am Rechner), rechts der Text.
+         Ohne mitlaufende Markierung des Abschnitts, den man gerade liest: einfacher und mit weniger Fehlerquellen (so im Chat angekündigt).
+         Was hier stehen muss, prüft die Firma (Projekt/RECHT-KRITISCH.md, Nr. 10: Schriften lokal, Videos selbst gehostet, neue Formulare). -->
+    <article class="block rechtsblock" id="text" aria-label="Datenschutzerklärung"><div class="rechtstext">
+      <details class="inhalt">
+        <summary>Inhalt <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary>
+        <ol>
+          <li><a href="#abschnitt-1">Lorem ipsum dolor</a></li>
+          <li><a href="#abschnitt-2">Sit amet consectetur</a></li>
+          <li><a href="#abschnitt-3">Adipiscing elit sed do</a></li>
+          <li><a href="#abschnitt-4">Eiusmod tempor</a></li>
+          <li><a href="#abschnitt-5">Incididunt ut labore et dolore</a></li>
+          <li><a href="#abschnitt-6">Magna aliqua</a></li>
+          <li><a href="#abschnitt-7">Ut enim ad minim veniam</a></li>
+          <li><a href="#abschnitt-8">Quis nostrud exercitation</a></li>
+        </ol>
+      </details>
+      <div class="text">
+        <section id="abschnitt-1"><h2>Lorem ipsum dolor</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Lorem ipsum dolor<br>Sit amet consectetur 107<br>00000 Adipiscing<br>Dolor sit: <a href="#">Lorem ipsum dolor</a></p></section>
+        <section id="abschnitt-2"><h2>Sit amet consectetur</h2><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></section>
+        <section id="abschnitt-3"><h2>Adipiscing elit sed do</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><h3>Lorem ipsum dolor</h3><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p><h3>Sit amet consectetur</h3><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></section>
+        <section id="abschnitt-4"><h2>Eiusmod tempor</h2><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></section>
+        <section id="abschnitt-5"><h2>Incididunt ut labore et dolore</h2><p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p><h3>Magna aliqua</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></section>
+        <section id="abschnitt-6"><h2>Magna aliqua</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><ul><li>Lorem ipsum dolor sit amet</li><li>Consectetur adipiscing elit, sed do eiusmod</li><li>Tempor incididunt ut labore</li><li>Et dolore magna aliqua ut enim ad minim veniam</li><li>Quis nostrud exercitation</li></ul><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></section>
+        <section id="abschnitt-7"><h2>Ut enim ad minim veniam</h2><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p>Lorem ipsum dolor sit amet, <a href="#">consectetur adipiscing</a> elit.</p></section>
+        <section id="abschnitt-8"><h2>Quis nostrud exercitation</h2><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p></section>
+      </div>
+    </div></article>
+  </div>
+</main>
+
+<!-- Seitenfuß (zweite Fassung, von ihr bestätigt am 07.12.2026: "ja passt"; Aufbau nach dem einzigen Seitenfuß unter den Bildern im Ordner Regeln).
+     Steht gleich auf allen Seiten außer Erstgespräch. NUR HIER ÄNDERN, dann übertragen mit: python -I werkzeuge/fuss_abgleichen.py. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
+     Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten, Firma und Adresse (Projekt/PROJEKT.md, Abschnitt 1).
+     Platzhalter: Texte, Telefon, E-Mail und alle Linkziele mit "#". Das Feld für den Newsletter sendet noch nichts (Anmeldung mit Bestätigung per E-Mail kommt mit dem Bau). -->
+<footer class="seitenfuss">
+  <div class="block fuss-block">
+    <div class="fuss-kopf">
+      <div class="fuss-aussage">
+        <h2><span class="zeile">Lorem ipsum dolor</span> <span class="zeile">sit amet consectetur</span></h2>
+        <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      </div>
+      <div class="fuss-brief umgekehrt">
+        <p class="vorzeile">Newsletter KI-Radar</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p>
+        <div class="fuss-feld"><label class="nur-vorlesen" for="fuss-mail">E-Mail-Adresse</label><input id="fuss-mail" type="email" name="email" autocomplete="email" placeholder="Lorem ipsum dolor"><button type="button">Anmelden</button></div>
+        <p class="fuss-hinweis">Lorem ipsum dolor sit amet, <a href="datenschutz.html" aria-current="page">Datenschutz</a>.</p>
+      </div>
+    </div>
+    <div class="fuss-spalten">
+      <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="#">Termine</a></li></ul></nav>
+      <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="#">Förderwege</a></li><li><a href="#">Förder-Check</a></li><li><a href="#">AZAV-Zertifikat</a></li></ul></nav>
+      <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="#">EU AI Act</a></li><li><a href="#">AI-Act-Check</a></li><li><a href="#">KI-Kompetenz-Check</a></li></ul></nav>
+      <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="#">Offline-Wissenssystem</a></li><li><a href="#">CITECH-Box</a></li><li><a href="#">Weitere Lösungen</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="#">Kontakt</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Google-Bewertungen</a></li></ul></nav>
+      <div class="fuss-kontakt"><h3>Lorem ipsum dolor</h3><a class="gross" href="#">Lorem ipsum dolor</a><a href="#">Lorem ipsum</a><address>CITECH AI GmbH<br>Katernberger Str. 107<br>45327 Essen</address></div>
+    </div>
+    <p class="fuss-marke" aria-hidden="true">citechAI</p>
+    <div class="fuss-zeile">
+      <span>© 2026 CITECH AI GmbH</span>
+      <nav class="fuss-recht" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html" aria-current="page">Datenschutz</a><a href="#">AGB</a><a href="#">KI-Transparenz</a><a href="#">Cookie-Einstellungen</a></nav>
+      <nav class="fuss-sprache" aria-label="Sprache"><a href="#" aria-current="true">Deutsch</a><a href="#" lang="en" hreflang="en">English</a></nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
