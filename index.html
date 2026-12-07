@@ -30,20 +30,20 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=72">
-<link rel="stylesheet" href="css/leiste.css?v=72">
-<link rel="stylesheet" href="css/bausteine.css?v=72">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=72">
+<link rel="stylesheet" href="css/grund.css?v=73">
+<link rel="stylesheet" href="css/leiste.css?v=73">
+<link rel="stylesheet" href="css/bausteine.css?v=73">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=73">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=72" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=73" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=72" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=73" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=72" defer blocking="render"></script>
-<script src="js/startseite.js?v=72" defer blocking="render"></script>
+<script src="js/leiste.js?v=73" defer blocking="render"></script>
+<script src="js/startseite.js?v=73" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -205,26 +205,37 @@
   </div>
 </main>
 
-<!-- Seitenfuß (STANDBILD vom 07.12.2026; bisher nur hier, gedacht für alle Seiten). Aufbau und Stile: css/bausteine.css, Abschnitt 8.
-     Echt sind nur die Wörter der Leiste und die Namen der Pflichtseiten; Texte, Kontakt und Linkziele sind Platzhalter. -->
+<!-- Seitenfuß (STANDBILD vom 07.12.2026, zweite Fassung nach ihrem "der fuß gefällt mir noch nicht": Aufbau nach dem Vorbild in Regeln/, Bild 59 der Durchsicht).
+     Bisher nur hier, gedacht für alle Seiten. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
+     Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten, Firma und Adresse (Projekt/PROJEKT.md, Abschnitt 1).
+     Platzhalter: Texte, Telefon, E-Mail und alle Linkziele mit "#". Das Feld für den Newsletter sendet noch nichts (Anmeldung mit Bestätigung per E-Mail kommt mit dem Bau). -->
 <footer class="seitenfuss">
   <div class="block fuss-block">
-    <div class="fuss-raster">
-      <div class="fuss-brief">
-        <span class="fuss-bild"><img src="assets/platzhalter-menue-4.webp" alt="" loading="lazy" decoding="async"></span>
-        <div><strong>Lorem ipsum dolor sit amet</strong><span class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</span>
-          <a class="weiter" href="#">Lorem ipsum <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a></div>
-      </div>
-      <div class="fuss-gespraech umgekehrt">
-        <div><strong>Lorem ipsum dolor</strong>
-          <ul class="fuss-kontakt"><li><a href="#">Lorem ipsum dolor</a></li><li><a href="#">Consectetur adipiscing</a></li></ul></div>
+    <div class="fuss-kopf">
+      <div class="fuss-aussage">
+        <h2><span class="zeile">Lorem ipsum dolor</span> <span class="zeile">sit amet consectetur</span></h2>
         <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
       </div>
+      <div class="fuss-brief umgekehrt">
+        <p class="vorzeile">Newsletter KI-Radar</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p>
+        <div class="fuss-feld"><label class="nur-vorlesen" for="fuss-mail">E-Mail-Adresse</label><input id="fuss-mail" type="email" name="email" autocomplete="email" placeholder="Lorem ipsum dolor"><button type="button">Anmelden</button></div>
+        <p class="fuss-hinweis">Lorem ipsum dolor sit amet, <a href="#">Datenschutz</a>.</p>
+      </div>
     </div>
-    <div class="fuss-leiste">
-      <a class="logo" href="./"><img class="fuer-dunkel" src="assets/logo-quer.png" alt="CITECH AI, zur Startseite" loading="lazy"><img class="fuer-hell" src="assets/logo-quer-hell.png" alt="CITECH AI, zur Startseite" loading="lazy"></a>
-      <nav class="fuss-bereiche" aria-label="Bereiche"><a href="schulungen.html">Schulungen</a><a href="#">Förderung</a><a href="#">Beratung</a><a href="#">KI-Lösungen</a></nav>
-      <nav class="fuss-recht" aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+    <div class="fuss-spalten">
+      <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="#">Termine</a></li></ul></nav>
+      <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="#">Förderwege</a></li><li><a href="#">Förder-Check</a></li><li><a href="#">AZAV-Zertifikat</a></li></ul></nav>
+      <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="#">EU AI Act</a></li><li><a href="#">AI-Act-Check</a></li><li><a href="#">KI-Kompetenz-Check</a></li></ul></nav>
+      <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="#">Offline-Wissenssystem</a></li><li><a href="#">CITECH-Box</a></li><li><a href="#">Weitere Lösungen</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="#">Kontakt</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Google-Bewertungen</a></li></ul></nav>
+      <div class="fuss-kontakt"><h3>Lorem ipsum dolor</h3><a class="gross" href="#">Lorem ipsum dolor</a><a href="#">Lorem ipsum</a><address>CITECH AI GmbH<br>Katernberger Str. 107<br>45327 Essen</address></div>
+    </div>
+    <p class="fuss-marke" aria-hidden="true">citechAI</p>
+    <div class="fuss-zeile">
+      <span>© 2026 CITECH AI GmbH</span>
+      <nav class="fuss-recht" aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a><a href="#">KI-Transparenz</a><a href="#">Cookie-Einstellungen</a></nav>
+      <nav class="fuss-sprache" aria-label="Sprache"><a href="#" aria-current="true">Deutsch</a><a href="#" lang="en" hreflang="en">English</a></nav>
     </div>
   </div>
 </footer>
