@@ -15,8 +15,8 @@
      Die Leiste lässt sich überfahren, ohne dass etwas aufblitzt, und der schräge Weg vom Wort ins Bild der offenen Fläche wechselt nicht
      zum Nachbarn (beides in der ersten Fassung mit reiner Wartezeit gemessen und verworfen). Ein Klick auf das Wort führt zur Seite des Bereichs.
    Tastatur: Fokus auf dem Wort öffnet, die Tabulator-Taste läuft in die Unterpunkte, Escape schließt.
-   Finger: Es gibt kein Verweilen, ein Tippen führt gleich zur Seite des Bereichs. Im Hochformat gibt es die Leiste nicht
-     (das Menü fürs Handy wird eine eigene Liste über den ganzen Bildschirm und ist noch nicht gebaut).
+   Finger: Es gibt kein Verweilen, ein Tippen führt gleich zur Seite des Bereichs. Im Hochformat gibt es die Leiste nicht:
+     Dort öffnet der runde Knopf das Menü fürs Handy (eigener Abschnitt unten), gebaut aus denselben Bereichen und Unterpunkten.
 
    Prüfung mit echter Maus und Tastatur, ohne Fenster: node pruefung/menue_test.mjs <chrome|edge> <ausgabeordner außerhalb des Projekts> */
 (function () {
@@ -192,6 +192,107 @@
     stumm = true; worte[offenNr].focus(); stumm = false;                  // erst der Fokus zurück aufs Wort, dann schließen (die Fläche wird dabei unbedienbar)
     zeige(-1);
   });
+
+
+  /* ===== Menü fürs Handy (07.12.2026) =====
+     Im Hochformat öffnet der runde Knopf (button.menue-knopf) eine Fläche über die ganze Karte. Ihr Inhalt entsteht hier aus der Leiste:
+     erste Ebene je Bereich eine Zeile; zweite Ebene je Bereich "Zurück", das Wort als Link zu seiner Seite, sein Bild und seine Unterpunkte; unten der Hauptknopf
+     (aus a.aktion, entfällt auf der Seite, zu der er führt). So stehen Bereiche und Unterpunkte nur einmal im HTML.
+     Was es nur hier gibt, steht als Text am Knopf im HTML: data-schliessen (Name des Knopfs, solange das Menü offen ist) und data-zurueck.
+     Die Pfeile kommen aus den Symbolen der Seite (#pfeil-rechts, #pfeil-schraeg, #pfeil-links), das Kreuz im Knopf aus #kreuz.
+     Schließen: der Knopf (jetzt ein Kreuz), Escape, ein Link im Menü, Drehen ins Querformat. Aussehen und Übergänge: css/leiste.css, "Menü fürs Handy". */
+  var hmKnopf = document.querySelector('.menue-knopf'), hmLeiste = menue.closest('.leiste');
+  if (hmKnopf && hmLeiste && karte) (function () {
+    var wurzel = document.documentElement, hoch = window.matchMedia('(max-aspect-ratio: 1/1)');
+    var nameAuf = hmKnopf.getAttribute('aria-label'), nameZu = hmKnopf.getAttribute('data-schliessen') || nameAuf;
+    function zeichen(name, klasse, strich) {
+      return '<span class="' + klasse + '" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="' + (strich || 1.4) +
+             '" stroke-linecap="round" stroke-linejoin="round"><use href="#' + name + '"/></svg></span>';
+    }
+    function teil(tag, klasse) { var el = document.createElement(tag); el.className = klasse; return el; }
+
+    var hm = teil('div', 'handymenue'), ebenen = teil('div', 'hm-ebenen'), start = teil('div', 'hm-ebene hm-start'), liste = teil('ul', 'hm-liste');
+    hm.id = 'handymenue'; hm.inert = true;
+    start.appendChild(liste); ebenen.appendChild(start); hm.appendChild(ebenen);
+    var alle = [start], zeilen = [];
+    worte.forEach(function (wort, i) {
+      var hier = wort.hasAttribute('aria-current');
+      var flaeche = document.getElementById(wort.getAttribute('aria-controls')), bild = flaeche && flaeche.querySelector('.vorschau img');
+      /* erste Ebene: das kleine Bild, das Wort und ein Pfeil nach rechts (es geht eine Ebene tiefer, noch nicht zur Seite) */
+      var li = document.createElement('li'), zeile = teil('button', 'hm-zeile'), name = teil('span', hier ? 'hm-wort an' : 'hm-wort');
+      zeile.type = 'button'; name.textContent = wort.textContent;
+      if (hier) zeile.setAttribute('aria-current', 'true');
+      if (bild) { var klein = teil('span', 'hm-vorschau'); klein.appendChild(bild.cloneNode(true)); zeile.appendChild(klein); }
+      zeile.appendChild(name); zeile.insertAdjacentHTML('beforeend', zeichen('pfeil-rechts', 'kreis'));
+      li.appendChild(zeile); liste.appendChild(li); zeilen.push(zeile);
+      /* zweite Ebene */
+      var ebene = teil('div', 'hm-ebene'), zurueck = teil('button', 'hm-zurueck'), titel = teil('a', 'hm-titel'), unter = teil('ul', 'hm-liste hm-unter');
+      zurueck.type = 'button'; zurueck.innerHTML = zeichen('pfeil-links', 'zeichen', 1.6); zurueck.appendChild(document.createTextNode(hmKnopf.getAttribute('data-zurueck') || ''));
+      titel.href = wort.getAttribute('href'); titel.textContent = wort.textContent; titel.insertAdjacentHTML('beforeend', zeichen('pfeil-schraeg', 'kreis'));
+      if (hier) titel.setAttribute('aria-current', wort.getAttribute('aria-current'));
+      ebene.appendChild(zurueck); ebene.appendChild(titel);
+      var gross = flaeche && flaeche.querySelector('.vorschau');
+      if (gross) { gross = gross.cloneNode(true); gross.className = 'hm-bild'; ebene.appendChild(gross); }
+      if (flaeche) [].forEach.call(flaeche.querySelectorAll('ul a'), function (a) {
+        var punkt = document.createElement('li'), link = a.cloneNode(true), text = teil('span', 'hm-text');
+        while (link.firstChild) text.appendChild(link.firstChild);
+        link.className = 'hm-zeile'; link.appendChild(text); link.insertAdjacentHTML('beforeend', zeichen('pfeil-schraeg', 'kreis'));
+        punkt.appendChild(link); unter.appendChild(punkt);
+      });
+      ebene.appendChild(unter); ebenen.appendChild(ebene); alle.push(ebene);
+      zeile.addEventListener('click', function () { ebeneZeigen(i + 1); });
+      zurueck.addEventListener('click', function () { ebeneZeigen(0); });
+    });
+    var aktion = hmLeiste.querySelector('.aktion');
+    if (aktion && !aktion.hasAttribute('aria-current')) {
+      var fuss = teil('div', 'hm-fuss'), knopf = teil('a', 'knopf');
+      knopf.href = aktion.getAttribute('href'); knopf.textContent = aktion.textContent.trim(); knopf.insertAdjacentHTML('beforeend', zeichen('pfeil-rechts', 'rund', 1.6));
+      fuss.appendChild(knopf); hm.appendChild(fuss);
+    }
+    hmLeiste.parentNode.insertBefore(hm, hmLeiste);   // vor der Leiste: Sie liegt darüber (z-index), Logo und Knopf bleiben zu sehen
+    hmKnopf.setAttribute('aria-controls', hm.id); hmKnopf.setAttribute('aria-expanded', 'false');
+
+    /* Ebene wechseln. Der Fokus geht mit (Vorleseprogramme, Tastatur): in der zweiten Ebene auf "Zurück", zurück in der ersten auf die Zeile, von der man kam. */
+    var jetzt = 0;
+    function ebeneZeigen(nr, ohneFokus) {
+      var von = jetzt; jetzt = nr;
+      alle.forEach(function (e, i) { e.classList.toggle('da', i === nr); e.inert = i !== nr; });
+      alle[nr].scrollTop = 0;
+      if (ohneFokus) return;
+      var ziel = nr ? alle[nr].querySelector('.hm-zurueck') : zeilen[Math.max(von - 1, 0)];
+      if (ziel) ziel.focus({ preventScroll: true });
+    }
+    /* Öffnen: Ist die Karte schon ein Stück aus dem Bild gescrollt, rückt die Seite sie erst ganz ins Bild (die Fläche deckt genau die Karte).
+       Was hinter der Fläche liegt, nimmt solange keine Tastatur an (inert); Logo und die Knöpfe oben bleiben bedienbar. */
+    var stumm = [];
+    function oeffnen() {
+      var kb = karte.getBoundingClientRect();
+      if (kb.top < 0) window.scrollBy(0, kb.top - (parseFloat(getComputedStyle(karte.parentNode).paddingTop) || 0));
+      ebeneZeigen(0, true);
+      hm.inert = false; hm.classList.add('da'); hmLeiste.classList.add('hm-offen'); wurzel.classList.add('hm-offen');
+      hmKnopf.setAttribute('aria-expanded', 'true'); hmKnopf.setAttribute('aria-label', nameZu);
+      var fest = karte.parentNode;
+      stumm = [].filter.call(karte.children, function (el) { return el !== hm && el !== hmLeiste; });
+      if (fest.parentNode) stumm = stumm.concat([].filter.call(fest.parentNode.children, function (el) { return el !== fest; }));
+      stumm = stumm.filter(function (el) { return !el.inert; });
+      stumm.forEach(function (el) { el.inert = true; });
+      if (zeilen[0]) zeilen[0].focus({ preventScroll: true });
+    }
+    function schliessen(fokus) {
+      if (!hm.classList.contains('da')) return;
+      hm.classList.remove('da'); hm.inert = true; hmLeiste.classList.remove('hm-offen'); wurzel.classList.remove('hm-offen');
+      hmKnopf.setAttribute('aria-expanded', 'false'); hmKnopf.setAttribute('aria-label', nameAuf);
+      stumm.forEach(function (el) { el.inert = false; }); stumm = [];
+      if (fokus) hmKnopf.focus({ preventScroll: true });
+    }
+    hmKnopf.addEventListener('click', function () { if (hm.classList.contains('da')) schliessen(true); else oeffnen(); });
+    hm.addEventListener('click', function (e) { if (e.target.closest('a')) schliessen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') schliessen(true); });
+    function gedreht() { if (!hoch.matches) schliessen(false); }
+    if (hoch.addEventListener) hoch.addEventListener('change', gedreht); else hoch.addListener(gedreht);
+    /* Zurück mit dem Browser auf eine Seite, die noch im Speicher lag: Das Menü ist zu */
+    window.addEventListener('pageshow', function (e) { if (e.persisted) schliessen(false); });
+  })();
 
 
   /* ===== Start ===== */

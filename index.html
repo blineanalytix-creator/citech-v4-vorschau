@@ -28,19 +28,19 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=69">
-<link rel="stylesheet" href="css/leiste.css?v=69">
-<link rel="stylesheet" href="css/startseite.css?v=69">
+<link rel="stylesheet" href="css/grund.css?v=70">
+<link rel="stylesheet" href="css/leiste.css?v=70">
+<link rel="stylesheet" href="css/startseite.css?v=70">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=69" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=70" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=69" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=70" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=69" defer blocking="render"></script>
-<script src="js/startseite.js?v=69" defer blocking="render"></script>
+<script src="js/leiste.js?v=70" defer blocking="render"></script>
+<script src="js/startseite.js?v=70" defer blocking="render"></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -49,6 +49,9 @@
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
     <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
+    <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
   </defs>
 </svg>
 
@@ -124,8 +127,8 @@
           </nav>
 
           <a class="aktion" href="erstgespraech.html">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-          <!-- Knopf für das Menü im Hochformat (das Menü fürs Handy ist noch nicht gebaut, der Knopf hat noch keine Wirkung) -->
-          <button class="menue-knopf" type="button" aria-label="Menü öffnen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><use href="#menue-linien"/></svg></button>
+          <!-- Knopf für das Menü fürs Handy (nur Hochformat). Das Menü baut js/leiste.js aus der Leiste; hier stehen nur seine zwei eigenen Beschriftungen (data-schliessen, data-zurueck). -->
+          <button class="menue-knopf" type="button" aria-label="Menü öffnen" data-schliessen="Menü schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg></button>
         </header>
 
         <!-- Erster Bildschirm: Titel, Text, Hauptknopf -->

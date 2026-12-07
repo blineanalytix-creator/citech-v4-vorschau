@@ -4,6 +4,7 @@
    Das Skript setzt nur Klassen (auf, an, da, bleibt, sofort, warm, geformt) und die gemessenen Maße.
 
    Aufbau im HTML: header.leiste > a.logo, nav.menue, a.aktion, button.modus-knopf (nur Seiten mit Hellmodus), button.menue-knopf (nur Hochformat). Davor div.schleier.
+   Vor die Leiste setzt das Skript div.handymenue, das Menü fürs Handy (gebaut aus nav.menue, eigener Abschnitt unten).
    In nav.menue liegen zuerst die Formen (span.schatten, span.glas, span.ton), dann je Bereich das Wort (a) und seine Fläche (div.flaeche).
    Die geschlossene Lasche (Klasse "zu") steht im HTML, die offenen Formen (Klasse "offen") legt das Skript an, eine je Bereich. */
 
@@ -170,8 +171,7 @@
 
 
 /* ---------- Hochformat ----------
-   Die Leiste gibt es hier nicht: Logo links, rechts der runde Knopf für das Menü. Das Menü fürs Handy (eine Liste über den ganzen Bildschirm)
-   ist noch nicht gebaut, der Knopf hat deshalb noch keine Wirkung. */
+   Die Leiste gibt es hier nicht: Logo links, rechts der runde Knopf für das Menü fürs Handy (nächster Abschnitt). Offen zeigt er ein Kreuz statt der zwei Striche. */
 @media (max-aspect-ratio: 1/1) {
   .leiste { height: 10.8cqh; grid-template-columns: 1fr auto; }   /* Linie von Logo und Knopf bei 5,4 % der Kartenhöhe */
   .logo img { height: 6.4cqw; min-height: 22px; }
@@ -179,6 +179,95 @@
   .menue-knopf { display: grid; justify-self: end; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--buehne-rgb), .2);
                  box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); cursor: pointer; }
   .menue-knopf svg { width: 40%; height: 40%; }
+  .menue-knopf .auf, .menue-knopf[aria-expanded="true"] .zu { display: none; }
+  .menue-knopf[aria-expanded="true"] .auf { display: block; }
   .leiste.mit-schalter { grid-template-columns: 1fr auto auto; column-gap: 3cqw; }
   .modus-knopf { grid-column: auto; grid-row: auto; width: 44px; height: 44px; }
+}
+
+
+/* ---------- Menü fürs Handy (07.12.2026, ihr Auftrag: "ja, bau das menü fürs handy") ----------
+   Angekündigt am 02.12.2026: "eine Liste über den ganzen Bildschirm, die Unterpunkte klappen per Tippen auf", ohne Glas über dem Video.
+   Die Fläche deckt die ganze Karte, in beiden Modi dunkel wie die Lasche (DESIGN.md 3). Logo und Knopf bleiben oben stehen (die Leiste liegt mit z-index 7 darüber).
+   Bedient wird sie wie der Dialog der Seite Erstgespräch (Regel 0a): eine Ebene je Bild. Zuerst die vier Bereiche als Zeilen; ein Tippen zeigt die zweite Ebene
+   des Bereichs: "Zurück", das Wort als Link zur Seite des Bereichs, das Bild und die Unterpunkte. Unten steht immer der Hauptknopf (Fitts: am Handy unten, volle Breite),
+   mit Abstand zur Leiste des Systems (safe-area). Der Bereich, in dem man sich befindet, hat die blaue Pille wie in der Leiste.
+   Den Inhalt baut js/leiste.js aus der Leiste (nav#menue): Bereiche, Unterpunkte und Bilder stehen nur einmal im HTML.
+   Bewegung wie beim Aufklappen der Leiste (abgestimmt am 02.12.2026): nur Deckkraft und höchstens 8 Pixel Weg, 0,2 s, kein Federn.
+   Was nicht zu sehen ist, ruht (visibility, wie die offenen Formen der Lasche): Die Fläche liegt über dem Video der Startseite und soll dort nicht mitgezeichnet werden. */
+.handymenue { display: none; }
+@media (max-aspect-ratio: 1/1) {
+  html.hm-offen { overflow: hidden; }   /* die Seite dahinter scrollt nicht, solange das Menü offen ist */
+  .handymenue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); --tiefe: rgba(0, 0, 0, .8);
+                --knopf-grund: var(--prueflicht); --knopf-schrift: var(--nacht); --knopf-kreis: var(--nacht); --knopf-pfeil: var(--prueflicht);   /* auch im Hellmodus die Farben für dunklen Grund */
+                position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; padding-top: 10.8cqh; color: var(--offwhite);
+                background: radial-gradient(120% 70% at 50% 0%, #17202B 0%, #0D131A 42%, var(--buehne) 100%);   /* die Bühne als Verlauf, oben heller wie der Schein der Karte */
+                opacity: .002; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
+  .handymenue.da { opacity: 1; visibility: visible; transition: opacity .2s ease, visibility 0s; }   /* ganz deckend, Ausnahme von Regel A.8: Bei .998 schien der helle Titel der Startseite als Geisterschrift durch (07.12.2026, vergrößert gesehen) */
+  /* Kopf, solange das Menü offen ist: helle Zeichen auf der dunklen Fläche, auch im Hellmodus */
+  .leiste.hm-offen { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); color: var(--offwhite); }
+  .hell .leiste.hm-offen .logo .fuer-dunkel { display: block; }
+  .hell .leiste.hm-offen .logo .fuer-hell { display: none; }
+
+  /* Ebenen: übereinander, immer nur eine zu sehen. Die erste ruht links, die zweiten rechts: So kommt beim Tieferwechseln alles von rechts, beim Zurück von links.
+     Der Inhalt steht unten, direkt über dem Hauptknopf, wo der Daumen ist (Fitts, REGELN-AUFBAU.md 4). Ist er höher als der Platz, beginnt er oben und scrollt
+     (margin-top: auto statt justify-content: flex-end, das den Anfang abschneiden würde). */
+  .hm-ebenen { position: relative; flex: 1 1 0; min-height: 0; }
+  .hm-ebene > :first-child { margin-top: auto; }
+  .hm-ebenen:last-child .hm-ebene { padding-bottom: max(var(--rand), env(safe-area-inset-bottom)); }   /* ohne Hauptknopf (auf der Seite Erstgespräch) */
+  .hm-ebene { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 3.4cqw var(--rand) 0;
+              opacity: .002; visibility: hidden; transform: translate3d(8px, 0, 0); transition: opacity .2s ease, transform .2s var(--weich), visibility 0s linear .2s; }
+  .hm-start { transform: translate3d(-8px, 0, 0); }
+  .hm-ebene.da { opacity: .998; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s var(--weich), visibility 0s; }
+
+  /* Zeilen: dieselbe Art wie die Antworten im Dialog (feiner Rand, Pfeil im Kreis, Tippfläche über die ganze Breite) */
+  .hm-liste { display: grid; gap: 2.6cqw; margin: 0; padding: 0; list-style: none; }
+  .hm-zeile { display: flex; align-items: center; gap: 4cqw; width: 100%; min-height: 64px; margin: 0; padding: 3.4cqw 4cqw 3.4cqw 5.4cqw; border: 0; border-radius: 5cqw;
+              background: rgba(var(--offwhite-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .44); color: inherit; font: inherit; text-align: left; cursor: pointer;
+              -webkit-tap-highlight-color: transparent; transition: background-color .15s ease, box-shadow .15s ease; }
+  .hm-zeile > .kreis { flex: none; height: 40px; margin-left: auto; transition: background-color .15s ease, color .15s ease; }
+  .hm-zeile:focus-visible { border-radius: 5cqw; }
+  .hm-zeile:active { background-color: rgba(var(--schrift-rgb), .1); box-shadow: inset 0 0 0 2px var(--schrift); }
+  .hm-zeile:active > .kreis { background-color: var(--schrift); color: var(--gegen); }
+  .hm-wort { font: 600 max(5.4cqw, 20px)/1.1 var(--titel); letter-spacing: -.02em; }
+  /* der Bereich, in dem man sich befindet: die blaue Pille aus der Leiste. Sie ragt nach links in die Fuge, das Wort bleibt auf der Linie der anderen. */
+  .hm-wort.an { margin: -.3em 0 -.3em -.6em; padding: .3em .6em; border-radius: 999px; background: var(--prueflicht); color: var(--nacht); }
+  /* erste Ebene: links das kleine Bild des Bereichs (dasselbe wie in der Leiste und groß in der zweiten Ebene). Radius innen = Radius außen minus Abstand. */
+  .hm-start .hm-zeile { gap: 5cqw; padding: 2.6cqw 4cqw 2.6cqw 2.6cqw; }
+  .hm-vorschau { position: relative; flex: none; width: 17cqw; aspect-ratio: 1; overflow: hidden; border-radius: 2.4cqw; }
+  .hm-vorschau img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Zweite Ebene: Zurück, das Wort als Link zur Seite des Bereichs, Bild, Unterpunkte */
+  .hm-zurueck { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; margin: -2cqw 0 1cqw; padding: 0 1em 0 0; border: 0; background: none; color: inherit;
+                font: 400 var(--gr-text)/1 var(--lese); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .hm-zurueck .zeichen { display: grid; }
+  .hm-zurueck svg { width: 1em; height: 1em; }
+  .hm-titel { display: flex; align-items: center; justify-content: space-between; gap: 4cqw; font: 600 var(--gr-titel)/1.08 var(--titel); letter-spacing: -.03em; }
+  .hm-titel > .kreis { flex: none; height: 44px; }
+  .hm-bild { position: relative; display: block; height: 38cqw; margin: 4cqw 0; overflow: hidden; border-radius: 5cqw; }
+  .hm-bild img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hm-titel + .hm-unter { margin-top: 4cqw; }   /* ohne Bild (niedriges Fenster) */
+  .hm-text { display: grid; gap: 1cqw; min-width: 0; }
+  .hm-text strong { font: 600 max(4.6cqw, 18px)/1.2 var(--titel); letter-spacing: -.01em; }
+  .hm-text span { font: 400 var(--gr-text)/1.35 var(--lese); }
+
+  /* Fuß: der Hauptknopf über die ganze Breite */
+  .hm-fuss { flex: none; padding: 2.6cqw var(--rand) max(var(--rand), env(safe-area-inset-bottom)); }
+  .hm-fuss .knopf { display: flex; justify-content: space-between; width: 100%; margin-top: 0; }
+
+  @media (hover: hover) {
+    .hm-zeile:hover { background-color: rgba(var(--schrift-rgb), .07); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9); }
+    .hm-zeile:hover > .kreis { background-color: var(--schrift); color: var(--gegen); }
+    .hm-zurueck:hover { text-decoration: underline; text-underline-offset: .24em; }
+  }
+  /* Niedriges Fenster (kleines Handy): ohne großes Bild und etwas enger, damit vier Unterpunkte und der Knopf ohne Scrollen passen (gemessen bei 360 × 640) */
+  @container (max-height: 700px) {
+    .hm-bild { display: none; }
+    .hm-liste { gap: 2cqw; }
+    .hm-unter .hm-zeile { padding-top: 2.6cqw; padding-bottom: 2.6cqw; }
+  }
+}
+@media (max-aspect-ratio: 1/1) and (prefers-reduced-motion: reduce) {
+  .handymenue, .handymenue.da, .hm-ebene, .hm-ebene.da, .hm-zeile, .hm-zeile > .kreis { transition: none; }
+  .hm-ebene, .hm-start { transform: none; }
 }
