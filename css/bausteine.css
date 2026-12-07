@@ -255,7 +255,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 
 /* Weitere Anordnungen (07.12.2026, Modul 3, zwei Fassungen zum Vergleich: ohne und mit der Anordnung aus ihrer Ideen-Datei).
    Sie wählte die Fassung mit der Idee und dazu den Video-Bildschirm (.ecke.oben-mitte) aus der Fassung ohne Idee; die liegt im Archiv (modul-ki-projektleiter-ohne-idee.html).
-   ohne die Idee (Treppe, Versatz und Tafel mit .termine nutzt gerade keine Seite; Kandidaten für den KI-Manager, danach Unbenutztes löschen):
+   ohne die Idee (Treppe, Versatz und Tafel mit .termine nutzt seit 07.12.2026 der KI-Manager, modul-ki-manager.html):
      .ansicht.ueberlappt mit .zellen.treppe   das Bild steht oben, drei Felder verschiedener Höhe stehen vor seiner Unterkante und ragen darunter heraus
      .ansicht.versetzt mit .zellen.versatz    drei Felder rechts, jedes ein Stück weiter eingerückt; sie liegen über dem rechten Rand des Bilds
      .ecke.oben-mitte                         eine Aussparung oben in der Mitte (Kerbe) für den Titel
@@ -273,6 +273,18 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
          box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* deckend wie die Felder, Schatten wie die schwebende Karte */
 .dauer .wert { display: block; font: 600 min(var(--gr-titel), 8.6cqh)/1 var(--titel); letter-spacing: -.03em; }
 .dauer .text { display: block; margin-top: .4cqw; font: 400 var(--gr-text)/1.3 var(--lese); }
+
+/* Video mit Stichwortzeile (07.12.2026, KI-Manager): das Video über die ganze Breite, darunter auf der Fläche drei Stichworte mit Haken nebeneinander,
+   ohne Kästen, nur mit einer feinen Linie darüber. Ein ruhiger Bildschirm mit wenig Teilen (Regel 0d, Zusatz). Dazu .ansicht.ganz. */
+.ansicht.kino { --unten: max(17cqh, 120px); }   /* Höhe der Zeile unter dem Video */
+.ansicht.kino > .form { bottom: calc(var(--unten) + var(--luft)); }
+.stichzeile { position: absolute; left: 0; right: 0; bottom: 0; height: var(--unten); box-sizing: border-box; margin: 0; padding: 0; list-style: none;
+              display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--luft); }
+.stichzeile li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: 1cqw; padding-top: 1.4cqw;
+                 border-top: 1px solid rgba(var(--schrift-rgb), .22); }
+.stichzeile svg { grid-row: span 2; width: max(1.5cqw, 18px); height: max(1.5cqw, 18px); margin-top: .15em; }
+.stichzeile strong { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
+.stichzeile span { margin-top: .4cqw; font: 400 var(--gr-text)/1.45 var(--lese); }
 .ansicht.halb { --spalte: 38cqw; --fuge: var(--luft); }
 .zelle .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }
 .ansicht.ueberlappt { --ueber: 13cqh; }   /* so weit ragen die Felder unter dem Bild heraus */
@@ -325,6 +337,14 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
   .blickfang.tafel { padding: 1.4cqw 1.8cqw; }
   .termine a { padding: .5cqw 0; }
   .termine .kreis { display: none; }   /* wie beim Datum im kleinen Feld: kein Platz für den Kreis, die Zeile bleibt anklickbar */
+  .stichzeile li { padding-top: .8cqw; }
+  .stichzeile span { display: none; }
+  .zellen.versatz > .zelle > .kreis { display: none; }   /* wie beim kleinen Feld: kein Platz für den Kreis über dem Namen, das Feld bleibt anklickbar */
+}
+/* Sehr breite, flache Fenster (etwa 1920 × 700): Die eingerückten Felder bekommen die volle Höhe, der Kurztitel darin entfällt */
+@container (min-aspect-ratio: 12/5) {
+  .zellen.versatz { top: 0; bottom: 0; }
+  .zellen.versatz .text { display: none; }
 }
 
 
@@ -381,11 +401,11 @@ a.fach:focus-visible, a.reihe:focus-visible, a.zelle:focus-visible { border-radi
    js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
    "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
 @keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
-html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *) { opacity: 0; }
-html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
-:is(.zellen, .reihen) > :nth-child(2) { --platz: 1; }
-:is(.zellen, .reihen) > :nth-child(3) { --platz: 2; }
-:is(.zellen, .reihen) > :nth-child(4) { --platz: 3; }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *, .stichzeile > li) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+:is(.zellen, .reihen, .stichzeile) > :nth-child(2) { --platz: 1; }
+:is(.zellen, .reihen, .stichzeile) > :nth-child(3) { --platz: 2; }
+:is(.zellen, .reihen, .stichzeile) > :nth-child(4) { --platz: 3; }
 .zellen ~ .zellen > *, .beitext > .weiter { --platz: 2; }   /* die zweite Spalte (Bild in der Mitte) folgt auf die erste */
 .zellen ~ .zellen > :nth-child(2) { --platz: 3; }
 .schirm .blickfang, .schirm .eckzeile { --platz: 4; }
@@ -393,7 +413,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *)
 @media (prefers-reduced-motion: reduce) {
   a.fach, a.reihe, a.zelle, a.fach > .kreis, .reihe .kreis, .zelle > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .klappen summary .kreis svg, .video-halt { transition: none; }
   a.fach:hover, a.reihe:hover, a.zelle:hover { transform: none; }
-  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *) { opacity: 1; animation: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
 }
 
 
@@ -517,6 +537,11 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *)
   .ansicht.gespiegelt .form .video-halt { right: 3.4cqw; }
   .dauer { left: 3.4cqw; top: 3.4cqw; min-width: 0; padding: 3cqw 4.4cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
   .dauer .text { margin-top: 1cqw; }
+  .ansicht.kino > .form { bottom: auto; }
+  .stichzeile { position: static; height: auto; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .stichzeile li { column-gap: 3.4cqw; padding: 4cqw 0; }
+  .stichzeile svg { width: 22px; height: 22px; }
+  .stichzeile span { margin-top: 1.4cqw; }
   .blickfang.tafel, .blickfang.tafel.breit, .klappen { position: static; width: auto; }
   .blickfang.tafel { gap: 6cqw; padding: var(--luft-innen); }
   .termine a { padding: 3.4cqw 0; }
