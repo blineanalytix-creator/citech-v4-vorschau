@@ -368,19 +368,19 @@ a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewer
    js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
    "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
 @keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
-html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *, .stichzeile > li) { opacity: 0; }
-html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .klappen, .beitext > *, .stichzeile > li) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .klappen, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
 :is(.zellen, .stichzeile) > :nth-child(2) { --platz: 1; }
 :is(.zellen, .stichzeile) > :nth-child(3) { --platz: 2; }
 :is(.zellen, .stichzeile) > :nth-child(4) { --platz: 3; }
 .zellen ~ .zellen > *, .beitext > .weiter { --platz: 2; }   /* die zweite Spalte (Bild in der Mitte) folgt auf die erste */
 .zellen ~ .zellen > :nth-child(2) { --platz: 3; }
-.schirm .blickfang, .schirm .eckzeile { --platz: 4; }
+.schirm .blickfang, .schirm .bewertung, .schirm .eckzeile { --platz: 4; }   /* die Karte auf dem Bild kommt zuletzt */
 
 @media (prefers-reduced-motion: reduce) {
   a.reihe, a.zelle, a.blickfang, a.bewertung, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .klappen summary .kreis svg, .video-halt { transition: none; }
   a.reihe:hover, a.zelle:hover, a.blickfang:hover, a.bewertung:hover { transform: none; }
-  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
 }
 
 

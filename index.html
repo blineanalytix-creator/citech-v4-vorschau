@@ -22,7 +22,7 @@
 
   Ablauf: erster Bildschirm mit Titel (dunkel, ohne Licht), beim Scrollen spult das Video vor und zurück,
   am Ende erscheint aus dem Dunkel seines Bildschirms der nächste Abschnitt: ein großes Bild in einer Form mit zwei Aussparungen (Frage, helle Karte), daneben vier Zeilen.
-  Darunter (seit 07.12.2026, ohne Bewegung): ein Bildschirm mit Belegen (Zertifikat, Bewertung bei Google) und der Seitenfuß (von ihr bestätigt am 07.12.2026).
+  Darunter (seit 07.12.2026): ein Bildschirm mit Belegen (Zertifikat, Bewertung bei Google; erscheint beim Scrollen wie auf den anderen Seiten, js/bausteine.js) und der Seitenfuß (von ihr bestätigt am 07.12.2026, ohne Bewegung).
   Im Hochformat gibt es die Leiste nicht; dort öffnet der runde Knopf das Menü fürs Handy (seit 07.12.2026, js/leiste.js). Das Hochformat ist insgesamt noch grob.
 
   Vor jedem Umbau den Stand sichern: python werkzeuge/stand_sichern.py <name>
@@ -30,20 +30,21 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=75">
-<link rel="stylesheet" href="css/leiste.css?v=75">
-<link rel="stylesheet" href="css/bausteine.css?v=75">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=75">
+<link rel="stylesheet" href="css/grund.css?v=76">
+<link rel="stylesheet" href="css/leiste.css?v=76">
+<link rel="stylesheet" href="css/bausteine.css?v=76">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=76">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=75" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=76" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=75" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=76" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=75" defer blocking="render"></script>
-<script src="js/startseite.js?v=75" defer blocking="render"></script>
+<script src="js/leiste.js?v=76" defer blocking="render"></script>
+<script src="js/startseite.js?v=76" defer blocking="render"></script>
+<script src="js/bausteine.js?v=76" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -183,8 +184,8 @@
     </div>
   </section>
 
-  <!-- Unter Fassung A (STANDBILD vom 07.12.2026, ihr "ja, bau das als standbild"). Fassung A selbst ist unverändert; was hier steht, kommt aus css/bausteine.css.
-       Mit Absicht ohne Skript: Der Auftritt beim Scrollen (js/bausteine.js) kommt erst, wenn sie den Aufbau bestätigt hat. Texte Lorem ipsum. -->
+  <!-- Unter Fassung A (gebaut am 07.12.2026 als Standbild, ihr "ja, bau das als standbild"; ohne Einwand geblieben). Fassung A selbst ist unverändert; was hier steht, kommt aus css/bausteine.css.
+       Seit ihrem "ja passt, weiter mit dem nächsten schritt" mit dem Auftritt beim Scrollen wie auf den anderen Seiten (js/bausteine.js). Texte Lorem ipsum. -->
   <div class="folge">
 
     <!-- Belege (Regel 0b: auf Fassung A folgt die gespiegelte Art, mit eigener Fügung): was ein Besucher selbst prüfen kann.
