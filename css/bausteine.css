@@ -553,14 +553,14 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
 .fuss-hinweis a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 /* Spalten und untere Zeile in festen, kleineren Größen (07.12.2026, ihr Urteil: "Auch von den Dingen, die in der Fußleiste zu sehen sind. Alles viel zu groß, die Schrift.").
    Vorher wuchsen sie mit der Breite wie der Lesetext (am Rechner mit 1920 Pixeln rund 25 Pixel). Zwei Größen: 15 in den Spalten, 13 in der unteren Zeile.
-   Alle Spalten gleich gebaut und gleich breit, jede Zeile 32 Pixel hoch, auch die Anschrift: So stehen die Zeilen aller Spalten auf einer Linie
-   (ihr Urteil vom 07.12.2026: rechts "teils größere Schrift", die Spalten "nicht eben"; vorher hatte der Kontakt einen größeren Link und engere Zeilen). */
+   Alle Spalten gleich gebaut (Überschrift und Liste von Links) und gleich breit, jede Zeile 32 Pixel hoch: So stehen die Zeilen aller Spalten auf einer Linie
+   (ihr Urteil vom 07.12.2026: rechts "teils größere Schrift", die Spalten "nicht eben"; vorher hatte der Kontakt einen größeren Link und engere Zeilen).
+   Keine Anschrift im Seitenfuß (ihre Entscheidung vom 07.12.2026): Sie steht im Impressum, das in der unteren Zeile verlinkt ist. */
 .fuss-spalten, .fuss-zeile { --gr-klein: 13px; --gr-text: 15px; }
 .fuss-spalten { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.4cqw; margin-top: 4.6cqw; padding-top: 3cqw; border-top: 1px solid var(--linie); }
 .block .fuss-spalten h3 { font: 600 var(--gr-text)/1.2 var(--titel); letter-spacing: 0; }
 .fuss-spalten ul { margin: 12px 0 0; padding: 0; list-style: none; }
 .fuss-spalten li a { display: flex; width: fit-content; align-items: center; min-height: 32px; font: 400 var(--gr-text)/1.25 var(--lese); }   /* flex statt inline-flex: Die Zeile ist genau 32 Pixel hoch, ohne Zugabe der Grundlinie */
-.fuss-kontakt address { margin-top: 32px; font: 400 var(--gr-text)/32px var(--lese); font-style: normal; }   /* eine Zeile Abstand, dann im selben Raster wie die Links */
 .block .fuss-marke { margin: calc(3cqw - .22em) 0 -3.4cqw; padding-top: .22em; font: 600 26.7cqw/.8 var(--titel); letter-spacing: -.05em; white-space: nowrap; user-select: none; pointer-events: none;
                      background: linear-gradient(180deg, rgba(var(--schrift-rgb), .14) 33%, rgba(var(--schrift-rgb), 0) 94%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* padding-top: Die Füllung (background-clip: text) reicht nur so weit wie die Fläche des Elements; bei der engen Zeilenhöhe lag der i-Punkt darüber und war oben abgeschnitten (ihr Hinweis vom 07.12.2026) */
@@ -588,8 +588,6 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
   .fuss-spalten { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9cqw 6cqw; margin-top: 11cqw; padding-top: 9cqw; }
   .fuss-spalten ul { margin-top: 2cqw; }
   .fuss-spalten li a, .fuss-zeile a { min-height: 48px; }   /* Tippflächen am Handy (REGELN-AUFBAU.md, Abschnitt 4) */
-  .fuss-kontakt { grid-column: 1 / -1; }   /* über die ganze Breite: Die Zeilen des Kontakts brechen in der halben Spalte um */
-  .fuss-kontakt address { margin-top: 2.6cqw; line-height: 1.5; }   /* der Kontakt steht hier allein in seiner Zeile: Die Anschrift braucht kein Raster */
   .block .fuss-marke { margin: calc(9cqw - .22em) 0 -1.4cqw; font-size: 26.5cqw; }   /* Firma und Pflichtseiten stehen darunter, nicht auf den Buchstaben */
   .fuss-zeile { flex-direction: column; align-items: flex-start; gap: 3cqw; }
   .fuss-recht { gap: 0 6cqw; }
