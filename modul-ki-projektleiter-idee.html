@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul 3, mit der Idee, KI-Projektleiter, CITECH AI (Entwurf)</title>
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.">
+<!--
+  CITECH AI, Seite eines Moduls (Modul 3, KI-Projektleiter). FASSUNG MIT DER IDEE (07.12.2026), zum Vergleich mit modul-ki-projektleiter.html.
+  Ihre Vorgabe: aus der Ideen-Datei (Downloads, CITECH_AI_Organic_Anthrazit_Cyan.html) nur die Anordnung der Elemente übernehmen, nichts von ihrem Zierrat
+  (keine Kleinzeilen in Großbuchstaben, keine Nummern 01/02, keine Schlagwort-Pillen, kein Laufband, keine Zierlinien, keine Schrift Arial, keine eigenen Farben).
+  Übernommen:
+    1 Auftakt    Text links, Bild rechts, unten rechts im Bild eine Aussparung mit einem Link
+    2 Lehrplan   Fläche links, Liste zum Aufklappen rechts
+    3 danach     vier Felder im Zickzack: oben breit und schmal, unten schmal und breit
+    4 Termine    große Karte links, drei Felder rechts untereinander
+  Teile aus unserem Baukasten (css/bausteine.css), unsere Farben und Schriften. PROBE, wartet auf ihr Urteil.
+  Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026).
+  Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
+-->
+<link rel="stylesheet" href="css/grund.css?v=63">
+<link rel="stylesheet" href="css/leiste.css?v=63">
+<link rel="stylesheet" href="css/bausteine.css?v=63">
+
+<!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
+<script src="js/modus.js?v=63" defer blocking="render"></script>
+<script src="js/leiste.js?v=63" defer blocking="render"></script>
+<script src="js/bausteine.js?v=63" defer></script>
+</head>
+<body>
+<!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
+<svg class="symbole" aria-hidden="true">
+  <defs>
+    <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
+    <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
+    <path id="plus" d="M8 3.5v9M3.5 8h9"/>
+    <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
+    <path id="pause" d="M5.6 4v8M10.4 4v8"/>
+    <path id="abspielen" d="M5.6 3.8l6.4 4.2-6.4 4.2z"/>
+    <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
+  </defs>
+</svg>
+
+<main>
+  <div class="fest">
+    <div class="karte flach" id="karte">
+
+      <!-- Ebene hinter den Inhalten: bläulicher Schein oben -->
+      <div class="himmel"></div>
+
+      <!-- Kopf: Logo, Menü, Aktion. Derselbe Aufbau wie auf der Startseite. -->
+      <div class="schleier" id="schleier"></div>
+      <header class="leiste mit-schalter">
+        <a class="logo" href="./"><img class="fuer-dunkel" src="assets/logo-quer.png" alt="CITECH AI, zur Startseite"><img class="fuer-hell" src="assets/logo-quer-hell.png" alt="CITECH AI, zur Startseite"></a>
+
+        <nav class="menue" id="menue" aria-label="Hauptnavigation">
+          <span class="schatten zu" aria-hidden="true"></span>
+          <span class="glas zu" aria-hidden="true"></span>
+          <span class="ton zu" aria-hidden="true"></span>
+
+          <a href="schulungen.html" aria-expanded="false" aria-controls="flaeche1">Schulungen</a>
+          <div class="flaeche" id="flaeche1" inert>
+            <ul>
+              <li><a href="#"><strong>Lorem ipsum</strong><span>Dolor sit amet consectetur elit.</span></a></li>
+              <li><a href="#"><strong>Sed do eiusmod</strong><span>Tempor incididunt ut labore.</span></a></li>
+              <li><a href="#"><strong>Ut enim ad minim</strong><span>Quis nostrud exercitation ullamco.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche2">Förderung</a>
+          <div class="flaeche" id="flaeche2" inert>
+            <ul>
+              <li><a href="#"><strong>Duis aute irure</strong><span>Dolor in reprehenderit voluptate.</span></a></li>
+              <li><a href="#"><strong>Excepteur sint</strong><span>Occaecat cupidatat non proident.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche3">Beratung</a>
+          <div class="flaeche" id="flaeche3" inert>
+            <ul>
+              <li><a href="#"><strong>Nisi ut aliquip</strong><span>Ex ea commodo consequat duis.</span></a></li>
+              <li><a href="#"><strong>Velit esse cillum</strong><span>Dolore eu fugiat nulla pariatur.</span></a></li>
+              <li><a href="#"><strong>Sunt in culpa</strong><span>Qui officia deserunt mollit anim.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
+          <div class="flaeche" id="flaeche4" inert>
+            <ul>
+              <li><a href="#"><strong>Magna aliqua</strong><span>Ut enim ad minim veniam quis.</span></a></li>
+              <li><a href="#"><strong>Consectetur elit</strong><span>Sed do eiusmod tempor incididunt.</span></a></li>
+              <li><a href="#"><strong>Labore et dolore</strong><span>Lorem ipsum dolor sit amet.</span></a></li>
+              <li><a href="#"><strong>Nulla pariatur</strong><span>Excepteur sint occaecat cupidatat.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
+          </div>
+        </nav>
+
+        <a class="aktion" href="erstgespraech.html">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        <!-- Schalter für hell und dunkel (js/modus.js). Die zwei Beschriftungen stehen hier im HTML: Das Skript setzt die jeweils passende als Namen des Knopfs ein. -->
+        <button class="modus-knopf" type="button" data-modus-knopf data-zu-hell="Zur hellen Ansicht wechseln" data-zu-dunkel="Zur dunklen Ansicht wechseln" aria-label="Zur hellen Ansicht wechseln"><svg class="zu-hell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sonne"/></svg><svg class="zu-dunkel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mond"/></svg></button>
+        <!-- Knopf für das Menü im Hochformat (das Menü fürs Handy ist noch nicht gebaut, der Knopf hat noch keine Wirkung) -->
+        <button class="menue-knopf" type="button" aria-label="Menü öffnen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><use href="#menue-linien"/></svg></button>
+      </header>
+
+      <!-- Bildschirm 1, Auftakt (Anordnung aus der Ideen-Datei): links Nummer, Name, ein Satz und der Knopf; rechts das Bild, unten rechts darin eine Aussparung mit einem Link. -->
+      <section class="auftakt">
+        <div class="auftakt-text">
+          <p class="vorzeile">Modul 3</p>
+          <h1><span class="zeile">KI-Projektleiter</span></h1>
+          <p>KI-Projekte steuern und konform verankern. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+        </div>
+        <div class="auftakt-bild"><img src="assets/platzhalter-ende-quer.webp" alt="" decoding="async">
+          <div class="ecke unten-rechts"><a class="weiter" href="#lehrplan">Lehrplan ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="folge">
+
+    <!-- Bildschirm 2, Lehrplan (aus der Ideen-Datei: Fläche links, Liste zum Aufklappen rechts): das Foto mit dem Titel unten links,
+         rechts die Themen zum Aufklappen (details und summary, ohne Skript; das erste ist offen). -->
+    <section class="block schirm" id="lehrplan"><div class="ansicht halb">
+      <div class="form"><img src="assets/platzhalter-raum-1.webp" alt="" loading="lazy" decoding="async">
+        <div class="ecke unten-links"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">hier lernt</span></h2></div>
+      </div>
+      <div class="klappen">
+        <details open><summary>Lorem ipsum dolor <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary><p>Sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p></details>
+        <details><summary>Sed do eiusmod <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary><p>Tempor incididunt ut labore et dolore magna aliqua.</p></details>
+        <details><summary>Ut enim ad minim <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary><p>Quis nostrud exercitation ullamco laboris nisi ut aliquip.</p></details>
+        <details><summary>Duis aute irure <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary><p>Dolor in reprehenderit in voluptate velit esse cillum.</p></details>
+      </div>
+    </div></section>
+
+    <!-- Bildschirm 3, nach der Weiterbildung (aus der Ideen-Datei: vier Felder, oben breit und schmal, unten schmal und breit):
+         das breite Feld oben ist das Video mit dem Titel oben links, daneben die Dauer, unten das helle Feld und der Link zu allen Modulen.
+         PLATZHALTER: Video aus der Startseite. -->
+    <section class="block schirm"><div class="ansicht ganz">
+      <div class="zellen zickzack hoch">
+        <div class="zelle vorschau"><video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
+          <div class="ecke oben-links"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">danach kann</span></h2></div>
+          <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
+        </div>
+        <div class="zelle"><strong class="wert">13</strong><span class="text">Werktage</span></div>
+        <div class="zelle umgekehrt"><strong>Sed do eiusmod</strong><span class="text">Tempor incididunt ut labore et dolore magna.</span></div>
+        <a class="zelle" href="schulungen.html"><strong>Alle Module ansehen</strong><span class="text">Lorem ipsum dolor sit amet, consectetur.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+      </div>
+    </div></section>
+
+    <!-- Bildschirm 4, Termine und Abschluss (aus der Ideen-Datei: große Karte links, drei Felder rechts untereinander):
+         links die Karte in der umgekehrten Farbe mit Titel, Satz und Knopf; rechts der nächste Termin groß, darunter zwei weitere. "00.00.0000" ist ein Platzhalter. -->
+    <section class="block schirm"><div class="ansicht halb">
+      <div class="blickfang umgekehrt tafel breit">
+        <div>
+          <h2><span class="zeile">Die nächsten</span> <span class="zeile">Starttermine</span></h2>
+          <p class="einleitung">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+        </div>
+        <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      </div>
+      <div class="zellen drei hoch">
+        <a class="zelle gross" href="erstgespraech.html"><span class="vorzeile">Nächster Start</span><strong class="wert">00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle klein" href="erstgespraech.html"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle klein" href="erstgespraech.html"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+      </div>
+    </div></section>
+
+  </div>
+</main>
+</body>
+</html>

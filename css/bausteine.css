@@ -181,7 +181,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .blickfang .text { font: 400 var(--gr-text)/1.45 var(--lese); }
 .blickfang .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }   /* flex: none: Der Knopf wird nie gestaucht */
 /* Video in der Form: der Knopf zum Anhalten unten links im Bild, in beiden Modi hell auf dem dunklen Video */
-.form .video-halt { right: auto; left: 1.4cqw; bottom: 1.4cqw; color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); }
+.form .video-halt, .zelle .video-halt { right: auto; left: 1.4cqw; bottom: 1.4cqw; color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); }
 
 /* Zellen (07.12.2026): neben dem Bild stehen Felder verschiedener Größe statt gleich hoher Zeilen. Ihr Style Guide verlangt ein asymmetrisches Raster,
    Vorschaubilder und Karten, die auf dem Bild schweben ("Keine monotone Anordnung gleichförmiger rechteckiger Karten", Regel 0d).
@@ -207,7 +207,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .zelle.klein ~ .zelle.klein { grid-area: klein-2; }
 .zelle.flach { grid-area: flach; }
 .zelle.vorschau { grid-area: vorschau; padding: 0; background: none; box-shadow: none; }
-.zelle.vorschau img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--rund); }   /* Maße hier: Im ersten Bildschirm steht das Feld in keinem .block */
+.zelle.vorschau :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--rund); }   /* Maße hier: Im ersten Bildschirm steht das Feld in keinem .block */
 .zelle strong { font: 600 var(--gr-kartentitel)/1.12 var(--titel); letter-spacing: -.02em; }
 .zelle.klein strong { font-size: var(--gr-text); letter-spacing: -.01em; }   /* kleines Feld, kleine Schrift: Ein Datum passt so auch bei 1024 Pixel Fensterbreite in eine Zeile */
 .zelle .text { margin-top: .6cqw; font: 400 var(--gr-text)/1.45 var(--lese); text-wrap: pretty; }
@@ -231,7 +231,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .zellen.saeule { grid-template: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.oben-gross { grid-template: minmax(0, 1.5fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.unten-gross { grid-template: minmax(0, 1fr) minmax(0, 1.5fr) / minmax(0, 1fr); }
-.zellen:is(.saeule, .oben-gross, .unten-gross) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
+.zellen:is(.saeule, .oben-gross, .unten-gross, .treppe, .versatz) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
 .ansicht.mitte { --spalte: 21cqw; --fuge: var(--luft); }
 .ansicht.mitte > .form { left: calc(var(--spalte) + var(--fuge)); }
 .ansicht.mitte > .zellen.links { right: auto; left: 0; }
@@ -253,6 +253,64 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .beitext .weiter { margin-top: min(1.6cqw, 2.4cqh); }
 .form > .blickfang.unten { top: auto; bottom: 1.6cqw; width: max(27cqw, 300px); }
 
+/* Weitere Anordnungen (07.12.2026, Modul 3, zwei Fassungen zum Vergleich: ohne und mit der Anordnung aus ihrer Ideen-Datei).
+   ohne die Idee (modul-ki-projektleiter.html):
+     .ansicht.ueberlappt mit .zellen.treppe   das Bild steht oben, drei Felder verschiedener Höhe stehen vor seiner Unterkante und ragen darunter heraus
+     .ansicht.versetzt mit .zellen.versatz    drei Felder rechts, jedes ein Stück weiter eingerückt; sie liegen über dem rechten Rand des Bilds
+     .ecke.oben-mitte                         eine Aussparung oben in der Mitte (Kerbe) für den Titel
+     .ansicht.halb mit .blickfang.tafel       das Bild links, rechts eine große Karte in der umgekehrten Farbe über die ganze Höhe (.termine: Liste von Terminen darin)
+   mit der Idee (modul-ki-projektleiter-idee.html):
+     .ecke in .auftakt-bild                   erster Bildschirm aus Teil 3 (Aussage links, Bild rechts), im Bild eine Aussparung mit einem Link
+     .klappen                                 Liste zum Aufklappen (details und summary, ohne Skript) neben dem Bild
+     .zellen.zickzack                         vier Felder über die ganze Breite, oben breit und schmal, unten schmal und breit
+     .blickfang.tafel.breit mit .zellen.drei  links die große Karte mit Titel, Satz und Knopf, rechts drei Felder untereinander, das erste höher */
+.ansicht.halb { --spalte: 38cqw; --fuge: var(--luft); }
+.zelle .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }
+.ansicht.ueberlappt { --ueber: 13cqh; }   /* so weit ragen die Felder unter dem Bild heraus */
+.ansicht.ueberlappt > .form { bottom: var(--ueber); }
+.zellen.treppe { top: auto; bottom: 0; left: 3cqw; right: 3cqw; width: auto; height: 38cqh; align-items: end;
+                 grid-template: minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1fr); }
+.zellen.treppe > .zelle { height: 100%; }
+.zellen.treppe > :nth-child(2) { height: 62%; }
+.zellen.treppe > :nth-child(3) { height: 82%; }
+/* Felder, die auf dem Bild liegen: deckend und mit Schatten (der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel) */
+.zellen:is(.treppe, .versatz) > .zelle { box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
+.zellen:is(.treppe, .versatz) > .zelle:not(.umgekehrt, .vorschau) { background: var(--flach); }
+.zellen:is(.treppe, .versatz) > .zelle:is(.umgekehrt, .vorschau) { box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
+.ansicht.versetzt { --spalte: 24cqw; --fuge: 0px; }
+.zellen.versatz { top: 7cqh; bottom: 7cqh; width: 40cqw; grid-template: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr); }
+.zellen.versatz > :nth-child(2) { margin-left: 5cqw; }
+.zellen.versatz > :nth-child(3) { margin-left: 10cqw; }
+.oben-mitte { top: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; padding: 0 2.2cqw 1.5cqw; border-radius: 0 0 var(--rund) var(--rund); text-align: center; }
+.oben-mitte::before { right: 100%; top: 0; --mitte: 0 100%; }
+.oben-mitte::after { left: 100%; top: 0; --mitte: 100% 100%; }
+.ansicht.gespiegelt .form .video-halt { left: auto; right: 1.4cqw; }   /* unten links sitzt dort die Zeile */
+.blickfang.tafel { top: 0; width: var(--spalte); height: auto; justify-content: space-between; padding: 2.2cqw 2.4cqw; }
+.blickfang.tafel.breit { left: 0; right: calc(var(--spalte) + var(--fuge)); width: auto; }
+.tafel .einleitung { margin-top: var(--luft-text); }
+.termine { margin: 0; padding: 0; list-style: none; }
+.termine a { display: flex; align-items: center; justify-content: space-between; padding: 1cqw 0; border-top: 1px solid rgba(var(--schrift-rgb), .22); color: inherit;
+             font: 600 var(--gr-kartentitel)/1.1 var(--titel); letter-spacing: -.02em; }
+.auftakt-bild .ecke .weiter { margin-top: 0; }
+.klappen { position: absolute; right: 0; top: 0; bottom: 0; box-sizing: border-box; width: var(--spalte); display: flex; flex-direction: column; justify-content: center;
+           padding: 1cqw 2.2cqw; border-radius: var(--rund); background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
+.klappen details + details { border-top: 1px solid var(--linie); }
+.klappen summary { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: 1.5cqw 0; list-style: none; cursor: pointer;
+                   font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
+.klappen summary::-webkit-details-marker { display: none; }
+.klappen summary .kreis { flex: none; }
+.klappen summary .kreis svg { transition: transform .28s var(--weich); }
+.klappen details[open] summary .kreis svg { transform: rotate(45deg); }   /* aus dem Plus wird ein Kreuz */
+.klappen details p { padding: 0 3cqw 1.6cqw 0; }
+.zellen.zickzack { left: 0; width: auto; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);   /* einzeln: in der Kurzform grid-template ist repeat() neben Flächennamen nicht erlaubt */
+                   grid-template-areas: "a a a a a a a b b b b b" "c c c c c d d d d d d d"; }
+.zellen.zickzack > :nth-child(1) { grid-area: a; }
+.zellen.zickzack > :nth-child(2) { grid-area: b; }
+.zellen.zickzack > :nth-child(3) { grid-area: c; }
+.zellen.zickzack > :nth-child(4) { grid-area: d; }
+.zelle > .video-halt { top: auto; }   /* der Knopf zum Anhalten sitzt unten, nicht oben wie die Kreise der Felder */
+.zellen.drei { grid-template: "gross" minmax(0, 1.4fr) "klein" minmax(0, 1fr) "klein-2" minmax(0, 1fr) / minmax(0, 1fr); }   /* mit Namen: .zelle.gross und .klein bringen ihren Platz mit */
+
 /* Flache Fenster (Handy quer, breites niedriges Fenster): Der Satz im großen Feld entfällt, die Felder werden enger */
 @container (max-height: 520px) {
   .zelle { padding: 1cqw 1.2cqw; }
@@ -262,6 +320,9 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
   .zelle > svg, .zelle > .kreis { right: 1cqw; top: 1cqw; }
   .zelle.klein > .kreis { display: none; }   /* neben dem Datum ist dort kein Platz für den Kreis; das Feld bleibt als Ganzes anklickbar */
   .form > .blickfang { padding: 1cqw 1.4cqw; }
+  .blickfang.tafel { padding: 1.4cqw 1.8cqw; }
+  .termine a { padding: .5cqw 0; }
+  .termine .kreis { display: none; }   /* wie beim Datum im kleinen Feld: kein Platz für den Kreis, die Zeile bleibt anklickbar */
 }
 
 
@@ -305,11 +366,11 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
    Nur was sich anklicken lässt (a.fach, a.reihe, .weiter), in derselben Art wie die Antworten im Dialog: Die Karte hebt sich ein Stück, bekommt Rand und Schatten,
    der Kreis mit dem Pfeil füllt sich. Am Handy gibt es das nicht (kein Zeiger). Mit der Tastatur zeigt der Ring aus grund.css die Karte an. */
 a.fach, a.reihe, a.zelle { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
-a.fach > .kreis, .reihe .kreis, .zelle > .kreis, .weiter .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
+a.fach > .kreis, .reihe .kreis, .zelle > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
 a.fach:focus-visible, a.reihe:focus-visible, a.zelle:focus-visible { border-radius: var(--rund); }
 @media (hover: hover) {
   a.fach:hover, a.reihe:hover, a.zelle:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
-  a.fach:hover > .kreis, a.reihe:hover .kreis, a.zelle:hover > .kreis, .weiter:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
+  a.fach:hover > .kreis, a.reihe:hover .kreis, a.zelle:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .klappen summary:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
   a.fach:active, a.reihe:active, a.zelle:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
 }
 
@@ -318,8 +379,8 @@ a.fach:focus-visible, a.reihe:focus-visible, a.zelle:focus-visible { border-radi
    js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
    "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
 @keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
-html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .beitext > *) { opacity: 0; }
-html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .beitext > *) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
 :is(.zellen, .reihen) > :nth-child(2) { --platz: 1; }
 :is(.zellen, .reihen) > :nth-child(3) { --platz: 2; }
 :is(.zellen, .reihen) > :nth-child(4) { --platz: 3; }
@@ -328,9 +389,9 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .beitext > *) { animati
 .schirm .blickfang, .schirm .eckzeile { --platz: 4; }
 
 @media (prefers-reduced-motion: reduce) {
-  a.fach, a.reihe, a.zelle, a.fach > .kreis, .reihe .kreis, .zelle > .kreis, .weiter .kreis, .video-halt { transition: none; }
+  a.fach, a.reihe, a.zelle, a.fach > .kreis, .reihe .kreis, .zelle > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .klappen summary .kreis svg, .video-halt { transition: none; }
   a.fach:hover, a.reihe:hover, a.zelle:hover { transform: none; }
-  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .beitext > *) { opacity: 1; animation: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .klappen, .beitext > *) { opacity: 1; animation: none; }
 }
 
 
@@ -440,6 +501,28 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .beitext > *) { animati
   .form > .blickfang.unten { top: auto; bottom: 3.4cqw; right: 3.4cqw; width: auto; padding: var(--luft-innen); }
   .ansicht.mitte > .form { left: auto; }
   .ansicht.band > .form { bottom: auto; }
+  /* Modul 3. Treppe: die helle Karte liegt über der Unterkante des Bilds, darunter zwei Felder nebeneinander. Versatz: die Felder stehen unter dem Bild, jedes weiter eingerückt.
+     Tafel, Liste zum Aufklappen und die drei Felder stehen unter dem Bild in voller Breite; das Zickzack wird eine Spalte aus vier verschieden hohen Feldern. */
+  .ansicht.ueberlappt > .form { bottom: auto; }
+  .zellen.treppe { position: relative; z-index: 1; height: auto; margin: -16cqw 3.4cqw 0; align-items: stretch; grid-template: "karte karte" auto "zahl bild" 30cqw / minmax(0, 1fr) minmax(0, 1.2fr); }
+  .zellen.treppe > .zelle, .zellen.treppe > :nth-child(2), .zellen.treppe > :nth-child(3) { height: auto; }
+  .zellen.treppe > :nth-child(1) { grid-area: karte; }
+  .zelle .knopf { margin-top: 4.4cqw; }
+  .zellen.versatz { width: auto; grid-template-rows: minmax(32cqw, auto) minmax(17cqw, auto) minmax(17cqw, auto); }
+  .zellen.versatz > :nth-child(2) { margin-left: 6cqw; }
+  .zellen.versatz > :nth-child(3) { margin-left: 12cqw; }
+  .oben-mitte { padding: 0 5cqw 3.4cqw; }
+  .ansicht.gespiegelt .form .video-halt { right: 3.4cqw; }
+  .zelle > .video-halt { top: auto; left: 3.4cqw; bottom: 3.4cqw; }
+  .blickfang.tafel, .blickfang.tafel.breit, .klappen { position: static; width: auto; }
+  .blickfang.tafel { gap: 6cqw; padding: var(--luft-innen); }
+  .termine a { padding: 3.4cqw 0; }
+  .termine .kreis, .klappen .kreis { height: 40px; }
+  .klappen { padding: 1cqw 5cqw; }
+  .klappen summary { gap: 4cqw; padding: 4.4cqw 0; }
+  .klappen details p { padding: 0 0 5cqw; }
+  .zellen.zickzack { grid-template: "a" 62cqw "b" 30cqw "c" 34cqw "d" 46cqw / minmax(0, 1fr); }
+  .zellen.drei { grid-template-rows: 34cqw 22cqw 22cqw; }
 
   .schluss .block-in { padding-top: 20cqw; padding-bottom: 20cqw; }
   .schluss-licht { left: -10cqw; right: -10cqw; top: 52%; height: 100cqw; }
