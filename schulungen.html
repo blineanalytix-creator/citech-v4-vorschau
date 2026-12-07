@@ -6,15 +6,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schulungen, CITECH AI (Entwurf)</title>
 <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.">
-<link rel="stylesheet" href="css/grund.css?v=67">
-<link rel="stylesheet" href="css/leiste.css?v=67">
-<link rel="stylesheet" href="css/bausteine.css?v=67">
-<link rel="stylesheet" href="css/schulungen.css?v=67">
+<!--
+  CITECH AI, Seite Schulungen. Am 07.12.2026 in den Stil von Fassung A umgebaut ("ja, bau die seite schulungen um"; Regeln 0b, 0c, 0d in Projekt/REGELN-VOR-DEM-BAUEN.md).
+  Der Stand davor (Abschnitte untereinander) liegt im Archiv: schulungen-schulungen-vor-umbau-07-12.html.
+    1 Auftakt         unverändert (von ihr bestätigt am 06.12.2026): Aussage und Knopf links, Bild rechts
+    2 Module          wie Fassung A: Bild links mit dem Titel in der Aussparung oben links, rechts die drei Module, jedes so hoch, wie es lang ist;
+                      die helle Karte des KI-Managers (alle drei Module) schwebt unten rechts auf dem Bild, direkt neben den dreien
+    3 Schulungsraum   unverändert (bestätigt am 06.12.2026, wartet auf die Kamerafahrt als Video)
+    4 Förderung       Fassung A gespiegelt: links die drei Wege der Förderung als Liste, darunter die helle Karte mit Satz und Link, die ins Bild ragt; Titel oben rechts
+    5 Abschluss       ruhiges Video über die ganze Breite, unten in der Mitte eine Aussparung mit der Frage und dem Knopf
+  Echt sind (bestätigt am 06.12.2026): Titel und Satz des Auftakts, Namen, Kurztitel und Dauer der Module, der Satz zum KI-Manager, die Stationen des Raums,
+  Titel, Satz und Liste der Förderung. Die Titel von Modulen, Raum und Abschluss sind vorläufig ("wird nochmal gegenkorrigiert werden müssen").
+  Bilder und Video sind Platzhalter. PROBE, wartet auf ihr Urteil.
+-->
+<link rel="stylesheet" href="css/grund.css?v=68">
+<link rel="stylesheet" href="css/leiste.css?v=68">
+<link rel="stylesheet" href="css/bausteine.css?v=68">
+<link rel="stylesheet" href="css/schulungen.css?v=68">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=67" defer blocking="render"></script>
-<script src="js/leiste.js?v=67" defer blocking="render"></script>
-<script src="js/raum.js?v=67" defer blocking="render"></script>
+<script src="js/modus.js?v=68" defer blocking="render"></script>
+<script src="js/leiste.js?v=68" defer blocking="render"></script>
+<script src="js/raum.js?v=68" defer blocking="render"></script>
+<script src="js/bausteine.js?v=68" defer></script>
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -25,6 +39,8 @@
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
     <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
     <path id="pfeil-unten" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="pause" d="M5.6 4v8M10.4 4v8"/>
+    <path id="abspielen" d="M5.6 3.8l6.4 4.2-6.4 4.2z"/>
     <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
   </defs>
 </svg>
@@ -108,19 +124,23 @@
     </div>
   </div>
 
-  <!-- Die Abschnitte unter dem ersten Bildschirm: jeder eine eigene Karte, gebaut aus dem Baukasten (css/bausteine.css). Alle Bilder sind Platzhalter; die Titel gelten als vorläufig.
-       Die Texte des Abschnitts Module stammen aus dem Handout (bestätigt am 06.12.2026): Die kurzen Texte der Karten sind dort die Titel der Module. -->
+  <!-- Die Bildschirme unter dem ersten: jeder eine Komposition aus dem Baukasten (css/bausteine.css, Art 5 "Ansicht"); der Schulungsraum hat seinen eigenen Bau (css/schulungen.css).
+       Alle Bilder sind Platzhalter; die Titel gelten als vorläufig. Die Texte der Module stammen aus dem Handout (bestätigt am 06.12.2026): Die Kurztitel sind dort die Titel der Module. -->
   <div class="folge">
 
-    <!-- Die vier Module als Produktkarten verschiedener Größe (Baustein "Raster" aus css/bausteine.css). Die große Karte in der umgekehrten Farbe ist das Paket aus allen dreien. -->
-    <section class="block raster"><div class="block-in">
-      <h2><span class="zeile">Ihr Team fragt die KI</span> <span class="zeile">und prüft die Antwort</span></h2>
-      <div class="bento">
-        <a class="fach produkt gross umgekehrt" href="modul-ki-manager.html"><span class="vorzeile">Module 1 bis 3</span><strong>KI-Manager</strong><span class="angabe">46 Werktage</span><span class="text">Alle drei Module als durchgehender Lernpfad, mit allen Einzelzertifikaten und dem Abschlusszertifikat KI-Manager.</span><img src="assets/platzhalter-menue-1.webp" alt="" loading="lazy" decoding="async"><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="fach produkt" href="modul-ki-anwender.html"><span class="vorzeile">Modul 1</span><strong>KI-Anwender</strong><span class="angabe">13 Werktage</span><span class="text">KI im Arbeitsalltag sicher anwenden</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="fach produkt" href="modul-ki-spezialist.html"><span class="vorzeile">Modul 2</span><strong>KI-Spezialist</strong><span class="angabe">20 Werktage</span><span class="text">Eigene KI-Bausteine bauen und verbinden</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="fach produkt breit mit-bild" href="modul-ki-projektleiter.html"><span class="vorzeile">Modul 3</span><strong>KI-Projektleiter</strong><span class="angabe">13 Werktage</span><span class="text">KI-Projekte steuern und konform verankern</span><img src="assets/platzhalter-menue-3.webp" alt="" loading="lazy" decoding="async"><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+    <!-- Bildschirm 2, die Module (wie Fassung A): das Bild links mit dem Titel in der Aussparung oben links. Rechts die drei Module untereinander; jedes Feld ist so hoch,
+         wie das Modul lang ist (13, 20, 13 Werktage). Die Karte in der umgekehrten Farbe ist das Paket aus allen dreien; sie schwebt unten rechts auf dem Bild, neben den dreien.
+         Jedes Feld und die Karte führen auf die Seite ihres Moduls (Pfeil im Kreis: anklickbar). -->
+    <section class="block schirm"><div class="ansicht module">
+      <div class="form"><img src="assets/platzhalter-abschnitt-2.webp" alt="" loading="lazy" decoding="async">
+        <div class="ecke oben-links"><h2><span class="zeile">Ihr Team fragt die KI</span> <span class="zeile">und prüft die Antwort</span></h2></div>
       </div>
+      <div class="zellen module hoch">
+        <a class="zelle" href="modul-ki-anwender.html"><span class="vorzeile">Modul 1, 13 Werktage</span><strong>KI-Anwender</strong><span class="text">KI im Arbeitsalltag sicher anwenden</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle" href="modul-ki-spezialist.html"><span class="vorzeile">Modul 2, 20 Werktage</span><strong>KI-Spezialist</strong><span class="text">Eigene KI-Bausteine bauen und verbinden</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle" href="modul-ki-projektleiter.html"><span class="vorzeile">Modul 3, 13 Werktage</span><strong>KI-Projektleiter</strong><span class="text">KI-Projekte steuern und konform verankern</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+      </div>
+      <a class="blickfang umgekehrt" href="modul-ki-manager.html"><span class="vorzeile">Module 1 bis 3, 46 Werktage</span><strong>KI-Manager</strong><span class="text">Alle drei Module als durchgehender Lernpfad, mit allen Einzelzertifikaten und dem Abschlusszertifikat KI-Manager.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
     </div></section>
 
     <!-- Der begehbare Schulungsraum (entschieden am 28.11.2026; steht seit 06.12.2026 an der Stelle des Abschnitts "So lernt Ihr Team", seine drei Texte sind die Stationen).
@@ -154,27 +174,36 @@
       </div>
     </section>
 
-    <!-- Förderung in Kürze: helle Karte im dunklen Umfeld (ihr Wunsch vom 06.12.2026: nicht durchgehend dunkel).
-         Texte aus dem Handout, bestätigt am 06.12.2026. Mit Absicht ohne Prozentzahlen: Förderaussagen sind heikel (RECHT-KRITISCH.md, Punkt 5). -->
-    <section class="block umgekehrt foerderung"><div class="block-in zwei">
-      <div>
-        <h2><span class="zeile">Wie viel Förderung</span> <span class="zeile">ist für Sie drin?</span></h2>
-        <p class="einleitung">Für die Weiterbildung von Beschäftigten können Lehrgangskosten und Arbeitsentgelt bezuschusst werden. Die Höhe richtet sich nach der Betriebsgröße.</p>
-        <a class="weiter" href="#">Mehr zur Förderung <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+    <!-- Bildschirm 4, Förderung (Fassung A gespiegelt): das Bild rechts mit dem Titel in der Aussparung oben rechts. Links die drei Wege der Förderung als Liste
+         (nicht anklickbar), darunter die Karte in der umgekehrten Farbe mit dem Satz und dem Link; sie ragt unten links ins Bild (ihr Wunsch vom 06.12.2026: nicht durchgehend dunkel).
+         Texte aus dem Handout, bestätigt am 06.12.2026. Mit Absicht ohne Prozentzahlen: Förderaussagen sind heikel (RECHT-KRITISCH.md, Punkt 5). Ziel des Links: noch offen (Parkplatz). -->
+    <section class="block schirm"><div class="ansicht gespiegelt foerder">
+      <div class="form"><img src="assets/platzhalter-abschnitt-1.webp" alt="" loading="lazy" decoding="async">
+        <div class="ecke oben-rechts"><h2><span class="zeile">Wie viel Förderung</span> <span class="zeile">ist für Sie drin?</span></h2></div>
+        <div class="ecke leer unten-links"></div>
       </div>
       <ul class="punkte">
-        <li><strong>Qualifizierungs&shy;chancen&shy;gesetz</strong>Es fördert die Weiterbildung von Beschäftigten über die Agentur für Arbeit.</li>
-        <li><strong>Bildungsgutschein</strong>Er gilt für Arbeitsuchende und kommt von der Agentur für Arbeit oder dem Jobcenter.</li>
-        <li><strong>Begleitung bis zur Bewilligung</strong>Die Unterlagen entstehen gemeinsam. Sie reichen sie danach bei der Agentur für Arbeit ein.</li>
+        <li><strong>Qualifizierungs&shy;chancen&shy;gesetz</strong><span>Es fördert die Weiterbildung von Beschäftigten über die Agentur für Arbeit.</span></li>
+        <li><strong>Bildungsgutschein</strong><span>Er gilt für Arbeitsuchende und kommt von der Agentur für Arbeit oder dem Jobcenter.</span></li>
+        <li><strong>Begleitung bis zur Bewilligung</strong><span>Die Unterlagen entstehen gemeinsam. Sie reichen sie danach bei der Agentur für Arbeit ein.</span></li>
       </ul>
+      <div class="blickfang umgekehrt">
+        <p>Für die Weiterbildung von Beschäftigten können Lehrgangskosten und Arbeitsentgelt bezuschusst werden. Die Höhe richtet sich nach der Betriebsgröße.</p>
+        <a class="weiter" href="#">Mehr zur Förderung <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+      </div>
     </div></section>
 
-    <!-- Abschluss: eine Frage und der Knopf zum Erstgespräch, dahinter das eine Cyan-Licht.
-         Titel der Abschnitte Module, Schulungsraum und Abschluss: von ihr am 06.12.2026 gewählt, aber ausdrücklich vorläufig ("wird nochmal gegenkorrigiert werden müssen"). -->
-    <section class="block schluss"><div class="block-in">
-      <div class="schluss-licht"></div>
-      <h2><span class="zeile">Welche Aufgabe soll KI</span> <span class="zeile">bei Ihnen zuerst lösen?</span></h2>
-      <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+    <!-- Bildschirm 5, Abschluss (ruhiges Video, Regel 0b): das Video über die ganze Breite, unten in der Mitte eine Aussparung mit der Frage und dem Knopf zum Erstgespräch.
+         PLATZHALTER: Video aus der Startseite. Titel von ihr am 06.12.2026 gewählt, aber ausdrücklich vorläufig ("wird nochmal gegenkorrigiert werden müssen"). -->
+    <section class="block schirm"><div class="ansicht ganz abschluss">
+      <div class="form">
+        <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="ecke unten-mitte">
+          <h2><span class="zeile">Welche Aufgabe soll KI</span> <span class="zeile">bei Ihnen zuerst lösen?</span></h2>
+          <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+        </div>
+        <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
+      </div>
     </div></section>
 
   </div>

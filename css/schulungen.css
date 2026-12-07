@@ -1,10 +1,8 @@
-/* Seite Schulungen. Der Aufbau ist bestätigt (06.12.2026). Seit dem Umzug am 06.12.2026 kommt fast alles aus dem Baukasten (css/bausteine.css):
-   erster Bildschirm (.auftakt), Abschnitte (.block), das Raster der Module (.raster mit .fach), Liste (.punkte), Link mit Pfeil (.weiter), Abschluss (.schluss).
+/* Seite Schulungen. Seit dem Umbau am 07.12.2026 kommt alles außer dem Schulungsraum aus dem Baukasten (css/bausteine.css):
+   erster Bildschirm (.auftakt), Bildschirme als eine Komposition (Art 5 "Ansicht": Module, Förderung, Abschluss).
    Hier steht nur, was allein diese Seite hat:
      .raum   der begehbare Schulungsraum (entschieden am 28.11.2026): eine Bühne, die beim Scrollen stehen bleibt, mit Stationen. Bedienung: js/raum.js
-     .zwei   Förderung: zwei Spalten, links Titel und Satz, rechts die Liste
    Größen und Abstände kommen aus der Schriftreihe und den Stufen in grund.css (--gr-..., --luft-...). */
-
 
 /* ---------- Der Schulungsraum ----------
    Stand 06.12.2026: PLATZHALTER. Jede Station hat ein Standbild aus dem Video der Startseite; der Gang selbst (Kamerafahrt beim Scrollen) fehlt noch und braucht ein eigenes Video.
@@ -43,11 +41,6 @@
 @media (hover: hover) { .raum-wahl a:hover { background-color: var(--schrift); color: var(--gegen); } }
 @media (prefers-reduced-motion: reduce) { .raum.begehbar .raum-bild, .raum.begehbar .station, .raum-wahl a { transition: none; } }
 
-
-/* ---------- Förderung ---------- */
-.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: start; }
-
-
 /* ---------- Hochformat (Handy) ---------- */
 @media (max-aspect-ratio: 1/1) {
   /* Raum: das Bild oben frei, die Schrift unten auf dem Tuch (hier deckt es früher als im Baukasten, weil mehr Text darauf steht) */
@@ -63,6 +56,4 @@
   .raum-wahl { gap: 2.4cqw; }
   .raum-wahl a { height: 40px; }
   .raum .raum-hinweis { gap: 2cqw; }
-
-  .zwei { grid-template-columns: 1fr; }
 }
