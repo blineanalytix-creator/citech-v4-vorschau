@@ -88,7 +88,8 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
      .eckzeile   statt der Karte: eine einzelne Zeile in der Aussparung (a.reihe.eckzeile, für den ruhigen Bildschirm mit Video)
    Anordnung: ohne Zusatz steht die Spalte rechts; .gespiegelt: Spalte links; .ganz: keine Spalte, das Bild füllt die Breite. Die Karte sitzt immer unten auf der Seite der Spalte.
    Die Varianz zwischen den Bildschirmen entsteht daraus, wo Bild, Aussparungen, Karte und Felder sitzen. Welche Anordnung auf welcher Seite steht: baukasten.html. */
-.schirm { position: relative; container-type: size; height: max(34vw, calc(100svh - 2.8vw)); background: var(--flach); }   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
+.schirm { position: relative; container-type: size; height: max(34vw, calc(100svh - 2.8vw)); background: var(--flach); }
+.schirm.hoeher { height: max(41vw, calc(100svh - 2.8vw)); }   /* für Bildschirme mit viel Inhalt in der Aussparung (Newsletter): Im flachen Fenster bleibt so über dem Text ein Streifen Bild stehen */   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
 .karte.flach { background: var(--flach); }
 .ansicht { --spalte: 20cqw;     /* Breite der Spalte mit den Zeilen */
            --fuge: 2cqw;        /* Abstand zwischen Bild und Spalte */
@@ -337,14 +338,27 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .naechster p { margin-top: .4cqw; }
 .naechster .knopf { margin-top: min(1.2cqw, 2.4cqh); }
 .ansicht > .eintrag { box-sizing: border-box; width: 44.4cqw; padding: 2.4cqw 0 0 3cqw; }   /* feste Breite (Titel 41,4cqw und der Abstand links): Rechts vom Blatt bleiben so immer 2cqw frei, auch wenn die kleinen Schriften ihre Untergrenze erreichen */
-.ansicht .eintrag h2 { font-size: min(3cqw, 8.6cqh); }   /* die zweite Zeile ist lang (27 Zeichen): so bleibt sie bei 41 % der Karte und die Aussparung neben dem Blatt */
-.eintrag .text { margin-top: var(--luft-text); }
+.urkunde .eintrag h2 { font-size: min(3cqw, 8.6cqh); }   /* die zweite Zeile ist lang (27 Zeichen): so bleibt sie bei 41 % der Karte und die Aussparung neben dem Blatt */
+.eintrag .text { max-width: 30cqw; margin-top: var(--luft-text); }
 .textfeld { display: flex; align-items: center; box-sizing: border-box; width: min(100%, 31cqw); height: max(5.6cqh, 48px); margin-top: min(1.6cqw, 3cqh); padding: 0 2cqw;
             border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); }
 .textfeld:focus-within { box-shadow: inset 0 0 0 2px var(--schrift); }
 .textfeld input { flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--schrift); font: 400 max(1.22cqw, 16px)/1 var(--lese); cursor: text; }
 .textfeld input::placeholder { color: var(--schrift); opacity: 1; }   /* kein grauer Text */
+.textfeld.mit-knopf { width: min(100%, max(31cqw, 340px)); padding-right: .4cqw; }   /* der Knopf sitzt im Feld, mit gleichem Abstand oben, unten und rechts */
+.textfeld button { flex: none; height: calc(100% - .8cqw); padding: 0 1.7cqw; border: 0; border-radius: 999px; background: var(--schrift); color: var(--flach); font: 400 max(1.22cqw, 16px)/1 var(--titel); }   /* hell, kein Cyan: Das bleibt dem Hauptknopf */
 .block .eintrag .klein { margin-top: 1cqw; font: 400 var(--gr-klein)/1.4 var(--lese); }
+.eintrag .klein a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Newsletter (.ansicht.ganz.brief): Auf dem Bild steht links eine Ausgabe als helles Blatt, das unten aus dem Bild ragt (der eine helle Punkt); rechts unten die Aussparung (.eintrag) mit dem Feld.
+   Die Ausgabe ist immer hell mit dunkler Schrift, auch im Dunkelmodus: Sie zeigt ein Blatt. */
+.ausgabe { position: absolute; left: 8cqw; top: 11cqh; bottom: 0; width: 21cqw; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; padding: 1.5cqw 1.5cqw 0;
+           border-radius: var(--rund) var(--rund) 0 0; background: var(--offwhite); color: var(--tinte); box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); clip-path: inset(-4cqw -4cqw 0 -4cqw); }   /* der Schatten endet am unteren Bildrand, wie beim Blatt des Zertifikats */
+.ausgabe-kopf { display: flex; align-items: center; justify-content: space-between; font: 400 .8cqw/1 var(--lese); }
+.form .ausgabe-kopf img { position: static; width: 6.4cqw; height: auto; border-radius: 0; object-fit: contain; }
+.form img.ausgabe-bild { position: static; flex: none; width: 100%; height: 9.5cqw; margin-top: 1.2cqw; border-radius: .9cqw; }
+.ausgabe strong { margin-top: 1.2cqw; font: 600 1.3cqw/1.15 var(--titel); letter-spacing: -.02em; }
+.ausgabe-text { margin-top: .8cqw; font: 400 .84cqw/1.5 var(--lese); }
 
 /* Flache Fenster (Handy quer, breites niedriges Fenster): Der Satz im großen Feld entfällt, die Felder werden enger */
 @container (max-height: 520px) {
@@ -407,19 +421,19 @@ a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewer
    js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
    "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
 @keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
-html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .klappen, .beitext > *, .stichzeile > li) { opacity: 0; }
-html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .klappen, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .klappen, .beitext > *, .stichzeile > li) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .klappen, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
 :is(.zellen, .stichzeile) > :nth-child(2) { --platz: 1; }
 :is(.zellen, .stichzeile) > :nth-child(3) { --platz: 2; }
 :is(.zellen, .stichzeile) > :nth-child(4) { --platz: 3; }
 .zellen ~ .zellen > *, .beitext > .weiter { --platz: 2; }   /* die zweite Spalte (Bild in der Mitte) folgt auf die erste */
 .zellen ~ .zellen > :nth-child(2) { --platz: 3; }
-.schirm .blickfang, .schirm .bewertung, .schirm .naechster, .schirm .eckzeile { --platz: 4; }   /* die Karte auf dem Bild kommt zuletzt */
+.schirm .blickfang, .schirm .bewertung, .schirm .naechster, .schirm .ausgabe, .schirm .eckzeile { --platz: 4; }   /* die Karte auf dem Bild kommt zuletzt */
 
 @media (prefers-reduced-motion: reduce) {
   a.reihe, a.zelle, a.blickfang, a.bewertung, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .klappen summary .kreis svg, .video-halt { transition: none; }
   a.reihe:hover, a.zelle:hover, a.blickfang:hover, a.bewertung:hover { transform: none; }
-  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
 }
 
 
@@ -556,11 +570,21 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .bewertung > .kreis { right: 3cqw; top: 3cqw; height: 40px; }
   /* Zertifikat mit eigenem Namen: Titel, Aufforderung und Feld zuerst, direkt darunter das ganze Blatt auf dem Bild (wer tippt, sieht den Namen), dann die Karte mit dem Knopf */
   .ansicht > .eintrag { position: static; order: -1; width: auto; padding: 0 0 1cqw; background: none; }
-  .ansicht .eintrag h2 { font-size: min(var(--gr-titel), 8.6cqh); }   /* am Handy die Titelgröße aller Bildschirme: Die kleinere Größe gilt nur für die Aussparung am Rechner */
+  .schirm.hoeher { height: auto; }
+  .urkunde .eintrag h2 { font-size: min(var(--gr-titel), 8.6cqh); }   /* am Handy die Titelgröße aller Bildschirme: Die kleinere Größe gilt nur für die Aussparung am Rechner */
   .ansicht > .eintrag::before, .ansicht > .eintrag::after { display: none; }
   .eintrag .um { display: block; }   /* der Titel bricht am Handy an dieser Stelle ein zweites Mal um */
   .textfeld { width: 100%; margin-top: 5cqw; padding: 0 5.4cqw; }
-  .textfeld input { font-size: max(4.2cqw, 16px); }
+  .eintrag .text { max-width: none; }
+  .textfeld input, .textfeld button { font-size: max(4.2cqw, 16px); }
+  .textfeld.mit-knopf { padding-right: 1.4cqw; }
+  .textfeld button { height: 40px; padding: 0 5cqw; }
+  .ausgabe { left: 9cqw; top: 10cqw; width: 50cqw; padding: 4cqw 4cqw 0; }
+  .ausgabe-kopf { font-size: 2.2cqw; }
+  .form .ausgabe-kopf img { width: 16cqw; }
+  .form img.ausgabe-bild { height: 21cqw; margin-top: 3cqw; border-radius: 2.4cqw; }
+  .ausgabe strong { margin-top: 3cqw; font-size: 3.5cqw; }
+  .ausgabe-text { margin-top: 2cqw; font-size: 2.3cqw; }
   .block .eintrag .klein { margin-top: 3.4cqw; }
   .schirm .ansicht.urkunde > .form { height: auto; display: flex; flex-direction: column; gap: 3.4cqw; box-sizing: border-box; padding: 5cqw; }
   .schirm .urkunde .blatt { position: relative; left: auto; top: auto; bottom: auto; width: auto; clip-path: none; border-radius: 1.4cqw; box-shadow: 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }

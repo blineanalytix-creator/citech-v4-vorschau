@@ -32,22 +32,22 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=96">
-<link rel="stylesheet" href="css/leiste.css?v=96">
-<link rel="stylesheet" href="css/bausteine.css?v=96">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=96">
+<link rel="stylesheet" href="css/grund.css?v=97">
+<link rel="stylesheet" href="css/leiste.css?v=97">
+<link rel="stylesheet" href="css/bausteine.css?v=97">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=97">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=96" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=97" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=96" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=97" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=96" defer blocking="render"></script>
-<script src="js/startseite.js?v=96" defer blocking="render"></script>
-<script src="js/bausteine.js?v=96" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
-<script src="js/besuche.js?v=96" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/leiste.js?v=97" defer blocking="render"></script>
+<script src="js/startseite.js?v=97" defer blocking="render"></script>
+<script src="js/bausteine.js?v=97" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
+<script src="js/besuche.js?v=97" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -214,6 +214,34 @@
       </div>
     </div></section>
 
+    <!-- Newsletter: ein eigener Bereich vor dem Seitenfuß (Anordnung von ihr als Beispielbild angenommen am 08.12.2026: "das passt erstmal so"; im Seitenfuß stand er dreimal falsch).
+         Das Bild über die ganze Breite, links darauf eine Ausgabe als helles Blatt (der eine helle Punkt), unten rechts die große Aussparung mit Titel, einem Satz, dem Feld und der Zeile zum Datenschutz.
+         Im Seitenfuß aller Seiten führt der Link "Newsletter" hierher. Aussparung und Feld sind dieselben Bausteine wie beim Zertifikat mit eigenem Namen (css/bausteine.css: .eintrag, .textfeld).
+         NOCH OHNE FUNKTION: "Anmelden" sendet nichts (kein <form>, damit auch die Eingabetaste nichts abschickt). Offen ist, wohin das Feld sendet (eigener Versand mit Bestätigungsmail).
+         Texte Lorem ipsum, die Ausgabe ist eine Attrappe (für Vorleseprogramme ausgeblendet). PLATZHALTERBILDER. -->
+    <section class="block schirm hoeher" id="newsletter" aria-label="Newsletter"><div class="ansicht ganz brief">
+      <div class="form"><img src="assets/platzhalter-raum-2.webp" alt="" loading="lazy" decoding="async">
+        <div class="ausgabe" aria-hidden="true">
+          <div class="ausgabe-kopf"><img src="assets/logo-quer-hell.png" alt="" loading="lazy" decoding="async"><span>Lorem 2026</span></div>
+          <img class="ausgabe-bild" src="assets/platzhalter-menue-4.webp" alt="" loading="lazy" decoding="async">
+          <strong>Lorem ipsum dolor sit amet consectetur</strong>
+          <span class="ausgabe-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</span>
+          <span class="ausgabe-text">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</span>
+          <span class="ausgabe-text">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</span>
+        </div>
+      </div>
+      <div class="ecke unten-rechts eintrag">
+        <h2><span class="zeile">Lorem ipsum</span> <span class="zeile">dolor sit amet</span></h2>
+        <p class="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+        <div class="textfeld mit-knopf">
+          <label class="nur-vorlesen" for="nl-mail">E-Mail-Adresse</label>
+          <input id="nl-mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email">
+          <button type="button">Anmelden</button>
+        </div>
+        <p class="klein">Lorem ipsum dolor sit amet. <a href="datenschutz.html">Datenschutz</a></p>
+      </div>
+    </div></section>
+
   </div>
 </main>
 
@@ -222,9 +250,9 @@
      Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten und die Firma in der unteren Zeile.
      Keine Anschrift und kein Link "Kontakt" mehr (ihre Entscheidung vom 07.12.2026, "ja, bau es so"): Die Anschrift steht im Impressum, das in der unteren Zeile verlinkt ist;
      die Spalte Kontakt nennt nur Telefon und E-Mail. Angaben stehen im Seitenfuß nur einmal.
-     Kein Newsletter im Seitenfuß (Stand 07.12.2026): Er stand hier als helle Karte rechts, als Zeile unter den Spalten und als Feld gleich neben dem Hauptknopf;
+     Kein Feld für den Newsletter im Seitenfuß: Er stand hier als helle Karte rechts, als Zeile unter den Spalten und als Feld gleich neben dem Hauptknopf;
      alle drei Fassungen hat sie abgelehnt (Regeln 0e.6 und 0e.7 in REGELN-VOR-DEM-BAUEN.md). Neben dem Hauptknopf steht kein zweites Bedienelement.
-     Wo der Newsletter hinkommt, ist offen (Projekt/FAHRPLAN.md).
+     Seit 08.12.2026 hat der Newsletter einen eigenen Bereich auf der Startseite (#newsletter); in der Spalte CITECH AI führt der Link "Newsletter" dorthin.
      Platzhalter: Texte, Telefon, E-Mail und alle Linkziele mit "#". -->
 <footer class="seitenfuss">
   <div class="block fuss-block">
@@ -237,7 +265,7 @@
       <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="#">Förderwege</a></li><li><a href="#">Förder-Check</a></li><li><a href="#">AZAV-Zertifikat</a></li></ul></nav>
       <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="#">EU AI Act</a></li><li><a href="#">AI-Act-Check</a></li><li><a href="#">KI-Kompetenz-Check</a></li></ul></nav>
       <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="#">Offline-Wissenssystem</a></li><li><a href="#">CITECH-Box</a></li><li><a href="#">Weitere Lösungen</a></li></ul></nav>
-      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="#">Google-Bewertungen</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="./#newsletter">Newsletter</a></li><li><a href="#">Google-Bewertungen</a></li></ul></nav>
       <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="#">Lorem ipsum dolor</a></li><li><a href="#">Lorem ipsum</a></li></ul></nav>
     </div>
     <p class="fuss-marke" aria-hidden="true">citechAI</p>
