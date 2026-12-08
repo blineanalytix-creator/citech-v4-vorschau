@@ -487,12 +487,11 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ecke.leer { display: none; }
   /* Nie Spitzen neben einer Aussparung (ihr Urteil vom 08.12.2026: "durch diese Abrundungen, die werden dann durch dieses Stauchen zu Spitzen"; ihre Wahl: Fassung 2 des Vorschaubilds).
      Bleibt neben einer Aussparung nur ein schmaler Rest Bild, laufen seine Rundung und die der Aussparung zu einer Spitze zusammen (gemessen: Reste von 15 bis 39 Pixel bei 18,6 Pixel Rundung).
-     Eine Aussparung ist deshalb höchstens 72 % des Bilds breit; eine Zeile des Titels, die dafür zu lang ist, bricht um. Titel, die passen, bleiben, wie sie sind.
+     Eine Aussparung ist deshalb höchstens 72 % des Bilds breit; eine Zeile des Titels, die dafür zu lang ist, bricht um (alle Titel dürfen das am Handy, siehe oben bei .block h2 .zeile). Titel, die passen, bleiben, wie sie sind.
      min-width: Ein einzelnes Wort, das breiter ist als 72 %, kann nicht umbrechen und ragte sonst aus der Aussparung (die Namen der Module im ersten Bildschirm).
      Ausnahmen: das Feld .eintrag (eingerückt, ohne Rest), die Karte .unten-mitte (weiter unten) und der Bildschirm Module der Seite Schulungen
      (.ansicht.module: Sein Titel ist breiter als das Bild und steht deshalb ganz über ihm; in 72 % hätte er vier Zeilen). */
   .ecke:not(.eintrag, .unten-mitte) { box-sizing: border-box; max-width: 72%; min-width: min-content; }
-  .ecke h2 .zeile { white-space: normal; }
   .ansicht.module .ecke { box-sizing: content-box; max-width: none; min-width: 0; }
   .ansicht.module .ecke h2 .zeile { white-space: nowrap; }
   .ansicht.foerder .ecke h2 .zeile { display: inline; }   /* die Frage bricht als ein Satz um (drei Zeilen, gleichmäßig verteilt), nicht jede ihrer zwei Zeilen für sich */
@@ -573,14 +572,14 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   /* Am Handy eine Karte auf dem Video, ringsum mit Abstand: Als Aussparung am unteren Rand ließ sie links und rechts nur 15 Pixel Bild stehen (Spitzen, siehe oben) */
   .unten-mitte { left: 4cqw; right: 4cqw; bottom: 4cqw; width: auto; padding: 5cqw; border-radius: var(--rund); }
   .unten-mitte::before, .unten-mitte::after { display: none; }
-  .unten-mitte h2 .zeile { display: inline; white-space: normal; }   /* die Frage bricht als ein Satz um, gleichmäßig verteilt (text-wrap: balance am Titel) */
+  .unten-mitte h2 .zeile { display: inline; }   /* die Frage bricht als ein Satz um, gleichmäßig verteilt (text-wrap: balance am Titel) */
   .unten-mitte .knopf { margin-top: 5cqw; }
   .ansicht.abschluss .form .video-halt { top: 3.4cqw; bottom: auto; }   /* unten steht die Aussparung mit dem Knopf */
   /* Belege: oben das Bild mit dem Titel in der Aussparung und der schwebenden Bewertung, darunter Blatt und Angaben nebeneinander.
      Der Titel bricht in der Aussparung um, damit links daneben noch Bild bleibt (sonst bliebe dort nur ein schmaler Streifen); die Bewertung schwebt deshalb unten links. */
   .schirm .ansicht.beleg > .form { height: 96cqw; }
   .ansicht.beleg .ecke { max-width: 66%; }
-  .ansicht.beleg .ecke h2 .zeile { display: inline; white-space: normal; }
+  .ansicht.beleg .ecke h2 .zeile { display: inline; }
   .ansicht.beleg .form > .bewertung { right: auto; left: 3.4cqw; }
   .zellen.beleg { grid-template: 66cqw / minmax(0, .85fr) minmax(0, 1.15fr); }   /* die Angaben etwas breiter: "TÜV NORD CERT" bleibt so in einer Zeile */
   .zellen.beleg .text { font-size: var(--gr-klein); }   /* Nummer und Datum sind Angaben in einer Karte (Schriftreihe in grund.css); so bleibt Platz unter dem Kreis */
