@@ -32,10 +32,10 @@ main > .schleier { position: fixed; z-index: 2; }
 /* ---------- Die Textkarte ---------- */
 .rechtsblock { position: relative; isolation: isolate; }
 .rechtsblock > .himmel { z-index: -1; bottom: auto; height: calc(100svh - 2.8vw); border-radius: 2.2vw 2.2vw 0 0; }   /* so groß wie die Karte darüber, hinter dem Text */
-/* Schriftgrößen am Rechner fest statt mit der Fensterbreite wachsend (07.12.2026, ihr Urteil zu Version 84: "nur die Schrift ist viel zu groß"; der Lesetext hatte bei 1920 Pixeln
-   rund 25 Pixel, der Titel 67). Gestuft nach REGELN-AUFBAU.md, Abschnitt 1: 14, 17, 21, 36. Am Handy bleiben die Größen aus grund.css (Lesetext 17 Pixel). */
+/* Titel und Abstände am Rechner fest statt mit der Fensterbreite wachsend (07.12.2026, ihr Urteil zu Version 84: "nur die Schrift ist viel zu groß"; der Titel hatte bei 1920 Pixeln
+   67 Pixel). Gestuft nach REGELN-AUFBAU.md, Abschnitt 1: 14, 17, 21, 36. Die drei kleinen Größen (14, 17, 21) sind seit 08.12.2026 auf allen Seiten fest und stehen in grund.css. */
 @media (min-aspect-ratio: 1001/1000) {
-  .rechtsblock { --gr-klein: 14px; --gr-text: 17px; --gr-kartentitel: 21px; --gr-titel: min(3.6cqw, 36px); --luft-titel: min(3.6cqw, 40px); --luft-karten: 8px; }
+  .rechtsblock { --gr-titel: min(3.6cqw, 36px); --luft-titel: min(3.6cqw, 40px); --luft-karten: 8px; }
 }
 .rechtstext { --spalten: minmax(0, 21cqw) minmax(0, 33em);   /* 33em: rund 65 bis 72 Zeichen im Lesetext (em = seine Größe, siehe font-size) */
               --zwischen: 8cqw;
