@@ -201,6 +201,7 @@
      mit ihrem kurzen Wort data-kurz und ihrem Zeichen) und rechts der Knopf für das Menü (button.menue-knopf, wird hierher gesetzt).
      Das Menü ist eine Fläche über das ganze Fenster: erste Ebene je Bereich eine Zeile; zweite Ebene je Bereich "Zurück", das Wort als Link zu seiner Seite,
      sein Bild und seine Unterpunkte. Oben steht das Logo (Kopie aus der Leiste). So stehen Bereiche und Unterpunkte nur einmal im HTML.
+     Unter den Bereichen der ersten Ebene steht, was die Leiste unten nicht hat (aus dem Seitenfuß geholt, siehe dort im Code).
      Beide hängen am body, nicht in der Karte: Sie stehen fest im Fenster, an jeder Scrollstelle. In der Karte lägen sie nach dem ersten Bildschirm außerhalb des Bilds.
      Wörter, die es nur hier gibt, stehen im HTML am Knopf: "Menü", data-schliessen (solange das Menü offen ist) und data-zurueck.
      Die Zeichen kommen aus den Symbolen der Seite. Schließen: der Knopf (jetzt ein Kreuz), Escape, ein Link im Menü oder in der Leiste, Drehen ins Querformat.
@@ -252,6 +253,22 @@
       zeile.addEventListener('click', function () { ebeneZeigen(i + 1); });
       zurueck.addEventListener('click', function () { ebeneZeigen(0); });
     });
+    /* Unter den Bereichen: was die Leiste unten nicht hat (ihre Wahl vom 08.12.2026, Fassung B des Vorschaubilds; ihr Einwand davor: Das Menü wiederhole nur die Leiste).
+       Alles kommt aus dem Seitenfuß, damit jedes Wort nur einmal im HTML steht: Links mit data-menue werden Felder (die Zahl ist die Reihenfolge, data-kurz das kurze Wort),
+       darunter die Wahl der Sprache und die Pflichtseiten. Eine Seite ohne Seitenfuß (Erstgespräch) zeigt nur die Bereiche. */
+    var fuss = document.querySelector('.fuss-block');
+    if (fuss) {
+      var mehr = teil('div', 'hm-mehr'), felder = teil('ul', 'hm-felder'), rand = teil('div', 'hm-fuss');
+      [].slice.call(fuss.querySelectorAll('a[data-menue]')).sort(function (a, b) { return a.getAttribute('data-menue') - b.getAttribute('data-menue'); }).forEach(function (a) {
+        var feld = teil('a', 'hm-zeile hm-feld');
+        feld.href = a.getAttribute('href'); feld.textContent = a.getAttribute('data-kurz') || a.textContent;
+        felder.appendChild(document.createElement('li')).appendChild(feld);
+      });
+      ['.fuss-sprache', '.fuss-recht'].forEach(function (wahl) { var nav = fuss.querySelector(wahl); if (nav) { nav = nav.cloneNode(true); nav.className = ''; rand.appendChild(nav); } });
+      if (felder.firstChild) mehr.appendChild(felder);
+      if (rand.firstChild) mehr.appendChild(rand);
+      if (mehr.firstChild) start.appendChild(mehr);
+    }
     document.body.appendChild(hm);
     hmKnopf.setAttribute('aria-controls', hm.id); hmKnopf.setAttribute('aria-expanded', 'false');
 

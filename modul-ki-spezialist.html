@@ -20,16 +20,16 @@
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin, "Nächster Start" ist eine Arbeitsfassung.
   Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=102">
-<link rel="stylesheet" href="css/leiste.css?v=102">
-<link rel="stylesheet" href="css/bausteine.css?v=102">
+<link rel="stylesheet" href="css/grund.css?v=103">
+<link rel="stylesheet" href="css/leiste.css?v=103">
+<link rel="stylesheet" href="css/bausteine.css?v=103">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=102" defer blocking="render"></script>
-<script src="js/leiste.js?v=102" defer blocking="render"></script>
-<script src="js/fuss.js?v=102" defer></script>
-<script src="js/bausteine.js?v=102" defer></script>
-<script src="js/besuche.js?v=102" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=103" defer blocking="render"></script>
+<script src="js/leiste.js?v=103" defer blocking="render"></script>
+<script src="js/fuss.js?v=103" defer></script>
+<script src="js/bausteine.js?v=103" defer></script>
+<script src="js/besuche.js?v=103" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -115,7 +115,7 @@
         <!-- Schalter für hell und dunkel (js/modus.js). Die zwei Beschriftungen stehen hier im HTML: Das Skript setzt die jeweils passende als Namen des Knopfs ein. -->
         <button class="modus-knopf" type="button" data-modus-knopf data-zu-hell="Zur hellen Ansicht wechseln" data-zu-dunkel="Zur dunklen Ansicht wechseln" aria-label="Zur hellen Ansicht wechseln"><svg class="zu-hell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sonne"/></svg><svg class="zu-dunkel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mond"/></svg></button>
         <!-- Knopf für das Menü am Handy (nur Hochformat). js/leiste.js setzt ihn dort in die Leiste am unteren Rand: Sie zeigt die Bereiche mit data-zeichen,
-             in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste.
+             in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste; was dort unter den Bereichen steht, holt es aus dem Seitenfuß (Links mit data-menue, Sprache, Pflichtseiten).
              Hier stehen nur die Wörter des Knopfs: "Menü", offen data-schliessen; dazu data-zurueck für das Menü. -->
         <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
       </header>
@@ -215,13 +215,14 @@
       <h2><span class="zeile">Lorem ipsum dolor</span> <span class="zeile">sit amet consectetur</span></h2>
       <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
     </div>
+    <!-- data-menue: Dieser Link steht am Handy auch im Menü als Feld (js/leiste.js); die Zahl ist die Reihenfolge dort, data-kurz das kurze Wort. -->
     <div class="fuss-spalten">
       <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html" aria-current="page">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="#">Termine</a></li></ul></nav>
       <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="#">Förderwege</a></li><li><a href="#">Förder-Check</a></li><li><a href="#">AZAV-Zertifikat</a></li></ul></nav>
       <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="#">EU AI Act</a></li><li><a href="#">AI-Act-Check</a></li><li><a href="#">KI-Kompetenz-Check</a></li></ul></nav>
       <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="#">Offline-Wissenssystem</a></li><li><a href="#">CITECH-Box</a></li><li><a href="#">Weitere Lösungen</a></li></ul></nav>
-      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="./#newsletter">Newsletter</a></li><li><a href="#">Google-Bewertungen</a></li></ul></nav>
-      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="#">Lorem ipsum dolor</a></li><li><a href="#">Lorem ipsum</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#" data-menue="1">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="./#newsletter" data-menue="3">Newsletter</a></li><li><a href="#" data-menue="4" data-kurz="Bewertungen">Google-Bewertungen</a></li></ul></nav>
+      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="#" data-menue="2" data-kurz="Kontakt">Lorem ipsum dolor</a></li><li><a href="#">Lorem ipsum</a></li></ul></nav>
     </div>
     <p class="fuss-marke" aria-hidden="true">citechAI</p>
     <div class="fuss-zeile">

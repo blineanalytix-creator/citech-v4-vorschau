@@ -32,23 +32,23 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=102">
-<link rel="stylesheet" href="css/leiste.css?v=102">
-<link rel="stylesheet" href="css/bausteine.css?v=102">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=102">
+<link rel="stylesheet" href="css/grund.css?v=103">
+<link rel="stylesheet" href="css/leiste.css?v=103">
+<link rel="stylesheet" href="css/bausteine.css?v=103">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=103">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=102" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=103" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=102" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=103" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=102" defer blocking="render"></script>
-<script src="js/fuss.js?v=102" defer></script>
-<script src="js/startseite.js?v=102" defer blocking="render"></script>
-<script src="js/bausteine.js?v=102" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
-<script src="js/besuche.js?v=102" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/leiste.js?v=103" defer blocking="render"></script>
+<script src="js/fuss.js?v=103" defer></script>
+<script src="js/startseite.js?v=103" defer blocking="render"></script>
+<script src="js/bausteine.js?v=103" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
+<script src="js/besuche.js?v=103" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -144,7 +144,7 @@
 
           <a class="aktion" href="erstgespraech.html" data-kurz="Erstgespräch" data-zeichen="zeichen-erstgespraech">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
           <!-- Knopf für das Menü am Handy (nur Hochformat). js/leiste.js setzt ihn dort in die Leiste am unteren Rand: Sie zeigt die Bereiche mit data-zeichen,
-               in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste.
+               in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste; was dort unter den Bereichen steht, holt es aus dem Seitenfuß (Links mit data-menue, Sprache, Pflichtseiten).
                Hier stehen nur die Wörter des Knopfs: "Menü", offen data-schliessen; dazu data-zurueck für das Menü. -->
           <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
         </header>
@@ -269,13 +269,14 @@
       <h2><span class="zeile">Lorem ipsum dolor</span> <span class="zeile">sit amet consectetur</span></h2>
       <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
     </div>
+    <!-- data-menue: Dieser Link steht am Handy auch im Menü als Feld (js/leiste.js); die Zahl ist die Reihenfolge dort, data-kurz das kurze Wort. -->
     <div class="fuss-spalten">
       <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="#">Termine</a></li></ul></nav>
       <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="#">Förderwege</a></li><li><a href="#">Förder-Check</a></li><li><a href="#">AZAV-Zertifikat</a></li></ul></nav>
       <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="#">EU AI Act</a></li><li><a href="#">AI-Act-Check</a></li><li><a href="#">KI-Kompetenz-Check</a></li></ul></nav>
       <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="#">Offline-Wissenssystem</a></li><li><a href="#">CITECH-Box</a></li><li><a href="#">Weitere Lösungen</a></li></ul></nav>
-      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="./#newsletter">Newsletter</a></li><li><a href="#">Google-Bewertungen</a></li></ul></nav>
-      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="#">Lorem ipsum dolor</a></li><li><a href="#">Lorem ipsum</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#" data-menue="1">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="./#newsletter" data-menue="3">Newsletter</a></li><li><a href="#" data-menue="4" data-kurz="Bewertungen">Google-Bewertungen</a></li></ul></nav>
+      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="#" data-menue="2" data-kurz="Kontakt">Lorem ipsum dolor</a></li><li><a href="#">Lorem ipsum</a></li></ul></nav>
     </div>
     <p class="fuss-marke" aria-hidden="true">citechAI</p>
     <div class="fuss-zeile">
