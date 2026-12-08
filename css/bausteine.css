@@ -553,6 +553,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .bewertung > .kreis { right: 3cqw; top: 3cqw; height: 40px; }
   /* Zertifikat mit eigenem Namen: Titel, Aufforderung und Feld zuerst, direkt darunter das ganze Blatt auf dem Bild (wer tippt, sieht den Namen), dann die Karte mit dem Knopf */
   .ansicht > .eintrag { position: static; order: -1; width: auto; padding: 0 0 1cqw; background: none; }
+  .ansicht .eintrag h2 { font-size: min(var(--gr-titel), 8.6cqh); }   /* am Handy die Titelgröße aller Bildschirme: Die kleinere Größe gilt nur für die Aussparung am Rechner */
   .ansicht > .eintrag::before, .ansicht > .eintrag::after { display: none; }
   .eintrag .um { display: block; }   /* der Titel bricht am Handy an dieser Stelle ein zweites Mal um */
   .textfeld { width: 100%; margin-top: 5cqw; padding: 0 5.4cqw; }
