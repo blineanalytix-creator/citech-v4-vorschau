@@ -332,6 +332,9 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 @container (max-aspect-ratio: 211/100) { .urkunde .blatt { --frei: calc((94cqh - 44.55cqw) / 2); top: calc(6cqh + var(--frei)); bottom: var(--frei); border-radius: .5cqw; clip-path: none; } }
 .naechster { position: absolute; left: 1.6cqw; bottom: 1.6cqw; z-index: 1; box-sizing: border-box; width: max(22cqw, 284px); padding: 1.4cqw 1.6cqw; border-radius: var(--rund); background: var(--flach);
              box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* deckend wie die Felder, Schatten wie die schwebende Karte */
+.naechster strong { display: block; font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }   /* die Aussage in wenigen Wörtern, darunter klein der Beleg */
+.naechster strong span { white-space: nowrap; }   /* ein Wort mit Bindestrich bleibt in einer Zeile ("KI-" allein am Zeilenende liest sich als Fehler) */
+.naechster p { margin-top: .4cqw; }
 .naechster .knopf { margin-top: min(1.2cqw, 2.4cqh); }
 .ansicht > .eintrag { box-sizing: border-box; width: 44.4cqw; padding: 2.4cqw 0 0 3cqw; }   /* feste Breite (Titel 41,4cqw und der Abstand links): Rechts vom Blatt bleiben so immer 2cqw frei, auch wenn die kleinen Schriften ihre Untergrenze erreichen */
 .ansicht .eintrag h2 { font-size: min(3cqw, 8.6cqh); }   /* die zweite Zeile ist lang (27 Zeichen): so bleibt sie bei 41 % der Karte und die Aussparung neben dem Blatt */
@@ -367,7 +370,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
   .blickfang .weiter { margin-top: 0; }
   .form > .bewertung { padding: 1cqw 1.4cqw; }
   .bewertung .text { display: none; }
-  .eintrag .text, .naechster p { display: none; }   /* Zertifikat mit eigenem Namen: Titel, Feld und der Satz zum Datenschutz bleiben; die Karte trägt nur den Knopf */
+  .eintrag .text, .naechster :is(strong, p) { display: none; }   /* Zertifikat mit eigenem Namen: Titel, Feld und der Satz zum Datenschutz bleiben; die Karte trägt nur den Knopf */
   .ansicht > .eintrag { padding-top: 1.6cqw; }
   .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
   .naechster .knopf { margin-top: 0; }
@@ -562,6 +565,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .schirm .ansicht.urkunde > .form { height: auto; display: flex; flex-direction: column; gap: 3.4cqw; box-sizing: border-box; padding: 5cqw; }
   .schirm .urkunde .blatt { position: relative; left: auto; top: auto; bottom: auto; width: auto; clip-path: none; border-radius: 1.4cqw; box-shadow: 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
   .naechster { position: relative; left: auto; bottom: auto; width: auto; padding: 4cqw 5cqw 5cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
+  .naechster p { margin-top: 1.4cqw; }
   .naechster .knopf { margin-top: 4cqw; }
 }
 
