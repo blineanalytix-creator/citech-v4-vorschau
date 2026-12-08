@@ -608,6 +608,8 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
      .fuss-spalten   über einer feinen Linie die Seiten der Website: je Bereich der Leiste eine Spalte, dazu CITECH AI und der Kontakt
      .fuss-marke     der Name groß und blass über die ganze Breite (nur Schmuck, für Vorleseprogramme verborgen)
      .fuss-zeile     unten: Firma, die Pflichtseiten, die Sprache
+   Im Hochformat (Handy, Tablet hochkant) stehen die Bereiche untereinander und sind zugeklappt; js/fuss.js macht aus jeder Überschrift einen Knopf (.fuss-auf) und setzt .klappt und .offen.
+   Ohne das Skript stehen dort alle Links offen untereinander.
    Bedienelemente wie überall (Regel 0b): Hauptknopf, Links mit Unterstrich beim Zeigen. Texte Lorem ipsum. */
 .seitenfuss { padding: 0 1.4vw 1.4vw; background: var(--grund); }
 .fuss-block { overflow: hidden; padding: 4.6cqw var(--rand) 1.6cqw; }
@@ -641,11 +643,25 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
 @media (max-aspect-ratio: 1/1) {
   .seitenfuss { padding: 0 2.4vw 2.4vw; }
   .fuss-block { padding: 10cqw var(--rand) 4cqw; }
-  .fuss-spalten { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9cqw 6cqw; margin-top: 11cqw; padding-top: 9cqw; }
+  /* Die Bereiche untereinander, je eine Zeile von 56 Pixeln mit Plus, zugeklappt (08.12.2026; ihr Urteil zum Fuß in zwei Spalten: "viel zu umfangreich. sieht nicht gut aus und formatierungsfehler").
+     Gemessen bei 390 × 844 auf der Seite Schulungen: zugeklappt 878 statt 1280 Pixel. Links im offenen Bereich 44 Pixel hoch, wie im bestätigten Beispielbild
+     (REGELN-AUFBAU.md nennt 48; die Frage steht im Parkplatz des Fahrplans). */
+  .fuss-spalten { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 11cqw; padding-top: 9cqw; }
+  .fuss-spalten > * { padding: 14px 0; border-bottom: 1px solid var(--linie); }   /* so steht es ohne Skript: alle Bereiche offen */
   .fuss-spalten ul { margin-top: 2cqw; }
-  .fuss-spalten li a, .fuss-zeile a { min-height: 48px; }   /* Tippflächen am Handy (REGELN-AUFBAU.md, Abschnitt 4) */
-  .block .fuss-marke { margin: calc(9cqw - .22em) 0 -1.4cqw; font-size: 26.5cqw; }   /* Firma und Pflichtseiten stehen darunter, nicht auf den Buchstaben */
-  .fuss-zeile { flex-direction: column; align-items: flex-start; gap: 3cqw; }
-  .fuss-recht { gap: 0 6cqw; }
-  .fuss-sprache { gap: 0 6cqw; }
+  .fuss-spalten li a, .fuss-zeile a { min-height: 44px; }
+  .fuss-spalten.klappt > * { padding: 0; }
+  .fuss-auf { display: flex; width: 100%; min-height: 56px; align-items: center; justify-content: space-between; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+  .fuss-auf .plus { position: relative; flex: none; width: 14px; height: 14px; }
+  .fuss-auf .plus::before, .fuss-auf .plus::after { content: ""; position: absolute; left: 0; top: 6.25px; width: 14px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .2s ease; }
+  .fuss-auf .plus::after { transform: rotate(90deg); }
+  .offen .fuss-auf .plus::after { transform: rotate(0deg); }   /* aus dem Plus wird ein Strich */
+  .fuss-spalten.klappt ul { display: none; margin: -4px 0 12px; }
+  .fuss-spalten.klappt .offen ul { display: block; }
+  .block .fuss-marke { margin: calc(10cqw - .22em) 0 5cqw; font-size: 26.5cqw; }
+  /* Untere Zeile mittig: die Pflichtseiten in zwei Zeilen, darunter die Sprachen, zuletzt die Firma (linksbündig rutschte "Cookie-Einstellungen" allein in eine eigene Zeile) */
+  .fuss-zeile { flex-direction: column; align-items: center; gap: 0; text-align: center; }
+  .fuss-zeile > span:first-child { order: 3; margin-top: 4cqw; }
+  .fuss-recht { justify-content: center; max-width: 20em; gap: 0 5cqw; }
+  .fuss-sprache { justify-content: center; margin-top: 2cqw; gap: 0 6cqw; }
 }
