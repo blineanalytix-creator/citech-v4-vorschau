@@ -196,9 +196,9 @@
 
 
   /* ===== Leiste unten und Menü fürs Handy (Hochformat; Menü seit 07.12.2026, Leiste unten seit 08.12.2026) =====
-     Im Hochformat gibt es die Leiste oben nicht. Dafür steht am unteren Rand des Fensters immer eine Lasche (nav.unten; ihr Auftrag vom 08.12.2026:
-     "das die Navileiste unten ist generell", geformt "wie in der Desktop-Version"): die Bereiche, die im HTML ein Zeichen haben (data-zeichen am Wort),
-     in der Mitte der runde Knopf zur Aktion (aus a.aktion, mit ihrem kurzen Wort data-kurz) und rechts der Knopf für das Menü (button.menue-knopf, wird hierher gesetzt).
+     Im Hochformat gibt es die Leiste oben nicht. Dafür steht am unteren Rand des Fensters immer eine Leiste (nav.unten; ihr Auftrag vom 08.12.2026:
+     "das die Navileiste unten ist generell"): die Bereiche, die im HTML ein Zeichen haben (data-zeichen am Wort), in der Mitte die Aktion (a.aktion,
+     mit ihrem kurzen Wort data-kurz und ihrem Zeichen) und rechts der Knopf für das Menü (button.menue-knopf, wird hierher gesetzt).
      Das Menü ist eine Fläche über das ganze Fenster: erste Ebene je Bereich eine Zeile; zweite Ebene je Bereich "Zurück", das Wort als Link zu seiner Seite,
      sein Bild und seine Unterpunkte. Oben steht das Logo (Kopie aus der Leiste). So stehen Bereiche und Unterpunkte nur einmal im HTML.
      Beide hängen am body, nicht in der Karte: Sie stehen fest im Fenster, an jeder Scrollstelle. In der Karte lägen sie nach dem ersten Bildschirm außerhalb des Bilds.
@@ -256,25 +256,21 @@
     hmKnopf.setAttribute('aria-controls', hm.id); hmKnopf.setAttribute('aria-expanded', 'false');
 
     /* ----- Leiste unten -----
-       Reihenfolge: die Bereiche mit Zeichen, zuletzt der Knopf fürs Menü; der runde Knopf zur Aktion steht in der Mitte (bei drei Bereichen: zwei, Aktion, einer, Menü).
-       Mehr als fünf Punkte passen am Handy nicht nebeneinander: Ein Bereich ohne data-zeichen steht nur im Menü. */
+       Reihenfolge: die Bereiche mit Zeichen, zuletzt der Knopf fürs Menü; die Aktion steht in der Mitte (bei drei Bereichen: zwei, Aktion, einer, Menü).
+       Sie ist ein Punkt wie die anderen: Der runde Knopf, der zuerst über die Kante ragte, störte (ihr Urteil vom 08.12.2026: "stört das user erlebnis und den flow").
+       Mehr als fünf Punkte passen am Handy nicht nebeneinander: Ein Bereich ohne data-zeichen steht nur im Menü. Die Form der Leiste steht ganz in css/leiste.css. */
     var unten = teil('nav', 'unten'), aktion = hmLeiste.querySelector('.aktion'), mitte = null, punkte = [];
     var mitLeiste = !(aktion && aktion.hasAttribute('aria-current'));   // nicht auf der Seite, zu der die Aktion führt (siehe oben)
     unten.setAttribute('aria-label', menue.getAttribute('aria-label') || '');
-    unten.innerHTML = '<span class="glas" aria-hidden="true"></span><span class="tiefe" aria-hidden="true"><span class="ton"></span></span>';
-    var glas = unten.firstChild, ton = unten.querySelector('.ton');
-    function punkt(von, bild, wort) {
+    function punkt(von, wort) {
       var a = document.createElement('a');
-      a.href = von.getAttribute('href'); a.innerHTML = bild; a.appendChild(document.createElement('span')).textContent = wort;
+      a.href = von.getAttribute('href'); a.innerHTML = zeichen(von.getAttribute('data-zeichen'), 'zeichen', 1); a.appendChild(document.createElement('span')).textContent = wort;
       if (von.hasAttribute('aria-current')) a.setAttribute('aria-current', von.getAttribute('aria-current'));
       return a;
     }
-    worte.forEach(function (wort) {
-      var name = wort.getAttribute('data-zeichen');
-      if (name) punkte.push(punkt(wort, zeichen(name, 'zeichen', 1), wort.textContent));
-    });
+    worte.forEach(function (wort) { if (wort.hasAttribute('data-zeichen')) punkte.push(punkt(wort, wort.textContent)); });
     punkte.push(hmKnopf);
-    if (aktion) { mitte = punkt(aktion, zeichen('pfeil-schraeg', 'scheibe'), aktion.getAttribute('data-kurz') || aktion.textContent.trim()); mitte.className = 'haupt'; }
+    if (aktion && aktion.hasAttribute('data-zeichen')) mitte = punkt(aktion, aktion.getAttribute('data-kurz') || aktion.textContent.trim());
     if (mitLeiste) {
       punkte.forEach(function (p, i) { if (mitte && i === Math.ceil(punkte.length / 2)) unten.appendChild(mitte); unten.appendChild(p); });
       document.body.appendChild(unten);
@@ -283,29 +279,6 @@
       document.body.appendChild(hmKnopf);  // fest oben rechts, über dem Menü (Klasse am html-Element: Die Leiste oben hält ihm den Platz frei)
       wurzel.classList.add('knopf-oben');
     }
-
-    /* Form der Lasche unten: EINE Kontur als Maske für Unschärfe und Tönung, wie bei der Lasche oben (Gründe dort, "Form der Lasche").
-       Gespiegelt: unten nach außen geschwungen (BOGEN), oben abgerundet (ECKE). In der Mitte der oberen Kante die Aussparung um den runden Knopf:
-       ein Kreisbogen mit LUFT Abstand zur Scheibe, seine zwei Kanten mit SCHULTER abgerundet. Die Mitte der Scheibe liegt auf der Kante (css/leiste.css). */
-    var BOGEN = 14, ECKE = 22, LUFT = 6, SCHULTER = 10;
-    function zahl(v) { return +v.toFixed(2); }
-    function form() {
-      var W = unten.offsetWidth, H = unten.offsetHeight;
-      if (!W || !H) return;   // im Querformat ist die Leiste nicht gezeichnet
-      var r = BOGEN, R = ECKE, s = SCHULTER;
-      var weg = 'M0 ' + H + 'A' + r + ' ' + r + ' 0 0 0 ' + r + ' ' + zahl(H - r) + 'V' + R + 'A' + R + ' ' + R + ' 0 0 1 ' + (r + R) + ' 0';
-      if (mitte) {
-        var n = mitte.firstChild.offsetWidth / 2 + LUFT, d = Math.sqrt(n * n + 2 * n * s), tx = d * n / (n + s), ty = s * n / (n + s), cx = W / 2;
-        weg += 'H' + zahl(cx - d) + 'A' + s + ' ' + s + ' 0 0 1 ' + zahl(cx - tx) + ' ' + zahl(ty) + 'A' + n + ' ' + n + ' 0 0 0 ' + zahl(cx + tx) + ' ' + zahl(ty) +
-               'A' + s + ' ' + s + ' 0 0 1 ' + zahl(cx + d) + ' 0';
-      }
-      weg += 'H' + (W - r - R) + 'A' + R + ' ' + R + ' 0 0 1 ' + (W - r) + ' ' + R + 'V' + zahl(H - r) + 'A' + r + ' ' + r + ' 0 0 0 ' + W + ' ' + H + 'Z';
-      var bild = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H +
-                 '" viewBox="0 0 ' + W + ' ' + H + '"><path d="' + weg + '"/></svg>') + '")';
-      [glas, ton].forEach(function (lage) { lage.style.webkitMaskImage = bild; lage.style.maskImage = bild; });
-    }
-    form();
-    if (window.ResizeObserver) new ResizeObserver(form).observe(unten); else window.addEventListener('resize', form);
 
     /* Ebene wechseln. Der Fokus geht mit (Vorleseprogramme, Tastatur): in der zweiten Ebene auf "Zurück", zurück in der ersten auf die Zeile, von der man kam. */
     var jetzt = 0;

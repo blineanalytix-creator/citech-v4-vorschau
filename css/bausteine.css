@@ -642,7 +642,7 @@ html.hell .umgekehrt { --flach: var(--um-flaeche);
 }
 @media (max-aspect-ratio: 1/1) {
   .seitenfuss { padding: 0 2.4vw 2.4vw; }
-  .fuss-block { padding: 10cqw var(--rand) calc(4cqw + min(var(--unten), 22px)); }   /* mit der Leiste unten (--unten, sonst 0) 22 Pixel mehr: Die letzte Zeile steht frei über ihrer runden Scheibe */
+  .fuss-block { padding: 10cqw var(--rand) 4cqw; }
   /* Die Bereiche untereinander, je eine Zeile von 56 Pixeln mit Plus, zugeklappt (08.12.2026; ihr Urteil zum Fuß in zwei Spalten: "viel zu umfangreich. sieht nicht gut aus und formatierungsfehler").
      Gemessen bei 390 × 844 auf der Seite Schulungen: zugeklappt 878 statt 1280 Pixel. Links im offenen Bereich 44 Pixel hoch, wie im bestätigten Beispielbild
      (REGELN-AUFBAU.md nennt 48; die Frage steht im Parkplatz des Fahrplans). */
