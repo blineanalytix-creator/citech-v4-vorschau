@@ -29,7 +29,7 @@
 .raum-fuss { display: none; }
 
 .raum.begehbar { height: calc(100svh + (var(--zahl) - 1) * var(--weg)); }
-.raum.begehbar .raum-buehne { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.raum.begehbar .raum-buehne { position: sticky; top: 0; height: calc(100svh - var(--unten)); min-height: 0; }   /* am Handy endet die Bühne über der Leiste unten (--unten, sonst 0) */
 .raum.begehbar .raum-bild { display: block; opacity: 0; transition: opacity .6s ease; }
 .raum.begehbar .stationen { gap: 0; }
 .raum.begehbar .station { grid-area: 1 / 1; opacity: 0; transition: opacity .35s ease; }   /* alle Stationen im selben Feld: Die Höhe richtet sich nach der längsten, nichts springt */

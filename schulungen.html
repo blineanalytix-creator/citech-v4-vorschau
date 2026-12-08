@@ -21,20 +21,20 @@
   Titel, Satz und Liste der Förderung, der Titel des Zertifikats (von ihr gewählt am 08.12.2026). Die Titel von Modulen, Raum und Abschluss sind vorläufig ("wird nochmal gegenkorrigiert werden müssen").
   Bilder und Video sind Platzhalter. Als Arbeitsstand von ihr bestätigt am 07.12.2026 (Version 69, ihr "ja").
 -->
-<link rel="stylesheet" href="css/grund.css?v=98">
-<link rel="stylesheet" href="css/leiste.css?v=98">
-<link rel="stylesheet" href="css/bausteine.css?v=98">
-<link rel="stylesheet" href="css/schulungen.css?v=98">
-<link rel="stylesheet" href="css/zertifikat.css?v=98">
+<link rel="stylesheet" href="css/grund.css?v=99">
+<link rel="stylesheet" href="css/leiste.css?v=99">
+<link rel="stylesheet" href="css/bausteine.css?v=99">
+<link rel="stylesheet" href="css/schulungen.css?v=99">
+<link rel="stylesheet" href="css/zertifikat.css?v=99">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=98" defer blocking="render"></script>
-<script src="js/leiste.js?v=98" defer blocking="render"></script>
-<script src="js/fuss.js?v=98" defer></script>
-<script src="js/raum.js?v=98" defer blocking="render"></script>
-<script src="js/bausteine.js?v=98" defer></script>
-<script src="js/zertifikat.js?v=98" defer></script>
-<script src="js/besuche.js?v=98" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=99" defer blocking="render"></script>
+<script src="js/leiste.js?v=99" defer blocking="render"></script>
+<script src="js/fuss.js?v=99" defer></script>
+<script src="js/raum.js?v=99" defer blocking="render"></script>
+<script src="js/bausteine.js?v=99" defer></script>
+<script src="js/zertifikat.js?v=99" defer></script>
+<script src="js/besuche.js?v=99" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -43,6 +43,10 @@
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
     <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <!-- Zeichen der Bereiche in der Leiste unten am Handy (data-zeichen an den Wörtern der Leiste) -->
+    <path id="zeichen-schulungen" d="M1.7 6.3 8 3.3l6.3 3L8 9.3zM4.3 7.7v2.8c0 .9 1.7 1.7 3.7 1.7s3.7-.8 3.7-1.7V7.7M14.3 6.3v3.4"/>
+    <path id="zeichen-foerderung" d="M8 2.3a5.7 5.7 0 1 0 0 11.4a5.7 5.7 0 0 0 0-11.4M10.1 5.9a2.7 2.7 0 1 0 0 4.2M5.1 7.3h3.5M5.1 8.8h2.9"/>
+    <path id="zeichen-beratung" d="M2.7 3.7h10.6v7H7.2L4 13.2v-2.5H2.7zM5.3 6.4h5.4M5.3 8.3h3.3"/>
     <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
     <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
     <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
@@ -70,7 +74,7 @@
           <span class="glas zu" aria-hidden="true"></span>
           <span class="ton zu" aria-hidden="true"></span>
 
-          <a href="schulungen.html" aria-current="page" aria-expanded="false" aria-controls="flaeche1">Schulungen</a>
+          <a href="schulungen.html" aria-current="page" aria-expanded="false" aria-controls="flaeche1" data-zeichen="zeichen-schulungen">Schulungen</a>
           <div class="flaeche" id="flaeche1" inert>
             <ul>
               <li><a href="#"><strong>Lorem ipsum</strong><span>Dolor sit amet consectetur elit.</span></a></li>
@@ -80,7 +84,7 @@
             <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
           </div>
 
-          <a href="#" aria-expanded="false" aria-controls="flaeche2">Förderung</a>
+          <a href="#" aria-expanded="false" aria-controls="flaeche2" data-zeichen="zeichen-foerderung">Förderung</a>
           <div class="flaeche" id="flaeche2" inert>
             <ul>
               <li><a href="#"><strong>Duis aute irure</strong><span>Dolor in reprehenderit voluptate.</span></a></li>
@@ -89,7 +93,7 @@
             <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
           </div>
 
-          <a href="#" aria-expanded="false" aria-controls="flaeche3">Beratung</a>
+          <a href="#" aria-expanded="false" aria-controls="flaeche3" data-zeichen="zeichen-beratung">Beratung</a>
           <div class="flaeche" id="flaeche3" inert>
             <ul>
               <li><a href="#"><strong>Nisi ut aliquip</strong><span>Ex ea commodo consequat duis.</span></a></li>
@@ -111,11 +115,13 @@
           </div>
         </nav>
 
-        <a class="aktion" href="erstgespraech.html">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="aktion" href="erstgespraech.html" data-kurz="Erstgespräch">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
         <!-- Schalter für hell und dunkel (js/modus.js). Die zwei Beschriftungen stehen hier im HTML: Das Skript setzt die jeweils passende als Namen des Knopfs ein. -->
         <button class="modus-knopf" type="button" data-modus-knopf data-zu-hell="Zur hellen Ansicht wechseln" data-zu-dunkel="Zur dunklen Ansicht wechseln" aria-label="Zur hellen Ansicht wechseln"><svg class="zu-hell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sonne"/></svg><svg class="zu-dunkel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mond"/></svg></button>
-        <!-- Knopf für das Menü fürs Handy (nur Hochformat). Das Menü baut js/leiste.js aus der Leiste; hier stehen nur seine zwei eigenen Beschriftungen (data-schliessen, data-zurueck). -->
-        <button class="menue-knopf" type="button" aria-label="Menü öffnen" data-schliessen="Menü schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg></button>
+        <!-- Knopf für das Menü am Handy (nur Hochformat). js/leiste.js setzt ihn dort in die Leiste am unteren Rand: Sie zeigt die Bereiche mit data-zeichen,
+             in der Mitte die Aktion mit ihrem kurzen Wort (data-kurz), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste.
+             Hier stehen nur die Wörter des Knopfs: "Menü", offen data-schliessen; dazu data-zurueck für das Menü. -->
+        <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
       </header>
 
       <!-- Erster Bildschirm, geteilt: links die Aussage und der Knopf zum Erstgespräch, rechts ein großes Bild aus einer Schulung (PLATZHALTERBILD).

@@ -3,8 +3,8 @@
    Das Verhalten (Form ausrechnen, öffnen, schließen) steht in js/leiste.js. Dieses Stylesheet regelt Aussehen und Übergänge:
    Das Skript setzt nur Klassen (auf, an, da, bleibt, sofort, warm, geformt) und die gemessenen Maße.
 
-   Aufbau im HTML: header.leiste > a.logo, nav.menue, a.aktion, button.modus-knopf (nur Seiten mit Hellmodus), button.menue-knopf (nur Hochformat). Davor div.schleier.
-   Vor die Leiste setzt das Skript div.handymenue, das Menü fürs Handy (gebaut aus nav.menue, eigener Abschnitt unten).
+   Aufbau im HTML: header.leiste > a.logo, nav.menue, a.aktion, button.modus-knopf (nur Seiten mit Hellmodus), button.menue-knopf (nur Hochformat, dort in der Leiste unten). Davor div.schleier.
+   An den body hängt das Skript nav.unten (Leiste unten im Hochformat) und div.handymenue (Menü fürs Handy), beide gebaut aus nav.menue (eigene Abschnitte unten).
    In nav.menue liegen zuerst die Formen (span.schatten, span.glas, span.ton), dann je Bereich das Wort (a) und seine Fläche (div.flaeche).
    Die geschlossene Lasche (Klasse "zu") steht im HTML, die offenen Formen (Klasse "offen") legt das Skript an, eine je Bereich. */
 
@@ -133,11 +133,11 @@
 /* Nie zwei Zeilen (07.12.2026): Bei rund 1024 bis 1200 Pixel Fensterbreite brach "Erstgespräch sichern" um, die rechte Spalte der Leiste war schmaler als der Text.
    Seitdem sind die Spalten links und rechts nie schmaler als Logo und Aktion (minmax(auto, 1fr) in .leiste). Reicht der Platz für ein mittiges Menü nicht,
    rückt es zum Logo hin und hält zur Aktion mindestens den Spaltenabstand (column-gap). In breiten Fenstern ändert sich nichts. */
-.menue-knopf { display: none; }   /* Knopf für das Menü im Hochformat (siehe unten) */
+.menue-knopf { display: none; }   /* Knopf für das Menü am Handy: zu sehen nur in der Leiste unten, in die ihn das Skript setzt (siehe "Leiste unten") */
 
 
 /* ---------- Schalter für hell und dunkel (nur auf Seiten, die beide Modi haben; header class="leiste mit-schalter") ----------
-   Ein runder Knopf rechts neben der Aktion, im Hochformat links neben dem Knopf fürs Menü. Im Dunkeln zeigt er die Sonne, im Hellen den Mond:
+   Ein runder Knopf rechts neben der Aktion, im Hochformat allein oben rechts (auf der Seite Erstgespräch links neben dem Knopf fürs Menü). Im Dunkeln zeigt er die Sonne, im Hellen den Mond:
    das, wohin ein Klick führt. Welcher Modus gilt und was der Klick tut, steht in js/modus.js. */
 .modus-knopf { grid-column: 3; grid-row: 1; justify-self: end; display: grid; place-items: center; height: max(4.2cqh, 36px); aspect-ratio: 1; margin: 0; padding: 0; border: 0; border-radius: 50%;
                background: none; color: inherit; cursor: pointer; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); transition: background-color .15s ease, color .15s ease; }
@@ -171,7 +171,7 @@
 
 
 /* ---------- Hellmodus (class="hell" am html-Element) auf einer Seite mit heller Fläche ----------
-   Logo, Aktion und der Knopf fürs Menü stehen auf der hellen Fläche und nehmen deren Schriftfarbe (--schrift). Die Lasche bleibt dunkel:
+   Logo und Aktion stehen auf der hellen Fläche und nehmen deren Schriftfarbe (--schrift). Die Lasche bleibt dunkel:
    Sie hängt am oberen Rand der Karte wie ein Stück der dunklen Bühne ("Die Bühne bleibt in beiden Modi dunkel", DESIGN.md 3), mit heller Schrift.
    Sie ist deckend im Ton der Bühne über der Karte: Durchscheinendes dunkles Glas wird über heller Fläche grau und trüb.
    Die Kante ist hier von selbst scharf. Der Schatten ist kürzer und schwächer als im Dunkeln. */
@@ -182,7 +182,6 @@
 .hell .menue .schatten { box-shadow: 0 1.1cqw 1.6cqw -.9cqw rgba(var(--tinte-rgb), .4); }
 .hell .aktion { text-shadow: none; }
 .hell .schleier { background: rgba(var(--tinte-rgb), .35); }
-@media (max-aspect-ratio: 1/1) { .hell .menue-knopf { background: transparent; } }
 
 
 /* ---------- Einstellung "weniger Bewegung": alles schaltet sofort um ----------
@@ -195,51 +194,106 @@
 
 
 /* ---------- Hochformat ----------
-   Die Leiste gibt es hier nicht: Logo links, rechts der runde Knopf für das Menü fürs Handy (nächster Abschnitt). Offen zeigt er ein Kreuz statt der zwei Striche. */
+   Die Leiste oben gibt es hier nicht: Oben stehen nur das Logo und rechts der Schalter für hell und dunkel. Die Bereiche stehen in der Leiste unten (nächster Abschnitt). */
 @media (max-aspect-ratio: 1/1) {
-  .leiste { height: 10.8cqh; grid-template-columns: 1fr auto; }   /* Linie von Logo und Knopf bei 5,4 % der Kartenhöhe */
+  .leiste { height: 10.8cqh; grid-template-columns: 1fr auto; }   /* Linie des Logos bei 5,4 % der Kartenhöhe */
   .logo img { height: 6.4cqw; min-height: 22px; }
   .menue, .aktion { display: none; }
-  .menue-knopf { display: grid; justify-self: end; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--buehne-rgb), .2);
-                 box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); cursor: pointer; }
-  .menue-knopf svg { width: 40%; height: 40%; }
-  .menue-knopf .auf, .menue-knopf[aria-expanded="true"] .zu { display: none; }
-  .menue-knopf[aria-expanded="true"] .auf { display: block; }
-  .leiste.mit-schalter { grid-template-columns: 1fr auto auto; column-gap: 3cqw; }
+  .leiste.mit-schalter { grid-template-columns: 1fr auto; }
   .modus-knopf { grid-column: auto; grid-row: auto; width: 44px; height: 44px; }
 }
 
 
-/* ---------- Menü fürs Handy (07.12.2026, ihr Auftrag: "ja, bau das menü fürs handy") ----------
+/* ---------- Leiste unten (Hochformat; 08.12.2026) ----------
+   Ihr Auftrag: am Handy steht die Leiste "generell" unten, nach den sieben Tipps in Ideen/Mensch/Navigation (höchstens fünf Punkte, Zeichen mit Wort, deutlich "hier bin ich",
+   der starke Aufruf in der Mitte, ein Punkt für alles Übrige), geformt "wie in der Desktop-Version": "soll auch so Bögen machen, keine Außenlinien haben und
+   vielleicht eine Aussparung in der Mitte" für den Knopf zum Erstgespräch.
+   Eine Lasche aus Glas, fest am unteren Rand des Fensters: unten nach außen geschwungen, oben abgerundet, keine Linie. In der oberen Kante die Aussparung,
+   in der die runde Scheibe sitzt (ihre Mitte liegt auf der Kante). Die Form rechnet js/leiste.js und setzt sie als Maske, zwei Lagen wie oben (.glas Unschärfe, .ton Tönung);
+   der Schatten liegt auf .tiefe um die Tönung, weil die Maske ihn sonst abschnitte. Dichter getönt als oben (.66 statt .5): Die Schrift ist hier kleiner.
+   Im Hellmodus deckend dunkel wie die Lasche oben. Den Inhalt baut js/leiste.js aus der Leiste (nav.menue, a.aktion, button.menue-knopf).
+   --unten ist die Höhe der Leiste samt dem Streifen, den das Gerät unten freihält (safe-area). Ohne Leiste ist --unten 0 (grund.css): Die festen Bühnen der Seiten
+   (.fest, der Raum der Seite Schulungen) ziehen --unten von ihrer Höhe ab und enden so über der Leiste; alles andere scrollt unter dem Glas durch.
+   Maße in Pixeln, nicht in Anteilen der Karte: Die Leiste steht außerhalb jeder Karte. Schrift 11,5 Pixel, damit fünf Wörter ab 360 Pixel Breite nebeneinander passen. */
+.unten { display: none; }
+@media (max-aspect-ratio: 1/1) {
+  html.mit-unten { --unten: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  html.mit-unten body { padding-bottom: var(--unten); }   /* das Ende jeder Seite steht über der Leiste */
+  .unten { --scheibe: 54px; --ring: var(--prueflicht);
+           position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; box-sizing: border-box; height: var(--unten); padding: 0 14px env(safe-area-inset-bottom, 0px);
+           display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); color: var(--offwhite); font: 400 11.5px/1 var(--lese); -webkit-tap-highlight-color: transparent; }
+  .unten .glas, .unten .tiefe, .unten .ton { position: absolute; inset: 0; pointer-events: none; }
+  .unten .glas, .unten .ton { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .unten .glas { -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); }
+  .unten .tiefe { filter: drop-shadow(0 -8px 16px rgba(0, 0, 0, .5)); }
+  .unten .ton { background: rgba(9, 15, 22, .66); }
+  .hell .unten .glas { display: none; }
+  .hell .unten .ton { background: rgb(22, 27, 36); }
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { .unten .ton { background: rgba(10, 16, 23, .95); } }
+  @media (prefers-reduced-transparency: reduce) {
+    .unten .glas { display: none; }
+    .unten .ton { background: rgba(10, 16, 23, .97); }
+  }
+  /* Punkte: Zeichen über Wort, jede Tippfläche so hoch wie die Leiste und ein Fünftel breit */
+  .unten > a, .unten > button { position: relative; display: grid; place-items: center; align-content: center; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; background: none;
+                                font: inherit; cursor: pointer; }
+  .unten svg { display: block; width: 24px; height: 24px; }
+  .unten .zeichen { display: grid; }
+  .unten > [aria-current], .unten > [aria-expanded="true"] { color: var(--prueflicht); font-weight: 600; }   /* hier bin ich; beim Knopf: Das Menü ist offen */
+  html.hm-offen .unten > a[aria-current] { color: inherit; font-weight: 400; }   /* solange das Menü offen ist, leuchtet nur "Schließen": Der Bereich ist dort im Menü markiert */
+  .menue-knopf .auf, .menue-knopf[aria-expanded="true"] .zu { display: none; }
+  .menue-knopf[aria-expanded="true"] .auf { display: block; }
+  .unten > :focus-visible { outline-offset: -4px; border-radius: 12px; }
+  /* Mitte: die Scheibe ragt zur Hälfte über die Kante, ihr Wort steht auf der Linie der anderen Wörter (12,75 Pixel = Abstand ihrer Unterkante vom Rand der Leiste) */
+  .unten .haupt { align-content: end; padding-bottom: 12.75px; }
+  .unten .scheibe { position: absolute; left: 50%; top: calc(var(--scheibe) / -2); display: grid; place-items: center; width: var(--scheibe); height: var(--scheibe);
+                    margin-left: calc(var(--scheibe) / -2); border-radius: 50%; background: var(--prueflicht); color: var(--nacht); box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .7); }
+  .unten .scheibe svg { width: 22px; height: 22px; }
+
+  /* Seite ohne Leiste unten (Erstgespräch; Grund in js/leiste.js): Der Knopf fürs Menü steht fest oben rechts auf der Linie des Logos, rund wie der Schalter daneben.
+     Er hängt am body und liegt über dem Menü (dort ist er das Kreuz zum Schließen). Sein Wort bleibt für Vorleseprogramme, zu sehen ist nur das Zeichen.
+     Lage: rechter Rand der Karte (2,4vw) plus ihr Innenrand (6 % von 95,2vw); senkrecht die Mitte der Leiste oben (5,4 % der Kartenhöhe). */
+  .knopf-oben .menue-knopf { position: fixed; z-index: 60; right: 8.1vw; top: calc(2.4vw + .054 * (100svh - 4.8vw) - 22px); display: grid; place-items: center; width: 44px; height: 44px;
+                             padding: 0; border: 0; border-radius: 50%; background: rgba(var(--buehne-rgb), .2); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); color: var(--schrift); cursor: pointer; }
+  .knopf-oben .menue-knopf svg { width: 40%; height: 40%; stroke-width: 1.5; }
+  .knopf-oben .menue-knopf span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .knopf-oben.hell .menue-knopf { background: transparent; }
+  .knopf-oben.hm-offen .menue-knopf { box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .5); color: var(--offwhite); }   /* über dem dunklen Menü hell, auch im Hellmodus */
+  .knopf-oben .leiste { padding-right: calc(44px + 3cqw); }   /* der Schalter für hell und dunkel steht links neben dem Knopf */
+}
+
+
+/* ---------- Menü fürs Handy (07.12.2026, ihr Auftrag: "ja, bau das menü fürs handy"; seit 08.12.2026 fest im Fenster, geöffnet aus der Leiste unten) ----------
    Angekündigt am 02.12.2026: "eine Liste über den ganzen Bildschirm, die Unterpunkte klappen per Tippen auf", ohne Glas über dem Video.
-   Die Fläche deckt die ganze Karte, in beiden Modi dunkel wie die Lasche (DESIGN.md 3). Logo und Knopf bleiben oben stehen (die Leiste liegt mit z-index 7 darüber).
+   Die Fläche deckt das ganze Fenster, in beiden Modi dunkel wie die Lasche (DESIGN.md 3). Sie hängt am body und steht fest: So öffnet sie sich an jeder Scrollstelle,
+   ohne dass die Seite springt. Oben links steht das Logo (Kopie aus der Leiste), unten bleibt die Leiste unten stehen (z-index 60 über 58); ihr Knopf heißt jetzt "Schließen".
    Bedient wird sie wie der Dialog der Seite Erstgespräch (Regel 0a): eine Ebene je Bild. Zuerst die vier Bereiche als Zeilen; ein Tippen zeigt die zweite Ebene
-   des Bereichs: "Zurück", das Wort als Link zur Seite des Bereichs, das Bild und die Unterpunkte. Unten steht immer der Hauptknopf (Fitts: am Handy unten, volle Breite),
-   mit Abstand zur Leiste des Systems (safe-area). Der Bereich, in dem man sich befindet, hat die blaue Pille wie in der Leiste.
+   des Bereichs: "Zurück", das Wort als Link zur Seite des Bereichs, das Bild und die Unterpunkte. Der Weg zum Erstgespräch steht in der Leiste unten.
+   Der Bereich, in dem man sich befindet, hat die blaue Pille wie in der Leiste.
    Den Inhalt baut js/leiste.js aus der Leiste (nav#menue): Bereiche, Unterpunkte und Bilder stehen nur einmal im HTML.
    Bewegung wie beim Aufklappen der Leiste (abgestimmt am 02.12.2026): nur Deckkraft und höchstens 8 Pixel Weg, 0,2 s, kein Federn.
    Was nicht zu sehen ist, ruht (visibility, wie die offenen Formen der Lasche): Die Fläche liegt über dem Video der Startseite und soll dort nicht mitgezeichnet werden. */
 .handymenue { display: none; }
 @media (max-aspect-ratio: 1/1) {
   html.hm-offen { overflow: hidden; }   /* die Seite dahinter scrollt nicht, solange das Menü offen ist */
-  .handymenue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); --tiefe: rgba(0, 0, 0, .8);
-                --knopf-grund: var(--prueflicht); --knopf-schrift: var(--nacht); --knopf-kreis: var(--nacht); --knopf-pfeil: var(--prueflicht);   /* auch im Hellmodus die Farben für dunklen Grund */
-                position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; padding-top: 10.8cqh; color: var(--offwhite);
+  .handymenue { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht);   /* auch im Hellmodus die Farben für dunklen Grund */
+                position: fixed; inset: 0; z-index: 58; box-sizing: border-box; display: flex; flex-direction: column; padding: 10.8svh 2.4vw var(--unten); color: var(--offwhite);   /* seitlich der Rand der Karte (.fest) */
                 background: radial-gradient(120% 70% at 50% 0%, #17202B 0%, #0D131A 42%, var(--buehne) 100%);   /* die Bühne als Verlauf, oben heller wie der Schein der Karte */
                 opacity: .002; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s; }
   .handymenue.da { opacity: 1; visibility: visible; transition: opacity .2s ease, visibility 0s; }   /* ganz deckend, Ausnahme von Regel A.8: Bei .998 schien der helle Titel der Startseite als Geisterschrift durch (07.12.2026, vergrößert gesehen) */
-  /* Kopf, solange das Menü offen ist: helle Zeichen auf der dunklen Fläche, auch im Hellmodus */
-  .leiste.hm-offen { --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); color: var(--offwhite); }
-  .hell .leiste.hm-offen .logo .fuer-dunkel { display: block; }
-  .hell .leiste.hm-offen .logo .fuer-hell { display: none; }
+  /* Logo: liegt genau auf dem Logo der Seite, solange dieses im Bild ist (js/leiste.js misst seine Lage beim Öffnen), sonst an dessen Platz ganz oben auf einer Seite.
+     Hell auf der dunklen Fläche, auch im Hellmodus. Höhe wie in der Leiste: 6,4 % der Kartenbreite, die Karte ist 95,2 % des Fensters breit. */
+  .handymenue > .logo { position: absolute; left: var(--logo-links, 8.1vw); top: var(--logo-oben, 4.4svh); }
+  .handymenue > .logo img { height: 6.09vw; }
+  .hell .handymenue > .logo .fuer-dunkel { display: block; }
+  .hell .handymenue > .logo .fuer-hell { display: none; }
 
   /* Ebenen: übereinander, immer nur eine zu sehen. Die erste ruht links, die zweiten rechts: So kommt beim Tieferwechseln alles von rechts, beim Zurück von links.
-     Der Inhalt steht unten, direkt über dem Hauptknopf, wo der Daumen ist (Fitts, REGELN-AUFBAU.md 4). Ist er höher als der Platz, beginnt er oben und scrollt
+     Der Inhalt steht unten, direkt über der Leiste unten, wo der Daumen ist (Fitts, REGELN-AUFBAU.md 4). Ist er höher als der Platz, beginnt er oben und scrollt
      (margin-top: auto statt justify-content: flex-end, das den Anfang abschneiden würde). */
-  .hm-ebenen { position: relative; flex: 1 1 0; min-height: 0; }
+  .hm-ebenen { position: relative; flex: 1 1 0; min-height: 0; container-type: size; }   /* so breit wie die Karte: Die Maße der Zeilen (cqw) bleiben, wie sie in der Karte waren */
   .hm-ebene > :first-child { margin-top: auto; }
-  .hm-ebenen:last-child .hm-ebene { padding-bottom: max(var(--rand), env(safe-area-inset-bottom)); }   /* ohne Hauptknopf (auf der Seite Erstgespräch) */
-  .hm-ebene { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 3.4cqw var(--rand) 0;
+  .hm-ebene { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 3.4cqw var(--rand) 48px;   /* unten: die halbe Scheibe der Leiste (27 Pixel) und Luft */
               opacity: .002; visibility: hidden; transform: translate3d(8px, 0, 0); transition: opacity .2s ease, transform .2s var(--weich), visibility 0s linear .2s; }
   .hm-start { transform: translate3d(-8px, 0, 0); }
   .hm-ebene.da { opacity: .998; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s var(--weich), visibility 0s; }
@@ -275,17 +329,13 @@
   .hm-text strong { font: 600 max(4.6cqw, 18px)/1.2 var(--titel); letter-spacing: -.01em; }
   .hm-text span { font: 400 var(--gr-text)/1.35 var(--lese); }
 
-  /* Fuß: der Hauptknopf über die ganze Breite */
-  .hm-fuss { flex: none; padding: 2.6cqw var(--rand) max(var(--rand), env(safe-area-inset-bottom)); }
-  .hm-fuss .knopf { display: flex; justify-content: space-between; width: 100%; margin-top: 0; }
-
   @media (hover: hover) {
     .hm-zeile:hover { background-color: rgba(var(--schrift-rgb), .07); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9); }
     .hm-zeile:hover > .kreis { background-color: var(--schrift); color: var(--gegen); }
     .hm-zurueck:hover { text-decoration: underline; text-underline-offset: .24em; }
   }
-  /* Niedriges Fenster (kleines Handy): ohne großes Bild und etwas enger, damit vier Unterpunkte und der Knopf ohne Scrollen passen (gemessen bei 360 × 640) */
-  @container (max-height: 700px) {
+  /* Niedriges Fenster (kleines Handy): ohne großes Bild und etwas enger, damit vier Unterpunkte ohne Scrollen über die Leiste passen (gemessen bei 360 × 640) */
+  @media (max-height: 720px) {
     .hm-bild { display: none; }
     .hm-liste { gap: 2cqw; }
     .hm-unter .hm-zeile { padding-top: 2.6cqw; padding-bottom: 2.6cqw; }

@@ -42,6 +42,7 @@
   --weich: cubic-bezier(.2, .7, .2, 1);
 
   --rand: 4.6cqw;          /* Abstand des Inhalts vom linken und rechten Rand der Karte */
+  --unten: 0px;           /* Höhe der Leiste unten am Handy; solange es sie nicht gibt, 0. Gesetzt in css/leiste.css ("Leiste unten") */
 
   /* Schriftreihe (seit 06.12.2026, Regel aus REGELN-AUFBAU.md, Abschnitt 1): fünf Größen mit deutlichen Stufen. Neue Abschnitte nehmen nur diese;
      zwei Größen, die einen oder zwei Pixel auseinanderliegen, wirken wie ein Versehen. Der kleinste Wert hinter dem Komma gilt in schmalen Fenstern:
@@ -118,7 +119,7 @@ a, button { color: inherit; text-decoration: none; }
    Die Datei der Seite setzt an .karte ihre Fläche (background), ihre Farben und die Maße des unteren Rands:
    --fuss-unten (Abstand vom unteren Rand der Karte), --fuss-luft (Abstand zwischen Linie und Angaben), --fuss-schrift (Schriftgröße der Angaben).
    Keine helle Linie am Rand der Karte (06.12.2026, ihr Urteil: "sieht so nicht gut aus"): Flächen heben sich durch Tönung und Schatten ab. */
-.fest { height: 100vh; height: 100svh; padding: 1.4vw;
+.fest { height: calc(100vh - var(--unten)); height: calc(100svh - var(--unten)); padding: 1.4vw;   /* am Handy endet der Rahmen über der Leiste unten */
         background: var(--grund) radial-gradient(120% 80% at 50% 0%, #181F29 0%, #10151C 30%, var(--nacht) 60%, var(--grund) 100%) no-repeat; }
 .karte { position: relative; height: 100%; container-type: size; border-radius: 2.2vw; overflow: hidden; isolation: isolate;
          box-shadow: 0 2.4vw 6vw -1.6vw rgba(0, 0, 0, .75); }
