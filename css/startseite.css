@@ -30,7 +30,9 @@
 .karte { background: var(--buehne); --ende: #04070A;   /* das Dunkel seines Bildschirms am Ende des Videos: Fläche .dunkel-ende und die Aussparungen im Bild danach */
         
          /* Maße des unteren Rands (erklärt in grund.css). Auch der Scroll-Hinweis (.hinweis) rechnet damit, wo er über der Linie steht */
-         --fuss-unten: 4cqh; --fuss-luft: 2.1cqh; --fuss-schrift: max(1.02cqw, 15px); }
+         --fuss-unten: 4cqh; --fuss-luft: 2.1cqh; --fuss-schrift: max(1.02cqw, 15px);
+         /* Der freie Streifen unter dem Abschnitt nach dem Video und der Kreis, der darin mittig steht (.abwaerts) */
+         --wege-unten: 9.5cqh; --abwaerts-hoch: max(4.2cqh, 36px); }
 
 
 /* ---------- Ebenen hinter den Inhalten ---------- */
@@ -78,7 +80,7 @@ h1 .zeile { display: block; white-space: nowrap; }
         --spalte: 20cqw;      /* Breite der rechten Spalte mit den vier Zeilen */
         --fuge: 2cqw;         /* Abstand zwischen Bild und rechter Spalte */
         --hell-b: 31cqw; --hell-h: 24cqh;   /* die helle Karte unten rechts */
-        position: absolute; z-index: 5; left: var(--rand); right: var(--rand); top: 14cqh; bottom: 9.5cqh; pointer-events: none; }
+        position: absolute; z-index: 5; left: var(--rand); right: var(--rand); top: 14cqh; bottom: var(--wege-unten); pointer-events: none; }
 .schau { position: absolute; left: 0; top: 0; bottom: 0; right: calc(var(--spalte) + var(--fuge)); opacity: .002; will-change: opacity; }
 /* die Rundung am Bild, nicht am Rahmen (wie auf den Modulseiten): Der runde Rahmen schnitt die Schrift in der Aussparung an,
    unten links das "a" und unten die Unterlänge des "g" (gesehen am 07.12.2026 am Tablet und Handy im Hochformat) */
@@ -137,6 +139,14 @@ h1 .zeile { display: block; white-space: nowrap; }
 @keyframes wischen { 0% { transform: translateY(170%); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(0); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
 
 
+/* ---------- Zeichen zum Weiterscrollen: Pfeilspitze im Kreis, mittig im Streifen unter dem Abschnitt nach dem Video ----------
+   Das Skript blendet es ein, wenn der Abschnitt steht (Klasse .da: erst dann wippt die Spitze, vorher soll neben dem Video nichts laufen). */
+.abwaerts { position: absolute; z-index: 5; left: calc(50% - var(--abwaerts-hoch) / 2); bottom: calc((var(--wege-unten) - var(--abwaerts-hoch)) / 2); height: var(--abwaerts-hoch);
+          color: inherit; opacity: .002; pointer-events: none; will-change: opacity; }
+.abwaerts svg { width: 50%; height: 50%; }   /* größer als die Pfeile der übrigen Kreise: Dieses Zeichen muss von allein auffallen */
+.abwaerts.da svg { animation: wippen 1.8s ease-in-out infinite; }
+@keyframes wippen { 0%, 100% { transform: translateY(-14%); } 50% { transform: translateY(20%); } }
+
 /* ---------- Erscheinen beim Laden: ruhig, Zeile für Zeile (Entscheidung 30.11.2026) ---------- */
 @keyframes auf { from { opacity: .002; transform: translateY(.22em); } to { opacity: 1; transform: none; } }
 h1 .zeile { animation: auf .85s var(--weich) both; }
@@ -147,14 +157,14 @@ h1 .zeile + .zeile { animation-delay: .12s; }
    Das Bild hellt sich auf, der Titel geht, das Dunkel kommt, dann die vier Wege. Das Skript liest die Zahl beim Laden. */
 @media (prefers-reduced-motion: reduce) {
   .geschichte { --weg-video: 160; }
-  h1 .zeile, .unterzeile, .knopf, .hinweis-innen { animation: none; }
+  h1 .zeile, .unterzeile, .knopf, .hinweis-innen, .abwaerts.da svg { animation: none; }
   .hinweis .punkt { animation: none; transform: translateY(60%); }
 }
 
 
 /* ---------- Hochformat (Handy und Tablet hochkant; geprüft am 07.12.2026 bei 390 × 844, 768 × 1024 und 820 × 1180, nicht auf echten Geräten) ---------- */
 @media (max-aspect-ratio: 1/1) {
-  .karte { --fuss-unten: 3cqh; --fuss-luft: 1.6cqh; --fuss-schrift: 13px; }
+  .karte { --fuss-unten: 3cqh; --fuss-luft: 1.6cqh; --fuss-schrift: 13px; --wege-unten: 9cqh; --abwaerts-hoch: 40px; }   /* der Streifen war 6cqh hoch, zu wenig für den Kreis; die vier Zeilen sind dadurch je rund 6 Pixel niedriger */
   /* Das Hochformat hat ein eigenes, leichtes Video im Seitenverhältnis 3:4 (--film-hoch; gehört zu BREITE und HOEHE in werkzeuge/hochvideo.py).
      Der Mann steht darin schon in der Mitte, es wird nichts verschoben. Die Fläche hat selbst das Seitenverhältnis des Videos, deckt die Karte
      immer ganz und steht mittig: So sitzt auch das Standbild richtig, das nicht jeder Browser wie das Video einpasst. */
@@ -163,7 +173,7 @@ h1 .zeile + .zeile { animation-delay: .12s; }
   .ruhe { background: linear-gradient(180deg, rgba(var(--buehne-rgb), .8) 0%, rgba(var(--buehne-rgb), .55) 45%, rgba(var(--buehne-rgb), .2) 70%, rgba(var(--buehne-rgb), .6) 100%); }
   .licht-ende { left: 32.5cqw; top: 42.5cqh; width: 35cqw; height: 15cqh; }
   /* Nach dem Video: oben das Bild mit der Frage in der Aussparung, darunter die vier Zeilen. Die helle Karte entfällt: Für sie reicht die Höhe eines kurzen Handys (360 × 640) nicht */
-  .wege { --rund: 5cqw; top: 12.5cqh; bottom: 6cqh; }
+  .wege { --rund: 5cqw; top: 12.5cqh; }
   .schau { right: 0; bottom: auto; height: 40cqh; }
   .schau img { object-position: 50% 30%; }
   .frage { padding: 3.4cqw 5cqw 0 0; }
@@ -189,6 +199,7 @@ h1 .zeile + .zeile { animation-delay: .12s; }
    dass die Wörter umbrachen und der Text aus der Karte ragte. Die Spalte mit den Zeilen ist breiter, damit jedes Wort in einer Zeile steht.
    Gemessen von 640 × 360 bis 1024 × 500 (ältere Handys mit 320 Pixel Höhe sind zu niedrig für Titel, Satz und Knopf). Von ihr bestätigt am 07.12.2026 ("ja passt"). */
 @media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
+  .karte { --wege-unten: max(9.5cqh, 50px); }   /* Platz für den Kreis zum Weiterscrollen */
   .aussage { top: max(13cqh, 64px); bottom: 10.5cqh; }   /* 10,5 %: dort beginnt die Linie unten */
   h1 { margin-top: 0; font-size: min(7.5cqw, 12cqh); }
   .unterzeile { max-width: 54cqw; margin-top: 3cqh; }

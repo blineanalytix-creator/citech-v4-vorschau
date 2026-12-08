@@ -32,22 +32,22 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=95">
-<link rel="stylesheet" href="css/leiste.css?v=95">
-<link rel="stylesheet" href="css/bausteine.css?v=95">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=95">
+<link rel="stylesheet" href="css/grund.css?v=96">
+<link rel="stylesheet" href="css/leiste.css?v=96">
+<link rel="stylesheet" href="css/bausteine.css?v=96">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=96">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=95" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=96" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=95" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=96" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=95" defer blocking="render"></script>
-<script src="js/startseite.js?v=95" defer blocking="render"></script>
-<script src="js/bausteine.js?v=95" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
-<script src="js/besuche.js?v=95" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/leiste.js?v=96" defer blocking="render"></script>
+<script src="js/startseite.js?v=96" defer blocking="render"></script>
+<script src="js/bausteine.js?v=96" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
+<script src="js/besuche.js?v=96" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -55,6 +55,7 @@
   <defs>
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
     <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="spitze-runter" d="M4 6l4 4 4-4"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
     <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
     <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
@@ -176,6 +177,10 @@
           </div>
         </div>
 
+        <!-- Zeichen zum Weiterscrollen, wenn der Abschnitt nach dem Video steht (ihr Wunsch vom 08.12.2026: eine Pfeilspitze im Kreis, ohne Text).
+             Anlass: Ein Besucher blieb hier stehen, weil er dachte, die Seite sei zu Ende. Ein Klick führt zum nächsten Abschnitt. -->
+        <a class="kreis abwaerts" id="abwaerts" href="#belege" aria-label="Weiter nach unten"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#spitze-runter"/></svg></a>
+
         <!-- Unterer Rand: Linie (wächst mit dem Video) und KI-Hinweis. Einen Zähler gibt es nicht mehr (ihr Wunsch vom 06.12.2026: die Linie reicht) -->
         <div class="fuss" id="fuss">
           <div class="linie"><div class="weit" id="weit"></div></div>
@@ -198,7 +203,7 @@
          Das sind zwei verschiedene Zertifikate: Das Blatt bekommt ein Teilnehmer, die Angaben darunter gehören zur Urkunde der TÜV NORD CERT für CITECH. Rechts das Bild mit dem Titel oben rechts;
          die Bewertung bei Google schwebt unten rechts auf dem Bild. Die Angaben zur AZAV sind echt (Projekt/PROJEKT.md, Abschnitt 1).
          Der Wert der Bewertung ist ein Platzhalter (X,X): Zahlen erst, wenn sie sie nennt; gezeigt wird später ein gespeicherter Wert, nichts wird beim Besuch von Google geladen. -->
-    <section class="block schirm"><div class="ansicht gespiegelt beleg">
+    <section class="block schirm" id="belege"><div class="ansicht gespiegelt beleg">
       <div class="form"><img src="assets/platzhalter-menue-1.webp" alt="" loading="lazy" decoding="async">
         <div class="ecke oben-rechts"><h2><span class="zeile">Lorem ipsum dolor</span> <span class="zeile">sit amet elit</span></h2></div>
         <a class="bewertung" href="#"><span class="sterne" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg></span><span class="wert">X,X</span><span class="text">Lorem ipsum dolor sit</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>

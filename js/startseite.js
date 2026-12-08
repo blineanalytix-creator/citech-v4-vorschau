@@ -74,7 +74,8 @@
     karte:        [0.4, 0.7],     // die helle Karte unten rechts
     ersteKachel:  [0.5, 0.8],     // die erste der vier Zeilen ...
     versatz:      0.05,           // ... jede weitere so viel später
-    bedienbarAb:  0.7             // ab hier lässt sich der Abschnitt anklicken
+    bedienbarAb:  0.7,            // ab hier lässt sich der Abschnitt anklicken
+    abwaerts:     [0.88, 1]       // zuletzt das Zeichen zum Weiterscrollen unter dem Abschnitt
   };
   var KACHEL_KOMMT_VON = 2.4;     // helle Karte und Zeilen kommen so viele Prozent der Kartenhöhe von unten (wird in messe() auf ganze Bildpunkte gerundet)
 
@@ -89,7 +90,7 @@
   var dunkel = hole('dunkel'), himmel = hole('himmel'), ruhe = hole('ruhe'), aussage = hole('aussage'), hinweis = hole('hinweis');
   var dunkelende = hole('dunkelende'), himmelende = hole('himmelende'), lichtende = hole('lichtende');
   var wege = hole('wege'), schau = hole('schau'), hell = hole('hell'), kacheln = [].slice.call(wege.querySelectorAll('.kachel'));
-  var fuss = hole('fuss'), weit = hole('weit');
+  var fuss = hole('fuss'), weit = hole('weit'), abwaerts = hole('abwaerts'), abwaertsDa = false;
   var hoch = window.matchMedia('(max-aspect-ratio: 1/1)');   // Hochformat, dieselbe Bedingung wie in den Stil-Dateien
   /* "Bewegung reduzieren" (Einstellung im Gerät): ein Standbild statt der Fahrt (Entscheidung W16 vom 28.11.2026, gebaut am 07.12.2026).
      Das Video wird dann gar nicht geladen, das erste Bild bleibt stehen. Die Ebenen blenden beim Scrollen nur noch ein und aus, nichts wandert;
@@ -256,6 +257,10 @@
     kommt(hell, weich(zwischen(w, WEGE_WANN.karte)));
     for (var i = 0; i < kacheln.length; i++) kommt(kacheln[i], weich(teil(w, WEGE_WANN.ersteKachel[0] + i * WEGE_WANN.versatz, WEGE_WANN.ersteKachel[1] + i * WEGE_WANN.versatz)));
     setze(wege, 'pointerEvents', w > WEGE_WANN.bedienbarAb ? 'auto' : 'none');
+    var t = weich(zwischen(w, WEGE_WANN.abwaerts));
+    setze(abwaerts, 'opacity', grenze(t, 0.002, 0.998).toFixed(3));
+    setze(abwaerts, 'pointerEvents', t > 0.5 ? 'auto' : 'none');
+    if ((t > 0) !== abwaertsDa) { abwaertsDa = t > 0; abwaerts.classList.toggle('da', abwaertsDa); }   // die Spitze wippt erst, wenn das Zeichen zu sehen ist
   }
 
   /* Unterer Rand: Der Strich auf der Linie wächst mit dem Video */
@@ -332,6 +337,13 @@
     });
   }
   hole('hauptknopf').addEventListener('click', zuDenWegen);
+  /* Zeichen zum Weiterscrollen: sanft zum nächsten Abschnitt (bei "Bewegung reduzieren" ohne Fahrt). Ohne Skript springt der Link dorthin. */
+  abwaerts.addEventListener('click', function (ereignis) {
+    var ziel = document.querySelector(abwaerts.getAttribute('href'));
+    if (!ziel) return;
+    ereignis.preventDefault();
+    window.scrollTo({ top: ziel.getBoundingClientRect().top + window.scrollY, behavior: wenigBewegung.matches ? 'auto' : 'smooth' });
+  });
   ['wheel', 'touchstart', 'keydown'].forEach(function (art) { window.addEventListener(art, function () { fahrtNr++; }, { passive: true }); });
 
 
