@@ -61,7 +61,16 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 
 
 /* ---------- 4. Bildschirme: jeder eine eigene Karte, so breit wie die erste; Inhalte messen sich an ihrer Breite (cqw) ---------- */
-.folge { display: grid; gap: 1.4vw; padding: 0 1.4vw 1.4vw; background: var(--grund); }
+.folge { display: grid; gap: var(--karten-fuge); padding: 0 var(--karten-fuge) var(--karten-fuge); background: var(--grund); }
+/* Feines Leuchten um jede Abschnittskarte, nur im Dunkeln (ihre Wahl vom 08.12.2026: Fassung B des Vorschaubilds). Karte (#04070A) und Grund (#06080B) sind fast gleich dunkel,
+   ohne den Schein liefen die Abschnitte ineinander. Ganz dezent und nie als Strich (Regel A.2): bei mehr Deckkraft wird die schmale Fuge zum blauen Streifen.
+   clip-path: Der Schein endet in der Mitte der Fuge. Sonst fiele er auf die Karte davor (sie wird früher gezeichnet), auf die danach aber nicht, und die Kanten sähen ungleich aus.
+   Beide Hälften sind in der Mitte gleich hell, eine Naht entsteht nicht. Die erste Karte einer Seite hat über sich keine Nachbarin, der Seitenfuß unter sich keine: Dort läuft der Schein frei aus. */
+html { --karten-fuge: 1.4vw; }
+.folge > .block, .fuss-block { --schein-oben: calc(var(--karten-fuge) / -2); --schein-unten: calc(var(--karten-fuge) / -2);
+                               box-shadow: 0 0 2.6vw calc(var(--karten-fuge) / 2) rgba(var(--lichtblau-rgb), .13); clip-path: inset(var(--schein-oben) -100vw var(--schein-unten)); }
+.folge > .block:first-child { --schein-oben: -100vw; }
+.fuss-block { --schein-unten: -100vw; }
 .block { container-type: inline-size; border-radius: 2.2vw; }
 .block-in { padding: var(--luft-block) var(--rand); }   /* Innenabstand eines Abschnitts ohne eigene Anordnung (in der Übersicht baukasten.html) */
 
@@ -448,7 +457,8 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .auftakt-bild, .auftakt.gespiegelt .auftakt-bild { order: 2; }
   .auftakt-bild img { position: absolute; inset: 0; }
 
-  .folge { gap: 2.4vw; padding: 0 2.4vw 2.4vw; }
+  html { --karten-fuge: 2.4vw; }
+  .folge > .block, .fuss-block { box-shadow: 0 0 5vw calc(var(--karten-fuge) / 2) rgba(var(--lichtblau-rgb), .16); }
   .block { border-radius: 6vw; }
   .block h2 { text-wrap: balance; }
   .block h2 .zeile { white-space: normal; }   /* lange Titel dürfen am Handy selbst umbrechen (auch für die englische Fassung) */
@@ -612,6 +622,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
 /* ---------- 7. Hellmodus: die Flächen heller, die umgekehrte Karte dunkel (alles Übrige wechselt in grund.css) ---------- */
 html.hell .karte, html.hell .block { --um-flaeche: var(--tinte); --um-schrift: var(--offwhite); --um-schrift-rgb: var(--offwhite-rgb);
                                      --flach: #E9E9ED; }   /* der mittlere Ton des grauen Verlaufs aus grund.css */
+html.hell .folge > .block, html.hell .fuss-block { box-shadow: none; clip-path: none; }   /* auf hellem Grund heben sich die Karten von selbst ab */
 html.hell .umgekehrt { --flach: var(--um-flaeche);
                        --knopf-grund: var(--prueflicht); --knopf-schrift: var(--nacht); --knopf-kreis: var(--nacht); --knopf-pfeil: var(--prueflicht); --ring: var(--prueflicht); }   /* hier ist die umgekehrte Fläche dunkel */
 
