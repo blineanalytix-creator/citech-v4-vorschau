@@ -475,7 +475,17 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .unten-rechts { padding: 3.4cqw 0 0 5cqw; }
   .oben-links { padding: 0 5cqw 3.4cqw 0; }
   .ecke.leer { display: none; }
-  .ecke h2 .zeile { white-space: nowrap; }
+  /* Nie Spitzen neben einer Aussparung (ihr Urteil vom 08.12.2026: "durch diese Abrundungen, die werden dann durch dieses Stauchen zu Spitzen"; ihre Wahl: Fassung 2 des Vorschaubilds).
+     Bleibt neben einer Aussparung nur ein schmaler Rest Bild, laufen seine Rundung und die der Aussparung zu einer Spitze zusammen (gemessen: Reste von 15 bis 39 Pixel bei 18,6 Pixel Rundung).
+     Eine Aussparung ist deshalb höchstens 72 % des Bilds breit; eine Zeile des Titels, die dafür zu lang ist, bricht um. Titel, die passen, bleiben, wie sie sind.
+     min-width: Ein einzelnes Wort, das breiter ist als 72 %, kann nicht umbrechen und ragte sonst aus der Aussparung (die Namen der Module im ersten Bildschirm).
+     Ausnahmen: das Feld .eintrag (eingerückt, ohne Rest), die Karte .unten-mitte (weiter unten) und der Bildschirm Module der Seite Schulungen
+     (.ansicht.module: Sein Titel ist breiter als das Bild und steht deshalb ganz über ihm; in 72 % hätte er vier Zeilen). */
+  .ecke:not(.eintrag, .unten-mitte) { box-sizing: border-box; max-width: 72%; min-width: min-content; }
+  .ecke h2 .zeile { white-space: normal; }
+  .ansicht.module .ecke { box-sizing: content-box; max-width: none; min-width: 0; }
+  .ansicht.module .ecke h2 .zeile { white-space: nowrap; }
+  .ansicht.foerder .ecke h2 .zeile { display: inline; }   /* die Frage bricht als ein Satz um (drei Zeilen, gleichmäßig verteilt), nicht jede ihrer zwei Zeilen für sich */
   .ansicht .vorzeile { margin-bottom: 1.6cqw; }
   .blickfang, .ansicht.gespiegelt > .blickfang, .eckzeile, .ansicht.gespiegelt > .eckzeile { position: static; width: auto; height: auto; }
   .eckzeile { height: 17cqw; }
@@ -521,7 +531,10 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .zellen.versatz { width: auto; grid-template-rows: minmax(32cqw, auto) minmax(17cqw, auto) minmax(17cqw, auto); }
   .zellen.versatz > :nth-child(2) { margin-left: 6cqw; }
   .zellen.versatz > :nth-child(3) { margin-left: 12cqw; }
-  .oben-mitte { padding: 0 5cqw 3.4cqw; }
+  /* Die Aussparung oben in der Mitte rückt am Handy in die Ecke oben links: In der Mitte blieben links und rechts nur schmale Reste Bild (Spitzen, siehe oben) */
+  .oben-mitte { right: auto; margin: 0; padding: 0 5cqw 3.4cqw 0; border-radius: 0 0 var(--rund) 0; text-align: left; }
+  .oben-mitte::before { right: auto; left: 0; top: 100%; --mitte: 100% 100%; }
+  .oben-mitte::after { left: 100%; top: 0; --mitte: 100% 100%; }
   .ansicht.gespiegelt .form .video-halt { right: 3.4cqw; }
   .dauer { left: 3.4cqw; top: 3.4cqw; min-width: 0; padding: 3cqw 4.4cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
   .dauer .text { margin-top: 1cqw; }
@@ -547,7 +560,9 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht > .punkte li { padding: 5cqw 0; }
   .blickfang .weiter { margin-top: 5cqw; }
   .schirm .ansicht.abschluss > .form { height: 124cqw; }
-  .unten-mitte { left: 4cqw; right: 4cqw; width: auto; padding: 5cqw 5cqw 0; }
+  /* Am Handy eine Karte auf dem Video, ringsum mit Abstand: Als Aussparung am unteren Rand ließ sie links und rechts nur 15 Pixel Bild stehen (Spitzen, siehe oben) */
+  .unten-mitte { left: 4cqw; right: 4cqw; bottom: 4cqw; width: auto; padding: 5cqw; border-radius: var(--rund); }
+  .unten-mitte::before, .unten-mitte::after { display: none; }
   .unten-mitte h2 .zeile { display: inline; white-space: normal; }   /* die Frage bricht als ein Satz um, gleichmäßig verteilt (text-wrap: balance am Titel) */
   .unten-mitte .knopf { margin-top: 5cqw; }
   .ansicht.abschluss .form .video-halt { top: 3.4cqw; bottom: auto; }   /* unten steht die Aussparung mit dem Knopf */
