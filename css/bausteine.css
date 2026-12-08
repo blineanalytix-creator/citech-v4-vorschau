@@ -299,12 +299,15 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 /* Belege (07.12.2026, Startseite unter Fassung A, ohne Einwand geblieben, mit Auftritt beim Scrollen): was ein Besucher selbst prüfen kann. Nach Regel 0b folgt auf Fassung A die gespiegelte Art, mit eigener Fügung:
    links das Zertifikat als Blatt über seinen Angaben, rechts das Bild mit dem Titel in der Aussparung oben rechts, unten rechts auf dem Bild schwebt die Bewertung bei Google
    (wie in einem der drei verbindlichen Vorbilder: die Bewertung als kleine Karte auf dem Bild). Der eine helle Punkt ist hier das Blatt; die Bewertung ist deshalb dunkel und deckend wie .dauer.
-     .ansicht.beleg mit .zellen.beleg   die Spalte: oben das Blatt (.zelle.dokument, ein Bild ohne Link), darunter die Angaben mit dem Link zum Zertifikat
+     .ansicht.beleg mit .zellen.beleg   die Spalte: oben das Blatt (a.zelle.dokument: links das Muster, rechts unten eine Zeile, oben rechts der Pfeil im Kreis; seit 08.12.2026 ein Link
+                                        zum Zertifikat mit eigenem Namen, Regel 0g.3), darunter die Angaben mit dem Link zum Zertifikat des Trägers
      .form > .bewertung                 die schwebende Karte mit Sternen, Wert und Link zu den Bewertungen */
 .ansicht.beleg { --spalte: 26cqw; --fuge: var(--luft); }
 .zellen.beleg { grid-template: minmax(0, 2fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zelle.dokument { padding: min(1.6cqw, 2.8cqh); }
-.zelle.dokument img { flex: 1 1 0; min-height: 0; object-fit: contain; filter: drop-shadow(0 .8cqw 1.2cqw rgba(0, 0, 0, .55)); }   /* das Blatt behält seine Form; der Schatten folgt dem Blatt, nicht dem Feld */
+.zelle.dokument { gap: min(1.2cqw, 2cqh); }
+.zelle.dokument img { flex: 1 1 0; min-height: 0; object-fit: contain; object-position: left center; filter: drop-shadow(0 .8cqw 1.2cqw rgba(0, 0, 0, .55)); }   /* das Blatt behält seine Form; der Schatten folgt dem Blatt, nicht dem Feld */
+.zelle.dokument strong { font: 600 var(--gr-text)/1.25 var(--titel); letter-spacing: -.01em; }
 .form > .bewertung { position: absolute; right: 1.6cqw; bottom: 1.6cqw; z-index: 1; display: flex; flex-direction: column; box-sizing: border-box; width: max(17cqw, 200px);
                      padding: 1.4cqw 1.6cqw; border-radius: var(--rund); background: var(--flach); color: inherit;
                      box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* deckend wie die Felder, Schatten wie die schwebende Karte */
@@ -313,6 +316,32 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .bewertung .wert { margin-top: .9cqw; font: 600 min(var(--gr-titel), 8.6cqh)/1 var(--titel); letter-spacing: -.03em; }
 .bewertung .text { margin-top: .5cqw; font: 400 var(--gr-text)/1.35 var(--lese); }
 .bewertung > .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
+
+/* Zertifikat mit eigenem Namen (08.12.2026, Seite Schulungen; Anordnung von ihr bestätigt: "ja gerne so umsetzen"). Das Blatt selbst und sein Schutz: css/zertifikat.css, js/zertifikat.js.
+   Das Bild über die ganze Breite (.ansicht.ganz.urkunde). Links schwebt das Blatt: im flachen Fenster ragt es unten aus dem Bild, im hohen passt es ganz hinein. Es ist der eine helle Punkt.
+   Unten rechts die große Aussparung mit Titel, Aufforderung und Feld. Der Knopf zum Erstgespräch steht als eigener Schritt in einer dunklen Karte beim Blatt, weit weg vom Feld:
+   Ein Knopf neben einem Feld liest sich als Formular (Regel 0e.7); jedes Teil braucht seinen Pitch und danach den Weg zum Erstkontakt (Regel 0g).
+     .blatt       der Rahmen um das Blatt (.zertifikat), schneidet es unten ab
+     .naechster   die dunkle Karte mit einem Satz und dem Hauptknopf, unten links auf dem Bild
+     .eintrag     der Inhalt der Aussparung (dazu .ecke.unten-rechts)
+     .textfeld    ein Eingabefeld als Pille mit feinem Rand (Schrift nie unter 16 Pixel: Darunter vergrößert das iPhone beim Antippen die ganze Seite) */
+.urkunde .blatt { position: absolute; left: 19.5cqw; top: 6cqh; bottom: 0; width: 25cqw; overflow: hidden; border-radius: .5cqw .5cqw 0 0; box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6);
+                  clip-path: inset(-4cqw -4cqw 0 -4cqw); }   /* der Schatten endet am unteren Bildrand (im Hellmodus fiele er sonst auf die helle Fläche darunter) */
+.urkunde .blatt img { position: static; border-radius: 0; object-fit: fill; }
+/* hohe Fenster: Das Blatt passt ganz ins Bild (es ist 35,35cqw hoch, frei sind 94cqh - 9,2cqw). Dann schwebt es mit gleichem Abstand oben und unten */
+@container (max-aspect-ratio: 211/100) { .urkunde .blatt { --frei: calc((94cqh - 44.55cqw) / 2); top: calc(6cqh + var(--frei)); bottom: var(--frei); border-radius: .5cqw; clip-path: none; } }
+.naechster { position: absolute; left: 1.6cqw; bottom: 1.6cqw; z-index: 1; box-sizing: border-box; width: max(22cqw, 284px); padding: 1.4cqw 1.6cqw; border-radius: var(--rund); background: var(--flach);
+             box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* deckend wie die Felder, Schatten wie die schwebende Karte */
+.naechster .knopf { margin-top: min(1.2cqw, 2.4cqh); }
+.ansicht > .eintrag { box-sizing: border-box; width: 44.4cqw; padding: 2.4cqw 0 0 3cqw; }   /* feste Breite (Titel 41,4cqw und der Abstand links): Rechts vom Blatt bleiben so immer 2cqw frei, auch wenn die kleinen Schriften ihre Untergrenze erreichen */
+.ansicht .eintrag h2 { font-size: min(3cqw, 8.6cqh); }   /* die zweite Zeile ist lang (27 Zeichen): so bleibt sie bei 41 % der Karte und die Aussparung neben dem Blatt */
+.eintrag .text { margin-top: var(--luft-text); }
+.textfeld { display: flex; align-items: center; box-sizing: border-box; width: min(100%, 31cqw); height: max(5.6cqh, 48px); margin-top: min(1.6cqw, 3cqh); padding: 0 2cqw;
+            border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); }
+.textfeld:focus-within { box-shadow: inset 0 0 0 2px var(--schrift); }
+.textfeld input { flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--schrift); font: 400 max(1.22cqw, 16px)/1 var(--lese); cursor: text; }
+.textfeld input::placeholder { color: var(--schrift); opacity: 1; }   /* kein grauer Text */
+.block .eintrag .klein { margin-top: 1cqw; font: 400 var(--gr-klein)/1.4 var(--lese); }
 
 /* Flache Fenster (Handy quer, breites niedriges Fenster): Der Satz im großen Feld entfällt, die Felder werden enger */
 @container (max-height: 520px) {
@@ -338,6 +367,10 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
   .blickfang .weiter { margin-top: 0; }
   .form > .bewertung { padding: 1cqw 1.4cqw; }
   .bewertung .text { display: none; }
+  .eintrag .text, .naechster p { display: none; }   /* Zertifikat mit eigenem Namen: Titel, Feld und der Satz zum Datenschutz bleiben; die Karte trägt nur den Knopf */
+  .ansicht > .eintrag { padding-top: 1.6cqw; }
+  .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
+  .naechster .knopf { margin-top: 0; }
 }
 /* Sehr breite, flache Fenster (etwa 1920 × 700): Die eingerückten Felder bekommen die volle Höhe, der Kurztitel darin entfällt */
 @container (min-aspect-ratio: 12/5) {
@@ -346,7 +379,9 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
   .zellen.module .text { display: none; }
   .ansicht.foerder { --fang-h: max(30cqh, 180px); }   /* 15cqw wäre hier zu hoch: Die Liste darüber hätte keinen Platz */
   .ansicht > .punkte span { display: none; }
-  .ansicht.beleg { --spalte: 20cqw; }   /* das Blatt richtet sich nach der Höhe; eine breitere Spalte bliebe links und rechts leer */
+  .ansicht.beleg { --spalte: 24cqw; }   /* das Blatt richtet sich nach der Höhe; eine breitere Spalte bliebe neben Blatt und Zeile leer */
+  .zelle.dokument { flex-direction: row; justify-content: flex-start; align-items: flex-end; gap: 1.6cqw; }   /* hier steht die Zeile neben dem Blatt: Darunter nähme sie ihm zu viel von der geringen Höhe */
+  .zelle.dokument img { flex: none; width: auto; height: 100%; }
   .zellen.beleg { grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }   /* die Angaben brauchen hier mehr von der geringen Höhe */
 }
 
@@ -369,19 +404,19 @@ a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewer
    js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
    "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
 @keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
-html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .klappen, .beitext > *, .stichzeile > li) { opacity: 0; }
-html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .klappen, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .klappen, .beitext > *, .stichzeile > li) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .klappen, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
 :is(.zellen, .stichzeile) > :nth-child(2) { --platz: 1; }
 :is(.zellen, .stichzeile) > :nth-child(3) { --platz: 2; }
 :is(.zellen, .stichzeile) > :nth-child(4) { --platz: 3; }
 .zellen ~ .zellen > *, .beitext > .weiter { --platz: 2; }   /* die zweite Spalte (Bild in der Mitte) folgt auf die erste */
 .zellen ~ .zellen > :nth-child(2) { --platz: 3; }
-.schirm .blickfang, .schirm .bewertung, .schirm .eckzeile { --platz: 4; }   /* die Karte auf dem Bild kommt zuletzt */
+.schirm .blickfang, .schirm .bewertung, .schirm .naechster, .schirm .eckzeile { --platz: 4; }   /* die Karte auf dem Bild kommt zuletzt */
 
 @media (prefers-reduced-motion: reduce) {
   a.reihe, a.zelle, a.blickfang, a.bewertung, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .klappen summary .kreis svg, .video-halt { transition: none; }
   a.reihe:hover, a.zelle:hover, a.blickfang:hover, a.bewertung:hover { transform: none; }
-  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
 }
 
 
@@ -507,13 +542,26 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .klappen, .
   .ansicht.beleg .form > .bewertung { right: auto; left: 3.4cqw; }
   .zellen.beleg { grid-template: 66cqw / minmax(0, .85fr) minmax(0, 1.15fr); }   /* die Angaben etwas breiter: "TÜV NORD CERT" bleibt so in einer Zeile */
   .zellen.beleg .text { font-size: var(--gr-klein); }   /* Nummer und Datum sind Angaben in einer Karte (Schriftreihe in grund.css); so bleibt Platz unter dem Kreis */
-  .zelle.dokument { padding: 3.4cqw; }
+  .zelle.dokument { gap: 2.4cqw; padding: 3.4cqw; }
+  .zelle.dokument strong { min-height: 2.5em; font: 600 var(--gr-klein)/1.25 var(--lese); letter-spacing: 0; }   /* zwei Zeilen, in der schmaleren Leseschrift wie die Zeile über AZAV */
+  .zelle.dokument > .kreis { top: auto; right: calc(3.4cqw + 6px); bottom: calc(5.8cqw + 2.5 * var(--gr-klein) + 6px); background: var(--flach); }   /* unten rechts auf dem Blatt: Dort steht nichts Wichtiges */
   .form > .bewertung { right: 3.4cqw; bottom: 3.4cqw; width: 50cqw; padding: 3.4cqw 4cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
   .bewertung .sterne { gap: .8cqw; }
   .bewertung .sterne svg { width: 15px; height: 15px; }
   .bewertung .wert { margin-top: 2.2cqw; font-size: var(--gr-titel); }
   .bewertung .text { margin-top: 1cqw; }
   .bewertung > .kreis { right: 3cqw; top: 3cqw; height: 40px; }
+  /* Zertifikat mit eigenem Namen: Titel, Aufforderung und Feld zuerst, direkt darunter das ganze Blatt auf dem Bild (wer tippt, sieht den Namen), dann die Karte mit dem Knopf */
+  .ansicht > .eintrag { position: static; order: -1; width: auto; padding: 0 0 1cqw; background: none; }
+  .ansicht > .eintrag::before, .ansicht > .eintrag::after { display: none; }
+  .eintrag .um { display: block; }   /* der Titel bricht am Handy an dieser Stelle ein zweites Mal um */
+  .textfeld { width: 100%; margin-top: 5cqw; padding: 0 5.4cqw; }
+  .textfeld input { font-size: max(4.2cqw, 16px); }
+  .block .eintrag .klein { margin-top: 3.4cqw; }
+  .schirm .ansicht.urkunde > .form { height: auto; display: flex; flex-direction: column; gap: 3.4cqw; box-sizing: border-box; padding: 5cqw; }
+  .schirm .urkunde .blatt { position: relative; left: auto; top: auto; bottom: auto; width: auto; clip-path: none; border-radius: 1.4cqw; box-shadow: 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
+  .naechster { position: relative; left: auto; bottom: auto; width: auto; padding: 4cqw 5cqw 5cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
+  .naechster .knopf { margin-top: 4cqw; }
 }
 
 

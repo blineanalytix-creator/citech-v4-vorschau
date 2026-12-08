@@ -32,22 +32,22 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=92">
-<link rel="stylesheet" href="css/leiste.css?v=92">
-<link rel="stylesheet" href="css/bausteine.css?v=92">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=92">
+<link rel="stylesheet" href="css/grund.css?v=93">
+<link rel="stylesheet" href="css/leiste.css?v=93">
+<link rel="stylesheet" href="css/bausteine.css?v=93">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=93">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=92" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=93" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=92" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=93" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=92" defer blocking="render"></script>
-<script src="js/startseite.js?v=92" defer blocking="render"></script>
-<script src="js/bausteine.js?v=92" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
-<script src="js/besuche.js?v=92" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/leiste.js?v=93" defer blocking="render"></script>
+<script src="js/startseite.js?v=93" defer blocking="render"></script>
+<script src="js/bausteine.js?v=93" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
+<script src="js/besuche.js?v=93" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -193,7 +193,8 @@
   <div class="folge">
 
     <!-- Belege (Regel 0b: auf Fassung A folgt die gespiegelte Art, mit eigener Fügung): was ein Besucher selbst prüfen kann.
-         Links das Zertifikat für Teilnehmer als Blatt (das Muster zu Modul 1, unverändert aus dem Bestand der alten Website; ihre Ansage vom 07.12.2026) und darunter die Zulassung des Trägers nach AZAV.
+         Links das Zertifikat für Teilnehmer als Blatt (das Muster zu Modul 1; ihre Ansage vom 07.12.2026; seit 08.12.2026 aus der korrigierten Vorlage erzeugt, Projekt/Zertifikate/muster_bauen.py) und darunter die Zulassung des Trägers nach AZAV.
+         Das Blatt ist seit 08.12.2026 ein Link zum Zertifikat mit eigenem Namen auf der Seite Schulungen (Regel 0g.3; die Zeile "Mit Ihrem Namen ansehen" ist eine Arbeitsfassung).
          Das sind zwei verschiedene Zertifikate: Das Blatt bekommt ein Teilnehmer, die Angaben darunter gehören zur Urkunde der TÜV NORD CERT für CITECH. Rechts das Bild mit dem Titel oben rechts;
          die Bewertung bei Google schwebt unten rechts auf dem Bild. Die Angaben zur AZAV sind echt (Projekt/PROJEKT.md, Abschnitt 1).
          Der Wert der Bewertung ist ein Platzhalter (X,X): Zahlen erst, wenn sie sie nennt; gezeigt wird später ein gespeicherter Wert, nichts wird beim Besuch von Google geladen. -->
@@ -203,7 +204,7 @@
         <a class="bewertung" href="#"><span class="sterne" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg><svg viewBox="0 0 16 16" fill="currentColor"><use href="#stern"/></svg></span><span class="wert">X,X</span><span class="text">Lorem ipsum dolor sit</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
       </div>
       <div class="zellen beleg hoch">
-        <div class="zelle dokument"><img src="assets/zertifikat-muster.jpg" alt="Muster des Zertifikats für Teilnehmer: Modul 1, KI-Anwender" loading="lazy" decoding="async"></div>
+        <a class="zelle dokument" href="schulungen.html#zertifikat"><img src="assets/zertifikat-muster.jpg" alt="Muster des Zertifikats für Teilnehmer: Modul 1, KI-Anwender" loading="lazy" decoding="async"><strong>Mit Ihrem Namen ansehen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
         <a class="zelle" href="#"><span class="vorzeile">TÜV NORD CERT</span><strong>AZAV</strong><span class="text">Zertifikat 44&nbsp;727&nbsp;251914<br>gültig bis 28.12.2030</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
       </div>
     </div></section>

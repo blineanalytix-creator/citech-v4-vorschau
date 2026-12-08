@@ -1,0 +1,22 @@
+/* CITECH AI · zertifikat.css (08.12.2026)
+   Das Musterzertifikat mit dem eigenen Namen (ihre Aufgabe aus der Analyse: Besucher geben ihren Namen ein und sehen, wie ihr Zertifikat aussehen könnte).
+   Das Blatt ist ein Bild ohne Namenszeile (assets/zertifikat-muster-ohne-name.jpg, erzeugt von Projekt/Zertifikate/muster_bauen.py); den Namen setzt js/zertifikat.js als Text darüber.
+
+   Schutz vor Missbrauch (ihr Wunsch vom 08.12.2026). Einen Screenshot kann keine Website verhindern; geschützt ist das Muster dadurch, dass es als Dokument nicht taugt:
+     - der Schriftzug MUSTER ist ins Bild eingerechnet und scheint durch den Namen (mix-blend-mode), er lässt sich nicht abschalten
+     - Geburtsdatum, Ort, Zeitraum und Ausstellungsdatum bleiben Platzhalter, es gibt keine Unterschrift
+     - das Bild ist klein gerechnet (720 Pixel breit), die Vorlage ohne MUSTER liegt nie auf dem Server
+     - kein Herunterladen, kein Ziehen, kein Rechtsklick auf dem Blatt, beim Drucken bleibt es leer
+   Der Name bleibt im Browser: Er wird nicht gespeichert und nicht übertragen.
+
+   Maße: Anteile des Blatts (1cqw = 1 % seiner Breite), abgelesen aus der Vorlage (A4, 595,32 × 841,92 Punkt): Namenszeile von 31,55 % bis 36,42 % der Höhe, Schrift 30 Punkt = 5,04 % der Breite. */
+
+@font-face { font-family: "Manrope"; src: url("../fonts/Manrope-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }   /* die Schrift der Vorlage; frei (SIL Open Font License, fonts/OFL-Manrope.txt), selbst gehostet */
+
+.zertifikat { position: relative; container-type: inline-size; aspect-ratio: 720 / 1018; overflow: hidden; background: #fff; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.zertifikat img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.zertifikat .name { position: absolute; left: 6%; right: 6%; top: 31.55%; height: 4.87%; display: flex; align-items: center; justify-content: center; margin: 0; mix-blend-mode: multiply; }
+.zertifikat .name span { font: 700 calc(5.04cqw * var(--kleiner, 1))/1.366 "Manrope", var(--titel); color: #0094BD; white-space: nowrap; }   /* --kleiner setzt das Skript, wenn ein langer Name sonst nicht aufs Blatt passt */
+.zertifikat .name.leer span { background: #E1F5FB; }   /* der Platzhalter ist wie in der Vorlage hinterlegt, ein eingetragener Name nicht */
+
+@media print { .zertifikat { visibility: hidden; } }

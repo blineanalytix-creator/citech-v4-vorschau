@@ -13,23 +13,27 @@
     2 Module          wie Fassung A: Bild links mit dem Titel in der Aussparung oben links, rechts die drei Module, jedes so hoch, wie es lang ist;
                       die helle Karte des KI-Managers (alle drei Module) schwebt unten rechts auf dem Bild, direkt neben den dreien
     3 Schulungsraum   unverändert (bestätigt am 06.12.2026, wartet auf die Kamerafahrt als Video)
-    4 Förderung       Fassung A gespiegelt: links die drei Wege der Förderung als Liste, darunter die helle Karte mit Satz und Link, die ins Bild ragt; Titel oben rechts
-    5 Abschluss       ruhiges Video über die ganze Breite, unten in der Mitte eine Aussparung mit der Frage und dem Knopf
+    4 Zertifikat      seit 08.12.2026 (ihr "ja gerne so umsetzen"): Bild über die ganze Breite, links schwebt das Musterzertifikat, auf dem der eigene Name erscheint;
+                      unten rechts die Aussparung mit Titel, Aufforderung und Feld; der Knopf zum Erstgespräch in einer dunklen Karte beim Blatt (css/zertifikat.css, js/zertifikat.js)
+    5 Förderung       Fassung A gespiegelt: links die drei Wege der Förderung als Liste, darunter die helle Karte mit Satz und Link, die ins Bild ragt; Titel oben rechts
+    6 Abschluss       ruhiges Video über die ganze Breite, unten in der Mitte eine Aussparung mit der Frage und dem Knopf
   Echt sind (bestätigt am 06.12.2026): Titel und Satz des Auftakts, Namen, Kurztitel und Dauer der Module, der Satz zum KI-Manager, die Stationen des Raums,
-  Titel, Satz und Liste der Förderung. Die Titel von Modulen, Raum und Abschluss sind vorläufig ("wird nochmal gegenkorrigiert werden müssen").
+  Titel, Satz und Liste der Förderung, der Titel des Zertifikats (von ihr gewählt am 08.12.2026). Die Titel von Modulen, Raum und Abschluss sind vorläufig ("wird nochmal gegenkorrigiert werden müssen").
   Bilder und Video sind Platzhalter. Als Arbeitsstand von ihr bestätigt am 07.12.2026 (Version 69, ihr "ja").
 -->
-<link rel="stylesheet" href="css/grund.css?v=92">
-<link rel="stylesheet" href="css/leiste.css?v=92">
-<link rel="stylesheet" href="css/bausteine.css?v=92">
-<link rel="stylesheet" href="css/schulungen.css?v=92">
+<link rel="stylesheet" href="css/grund.css?v=93">
+<link rel="stylesheet" href="css/leiste.css?v=93">
+<link rel="stylesheet" href="css/bausteine.css?v=93">
+<link rel="stylesheet" href="css/schulungen.css?v=93">
+<link rel="stylesheet" href="css/zertifikat.css?v=93">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=92" defer blocking="render"></script>
-<script src="js/leiste.js?v=92" defer blocking="render"></script>
-<script src="js/raum.js?v=92" defer blocking="render"></script>
-<script src="js/bausteine.js?v=92" defer></script>
-<script src="js/besuche.js?v=92" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=93" defer blocking="render"></script>
+<script src="js/leiste.js?v=93" defer blocking="render"></script>
+<script src="js/raum.js?v=93" defer blocking="render"></script>
+<script src="js/bausteine.js?v=93" defer></script>
+<script src="js/zertifikat.js?v=93" defer></script>
+<script src="js/besuche.js?v=93" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -177,7 +181,36 @@
       </div>
     </section>
 
-    <!-- Bildschirm 4, Förderung (Fassung A gespiegelt): das Bild rechts mit dem Titel in der Aussparung oben rechts. Links die drei Wege der Förderung als Liste
+    <!-- Bildschirm 4, das Zertifikat mit eigenem Namen (08.12.2026; Anordnung von ihr bestätigt: "ja gerne so umsetzen"). Ziel des Musters im Bildschirm Belege der Startseite (#zertifikat).
+         Besucher tippen ihren Namen ins Feld, er erscheint auf dem Musterzertifikat (js/zertifikat.js). Der Name bleibt im Browser. Das Blatt ist ein Bild mit eingerechnetem MUSTER
+         (Regel 0f: Die Vorlagen ohne MUSTER gehen nie online). Der Knopf zum Erstgespräch steht mit Absicht nicht beim Feld, sondern in der Karte beim Blatt (Regeln 0e.7 und 0g).
+         Echt: der Titel (von ihr gewählt am 08.12.2026), die Aufforderung, der Knopf. Arbeitsfassung: der Satz unter dem Feld. Lorem ipsum: der Satz in der Karte
+         (dort sollen die zwei Nutzen stehen: Bewerbung und Nachweis im Betrieb). PLATZHALTERBILD. -->
+    <section class="block schirm" id="zertifikat"><div class="ansicht ganz urkunde">
+      <div class="form"><img src="assets/platzhalter-menue-3.webp" alt="" loading="lazy" decoding="async">
+        <div class="blatt">
+          <div class="zertifikat" data-feld="zert-name">
+            <img src="assets/zertifikat-muster-ohne-name.jpg" alt="Muster des Zertifikats für Teilnehmer, Modul 1, KI-Anwender. Der Schriftzug MUSTER liegt über dem ganzen Blatt." draggable="false" loading="lazy" decoding="async">
+            <p class="name leer" aria-live="polite"><span>«Vorname Nachname»</span></p>
+          </div>
+        </div>
+        <div class="naechster">
+          <p>Lorem ipsum dolor sit amet consectetur.</p>
+          <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+        </div>
+      </div>
+      <div class="ecke unten-rechts eintrag">
+        <h2><span class="zeile">So sieht es aus,</span> <span class="zeile">wenn Sie es <span class="um">geschafft haben</span></span></h2>
+        <p class="text">Tragen Sie Ihren Namen ein.</p>
+        <div class="textfeld">
+          <label class="nur-vorlesen" for="zert-name">Ihr Vor- und Nachname</label>
+          <input id="zert-name" type="text" placeholder="Ihr Vor- und Nachname" autocomplete="off" autocapitalize="words" spellcheck="false">
+        </div>
+        <p class="klein">Ihr Name bleibt in Ihrem Browser. Er wird nicht gespeichert und nicht übertragen.</p>
+      </div>
+    </div></section>
+
+    <!-- Bildschirm 5, Förderung (Fassung A gespiegelt): das Bild rechts mit dem Titel in der Aussparung oben rechts. Links die drei Wege der Förderung als Liste
          (nicht anklickbar), darunter die Karte in der umgekehrten Farbe mit dem Satz und dem Link; sie ragt unten links ins Bild (ihr Wunsch vom 06.12.2026: nicht durchgehend dunkel).
          Texte aus dem Handout, bestätigt am 06.12.2026. Mit Absicht ohne Prozentzahlen: Förderaussagen sind heikel (RECHT-KRITISCH.md, Punkt 5). Ziel des Links: noch offen (Parkplatz). -->
     <section class="block schirm"><div class="ansicht gespiegelt foerder">
@@ -196,7 +229,7 @@
       </div>
     </div></section>
 
-    <!-- Bildschirm 5, Abschluss (ruhiges Video, Regel 0b): das Video über die ganze Breite, unten in der Mitte eine Aussparung mit der Frage und dem Knopf zum Erstgespräch.
+    <!-- Bildschirm 6, Abschluss (ruhiges Video, Regel 0b): das Video über die ganze Breite, unten in der Mitte eine Aussparung mit der Frage und dem Knopf zum Erstgespräch.
          PLATZHALTER: Video aus der Startseite. Titel von ihr am 06.12.2026 gewählt, aber ausdrücklich vorläufig ("wird nochmal gegenkorrigiert werden müssen"). -->
     <section class="block schirm"><div class="ansicht ganz abschluss">
       <div class="form">
