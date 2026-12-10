@@ -319,6 +319,29 @@ html.hell .zellen.module .mass b { color: inherit; }
                      display: flex; flex-direction: column; justify-content: center; }
 .ansicht.gespiegelt > .punkte { right: auto; left: 0; }
 .ansicht > .punkte li { padding: min(1.4cqw, 2.4cqh) 0; }
+/* Förderung (10.12.2026, ihre Wahl aus Vorschaubildern): Stichworte und Sätze der Liste wachsen in großen Fenstern mit. Unter etwa 1530 Pixel Breite bleiben die festen
+   Größen, sonst stößt die Liste an die Karte. In der Karte (Fassung C) steht links die Aussage groß mit dem Satz dazu, rechts der Link als gefüllter Kreis über seinem Wort.
+   Die ganze Karte ist anklickbar (::after des Links liegt über ihr). Der Kreis wird nie höher als gut ein Drittel der Karte. */
+.ansicht.foerder > .punkte strong { font-size: max(var(--gr-kartentitel), min(1.4cqw, 2.7cqh)); }   /* cqh: In niedrigen Fenstern wächst die Schrift weniger, die Liste braucht ihre Höhe */
+.ansicht.foerder > .punkte li { font-size: max(var(--gr-text), min(1.08cqw, 2.08cqh)); }
+.ansicht.foerder .blickfang { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2.6cqw; padding: 1.9cqw 2.6cqw 1.9cqw 2.1cqw; }
+.ansicht.foerder .blickfang p { margin: 0; }
+.ansicht.foerder .blickfang strong { display: block; font-size: max(var(--gr-kartentitel), 1.55cqw); line-height: 1.18; }
+.ansicht.foerder .blickfang .text { display: block; margin-top: .7cqw; font-size: max(var(--gr-text), 1.08cqw); }
+.ansicht.foerder .blickfang .weiter { flex-direction: column-reverse; gap: .9cqw; margin: 0; font-size: max(var(--gr-text), 1.05cqw); }
+.ansicht.foerder .blickfang .weiter::after { content: ""; position: absolute; inset: 0; border-radius: var(--rund); }
+.ansicht.foerder .blickfang .weiter .kreis { height: min(max(5.4cqw, 64px), var(--fang-h) * .36); background: var(--schrift); color: var(--gegen); box-shadow: inset 0 0 0 1.5px var(--schrift); }
+.ansicht.foerder .blickfang .weiter .kreis svg { width: 30%; height: 30%; }
+/* Niedrige Fenster (Laptop mit Browserleisten, zum Beispiel 1536 x 730 oder 1366 x 650): Die Karte wird flacher und trägt nur die Aussage, die Liste rückt enger.
+   Vorher ragte die Liste dort oben aus dem Bildschirm und unten in die Karte (gemessen am 10.12.2026). Noch niedriger: nur die Stichworte der Liste. */
+@container (max-height: 720px) or (min-aspect-ratio: 17/8) {
+  .ansicht.foerder { --fang-h: max(22cqh, 11.5cqw, 150px); }
+  .ansicht.foerder .blickfang .text { display: none; }
+  .ansicht.foerder > .punkte li { padding: min(1.2cqw, 1.7cqh) 0; }
+}
+@container (max-height: 585px) {
+  .ansicht.foerder > .punkte span { display: none; }
+}
 /* Prüfzeichen der TÜV NORD CERT (10.12.2026, ihre Wahl aus vier Vorschaubildern): eine kleine Karte unten rechts auf dem Bild der Förderung.
    Vorgaben des TÜV (Guideline im Ordner "TÜV Logo"): Die Datei bleibt, wie sie ist. Am Bild selbst deshalb keine Rundung, kein Rahmen, kein Schatten, kein Filter,
    nichts beschnitten oder verzerrt, in Hell und Dunkel dieselbe Datei. Die weiße Platte gehört zur Karte, nicht zum Zeichen: Sie hält es auf jedem Grund abgrenzbar.
@@ -418,6 +441,8 @@ html.hell .zellen.module .mass b { color: inherit; }
   .ansicht.module > .blickfang .text { display: none; }
   .ansicht.foerder { --fang-h: max(34cqh, 100px); }   /* die Karte trägt hier nur den Link, die Liste nur die Stichworte */
   .ansicht.foerder .blickfang p, .ansicht > .punkte span { display: none; }
+  .ansicht.foerder .blickfang { display: flex; padding: 1cqw 1.8cqw; }
+  .ansicht.foerder .blickfang .weiter { flex-direction: row; justify-content: space-between; align-self: stretch; }
   .ansicht > .punkte li { padding: .5cqw 0; }
   .blickfang .weiter { margin-top: 0; }
   .form > .bewertung { padding: 1cqw 1.4cqw; }
@@ -434,6 +459,7 @@ html.hell .zellen.module .mass b { color: inherit; }
   .zellen.versatz .text { display: none; }
   .zellen.module .text { display: none; }
   .ansicht.foerder { --fang-h: max(30cqh, 180px); }   /* 15cqw wäre hier zu hoch: Die Liste darüber hätte keinen Platz */
+  .ansicht.foerder .blickfang .text { display: none; }   /* neben dem Kreis ist in der niedrigen Karte nur Platz für die Aussage */
   .ansicht > .punkte span { display: none; }
   .ansicht.beleg { --spalte: 24cqw; }   /* das Blatt richtet sich nach der Höhe; eine breitere Spalte bliebe neben Blatt und Zeile leer */
   .zelle.dokument { flex-direction: row; justify-content: flex-start; align-items: flex-end; gap: 1.6cqw; }   /* hier steht die Zeile neben dem Blatt: Darunter nähme sie ihm zu viel von der geringen Höhe */
@@ -452,6 +478,7 @@ a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewer
   a.reihe:hover, a.zelle:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
   a.blickfang:hover, a.bewertung:hover { transform: translate3d(0, -.5cqw, 0); }   /* die Karte auf dem Bild hebt sich nur; ihren Schatten hat sie schon */
   a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, a.bewertung:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .klappen summary:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
+  .ansicht.foerder .blickfang .weiter:hover .kreis { background-color: transparent; color: var(--schrift); }   /* der gefüllte Kreis wird zum Ring: die Antwort auf den Zeiger, umgekehrt zu den übrigen Kreisen */
   a.reihe:active, a.zelle:active, a.blickfang:active, a.bewertung:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
 }
 
@@ -603,6 +630,10 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .form > .zulassung { left: 3.4cqw; right: 3.4cqw; bottom: 3.4cqw; width: auto; gap: 3.4cqw; padding: 2.6cqw 4cqw 2.6cqw 2.6cqw; }
   .form .zulassung img { width: 72px; height: 72px; }
   .blickfang .weiter { margin-top: 5cqw; }
+  .ansicht.foerder .blickfang { position: relative; display: flex; padding: var(--luft-innen); }   /* relative: Die Fläche des Links (::after) richtet sich an der Karte aus */
+  .ansicht.foerder .blickfang .text { margin-top: 2.6cqw; }
+  .ansicht.foerder .blickfang .weiter { flex-direction: row; justify-content: space-between; align-self: stretch; margin-top: 6cqw; font-size: 5cqw; }
+  .ansicht.foerder .blickfang .weiter .kreis { height: 56px; }
   .schirm .ansicht.abschluss > .form { height: 124cqw; }
   /* Am Handy eine Karte auf dem Video, ringsum mit Abstand: Als Aussparung am unteren Rand ließ sie links und rechts nur 15 Pixel Bild stehen (Spitzen, siehe oben) */
   .unten-mitte { left: 4cqw; right: 4cqw; bottom: 4cqw; width: auto; padding: 5cqw; border-radius: var(--rund); }
