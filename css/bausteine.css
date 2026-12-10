@@ -300,6 +300,15 @@ html { --karten-fuge: 1.4vw; }
                      display: flex; flex-direction: column; justify-content: center; }
 .ansicht.gespiegelt > .punkte { right: auto; left: 0; }
 .ansicht > .punkte li { padding: min(1.4cqw, 2.4cqh) 0; }
+/* Prüfzeichen der TÜV NORD CERT (10.12.2026, ihre Wahl aus vier Vorschaubildern): eine kleine Karte unten rechts auf dem Bild der Förderung.
+   Vorgaben des TÜV (Guideline im Ordner "TÜV Logo"): Die Datei bleibt, wie sie ist. Am Bild selbst deshalb keine Rundung, kein Rahmen, kein Schatten, kein Filter,
+   nichts beschnitten oder verzerrt, in Hell und Dunkel dieselbe Datei. Die weiße Platte gehört zur Karte, nicht zum Zeichen: Sie hält es auf jedem Grund abgrenzbar.
+   Feste Pixel: Die Datei ist 284 Pixel breit, größer als 142 würde sie auf dichten Bildschirmen unscharf. */
+.form > .zulassung { position: absolute; right: 1.6cqw; bottom: 1.6cqw; display: flex; align-items: center; gap: 16px; box-sizing: border-box; width: 348px; padding: 12px 20px 12px 12px;
+                     border-radius: var(--rund); background: var(--flaeche); color: var(--schrift); box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* Schatten wie bei den übrigen Karten auf einem Bild */
+.zulassung .platte { flex: none; padding: 8px; border-radius: 12px; background: #fff; }
+.form .zulassung img { position: static; width: 96px; height: 96px; border-radius: 0; object-fit: fill; }
+.zulassung p { margin: 0; font: 400 var(--gr-klein)/1.4 var(--lese); }
 .blickfang .weiter { margin-top: min(1.6cqw, 2.6cqh); }
 .unten-mitte { bottom: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; padding: 1.8cqw 2.6cqw 0; border-radius: var(--rund) var(--rund) 0 0; text-align: center; }
 .unten-mitte::before { right: 100%; bottom: 0; --mitte: 0 0; }
@@ -567,6 +576,8 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .blickfang > .kreis { right: 4cqw; top: 4cqw; height: 40px; }
   .ansicht > .punkte, .ansicht.gespiegelt > .punkte { position: static; width: auto; }
   .ansicht > .punkte li { padding: 5cqw 0; }
+  .form > .zulassung { left: 3.4cqw; right: 3.4cqw; bottom: 3.4cqw; width: auto; gap: 3.4cqw; padding: 2.6cqw 4cqw 2.6cqw 2.6cqw; }
+  .form .zulassung img { width: 72px; height: 72px; }
   .blickfang .weiter { margin-top: 5cqw; }
   .schirm .ansicht.abschluss > .form { height: 124cqw; }
   /* Am Handy eine Karte auf dem Video, ringsum mit Abstand: Als Aussparung am unteren Rand ließ sie links und rechts nur 15 Pixel Bild stehen (Spitzen, siehe oben) */
