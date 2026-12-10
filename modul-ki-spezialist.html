@@ -20,16 +20,16 @@
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin, "Nächster Start" ist eine Arbeitsfassung.
   Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=119">
-<link rel="stylesheet" href="css/leiste.css?v=119">
-<link rel="stylesheet" href="css/bausteine.css?v=119">
+<link rel="stylesheet" href="css/grund.css?v=120">
+<link rel="stylesheet" href="css/leiste.css?v=120">
+<link rel="stylesheet" href="css/bausteine.css?v=120">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=119" defer blocking="render"></script>
-<script src="js/leiste.js?v=119" defer blocking="render"></script>
-<script src="js/fuss.js?v=119" defer></script>
-<script src="js/bausteine.js?v=119" defer></script>
-<script src="js/besuche.js?v=119" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=120" defer blocking="render"></script>
+<script src="js/leiste.js?v=120" defer blocking="render"></script>
+<script src="js/fuss.js?v=120" defer></script>
+<script src="js/bausteine.js?v=120" defer></script>
+<script src="js/besuche.js?v=120" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -37,6 +37,7 @@
   <defs>
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
     <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
     <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
     <!-- Zeichen der Bereiche in der Leiste unten am Handy (data-zeichen an den Wörtern der Leiste und an der Aktion) -->
@@ -121,22 +122,24 @@
       </header>
 
       <!-- Bildschirm 1, Auftakt: links das Foto mit der Nummer und dem Namen des Moduls oben links in der Aussparung; unten links schwebt die Karte mit dem Kurzsatz
-           und dem Knopf zum Erstgespräch auf dem Foto. Rechts eine schmale Säule: zwei Vorschaubilder und dazwischen die Dauer. -->
+           und dem Knopf zum Erstgespräch auf dem Foto. Rechts eine schmale Säule: ein Vorschaubild, die Dauer und das Feld mit dem Link zum Lehrplan.
+           Zeile, Satz und Knopf der Karte von ihr gewählt am 10.12.2026 (Projekt/HOOKS-STARTSEITE.md). -->
       <section class="ansicht mit-saeule">
         <div class="form"><img src="assets/platzhalter-raum-2.webp" alt="" decoding="async">
           <div class="ecke oben-links">
             <p class="vorzeile">Modul 2</p>
             <h1><span class="zeile">KI-Spezialist</span></h1>
           </div>
-          <div class="blickfang umgekehrt unten">
-            <strong>Eigene KI-Bausteine bauen und verbinden</strong>
-            <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+          <div class="blickfang umgekehrt unten pitch">
+            <strong>Lösungen bauen, die im Haus bleiben</strong>
+            <span class="dazu">ein Chatbot für die eigenen Unterlagen oder eine Bilderkennung für die Qualitätskontrolle.</span>
+            <a class="knopf" href="erstgespraech.html">Meine Lösung planen <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
           </div>
         </div>
         <ul class="zellen saeule hoch">
           <li class="zelle vorschau"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></li>
           <li class="zelle"><strong class="wert">20</strong><span class="text">Werktage</span></li>
-          <li class="zelle vorschau"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></li>
+          <li class="zelle lehrplan"><a class="weiter lehr" href="#lehrplan">Lehrplan ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-runter"/></svg></span></a></li>
         </ul>
       </section>
     </div>
@@ -164,7 +167,7 @@
 
     <!-- Bildschirm 3, Lehrplan: das Foto steht in der Mitte, der Titel unten links in der Aussparung. Links und rechts je zwei Felder, über Kreuz groß und klein
          (Haken statt Pfeil: nicht anklickbar). Das Feld unten rechts ist der eine helle Punkt. -->
-    <section class="block schirm"><div class="ansicht mitte">
+    <section class="block schirm" id="lehrplan"><div class="ansicht mitte">
       <div class="form"><img src="assets/platzhalter-raum-1-hoch.webp" alt="" loading="lazy" decoding="async">
         <div class="ecke unten-links"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">hier lernt</span></h2></div>
       </div>

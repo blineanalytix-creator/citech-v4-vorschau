@@ -51,10 +51,14 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 /* ---------- 3. Erster Bildschirm ---------- */
 .auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: 39cqw 1fr; gap: 3cqw; }
 .auftakt-text { align-self: center; }
-.auftakt .vorzeile { margin: 0 0 1cqw; max-width: none; font: 600 var(--gr-text)/1.2 var(--lese); }   /* kurze Zeile über dem Titel, etwa "Modul 1, KI-Anwender": Die Nummer steht nie im Titel */
+.auftakt .vorzeile { margin: 0 0 1cqw; max-width: none; font: 600 max(21px, 1.5cqw)/1.2 var(--lese); }   /* kurze Zeile über dem Titel, etwa "Modul 1, KI-Anwender": Die Nummer steht nie im Titel */
 .auftakt h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
 .auftakt p { margin-top: min(2.2cqw, 4.4cqh); max-width: 30cqw; font: 400 var(--gr-text)/1.5 var(--lese); text-wrap: balance; }
-.auftakt-bild { position: relative; overflow: hidden; border-radius: var(--rund); }
+/* Zeile und Satz unter dem Namen eines Moduls (10.12.2026): .pitch sagt groß, für wen das Modul ist, .dazu darunter, was man dort lernt. Dieselben Namen in der Karte (.blickfang.pitch) */
+.auftakt .pitch { max-width: 32cqw; font: 600 max(var(--gr-kartentitel), 1.5cqw)/1.22 var(--titel); letter-spacing: -.02em; }
+.auftakt .dazu { margin-top: .8cqw; font-size: max(var(--gr-text), 1.08cqw); line-height: 1.45; }
+.auftakt-bild { position: relative; }
+.auftakt-bild img { border-radius: var(--rund); }   /* die Rundung am Bild, nicht am Rahmen (wie bei .form): Der Rahmen schnitt den Kreis des Links in der Aussparung unten rechts an (gefunden am 10.12.2026) */
 /* gespiegelt: das Bild links, die Aussage rechts (ihr Wunsch vom 06.12.2026: mehr Varianz zwischen gleich gebauten Seiten). Am Handy bleibt die Reihenfolge Aussage, dann Bild. */
 .auftakt.gespiegelt { grid-template-columns: 1fr 39cqw; }
 .auftakt.gespiegelt .auftakt-bild { order: -1; }
@@ -100,6 +104,9 @@ html { --karten-fuge: 1.4vw; }
 .schirm { position: relative; container-type: size; height: max(34vw, calc(100svh - 2.8vw)); background: var(--flach); }
 .schirm.hoeher { height: max(41vw, calc(100svh - 2.8vw)); }   /* für Bildschirme mit viel Inhalt in der Aussparung (Newsletter): Im flachen Fenster bleibt so über dem Text ein Streifen Bild stehen */   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
 .karte.flach { background: var(--flach); }
+/* Der Schein der Leiste endet hier über dem Inhalt (bei 14 Prozent der Höhe beginnt die Ansicht): Aussparungen am oberen Bildrand haben die glatte Farbe --flach
+   und standen sonst als dunkle Kante im Licht (ihr Fund am 10.12.2026 bei "Module 1 bis 3") */
+.karte.flach > .himmel { background: radial-gradient(58% 14% at 50% 0%, rgba(38, 74, 102, .78) 0%, rgba(22, 44, 64, .34) 50%, rgba(10, 20, 30, 0) 100%); }
 .ansicht { --spalte: 20cqw;     /* Breite der Spalte mit den Zeilen */
            --fuge: 2cqw;        /* Abstand zwischen Bild und Spalte */
            --luft: 1.2cqw;      /* Abstand zwischen Bild und Karte */
@@ -112,6 +119,7 @@ html { --karten-fuge: 1.4vw; }
 .ansicht h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
 .ansicht h2 { font-size: min(var(--gr-titel), 8.6cqh); }
 .ansicht .vorzeile { margin: 0 0 .6cqw; font: 600 var(--gr-text)/1.2 var(--lese); }   /* etwa "Modul 1": Die Nummer steht nie im Titel und nie mit Doppelpunkt */
+.ansicht .ecke .vorzeile { font-size: max(21px, 1.5cqw); }   /* über dem Namen eines Moduls größer: "Modul 1" war ihr neben dem großen Namen "viel zu klein" (10.12.2026) */
 
 .form { position: absolute; top: 0; bottom: 0; left: 0; right: calc(var(--spalte) + var(--fuge)); }
 .ansicht.gespiegelt > .form { left: calc(var(--spalte) + var(--fuge)); right: 0; }
@@ -137,6 +145,8 @@ html { --karten-fuge: 1.4vw; }
 .blickfang strong { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; text-wrap: balance; }
 .blickfang .wert { margin-top: .4cqw; font: 600 var(--gr-seitentitel)/1 var(--titel); letter-spacing: -.04em; }
 .blickfang .text { font: 400 var(--gr-text)/1.45 var(--lese); }
+.blickfang.pitch strong { font-size: max(var(--gr-kartentitel), 1.5cqw); line-height: 1.18; }   /* die Karte im ersten Bildschirm einer Modulseite: Zeile, Satz, Hauptknopf */
+.blickfang .dazu { display: block; margin-top: .7cqw; font: 400 max(var(--gr-text), 1.08cqw)/1.4 var(--lese); }
 .blickfang .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }   /* flex: none: Der Knopf wird nie gestaucht */
 /* Video in der Form: der Knopf zum Anhalten unten links im Bild, in beiden Modi hell auf dem dunklen Video */
 .form .video-halt { right: auto; left: 1.4cqw; bottom: 1.4cqw; color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); }
@@ -189,7 +199,7 @@ html { --karten-fuge: 1.4vw; }
 .zellen.saeule { grid-template: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.oben-gross { grid-template: minmax(0, 1.5fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.unten-gross { grid-template: minmax(0, 1fr) minmax(0, 1.5fr) / minmax(0, 1fr); }
-.zellen:is(.saeule, .oben-gross, .unten-gross, .treppe, .versatz, .module, .beleg) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
+.zellen:is(.saeule, .oben-gross, .unten-gross, .versatz, .module, .beleg) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
 .ansicht.mitte { --spalte: 21cqw; --fuge: var(--luft); }
 .ansicht.mitte > .form { left: calc(var(--spalte) + var(--fuge)); }
 .ansicht.mitte > .zellen.links { right: auto; left: 0; }
@@ -213,8 +223,8 @@ html { --karten-fuge: 1.4vw; }
 
 /* Weitere Anordnungen (07.12.2026, Modul 3, zwei Fassungen zum Vergleich: ohne und mit der Anordnung aus ihrer Ideen-Datei).
    Sie wählte die Fassung mit der Idee und dazu den Video-Bildschirm (.ecke.oben-mitte) aus der Fassung ohne Idee; die liegt im Archiv (modul-ki-projektleiter-ohne-idee.html).
-   ohne die Idee (Treppe, Versatz und Tafel mit .termine nutzt seit 07.12.2026 der KI-Manager, modul-ki-manager.html):
-     .ansicht.ueberlappt mit .zellen.treppe   das Bild steht oben, drei Felder verschiedener Höhe stehen vor seiner Unterkante und ragen darunter heraus
+   ohne die Idee (Versatz und Tafel mit .termine nutzt seit 07.12.2026 der KI-Manager, modul-ki-manager.html; die Treppe aus drei Feldern ersetzt dort seit 10.12.2026 die Karte .gesamt):
+     .ansicht.ueberlappt mit .gesamt          das Bild steht oben, eine helle Karte steht vor seiner Unterkante und ragt darunter heraus
      .ansicht.versetzt mit .zellen.versatz    drei Felder rechts, jedes ein Stück weiter eingerückt; sie liegen über dem rechten Rand des Bilds
      .ecke.oben-mitte                         eine Aussparung oben in der Mitte (Kerbe) für den Titel
      .ansicht.halb mit .blickfang.tafel       das Bild links, rechts eine große Karte in der umgekehrten Farbe über die ganze Höhe (.termine: Liste von Terminen darin)
@@ -247,15 +257,33 @@ html { --karten-fuge: 1.4vw; }
 .zelle .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }
 .ansicht.ueberlappt { --ueber: 13cqh; }   /* so weit ragen die Felder unter dem Bild heraus */
 .ansicht.ueberlappt > .form { bottom: var(--ueber); }
-.zellen.treppe { top: auto; bottom: 0; left: 3cqw; right: 3cqw; width: auto; height: 38cqh; align-items: end;
-                 grid-template: minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, 1fr); }
-.zellen.treppe > .zelle { height: 100%; }
-.zellen.treppe > :nth-child(2) { height: 62%; }
-.zellen.treppe > :nth-child(3) { height: 82%; }
+/* Der KI-Manager als Rechnung (.gesamt; ihre Wahl vom 10.12.2026 aus vier Darstellungen): eine helle Karte vor der Unterkante des Bilds. Links Zeile, Satz, Hauptknopf
+   und "Lehrplan ansehen", rechts die drei Module als Liste mit Summenstrich. So ist zu sehen, dass der KI-Manager kein viertes Modul ist, sondern die drei zusammen
+   (ihre Worte: "Menschen brauchen halt visuelle Hinweise"). Die Farben kommen von .umgekehrt. */
+.gesamt { position: absolute; left: 3cqw; bottom: 0; z-index: 1; box-sizing: border-box; width: max(58cqw, 620px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 3.4cqw;
+          padding: 2cqw 2.2cqw; border-radius: var(--rund); box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
+.gesamt p { margin: 0; }
+.gesamt-kopf { display: flex; flex-direction: column; justify-content: space-between; gap: 1.6cqw; }
+.gesamt-kopf strong { display: block; font: 600 max(var(--gr-kartentitel), 1.5cqw)/1.18 var(--titel); letter-spacing: -.02em; }
+.gesamt-kopf .dazu { display: block; margin-top: .5cqw; font: 400 max(var(--gr-text), 1.08cqw)/1.4 var(--lese); }
+/* Knopf und Link sind gleich breit: Die Schrift des Links beginnt auf der Linie der Schrift im Knopf, sein Kreis steht unter dem Kreis des Knopfs
+   (ihr Einwand am 10.12.2026: "nicht bündig, sieht nicht gut aus") */
+.gesamt .wege { display: grid; align-self: flex-start; width: max-content; gap: min(1cqw, 1.8cqh); }
+.gesamt .wege .knopf { margin-top: 0; }
+.gesamt .wege .weiter { justify-content: space-between; margin-top: 0; padding: 0 .4cqw 0 1.2cqw; }
+.gesamt .wege .weiter .kreis { height: calc(max(5.6cqh, 48px) - .8cqw); }
+.gesamt-module { margin: 0; padding: 0; list-style: none; }
+.gesamt-module li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr) auto; align-items: baseline; column-gap: 1cqw; padding: .95cqw 0; border-top: 1px solid rgba(var(--schrift-rgb), .25); }
+.gesamt-module li:first-child { padding-top: 0; border-top: 0; }
+.gesamt-module .summe { padding-bottom: 0; border-top: 2px solid currentColor; }
+.gesamt-module .nr { font: 600 max(var(--gr-text), 1.08cqw)/1.2 var(--lese); }
+.gesamt-module strong { font: 600 max(var(--gr-kartentitel), 1.3cqw)/1.15 var(--titel); letter-spacing: -.02em; }
+.gesamt-module .tage { font: 400 max(var(--gr-text), 1.08cqw)/1.3 var(--lese); }
+.gesamt-module .summe strong { grid-column: 3; font-size: max(var(--gr-kartentitel), 1.5cqw); }
 /* Felder, die auf dem Bild liegen: deckend und mit Schatten (der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel) */
-.zellen:is(.treppe, .versatz) > .zelle { box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
-.zellen:is(.treppe, .versatz) > .zelle:not(.umgekehrt, .vorschau) { background: var(--flach); }
-.zellen:is(.treppe, .versatz) > .zelle:is(.umgekehrt, .vorschau) { box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
+.zellen.versatz > .zelle { box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
+.zellen.versatz > .zelle:not(.umgekehrt, .vorschau) { background: var(--flach); }
+.zellen.versatz > .zelle:is(.umgekehrt, .vorschau) { box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
 .ansicht.versetzt { --spalte: 24cqw; --fuge: 0px; }
 .zellen.versatz { top: 7cqh; bottom: 7cqh; width: 40cqw; grid-template: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.versatz > :nth-child(2) { margin-left: 5cqw; }
@@ -271,7 +299,17 @@ html { --karten-fuge: 1.4vw; }
 .termine { margin: 0; padding: 0; list-style: none; }
 .termine a { display: flex; align-items: center; justify-content: space-between; padding: 1cqw 0; border-top: 1px solid rgba(var(--schrift-rgb), .22); color: inherit;
              font: 600 var(--gr-kartentitel)/1.1 var(--titel); letter-spacing: -.02em; }
-.auftakt-bild .ecke .weiter { margin-top: 0; }
+.ecke .weiter { margin-top: 0; }
+/* "Lehrplan ansehen" im ersten Bildschirm jeder Modulseite (.weiter.lehr; ihr Wunsch vom 10.12.2026: auf allen Modulseiten, Kontur und Pfeil in Cyan, nicht gefüllt).
+   Die Schrift ist nur auf dunkler Fläche Cyan: Auf heller hat Cyan 1,6 : 1 (grund.css). Jede Seite stellt den Link an eine andere Stelle:
+   Modul 1 in einer Aussparung oben rechts, Modul 2 als Feld der Säule (.zelle.lehrplan), Modul 3 in der Aussparung unten rechts, KI-Manager unter dem Knopf (.gesamt). */
+.weiter.lehr { color: var(--prueflicht); }
+.weiter.lehr .kreis { color: var(--prueflicht); box-shadow: inset 0 0 0 2px var(--prueflicht); }
+html.hell .weiter.lehr, .umgekehrt .weiter.lehr { color: inherit; }
+html.hell .umgekehrt .weiter.lehr { color: var(--prueflicht); }
+.zelle.lehrplan { position: relative; justify-content: flex-end; }
+.zelle.lehrplan .weiter { flex-direction: column-reverse; align-items: flex-start; gap: 1cqw; margin: 0; }
+.zelle.lehrplan .weiter::after { content: ""; position: absolute; inset: 0; border-radius: var(--rund); }   /* das ganze Feld ist anklickbar */
 .klappen { position: absolute; right: 0; top: 0; bottom: 0; box-sizing: border-box; width: var(--spalte); display: flex; flex-direction: column; justify-content: center;
            padding: 1cqw 2.2cqw; border-radius: var(--rund); background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
 .klappen details + details { border-top: 1px solid var(--linie); }
@@ -478,6 +516,7 @@ a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewer
   a.blickfang:hover, a.bewertung:hover { transform: translate3d(0, -.5cqw, 0); }   /* die Karte auf dem Bild hebt sich nur; ihren Schatten hat sie schon */
   a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, a.bewertung:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .klappen summary:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
   .ansicht.foerder .blickfang .weiter:hover .kreis { background-color: transparent; color: var(--schrift); }   /* der gefüllte Kreis wird zum Ring: die Antwort auf den Zeiger, umgekehrt zu den übrigen Kreisen */
+  .weiter.lehr:hover .kreis { background-color: var(--prueflicht); color: var(--nacht); }
   a.reihe:active, a.zelle:active, a.blickfang:active, a.bewertung:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
 }
 
@@ -505,10 +544,13 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
 /* ---------- 6. Hochformat (Handy): alles in einer Spalte ---------- */
 @media (max-aspect-ratio: 1/1) {
   .karte, .block { --rund: 5cqw; }
+  .karte.flach > .himmel { background: radial-gradient(90% 12.5% at 50% 0%, rgba(24, 52, 74, .55) 0%, rgba(10, 20, 30, 0) 100%); }   /* endet über dem Inhalt, wie am Rechner */
   .auftakt { top: 13.5cqh; bottom: 3.4cqh; grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 7cqw; }
   .auftakt h1 { line-height: 1.07; }
   .auftakt p { margin-top: 4.5cqw; max-width: 100%; }
   .auftakt .vorzeile { margin: 0 0 2.6cqw; }
+  .auftakt .pitch, .auftakt .dazu { max-width: 100%; }
+  .auftakt .dazu { margin-top: 2.4cqw; }
   .auftakt.gespiegelt { grid-template-columns: 1fr; }
   .auftakt-bild, .auftakt.gespiegelt .auftakt-bild { order: 2; }
   .auftakt-bild img { position: absolute; inset: 0; }
@@ -557,6 +599,8 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .blickfang { padding: var(--luft-innen); }
   .blickfang .wert { margin-top: 1.4cqw; }
   .blickfang .knopf { margin-top: 4.4cqw; }
+  .blickfang .dazu { margin-top: 2cqw; }
+  .zelle.lehrplan .weiter { gap: 2.4cqw; font-size: var(--gr-klein); line-height: 1.2; }
   .form .video-halt { left: 3.4cqw; bottom: 3.4cqw; }
   /* Zellen: das Raster bleibt auch am Handy (zwei Spalten, Felder verschieden hoch), die Karte schwebt weiter auf dem Bild (Style Guide: Formensprache auch am Handy erhalten) */
   .zellen, .ansicht.gespiegelt > .zellen { position: static; width: auto; gap: var(--luft-karten); }
@@ -588,10 +632,24 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.band > .form { bottom: auto; }
   /* Modul 3. Treppe: die helle Karte liegt über der Unterkante des Bilds, darunter zwei Felder nebeneinander. Versatz: die Felder stehen unter dem Bild, jedes weiter eingerückt.
      Tafel, Liste zum Aufklappen und die drei Felder stehen unter dem Bild in voller Breite; das Zickzack wird eine Spalte aus vier verschieden hohen Feldern. */
-  .ansicht.ueberlappt > .form { bottom: auto; }
-  .zellen.treppe { position: relative; z-index: 1; height: auto; margin: -16cqw 3.4cqw 0; align-items: stretch; grid-template: "karte karte" auto "zahl bild" 30cqw / minmax(0, 1fr) minmax(0, 1.2fr); }
-  .zellen.treppe > .zelle, .zellen.treppe > :nth-child(2), .zellen.treppe > :nth-child(3) { height: auto; }
-  .zellen.treppe > :nth-child(1) { grid-area: karte; }
+  /* KI-Manager: Das Bild behält eine Mindesthöhe für den Titel, die Karte liegt über seiner Unterkante. In der Karte von oben nach unten: Zeile und Satz, die drei Module
+     mit Ziffer im Kreis (das Wort "Modul" entfällt, die Zeile wäre sonst zu breit), die Summe, Knopf und Link */
+  .ansicht.ueberlappt > .form { bottom: auto; min-height: 34cqw; }
+  .gesamt { position: relative; left: auto; width: auto; display: flex; flex-direction: column; gap: min(4.2cqw, 2.2cqh); margin: -10cqw 3.4cqw 0; padding: min(var(--luft-innen), 2.6cqh) var(--luft-innen); }   /* Abstände auch an der Höhe bemessen: Auf kurzen Handys (375 x 667) ragte die Karte sonst unten aus dem ersten Bildschirm */
+  .gesamt-kopf { display: contents; }
+  .gesamt-kopf > p { order: 1; }
+  .gesamt-module { order: 2; }
+  .gesamt .wege { order: 3; gap: min(3cqw, 1.55cqh); }
+  .gesamt-kopf strong { font-size: 5cqw; white-space: nowrap; }
+  .gesamt-kopf .dazu { margin-top: 1.6cqw; }
+  .gesamt .wege .weiter { padding: 0 1.4cqw 0 4cqw; }
+  .gesamt .wege .weiter .kreis { height: 40px; }
+  .gesamt-module li { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 3cqw; padding: min(2.1cqw, 1.1cqh) 0; }
+  .gesamt-module .nr, .gesamt-module .tage { font-size: var(--gr-klein); }
+  .gesamt-module .wort { display: none; }
+  .gesamt-module li:not(.summe) .nr { display: grid; place-items: center; width: 6.6cqw; height: 6.6cqw; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; line-height: 1; }
+  .gesamt-module strong { font-size: 4.6cqw; }
+  @container (max-height: 620px) { .gesamt { gap: 1.6cqh; } .gesamt-module li { padding: .8cqh 0; } }   /* kurze Handys (375 x 667, 360 x 640): engere Zeilen, damit die Karte im ersten Bildschirm bleibt */
   .zelle .knopf { margin-top: 4.4cqw; }
   .zellen.versatz { width: auto; grid-template-rows: minmax(32cqw, auto) minmax(17cqw, auto) minmax(17cqw, auto); }
   .zellen.versatz > :nth-child(2) { margin-left: 6cqw; }

@@ -21,16 +21,16 @@
   Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026).
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=119">
-<link rel="stylesheet" href="css/leiste.css?v=119">
-<link rel="stylesheet" href="css/bausteine.css?v=119">
+<link rel="stylesheet" href="css/grund.css?v=120">
+<link rel="stylesheet" href="css/leiste.css?v=120">
+<link rel="stylesheet" href="css/bausteine.css?v=120">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=119" defer blocking="render"></script>
-<script src="js/leiste.js?v=119" defer blocking="render"></script>
-<script src="js/fuss.js?v=119" defer></script>
-<script src="js/bausteine.js?v=119" defer></script>
-<script src="js/besuche.js?v=119" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=120" defer blocking="render"></script>
+<script src="js/leiste.js?v=120" defer blocking="render"></script>
+<script src="js/fuss.js?v=120" defer></script>
+<script src="js/bausteine.js?v=120" defer></script>
+<script src="js/besuche.js?v=120" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -38,6 +38,7 @@
   <defs>
     <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
     <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
     <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
     <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
     <!-- Zeichen der Bereiche in der Leiste unten am Handy (data-zeichen an den Wörtern der Leiste und an der Aktion) -->
@@ -123,19 +124,22 @@
 
       <!-- Bildschirm 1, Auftakt: das Foto über die ganze Breite. Unten links in der Aussparung die Nummer als eigene Zeile und der Name des Moduls,
            unten rechts ragt die Karte mit dem Kurzsatz und dem Knopf zum Erstgespräch ins Bild. Oben links schwebt die Dauer
-           (seit 07.12.2026 auf jeder Modulseite im ersten Bildschirm, vorher im Lehrplan). -->
+           (seit 07.12.2026 auf jeder Modulseite im ersten Bildschirm, vorher im Lehrplan), oben rechts in einer Aussparung der Link zum Lehrplan.
+           Zeile, Satz und Knopf der Karte von ihr gewählt am 10.12.2026 (Projekt/HOOKS-STARTSEITE.md). -->
       <section class="ansicht ganz">
         <div class="form"><img src="assets/platzhalter-abschnitt-2.webp" alt="" decoding="async">
           <p class="dauer"><span class="wert">13</span> <span class="text">Werktage</span></p>
+          <div class="ecke oben-rechts"><a class="weiter lehr" href="#lehrplan">Lehrplan ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-runter"/></svg></span></a></div>
           <div class="ecke leer unten-rechts"></div>
           <div class="ecke unten-links">
             <p class="vorzeile">Modul 1</p>
             <h1><span class="zeile">KI-Anwender</span></h1>
           </div>
         </div>
-        <div class="blickfang umgekehrt">
-          <strong>KI im Arbeitsalltag sicher anwenden</strong>
-          <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+        <div class="blickfang umgekehrt pitch">
+          <strong>Für alle, die KI täglich nutzen</strong>
+          <span class="dazu">und wissen wollen, warum sie manchmal danebenliegt und was man dagegen tut.</span>
+          <a class="knopf" href="erstgespraech.html">Mehr aus KI herausholen <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
         </div>
       </section>
     </div>
@@ -157,7 +161,7 @@
 
     <!-- Bildschirm 3, Lehrplan (gespiegelt): rechts das Foto mit dem Titel unten rechts (die Karte mit der Dauer, die hier bis 07.12.2026 schwebte, steht jetzt im Auftakt).
          Links ein Raster aus vier Feldern, jedes anders groß: ein Thema mit Satz, ein Vorschaubild, zwei weitere Themen (Haken statt Pfeil: nicht anklickbar). -->
-    <section class="block schirm"><div class="ansicht gespiegelt mit-zellen">
+    <section class="block schirm" id="lehrplan"><div class="ansicht gespiegelt mit-zellen">
       <div class="form"><img src="assets/platzhalter-raum-3.webp" alt="" loading="lazy" decoding="async">
         <div class="ecke unten-rechts"><h2><span class="zeile">Was Ihr Team</span> <span class="zeile">hier lernt</span></h2></div>
       </div>
