@@ -34,7 +34,7 @@
 /* ---------- 2. Schrift ---------- */
 h1, h2, h3, p { margin: 0; }
 h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
-.block h2 { font: 600 var(--gr-titel)/1.08 var(--titel); letter-spacing: -.03em; }
+.block h2 { font: 600 var(--gr-titel)/1.16 var(--titel); letter-spacing: -.03em; }   /* 1,16 statt 1,08 (10.12.2026): Bei 1,08 berührte ein g der ersten Zeile den Punkt eines i der zweiten ("eigentliche" über "wieder"), ihr Urteil: "überhaupt nicht gut" */
 .block h3 { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
 .block p, .punkte li { font: 400 var(--gr-text)/1.5 var(--lese); text-wrap: pretty; }
 .einleitung { margin-top: var(--luft-text); max-width: 30cqw; }   /* kurze Zeilen: höchstens rund 60 Zeichen */
@@ -285,12 +285,12 @@ html { --karten-fuge: 1.4vw; }
 .zellen.drei { grid-template: "gross" minmax(0, 1.4fr) "klein" minmax(0, 1fr) "klein-2" minmax(0, 1fr) / minmax(0, 1fr); }   /* mit Namen: .zelle.gross und .klein bringen ihren Platz mit */
 
 /* Seite Schulungen (07.12.2026): drei Fügungen, die keine Modulseite hat. Die Seite folgt Regel 0b: wie Fassung A, gespiegelt, ruhiges Video.
-     .ansicht.module mit .zellen.module   das Bild links, rechts die drei Module untereinander; jedes Feld ist so hoch, wie das Modul lang ist (13, 20, 13 Werktage).
+     .ansicht.module mit .zellen.module   das Bild links, rechts die drei Module untereinander; alle drei gleich hoch (bis 10.12.2026 so hoch, wie das Modul lang ist; das las sie als Fehler: "viel zu hoch für den darin liegenden Text").
                                           Die Karte in der umgekehrten Farbe (KI-Manager: alle drei Module) schwebt unten rechts auf dem Bild, direkt neben den dreien.
      .ansicht > .punkte                   die Liste mit feinen Linien als Spalte neben dem Bild; mit .gespiegelt: Liste links, Karte unten links, Titel oben rechts (Förderung)
      .ecke.unten-mitte                    eine Aussparung unten in der Mitte mit Frage und Knopf (Abschluss, dazu .ansicht.abschluss) */
 .ansicht.module { --spalte: 30cqw; --fuge: var(--luft); }
-.zellen.module { grid-template: minmax(0, 13fr) minmax(0, 20fr) minmax(0, 13fr) / minmax(0, 1fr); }
+.zellen.module { grid-template: repeat(3, minmax(0, 1fr)) / minmax(0, 1fr); }
 .ansicht.module > .blickfang { right: calc(var(--spalte) + var(--fuge) + 1.6cqw); bottom: 1.6cqw; width: max(27cqw, 300px); height: auto; padding-right: 5cqw;
                                box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* rechts Platz für den Kreis */
 .blickfang > .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
@@ -571,7 +571,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .zellen.drei { grid-template-rows: 34cqw 22cqw 22cqw; }
   /* Seite Schulungen: Module untereinander, weiter so hoch, wie sie lang sind; die Karte des KI-Managers steht darunter in voller Breite.
      Förderung: Bild, Liste, Karte untereinander. Abschluss: Das Video ist höher, die Frage darf in der Aussparung umbrechen. */
-  .zellen.module { grid-template-rows: minmax(30cqw, auto) minmax(46cqw, auto) minmax(30cqw, auto); }
+  .zellen.module { grid-template-rows: repeat(3, minmax(30cqw, auto)); }
   .ansicht.module > .blickfang { position: relative; right: auto; bottom: auto; width: auto; padding-right: 16cqw; box-shadow: none; }   /* relative: Der Kreis richtet sich an der Karte aus */
   .blickfang > .kreis { right: 4cqw; top: 4cqw; height: 40px; }
   .ansicht > .punkte, .ansicht.gespiegelt > .punkte { position: static; width: auto; }
