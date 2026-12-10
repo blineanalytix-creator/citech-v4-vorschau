@@ -21,20 +21,20 @@
   Titel, Satz und Liste der Förderung, der Titel des Zertifikats (von ihr gewählt am 08.12.2026). Die Titel von Modulen, Raum und Abschluss sind vorläufig ("wird nochmal gegenkorrigiert werden müssen").
   Bilder und Video sind Platzhalter. Als Arbeitsstand von ihr bestätigt am 07.12.2026 (Version 69, ihr "ja").
 -->
-<link rel="stylesheet" href="css/grund.css?v=110">
-<link rel="stylesheet" href="css/leiste.css?v=110">
-<link rel="stylesheet" href="css/bausteine.css?v=110">
-<link rel="stylesheet" href="css/schulungen.css?v=110">
-<link rel="stylesheet" href="css/zertifikat.css?v=110">
+<link rel="stylesheet" href="css/grund.css?v=111">
+<link rel="stylesheet" href="css/leiste.css?v=111">
+<link rel="stylesheet" href="css/bausteine.css?v=111">
+<link rel="stylesheet" href="css/schulungen.css?v=111">
+<link rel="stylesheet" href="css/zertifikat.css?v=111">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=110" defer blocking="render"></script>
-<script src="js/leiste.js?v=110" defer blocking="render"></script>
-<script src="js/fuss.js?v=110" defer></script>
-<script src="js/raum.js?v=110" defer blocking="render"></script>
-<script src="js/bausteine.js?v=110" defer></script>
-<script src="js/zertifikat.js?v=110" defer></script>
-<script src="js/besuche.js?v=110" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=111" defer blocking="render"></script>
+<script src="js/leiste.js?v=111" defer blocking="render"></script>
+<script src="js/fuss.js?v=111" defer></script>
+<script src="js/raum.js?v=111" defer blocking="render"></script>
+<script src="js/bausteine.js?v=111" defer></script>
+<script src="js/zertifikat.js?v=111" defer></script>
+<script src="js/besuche.js?v=111" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -161,9 +161,8 @@
     <!-- Der begehbare Schulungsraum (entschieden am 28.11.2026; steht seit 06.12.2026 an der Stelle des Abschnitts "So lernt Ihr Team", seine drei Texte sind die Stationen).
          PLATZHALTER: Die Bilder stammen aus dem Video der Startseite und zeigen ein Büro, keinen Schulungsraum. Der Gang selbst (Kamerafahrt beim Scrollen) fehlt noch; er braucht ein eigenes Video.
          Bedienung (js/raum.js): Die Bühne bleibt beim Scrollen stehen, jede Station hat ihr Bild; die Zahlen springen zu einer Station. Ohne Skript stehen die drei Stationen untereinander.
-         Die drei kleinen Titel stehen wörtlich im Handout (Seite 2), bestätigt am 06.12.2026. Seit 10.12.2026 steht "Lernen am realen Projekt" vorn, weil es zum Titel gehört;
-         Titel und Satz der ersten Station sind von ihr gewählt, ebenso Überschrift und Satz der zweiten (ihre eigene Überschrift statt "Theorie und Praxis im Wechsel" aus dem Handout);
-         ebenso die dritte ("Immer persönlich, ob online oder vor Ort" in ihren Worten statt "Präsenz oder Online-Live"). -->
+         Titel, Überschriften und Sätze sind seit 10.12.2026 von ihr gewählt und ersetzen die drei Titel aus dem Handout (Seite 2).
+         Die erste Station hat mit Absicht keinen Satz: Titel und Überschrift sagen dort schon alles. -->
     <section class="block raum" id="raum">
       <div class="raum-buehne">
         <div class="raum-bilder" aria-hidden="true">
@@ -175,7 +174,7 @@
         <div class="raum-text">
           <h2><span class="zeile">Bringen Sie Ihre</span> <span class="zeile">Aufgaben mit</span></h2>
           <ol class="stationen">
-            <li class="station" id="station-1"><span class="stand">01/03</span><h3>Lernen am realen Projekt</h3><p>Zurück bekommen Sie Lösungen für Ihren Betrieb.</p></li>
+            <li class="station" id="station-1"><span class="stand">01/03</span><h3>Die Lösungen entstehen schon in der Schulung</h3></li>
             <li class="station" id="station-2"><span class="stand">02/03</span><h3>Kurze Theorieimpulse und genügend Zeit für die Praxis</h3><p>Damit Ihr Team sicher anwendet, was es gelernt hat.</p></li>
             <li class="station" id="station-3"><span class="stand">03/03</span><h3>Immer persönlich, ob online oder vor Ort</h3><p>Mit Menschen, die zuhören und auf Ihre Fragen eingehen.</p></li>
           </ol>
