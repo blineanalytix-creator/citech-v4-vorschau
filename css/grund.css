@@ -22,7 +22,7 @@
 /* ---------- Farben, Schriften, Bewegung (Namen wie im Styleguide) ---------- */
 :root {
   --nacht: #0A0F15;        /* dunkle Schrift auf Cyan, dunkelster Ton im Verlauf um die Karte */
-  --prueflicht: #00D4FF;   /* Cyan. Nur an vier Stellen: Hauptknopf, das eine Licht, gewählter Bereich der Leiste, Hinweis unter einer Frage (auf ihren Wunsch, 04.12.2026) */
+  --prueflicht: #00D4FF;   /* Cyan. Nur an fünf Stellen: Hauptknopf, das eine Licht, gewählter Bereich der Leiste, Hinweis unter einer Frage (auf ihren Wunsch, 04.12.2026), Zahlen in den Modulkarten der Seite Schulungen (auf ihren Wunsch, 10.12.2026) */
   --offwhite: #F4F1F1;     /* Schrift auf dunklem Grund, Fläche im Hellmodus */
   --tinte: #0B2A38;        /* Schrift und Hauptknopf auf heller Fläche (Hellmodus), nie Schwarz */
   --grund: #06080B;        /* Seite rund um die Karte */
