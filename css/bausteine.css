@@ -459,7 +459,6 @@ html.hell .zellen.module .mass b { color: inherit; }
   .zellen.versatz .text { display: none; }
   .zellen.module .text { display: none; }
   .ansicht.foerder { --fang-h: max(30cqh, 180px); }   /* 15cqw wäre hier zu hoch: Die Liste darüber hätte keinen Platz */
-  .ansicht.foerder .blickfang .text { display: none; }   /* neben dem Kreis ist in der niedrigen Karte nur Platz für die Aussage */
   .ansicht > .punkte span { display: none; }
   .ansicht.beleg { --spalte: 24cqw; }   /* das Blatt richtet sich nach der Höhe; eine breitere Spalte bliebe neben Blatt und Zeile leer */
   .zelle.dokument { flex-direction: row; justify-content: flex-start; align-items: flex-end; gap: 1.6cqw; }   /* hier steht die Zeile neben dem Blatt: Darunter nähme sie ihm zu viel von der geringen Höhe */

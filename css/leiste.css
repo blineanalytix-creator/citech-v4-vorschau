@@ -217,27 +217,27 @@
    --unten ist die ganze Höhe. Ohne Leiste ist --unten 0 (grund.css): Die festen Bühnen der Seiten (.fest, der Raum der Seite Schulungen) ziehen --unten von ihrer Höhe ab
    und enden so über der Leiste; alles andere scrollt unter dem Glas durch.
    Maße in Pixeln, nicht in Anteilen der Karte: Die Leiste steht außerhalb jeder Karte. Schrift 11,5 Pixel, damit fünf Wörter ab 360 Pixel Breite nebeneinander passen. */
-.unten { display: none; }
+nav.unten { display: none; }   /* nav davor: .unten heißt auch die Karte unten auf einem Bild (.blickfang.unten); ohne nav galten die Regeln der Leiste am Handy auch für sie und ihren Knopf (gefunden am 10.12.2026) */
 @media (max-aspect-ratio: 1/1) {
   html.mit-unten { --unten-frei: max(env(safe-area-inset-bottom, 0px) - 16px, 0px); --unten: calc(60px + var(--unten-frei)); }
   html.mit-unten body { padding-bottom: var(--unten); }   /* das Ende jeder Seite steht über der Leiste */
-  .unten { --ring: var(--prueflicht);
+  nav.unten { --ring: var(--prueflicht);
            position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; box-sizing: border-box; height: var(--unten); padding: 0 14px var(--unten-frei); border-radius: 22px 22px 0 0;
            display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); color: var(--offwhite); font: 400 11.5px/1 var(--lese); -webkit-tap-highlight-color: transparent;
            background: rgba(9, 15, 22, .66); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); box-shadow: 0 -8px 16px rgba(0, 0, 0, .5); }
-  .hell .unten { background: rgb(22, 27, 36); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { .unten { background: rgba(10, 16, 23, .95); } }
-  @media (prefers-reduced-transparency: reduce) { .unten { background: rgba(10, 16, 23, .97); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  .hell nav.unten { background: rgb(22, 27, 36); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { nav.unten { background: rgba(10, 16, 23, .95); } }
+  @media (prefers-reduced-transparency: reduce) { nav.unten { background: rgba(10, 16, 23, .97); -webkit-backdrop-filter: none; backdrop-filter: none; } }
   /* Punkte: Zeichen über Wort, jede Tippfläche 60 Pixel hoch und ein Fünftel breit */
-  .unten > a, .unten > button { display: grid; place-items: center; align-content: center; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; background: none;
+  nav.unten > a, nav.unten > button { display: grid; place-items: center; align-content: center; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; background: none;
                                 font: inherit; cursor: pointer; }
-  .unten svg { display: block; width: 24px; height: 24px; }
-  .unten .zeichen { display: grid; }
-  .unten > [aria-current], .unten > [aria-expanded="true"] { color: var(--prueflicht); font-weight: 600; }   /* hier bin ich; beim Knopf: Das Menü ist offen */
-  html.hm-offen .unten > a[aria-current] { color: inherit; font-weight: 400; }   /* solange das Menü offen ist, leuchtet nur "Schließen": Der Bereich ist dort im Menü markiert */
+  nav.unten svg { display: block; width: 24px; height: 24px; }
+  nav.unten .zeichen { display: grid; }
+  nav.unten > [aria-current], nav.unten > [aria-expanded="true"] { color: var(--prueflicht); font-weight: 600; }   /* hier bin ich; beim Knopf: Das Menü ist offen */
+  html.hm-offen nav.unten > a[aria-current] { color: inherit; font-weight: 400; }   /* solange das Menü offen ist, leuchtet nur "Schließen": Der Bereich ist dort im Menü markiert */
   .menue-knopf .auf, .menue-knopf[aria-expanded="true"] .zu { display: none; }
   .menue-knopf[aria-expanded="true"] .auf { display: block; }
-  .unten > :focus-visible { outline-offset: -4px; border-radius: 12px; }
+  nav.unten > :focus-visible { outline-offset: -4px; border-radius: 12px; }
 
   /* Seite ohne Leiste unten (Erstgespräch; Grund in js/leiste.js): Der Knopf fürs Menü steht fest oben rechts auf der Linie des Logos, rund wie der Schalter daneben.
      Er hängt am body und liegt über dem Menü (dort ist er das Kreuz zum Schließen). Sein Wort bleibt für Vorleseprogramme, zu sehen ist nur das Zeichen.
