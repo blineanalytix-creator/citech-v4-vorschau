@@ -193,7 +193,7 @@ html { --karten-fuge: 1.4vw; }
      .ansicht.mitte         das Bild steht in der Mitte, links (.zellen.links) und rechts je eine Spalte
      .ansicht.band          das Bild steht oben, darunter ein Band aus Feldern (.zellen.quer); die Karte unten rechts ist höher als das Band und greift ins Bild
      .ecke.oben-rechts      die vierte Ecke für eine Aussparung
-     .ecke.ueber-text mit .beitext   eine große Aussparung unten rechts: oben der Titel, darunter ein kurzer Text (das Bild bekommt die Form eines L)
+     .ecke.ueber-text mit .beitext   eine große Aussparung unten rechts: oben der Titel, darunter in derselben Aussparung eine kurze Liste (das Bild bekommt die Form eines L)
      .form > .blickfang.unten        die schwebende Karte sitzt unten links auf dem Bild statt oben */
 .ansicht.mit-saeule { --spalte: 15cqw; --fuge: var(--luft); }
 .zellen.saeule { grid-template: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1fr) / minmax(0, 1fr); }
@@ -211,14 +211,13 @@ html { --karten-fuge: 1.4vw; }
 .oben-rechts { right: 0; top: 0; padding: 0 0 1.5cqw 2.2cqw; border-bottom-left-radius: var(--rund); --mitte: 0 100%; }
 .oben-rechts::before { right: 0; top: 100%; }
 .oben-rechts::after { right: 100%; top: 0; }
-.ansicht { --bei-b: max(36cqw, 380px); --bei-h: max(30cqh, 210px); }   /* Breite der großen Aussparung und Höhe ihres Textes */
-.ecke.ueber-text { bottom: var(--bei-h); width: var(--bei-b); box-sizing: border-box; }
-.ecke.ueber-text::after { bottom: calc(-1 * var(--bei-h)); }   /* das Eckstück sitzt am unteren Rand des Bilds, nicht unter dem Titel */
+.ansicht { --bei-b: max(36cqw, 380px); }   /* Breite der großen Aussparung */
+/* Die Aussparung ist so hoch wie ihr Inhalt (seit 11.12.2026 steht die Liste in ihr; vorher hatte die Liste eine feste Höhe, und der Link ragte bei umbrechenden Zeilen unten aus dem Bild) */
+.ecke.ueber-text { width: var(--bei-b); box-sizing: border-box; padding-bottom: .8cqw; }
 .ecke.ueber-text p { margin-top: min(1cqw, 1.8cqh); }   /* der Satz, der den Titel weiterführt */
-@container (max-height: 640px) { .ecke.ueber-text p { display: none; } }   /* niedriges Fenster: Mit dem Satz bliebe über der Aussparung nur ein schmaler Streifen Bild (bei 1280 x 600 waren es 30 Pixel) */
-.beitext { position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: var(--bei-b); height: var(--bei-h); padding: 1.6cqw 0 0 2.2cqw; background: var(--flach); }
+.beitext { padding-top: 1.6cqw; }
 .beitext ul { margin: 0; padding: 0; list-style: none; }
-.beitext li { display: flex; align-items: center; gap: 1cqw; padding: .7cqw 0; font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
+.beitext li { display: flex; align-items: center; gap: 1cqw; padding: .7cqw 0; font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; text-wrap: balance; }   /* balance: Bricht eine Zeile um, bleibt kein einzelnes Wort allein stehen */
 .beitext li svg { flex: none; width: max(1.5cqw, 18px); height: max(1.5cqw, 18px); }
 .beitext .weiter { margin-top: min(1.6cqw, 2.4cqh); }
 .form > .blickfang.unten { top: auto; bottom: 1.6cqw; width: max(27cqw, 300px); }
@@ -504,7 +503,7 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .zellen.versatz > .zelle > .kreis { display: none; }   /* wie beim kleinen Feld: kein Platz für den Kreis über dem Namen, das Feld bleibt anklickbar */
   .zellen.versatz { --seite: 1.2cqw; --fuss: 1cqw; --abstand: .6cqw; }   /* Balken am engeren Rand des Felds (.zelle oben) */
   .zellen.module > .zelle > .kreis { display: none; }
-  .ansicht { --bei-h: max(30cqh, 150px); }   /* die Liste unter der großen Aussparung ist hier enger (siehe unter diesem Block) */
+  .beitext li { font-size: var(--gr-text); }   /* die Liste in der großen Aussparung: am Handy quer sonst höher als das Bild */
   .ansicht.module > .blickfang { padding: 1cqw 5cqw 1cqw 1.4cqw; }
   .ansicht.module > .blickfang .text { display: none; }
   .ansicht.foerder { --fang-h: max(34cqh, 100px); }   /* die Karte trägt hier nur den Link, die Liste nur die Stichworte */
@@ -520,10 +519,10 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
   .naechster .knopf { margin-top: 0; }
 }
-/* Große Aussparung mit Titel und Liste in flachen und in sehr breiten Fenstern: Sie füllt die ganze Höhe neben dem Bild (kein L mehr), der Titel steht unten über der Liste,
-   sein Satz entfällt, die Liste wird enger. Ein Titel in drei Zeilen ragte sonst oben aus dem Bild (Handy quer, gemessen am 11.12.2026: 34 Pixel),
-   oder über der Aussparung blieb nur ein Streifen Bild von 11 Pixeln (1920 x 700). */
-@container (max-height: 520px) or (min-aspect-ratio: 12/5) {
+/* Große Aussparung mit Titel und Liste in niedrigen und in sehr breiten Fenstern: Sie füllt die ganze Höhe neben dem Bild (kein L mehr), der Titel steht unten über der Liste,
+   sein Satz entfällt, die Liste wird enger. Sonst bliebe über der Aussparung nur ein schmaler Streifen Bild (bei 1280 x 600 waren es 30 Pixel, bei 1920 x 700 11),
+   oder ein Titel in drei Zeilen ragte oben aus dem Bild (Handy quer, gemessen am 11.12.2026: 34 Pixel). */
+@container (max-height: 680px) or (min-aspect-ratio: 12/5) {
   .ecke.ueber-text { top: 0; display: flex; flex-direction: column; justify-content: flex-end; }
   .ecke.ueber-text p { display: none; }
   .beitext { padding-top: .8cqw; }
@@ -667,8 +666,8 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.mit-beitext .ecke::before, .ansicht.mit-beitext .ecke::after { display: none; }
   .ansicht.mit-beitext .ecke p { margin-top: 2.4cqw; }
   .ansicht.mit-beitext .video-halt { bottom: auto; top: calc(62cqw - 40px - 3.4cqw); }   /* unten links im Video: 40px ist die Höhe des Knopfs */
-  .beitext { position: static; width: auto; height: auto; padding: 0; background: none; }
-  .beitext li { gap: 3.4cqw; padding: 2.4cqw 0; }
+  .beitext { padding-top: 3.4cqw; }
+  .beitext li { gap: 3.4cqw; padding: 2cqw 0; font-size: var(--gr-text); }
   .beitext li svg { width: 22px; height: 22px; }
   .form > .blickfang.unten { top: auto; bottom: 3.4cqw; right: 3.4cqw; width: auto; padding: var(--luft-innen); }
   .ansicht.mitte > .form { left: auto; }

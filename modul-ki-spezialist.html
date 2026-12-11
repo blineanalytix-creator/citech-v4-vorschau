@@ -20,16 +20,16 @@
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin, "Nächster Start" ist eine Arbeitsfassung.
   Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=125">
-<link rel="stylesheet" href="css/leiste.css?v=125">
-<link rel="stylesheet" href="css/bausteine.css?v=125">
+<link rel="stylesheet" href="css/grund.css?v=126">
+<link rel="stylesheet" href="css/leiste.css?v=126">
+<link rel="stylesheet" href="css/bausteine.css?v=126">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=125" defer blocking="render"></script>
-<script src="js/leiste.js?v=125" defer blocking="render"></script>
-<script src="js/fuss.js?v=125" defer></script>
-<script src="js/bausteine.js?v=125" defer></script>
-<script src="js/besuche.js?v=125" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=126" defer blocking="render"></script>
+<script src="js/leiste.js?v=126" defer blocking="render"></script>
+<script src="js/fuss.js?v=126" defer></script>
+<script src="js/bausteine.js?v=126" defer></script>
+<script src="js/besuche.js?v=126" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -147,24 +147,27 @@
 
   <div class="folge">
 
-    <!-- Bildschirm 2, nach der Weiterbildung: ein ruhiges Video in der Form eines L. Unten rechts eine große Aussparung: oben der Titel mit seinem Satz, darunter drei Stichworte
-         und der Link zu allen Modulen. PLATZHALTER: Video aus der Startseite, die Stichworte sind noch Lorem ipsum.
+    <!-- Bildschirm 2, nach der Weiterbildung: ein ruhiges Video in der Form eines L. Unten rechts eine große Aussparung: oben der Titel mit seinem Satz, darunter drei Zeilen
+         und der Link zu allen Modulen; die Aussparung ist so hoch wie ihr Inhalt. PLATZHALTER: Video aus der Startseite.
+         Die drei Zeilen sind echt (ihre Wahl "Fassung B" vom 11.12.2026): Sie bleiben beim Thema des Titels und nennen Wissensdatenbank und DSGVO beim Namen.
+         "DSGVO-konform" ist eine rechtliche Zusage: vor dem Livegang mit den Rechtstexten prüfen (FAHRPLAN.md, Schritt 4).
          Titel und Satz sind echt (Titel des Handouts, von ihr gewählt am 06.12.2026). Sie standen bis 11.12.2026 im ersten Bildschirm der Seite Schulungen und waren ihr dort
          fehl am Platz; hier lehrt das Modul genau diese Lösung (ihr Ja vom 11.12.2026). Vorher hieß der Titel hier "Was Ihr Team danach kann".
          Am Handy steht das Video oben und der Titel frei darunter: Für die Aussparung ist er zu breit (.ansicht.mit-beitext in css/bausteine.css). -->
     <section class="block schirm"><div class="ansicht ganz mit-beitext">
       <div class="form">
         <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
-        <div class="ecke unten-rechts ueber-text"><h2><span class="zeile">Damit Ihr Team</span> <span class="zeile">Ihre Akten</span> <span class="zeile">befragen kann</span></h2><p>mit einer KI, die Ihr Haus nicht verlässt.</p></div>
         <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
-      </div>
-      <div class="beitext">
-        <ul>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg>Lorem ipsum dolor</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg>Sit amet consectetur</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg>Adipiscing elit</li>
-        </ul>
-        <a class="weiter" href="schulungen.html">Alle Module ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <div class="ecke unten-rechts ueber-text"><h2><span class="zeile">Damit Ihr Team</span> <span class="zeile">Ihre Akten</span> <span class="zeile">befragen kann</span></h2><p>mit einer KI, die Ihr Haus nicht verlässt.</p>
+          <div class="beitext">
+            <ul>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg>Eine Wissensdatenbank für alle Abteilungen</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg>Erfahrung bleibt, wenn Kollegen gehen</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#haken"/></svg>Offline und DSGVO-konform</li>
+            </ul>
+            <a class="weiter" href="schulungen.html">Alle Module ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+          </div>
+        </div>
       </div>
     </div></section>
 
