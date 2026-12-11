@@ -59,9 +59,6 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 .auftakt .dazu { margin-top: .8cqw; font-size: max(var(--gr-text), 1.08cqw); line-height: 1.45; }
 .auftakt-bild { position: relative; }
 .auftakt-bild img { border-radius: var(--rund); }   /* die Rundung am Bild, nicht am Rahmen (wie bei .form): Der Rahmen schnitt den Kreis des Links in der Aussparung unten rechts an (gefunden am 10.12.2026) */
-/* gespiegelt: das Bild links, die Aussage rechts (ihr Wunsch vom 06.12.2026: mehr Varianz zwischen gleich gebauten Seiten). Am Handy bleibt die Reihenfolge Aussage, dann Bild. */
-.auftakt.gespiegelt { grid-template-columns: 1fr 39cqw; }
-.auftakt.gespiegelt .auftakt-bild { order: -1; }
 
 
 /* ---------- 4. Bildschirme: jeder eine eigene Karte, so breit wie die erste; Inhalte messen sich an ihrer Breite (cqw) ---------- */
@@ -143,7 +140,6 @@ html { --karten-fuge: 1.4vw; }
 .ansicht.gespiegelt > .blickfang, .ansicht.gespiegelt > .eckzeile { right: auto; left: 0; }
 .blickfang { display: flex; flex-direction: column; justify-content: center; padding: 1.6cqw 1.8cqw; border-radius: var(--rund); }
 .blickfang strong { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; text-wrap: balance; }
-.blickfang .wert { margin-top: .4cqw; font: 600 var(--gr-seitentitel)/1 var(--titel); letter-spacing: -.04em; }
 .blickfang .text { font: 400 var(--gr-text)/1.45 var(--lese); }
 .blickfang.pitch strong { font-size: max(var(--gr-kartentitel), 1.5cqw); line-height: 1.18; }   /* die Karte im ersten Bildschirm einer Modulseite: Zeile, Satz, Hauptknopf */
 .blickfang .dazu { display: block; margin-top: .7cqw; font: 400 max(var(--gr-text), 1.08cqw)/1.4 var(--lese); }
@@ -254,7 +250,6 @@ html { --karten-fuge: 1.4vw; }
 .stichzeile strong { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
 .stichzeile span { margin-top: .4cqw; font: 400 var(--gr-text)/1.45 var(--lese); }
 .ansicht.halb { --spalte: 38cqw; --fuge: var(--luft); }
-.zelle .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }
 .ansicht.ueberlappt { --ueber: 13cqh; }   /* so weit ragen die Felder unter dem Bild heraus */
 .ansicht.ueberlappt > .form { bottom: var(--ueber); }
 /* Der KI-Manager als Rechnung (.gesamt; ihre Wahl vom 10.12.2026 aus vier Darstellungen): eine helle Karte vor der Unterkante des Bilds. Links Zeile, Satz, Hauptknopf
@@ -281,9 +276,7 @@ html { --karten-fuge: 1.4vw; }
 .gesamt-module .tage { font: 400 max(var(--gr-text), 1.08cqw)/1.3 var(--lese); }
 .gesamt-module .summe strong { grid-column: 3; font-size: max(var(--gr-kartentitel), 1.5cqw); }
 /* Felder, die auf dem Bild liegen: deckend und mit Schatten (der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel) */
-.zellen.versatz > .zelle { box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
-.zellen.versatz > .zelle:not(.umgekehrt, .vorschau) { background: var(--flach); }
-.zellen.versatz > .zelle:is(.umgekehrt, .vorschau) { box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
+.zellen.versatz > .zelle { background: var(--flach); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
 .ansicht.versetzt { --spalte: 24cqw; --fuge: 0px; }
 /* Der Lernpfad des KI-Managers (11.12.2026, ihre Wahl "Idee 2" aus drei Vorschaubildern). Bis dahin standen die drei Felder als Treppe, jedes weiter eingerückt.
    Ihr Urteil: "diese absteigende Darstellung sieht auf dem Handy ganz schlimm aus", "Keine cyan Elemente, die sollte man versuchen einzubauen"; größere Schrift half nicht.
@@ -429,8 +422,7 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
      .form > .bewertung                 die schwebende Karte mit Sternen, Wert und Link zu den Bewertungen */
 .ansicht.beleg { --spalte: 26cqw; --fuge: var(--luft); }
 .zellen.beleg { grid-template: minmax(0, 2fr) minmax(0, 1fr) / minmax(0, 1fr); }
-.zelle.dokument { padding: min(1.6cqw, 2.8cqh); }
-.zelle.dokument { gap: min(1.2cqw, 2cqh); }
+.zelle.dokument { padding: min(1.6cqw, 2.8cqh); gap: min(1.2cqw, 2cqh); }
 .zelle.dokument img { flex: 1 1 0; min-height: 0; object-fit: contain; object-position: left center; filter: drop-shadow(0 .8cqw 1.2cqw rgba(0, 0, 0, .55)); }   /* das Blatt behält seine Form; der Schatten folgt dem Blatt, nicht dem Feld */
 .zelle.dokument strong { font: 600 var(--gr-text)/1.25 var(--titel); letter-spacing: -.01em; }
 .form > .bewertung { position: absolute; right: 1.6cqw; bottom: 1.6cqw; z-index: 1; display: flex; flex-direction: column; box-sizing: border-box; width: max(17cqw, 200px);
@@ -587,8 +579,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .auftakt .vorzeile { margin: 0 0 2.6cqw; }
   .auftakt .pitch, .auftakt .dazu { max-width: 100%; }
   .auftakt .dazu { margin-top: 2.4cqw; }
-  .auftakt.gespiegelt { grid-template-columns: 1fr; }
-  .auftakt-bild, .auftakt.gespiegelt .auftakt-bild { order: 2; }
+  .auftakt-bild { order: 2; }
   .auftakt-bild img { position: absolute; inset: 0; }
 
   html { --karten-fuge: 2.4vw; }
@@ -632,7 +623,6 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .blickfang, .ansicht.gespiegelt > .blickfang, .eckzeile, .ansicht.gespiegelt > .eckzeile { position: static; width: auto; height: auto; }
   .eckzeile { height: 17cqw; }
   .blickfang { padding: var(--luft-innen); }
-  .blickfang .wert { margin-top: 1.4cqw; }
   .blickfang .knopf { margin-top: 4.4cqw; }
   .blickfang .dazu { margin-top: 2cqw; }
   .zelle.lehrplan .weiter { gap: 2.4cqw; font-size: var(--gr-klein); line-height: 1.2; }
@@ -691,7 +681,6 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .gesamt-module li:not(.summe) .nr { display: grid; place-items: center; width: 6.6cqw; height: 6.6cqw; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; line-height: 1; }
   .gesamt-module strong { font-size: 4.6cqw; }
   @container (max-height: 620px) { .gesamt { gap: 1.6cqh; } .gesamt-module li { padding: .8cqh 0; } }   /* kurze Handys (375 x 667, 360 x 640): engere Zeilen, damit die Karte im ersten Bildschirm bleibt */
-  .zelle .knopf { margin-top: 4.4cqw; }
   .zellen.versatz { --seite: 5cqw; --fuss: 4.4cqw; --balken: 1.2cqw; --abstand: 4.4cqw; width: auto; grid-template-rows: repeat(3, minmax(31cqw, auto)); }   /* drei gleiche Felder in voller Breite, keine Treppe */
   /* Die Aussparung oben in der Mitte rückt am Handy in die Ecke oben links: In der Mitte blieben links und rechts nur schmale Reste Bild (Spitzen, siehe oben) */
   .oben-mitte { right: auto; margin: 0; padding: 0 5cqw 3.4cqw 0; border-radius: 0 0 var(--rund) 0; text-align: left; }
