@@ -21,20 +21,20 @@
   Titel, Satz und Liste der Förderung, der Titel des Zertifikats (von ihr gewählt am 08.12.2026). Die Titel von Modulen, Raum und Abschluss sind vorläufig ("wird nochmal gegenkorrigiert werden müssen").
   Bilder und Video sind Platzhalter. Als Arbeitsstand von ihr bestätigt am 07.12.2026 (Version 69, ihr "ja").
 -->
-<link rel="stylesheet" href="css/grund.css?v=123">
-<link rel="stylesheet" href="css/leiste.css?v=123">
-<link rel="stylesheet" href="css/bausteine.css?v=123">
-<link rel="stylesheet" href="css/schulungen.css?v=123">
-<link rel="stylesheet" href="css/zertifikat.css?v=123">
+<link rel="stylesheet" href="css/grund.css?v=124">
+<link rel="stylesheet" href="css/leiste.css?v=124">
+<link rel="stylesheet" href="css/bausteine.css?v=124">
+<link rel="stylesheet" href="css/schulungen.css?v=124">
+<link rel="stylesheet" href="css/zertifikat.css?v=124">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=123" defer blocking="render"></script>
-<script src="js/leiste.js?v=123" defer blocking="render"></script>
-<script src="js/fuss.js?v=123" defer></script>
-<script src="js/raum.js?v=123" defer blocking="render"></script>
-<script src="js/bausteine.js?v=123" defer></script>
-<script src="js/zertifikat.js?v=123" defer></script>
-<script src="js/besuche.js?v=123" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=124" defer blocking="render"></script>
+<script src="js/leiste.js?v=124" defer blocking="render"></script>
+<script src="js/fuss.js?v=124" defer></script>
+<script src="js/raum.js?v=124" defer blocking="render"></script>
+<script src="js/bausteine.js?v=124" defer></script>
+<script src="js/zertifikat.js?v=124" defer></script>
+<script src="js/besuche.js?v=124" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -60,7 +60,7 @@
 
 <main>
   <div class="fest">
-    <div class="karte" id="karte">
+    <div class="karte flach" id="karte">
 
       <!-- Ebene hinter den Inhalten: bläulicher Schein oben -->
       <div class="himmel"></div>
@@ -125,40 +125,35 @@
         <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
       </header>
 
-      <!-- Erster Bildschirm, geteilt: links die Aussage und der Knopf zum Erstgespräch, rechts ein großes Bild aus einer Schulung (PLATZHALTERBILD).
-           Titel und Satz sind echt (Titel des Handouts, von ihr gewählt am 06.12.2026, in drei Zeilen: in zwei wäre er zu breit); nur der Abschluss ist noch Lorem ipsum. -->
-      <section class="auftakt">
-        <div class="auftakt-text">
-          <h1><span class="zeile">Damit Ihr Team</span> <span class="zeile">Ihre Akten</span> <span class="zeile">befragen kann</span></h1>
-          <p>mit einer KI, die Ihr Haus nicht verlässt.</p>
-          <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      <!-- Erster Bildschirm, die Module (seit 11.12.2026; vorher stand hier "Damit Ihr Team Ihre Akten befragen kann" mit Knopf und Bild, die Module kamen als zweiter Bildschirm.
+           Ihr Urteil: Der Titel mit den Akten ist hier fehl am Platz, die Module sind der bessere Einstieg. Der Titel mit den Akten ist geparkt, siehe FAHRPLAN.md).
+           Am Rechner wie Fassung A: das Bild links mit dem Titel in der Aussparung oben links, rechts die drei Module untereinander, alle gleich hoch (seit 10.12.2026).
+           Die Karte in der umgekehrten Farbe ist das Paket aus allen dreien; sie schwebt unten rechts auf dem Bild, neben den dreien.
+           Am Handy: der Titel und vier Felder zum Antippen, ohne Foto (Bild und vier Felder passen dort nicht in einen Bildschirm). Das Bild wird am Handy deshalb gar nicht geladen:
+           Die erste Quelle ist ein leeres Bild von einem Pixel, sie gilt nur im Hochformat.
+           Jedes Feld und die Karte führen auf die Seite ihres Moduls (Pfeil im Kreis: anklickbar).
+           Oben in jedem Feld Werktage und Unterrichtseinheiten als große Zahlen (.mass; ihre Wahl "Entwurf B" vom 10.12.2026). Zahlen aus PROJEKT.md: 121, 187, 121, zusammen 429 Unterrichtseinheiten.
+           Die Zeile unter dem Namen eines Moduls knüpft klein an den Namen an ("KI-Anwender holt mehr aus KI heraus"); von ihr am 10.12.2026 gewählt,
+           vorläufig, bis eine zweite Person ihre Meinung gesagt hat. Vorher standen dort die Titel der Module aus dem Handout; sie stehen weiter auf den Modulseiten. -->
+      <section class="ansicht module">
+        <div class="form">
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="assets/platzhalter-abschnitt-2.webp" alt="" decoding="async"></picture>
+          <div class="ecke oben-links"><h1><span class="zeile">Die eigentliche Arbeit</span> <span class="zeile">hat wieder Platz</span></h1></div>
         </div>
-        <div class="auftakt-bild"><img src="assets/platzhalter-ende-quer.webp" alt="" decoding="async">
+        <div class="zellen module hoch">
+          <a class="zelle" href="modul-ki-anwender.html"><span class="mass"><span class="paar"><b>13</b> Werktage</span> <span class="paar"><b>121</b> Unterrichtseinheiten</span></span><span class="vorzeile">Modul 1</span><strong>KI-Anwender</strong><span class="text">Für alle, die KI täglich nutzen</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+          <a class="zelle" href="modul-ki-spezialist.html"><span class="mass"><span class="paar"><b>20</b> Werktage</span> <span class="paar"><b>187</b> Unterrichtseinheiten</span></span><span class="vorzeile">Modul 2</span><strong>KI-Spezialist</strong><span class="text">Lösungen bauen, die im Haus bleiben</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+          <a class="zelle" href="modul-ki-projektleiter.html"><span class="mass"><span class="paar"><b>13</b> Werktage</span> <span class="paar"><b>121</b> Unterrichtseinheiten</span></span><span class="vorzeile">Modul 3</span><strong>KI-Projektleiter</strong><span class="text">führt KI mit klaren Regeln ein</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
         </div>
+        <a class="blickfang umgekehrt" href="modul-ki-manager.html"><span class="mass"><span class="paar"><b>46</b> Werktage</span> <span class="paar"><b>429</b> Unterrichtseinheiten</span></span><span class="vorzeile">Module 1 bis 3</span><strong>KI-Manager</strong><span class="text">Alle drei Module als durchgehender Lernpfad, mit allen Einzelzertifikaten und dem Abschlusszertifikat KI-Manager.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
       </section>
     </div>
   </div>
 
   <!-- Die Bildschirme unter dem ersten: jeder eine Komposition aus dem Baukasten (css/bausteine.css, Art 5 "Ansicht"); der Schulungsraum hat seinen eigenen Bau (css/schulungen.css).
-       Alle Bilder sind Platzhalter. Die Zeile unter dem Namen eines Moduls knüpft klein an den Namen an ("KI-Anwender holt mehr aus KI heraus"); von ihr am 10.12.2026 gewählt,
-       vorläufig, bis eine zweite Person ihre Meinung gesagt hat. Vorher standen dort die Titel der Module aus dem Handout; sie stehen weiter auf den Modulseiten. -->
+       Alle Bilder sind Platzhalter. -->
   <div class="folge">
 
-    <!-- Bildschirm 2, die Module (wie Fassung A): das Bild links mit dem Titel in der Aussparung oben links. Rechts die drei Module untereinander, alle gleich hoch
-         (seit 10.12.2026). Die Karte in der umgekehrten Farbe ist das Paket aus allen dreien; sie schwebt unten rechts auf dem Bild, neben den dreien.
-         Jedes Feld und die Karte führen auf die Seite ihres Moduls (Pfeil im Kreis: anklickbar).
-         Oben in jedem Feld Werktage und Unterrichtseinheiten als große Zahlen (.mass; ihre Wahl "Entwurf B" vom 10.12.2026). Zahlen aus PROJEKT.md: 121, 187, 121, zusammen 429 Unterrichtseinheiten. -->
-    <section class="block schirm"><div class="ansicht module">
-      <div class="form"><img src="assets/platzhalter-abschnitt-2.webp" alt="" loading="lazy" decoding="async">
-        <div class="ecke oben-links"><h2><span class="zeile">Die eigentliche Arbeit</span> <span class="zeile">hat wieder Platz</span></h2></div>
-      </div>
-      <div class="zellen module hoch">
-        <a class="zelle" href="modul-ki-anwender.html"><span class="mass"><span class="paar"><b>13</b> Werktage</span> <span class="paar"><b>121</b> Unterrichtseinheiten</span></span><span class="vorzeile">Modul 1</span><strong>KI-Anwender</strong><span class="text">Für alle, die KI täglich nutzen</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="zelle" href="modul-ki-spezialist.html"><span class="mass"><span class="paar"><b>20</b> Werktage</span> <span class="paar"><b>187</b> Unterrichtseinheiten</span></span><span class="vorzeile">Modul 2</span><strong>KI-Spezialist</strong><span class="text">Lösungen bauen, die im Haus bleiben</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="zelle" href="modul-ki-projektleiter.html"><span class="mass"><span class="paar"><b>13</b> Werktage</span> <span class="paar"><b>121</b> Unterrichtseinheiten</span></span><span class="vorzeile">Modul 3</span><strong>KI-Projektleiter</strong><span class="text">führt KI mit klaren Regeln ein</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-      </div>
-      <a class="blickfang umgekehrt" href="modul-ki-manager.html"><span class="mass"><span class="paar"><b>46</b> Werktage</span> <span class="paar"><b>429</b> Unterrichtseinheiten</span></span><span class="vorzeile">Module 1 bis 3</span><strong>KI-Manager</strong><span class="text">Alle drei Module als durchgehender Lernpfad, mit allen Einzelzertifikaten und dem Abschlusszertifikat KI-Manager.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-    </div></section>
 
     <!-- Der begehbare Schulungsraum (entschieden am 28.11.2026; steht seit 06.12.2026 an der Stelle des Abschnitts "So lernt Ihr Team", seine drei Texte sind die Stationen).
          PLATZHALTER: Die Bilder stammen aus dem Video der Startseite und zeigen ein Büro, keinen Schulungsraum. Der Gang selbst (Kamerafahrt beim Scrollen) fehlt noch; er braucht ein eigenes Video.
@@ -192,7 +187,7 @@
       </div>
     </section>
 
-    <!-- Bildschirm 4, das Zertifikat mit eigenem Namen (08.12.2026; Anordnung von ihr bestätigt: "ja gerne so umsetzen"). Ziel des Musters im Bildschirm Belege der Startseite (#zertifikat).
+    <!-- Bildschirm 3, das Zertifikat mit eigenem Namen (08.12.2026; Anordnung von ihr bestätigt: "ja gerne so umsetzen"). Ziel des Musters im Bildschirm Belege der Startseite (#zertifikat).
          Besucher tippen ihren Namen ins Feld, er erscheint auf dem Musterzertifikat (js/zertifikat.js). Der Name bleibt im Browser. Das Blatt ist ein Bild mit eingerechnetem MUSTER
          (Regel 0f: Die Vorlagen ohne MUSTER gehen nie online). Der Knopf zum Erstgespräch steht mit Absicht nicht beim Feld, sondern in der Karte beim Blatt (Regeln 0e.7 und 0g).
          Echt: der Titel, die Aufforderung, der Knopf und die zwei Zeilen in der Karte (alle von ihr gewählt am 08.12.2026; in der Karte oben die Aussage in wenigen Wörtern,
@@ -222,7 +217,7 @@
       </div>
     </div></section>
 
-    <!-- Bildschirm 5, Förderung (Fassung A gespiegelt): das Bild rechts mit dem Titel in der Aussparung oben rechts. Links die drei Wege der Förderung als Liste
+    <!-- Bildschirm 4, Förderung (Fassung A gespiegelt): das Bild rechts mit dem Titel in der Aussparung oben rechts. Links die drei Wege der Förderung als Liste
          (nicht anklickbar), darunter die Karte in der umgekehrten Farbe mit dem Satz und dem Link; sie ragt unten links ins Bild (ihr Wunsch vom 06.12.2026: nicht durchgehend dunkel).
          Texte von ihr gewählt am 10.12.2026 (Liste nach Leser sortiert; Sätze, die das Stichwort weiterführen, beginnen klein). Der Bildungsgutschein gilt auch für Beschäftigte.
          Nichts davon, dass beim Antrag oder bei Formularen geholfen wird (LESSONS-TEXTE.md, Punkt 9d). Die Karte in Fassung C aus drei Vorschaubildern: Aussage links, Link als großer Kreis rechts.
@@ -246,7 +241,7 @@
       </div>
     </div></section>
 
-    <!-- Bildschirm 6, Abschluss (ruhiges Video, Regel 0b): das Video über die ganze Breite, unten in der Mitte eine Aussparung mit der Frage und dem Knopf zum Erstgespräch.
+    <!-- Bildschirm 5, Abschluss (ruhiges Video, Regel 0b): das Video über die ganze Breite, unten in der Mitte eine Aussparung mit der Frage und dem Knopf zum Erstgespräch.
          PLATZHALTER: Video aus der Startseite. Titel von ihr am 10.12.2026 gewählt ("gerne" ausgeschrieben, ihr Wunsch); er ersetzt "Welche Aufgabe soll KI bei Ihnen zuerst lösen?",
          weil die KI in Titeln nie allein handelt. Der Text des Knopfs ist noch offen (Parkplatz). -->
     <section class="block schirm"><div class="ansicht ganz abschluss">

@@ -1,5 +1,5 @@
 /* Seite Schulungen. Seit dem Umbau am 07.12.2026 kommt alles außer dem Schulungsraum aus dem Baukasten (css/bausteine.css):
-   erster Bildschirm (.auftakt), Bildschirme als eine Komposition (Art 5 "Ansicht": Module, Förderung, Abschluss).
+   alle Bildschirme als eine Komposition (Art 5 "Ansicht": Module als erster Bildschirm, Förderung, Abschluss).
    Hier steht nur, was allein diese Seite hat:
      .raum   der begehbare Schulungsraum (entschieden am 28.11.2026): eine Bühne, die beim Scrollen stehen bleibt, mit Stationen. Bedienung: js/raum.js
    Größen und Abstände kommen aus der Schriftreihe und den Stufen in grund.css (--gr-..., --luft-...). */
