@@ -5,25 +5,24 @@
 
    Ebenen der Karte von hinten nach vorn (Reihenfolge im HTML):
      .himmel   bläulicher Schein oben in der Mitte (grund.css)
-     .licht    das eine Cyan-Licht hinter den Antworten (grund.css, dieselbe Fläche wie hinter den vier Wegen der Startseite)
      .schleier, .leiste   Kopf mit Menü (leiste.css)
      .dialog, .fuss       die Inhalte
 
-   Rahmen, Karte, Schein, Licht und unterer Rand stehen mit allem, was auf jeder Seite gleich ist, in grund.css (seit 06.12.2026).
-   Hier steht nur, was diese Seite dazu braucht. */
+   Rahmen, Karte, Schein und unterer Rand stehen mit allem, was auf jeder Seite gleich ist, in grund.css (seit 06.12.2026).
+   Hier steht nur, was diese Seite dazu braucht.
+   Seit 11.12.2026 ohne das Cyan-Licht hinter den Antworten, ohne Glas und ohne Schatten (ihre Wahl im Vergleich in Paaren): Antworten und Kasten sind Felder mit feinem Rand. */
 
 
 /* ---------- Die Karte dieser Seite: Fläche, Farben, Maße des unteren Rands ---------- */
 .karte { background: var(--flaeche); color: var(--schrift);
          /* Farben dieser Seite, hier für den Dunkelmodus; die Werte für den Hellmodus stehen am Ende der Datei */
-         --glas-karte: rgba(7, 13, 19, .4);                 /* Tönung der Antworten und des Kastens im letzten Bild */
+         --feld-karte: rgba(var(--schrift-rgb), .04);       /* Tönung der Antworten und des Kastens im letzten Bild */
          --feld: rgba(var(--buehne-rgb), .55);              /* Grund des Textfelds */
          --hinweis: var(--prueflicht);                      /* Farbe des Hinweises unter den Antworten */
          --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A0F15' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E");   /* Haken in der Farbe --gegen, für die abgehakte Liste */
          /* Maße des unteren Rands (erklärt in grund.css) */
          --fuss-unten: 4cqh; --fuss-luft: 1.2cqh; --fuss-schrift: max(1.02cqw, 15px);
          --fuss-zeile: max(3.4cqh, 32px); }     /* Höhe der Zeile mit "Zurück" */
-.licht { left: 37.5cqw; top: 42cqh; }           /* das Licht aus grund.css steht hier in der Mitte hinter den Antworten */
 
 
 /* ---------- Der Dialog ----------
@@ -54,11 +53,11 @@
 
 
 /* ---------- Antworten ----------
-   Getöntes Glas ohne Unschärfe, wie die Kacheln der Startseite. Sie stehen als Zeilen untereinander. */
+   Felder mit feinem Rand, ohne Schatten. Sie stehen als Zeilen untereinander. */
 .antworten { --fuge: max(1.5cqh, 9px); display: grid; gap: var(--fuge); }
 .antwort { position: relative; display: flex; align-items: center; gap: 1.4cqw; width: 100%; min-height: max(8.6cqh, 52px);
            margin: 0; padding: min(1cqw, 1.5cqh) 1.6cqw min(1cqw, 1.5cqh) 1.8cqw; border: 0; border-radius: 1.6cqw; cursor: pointer; text-align: left; color: inherit; font: inherit;
-           background: var(--glas-karte); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .44), 0 2cqw 2.4cqw -1.3cqw var(--tiefe);
+           background: var(--feld-karte); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32);
            transition: background-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
 /* Am Rechner alle Antworten in derselben leichten Schrift; im Hochformat sind einzelne Wörter größer und fetter als ganze Sätze (class="saetze").
    Umbruch: der gewöhnliche (kein text-wrap). Die erste Zeile läuft so weit zum Pfeil, wie die Wörter reichen, der Rest steht in der zweiten.
@@ -69,12 +68,12 @@
 .antwort .kreis { margin-left: auto; flex: none; transition: background-color .15s ease, color .15s ease; }
 .antwort:focus-visible { border-radius: 1.6cqw; }
 /* Zeiger darüber, gedrückt, schon gewählt (nach "Zurück" sieht man, was man gewählt hatte): heller Rand, gefüllter Kreis.
-   Kein Cyan: Es bleibt dem Hauptknopf, dem Licht, dem gewählten Bereich der Leiste und dem Hinweis vorbehalten. */
+   Kein Cyan: Es bleibt dem Hauptknopf, dem gewählten Bereich der Leiste und dem Hinweis vorbehalten. */
 @media (hover: hover) {
-  .antwort:hover { background-color: rgba(var(--schrift-rgb), .07); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
+  .antwort:hover { background-color: rgba(var(--schrift-rgb), .07); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9); }
   .antwort:hover .kreis { background-color: var(--schrift); color: var(--gegen); }
 }
-.antwort:active, .antwort[aria-pressed="true"] { background-color: rgba(var(--schrift-rgb), .1); box-shadow: inset 0 0 0 2px var(--schrift), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
+.antwort:active, .antwort[aria-pressed="true"] { background-color: rgba(var(--schrift-rgb), .1); box-shadow: inset 0 0 0 2px var(--schrift); }
 .antwort:active .kreis, .antwort[aria-pressed="true"] .kreis { background-color: var(--schrift); color: var(--gegen); }
 
 
@@ -91,7 +90,7 @@
 /* ---------- Abschluss: die bisherigen Antworten, darunter der Hauptknopf ---------- */
 .abschluss { min-width: 0;   /* sonst macht eine lange Anmerkung (eine Zeile ohne Umbruch) die Spalte breiter als die Karte */
              padding: min(2.2cqw, 3.6cqh) 2.4cqw min(2.4cqw, 4cqh); border-radius: 1.6cqw;   /* oben und unten durch die Höhe begrenzt: im flachen Fenster (1920 × 740) passt der Kasten sonst nicht über die Fußlinie */
-             background: var(--glas-karte); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .44), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
+             background: var(--feld-karte); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
 /* Im Kasten zwei kleine Überschriften: über der Liste ("Das haben Sie uns gesagt") und über dem Feld für die Ergänzung.
    Schriftgrößen auch durch die Höhe begrenzt: Im flachen Fenster (1920 × 740) passen Liste, Feld und Knopf sonst nicht über die Fußlinie. */
 .auswahl-titel, .zusatz-frage { display: block; margin: 0; font: 400 max(min(1.35cqw, 3.6cqh), 17px)/1.3 var(--titel); }
@@ -141,7 +140,6 @@
 /* ---------- Hochformat (Handy): die Spalte über die ganze Breite, Frage linksbündig in zwei Zeilen ---------- */
 @media (max-aspect-ratio: 1/1) {
   .karte { --fuss-unten: 2.4cqh; --fuss-luft: .6cqh; --fuss-schrift: 15px; --fuss-zeile: 44px; }
-  .licht { left: 38.25cqw; top: 92cqw; }
   .dialog { top: 15cqh; bottom: calc(var(--fuss-unten) + var(--fuss-zeile) + var(--fuss-luft) + 2cqh); }
   .bild { display: block; }
   .bild > * { width: auto; }
@@ -180,10 +178,9 @@
 
 
 /* ---------- Hellmodus: die Farben, die nur diese Seite hat ----------
-   Schrift, Hauptknopf, Fläche, Schein und Lasche wechseln in grund.css. Der Hinweis unter den Antworten steht in Tinte und halbfett (kein Cyan als Schrift),
-   das Licht hinter den Antworten gibt es nur im Dunkelmodus. Hier werden nur Farben neu gesetzt; Maße und Anordnung sind in beiden Modi dieselben. */
-.hell .karte { --glas-karte: rgba(255, 255, 255, .4); --feld: rgba(255, 255, 255, .5);
+   Schrift, Hauptknopf, Fläche, Schein und Lasche wechseln in grund.css. Der Hinweis unter den Antworten steht in Tinte und halbfett (kein Cyan als Schrift).
+   Hier werden nur Farben neu gesetzt; Maße und Anordnung sind in beiden Modi dieselben. */
+.hell .karte { --feld: rgba(255, 255, 255, .5);
                --linie: rgba(var(--tinte-rgb), .14); --hinweis: var(--tinte);
                --haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23F4F1F1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 8.3l2.2 2.3 4.6-5'/%3E%3C/svg%3E"); }
-.hell .licht { display: none; }    /* kein blaues Leuchten auf heller Fläche ("das blaue Leuchten passt nicht", 04.12.2026) */
 .hell .hinweis { font-weight: 600; }
