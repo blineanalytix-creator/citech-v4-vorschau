@@ -626,6 +626,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
      Ausnahmen: das Feld .eintrag (eingerückt, ohne Rest), die Karte .unten-mitte (weiter unten) und der Bildschirm Module der Seite Schulungen
      (.ansicht.module: Dort steht am Handy kein Bild, der Titel steht frei über den Feldern, siehe weiter unten). */
   .ecke:not(.eintrag, .unten-mitte) { box-sizing: border-box; max-width: 72%; min-width: min-content; }
+  .ecke.weit { max-width: 82%; }   /* für einen Titel, dessen längste Zeile knapp über 72 % liegt ("Zeit für Kunden"): Er bräche sonst in drei Zeilen */
   .ansicht.foerder .ecke h2 .zeile { display: inline; }   /* die Frage bricht als ein Satz um (drei Zeilen, gleichmäßig verteilt), nicht jede ihrer zwei Zeilen für sich */
   .ansicht .vorzeile { margin-bottom: 1.6cqw; }
   .blickfang, .ansicht.gespiegelt > .blickfang, .eckzeile, .ansicht.gespiegelt > .eckzeile { position: static; width: auto; height: auto; }
