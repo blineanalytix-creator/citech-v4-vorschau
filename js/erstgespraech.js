@@ -9,6 +9,9 @@
    Zurück geht auf drei Wegen, alle über den Verlauf des Browsers: der Knopf "Zurück" unten, die Zurück-Taste des Browsers
    und die Wischgeste am Handy. Ohne das würde die Wischgeste mitten im Dialog die Seite verlassen.
 
+   Wer von einer Modulseite kommt, bringt Modul und Starttermin in der Adresse mit (?modul=ki-manager&start=00.00.0000): Der Dialog beginnt dann beim Bild
+   mit der Zeile data-mitgebracht, als wäre die erste Frage schon beantwortet. Welche Module es gibt und wie die Zeile lautet, steht im HTML.
+
    Es werden keine Angaben gespeichert oder gesendet: Die Antworten und die Ergänzung stehen nur im Speicher dieser Seite, bis der Besucher
    selbst einen Termin wählt oder seine E-Mail abschickt. */
 (function () {
@@ -35,6 +38,20 @@
   var gewaehlt = new Map();   // Bild -> die Antwort, die dort gewählt wurde
   var laeuft = 0;             // Zeitpunkt, bis zu dem ein Wechsel läuft (Klicks währenddessen zählen nicht)
 
+  /* Mitgebracht: Modul und Starttermin aus der Adresse. Gilt nur, was das HTML kennt (data-modul-…) und was wie ein Datum aussieht;
+     so kann niemand über einen Link fremden Text auf die Seite schreiben. "mit" bleibt sonst leer. */
+  var mit = (function () {
+    var zeile = dialog.querySelector('[data-mitgebracht]'), ziel = zeile && zeile.closest('.bild');
+    var modul = /[?&]modul=([a-z-]+)(&|$)/.exec(location.search), start = /[?&]start=(\d{2}\.\d{2}\.\d{4})(&|$)/.exec(location.search);
+    var name = modul && zeile ? zeile.getAttribute('data-modul-' + modul[1]) : '';
+    if (!name) return null;
+    var antwort = weg[0].querySelector('.antwort[data-weiter="' + ziel.id + '"]');   // die Antwort der ersten Frage, die zu diesem Bild führt
+    if (!antwort || ziel === weg[0]) return null;
+    zeile.textContent = start ? (zeile.getAttribute('data-mit-start') || '{modul} {start}').replace('{modul}', name).replace('{start}', start[1]) : name;
+    zeile.hidden = false;
+    return { text: zeile.textContent, bild: ziel, antwort: antwort };
+  })();
+
 
   /* ===== Anzeige ===== */
   function zwei(n) { return (n < 10 ? '0' : '') + n; }
@@ -60,6 +77,8 @@
       }
       // data-ohne-zeile: Diese Antwort wird vom nächsten Bild genauer gefasst und bekommt keine eigene Zeile (sonst wird die Zusammenfassung zu hoch)
       if (a.hasAttribute('data-ohne-zeile')) return { kurz: '', text: '' };
+      // Mitgebracht: Statt des Worts der ersten Antwort ("Schulungen") steht da, was der Besucher angeklickt hatte; in der E-Mail steht beides
+      if (mit && a === mit.antwort) return { kurz: kurz, text: mit.text, alle: wortVon(a) + ', ' + mit.text };
       return { kurz: kurz, text: wortVon(a) };
     }).filter(function (z) { return z.text; });
   }
@@ -154,8 +173,21 @@
   });
 
 
-  /* ===== Start ===== */
-  history.replaceState({ stand: 1 }, '');
-  rand(weg[0]);
+  /* ===== Start =====
+     Mit Mitgebrachtem steht gleich das zweite Bild da, die erste Antwort gilt als gewählt, und "Zurück" führt zur ersten Frage.
+     Wer dort schon war und die Seite neu lädt (der Verlauf nennt Stand 1), bleibt bei der ersten Frage; nach einem Neuladen weiter hinten kommt kein zweiter Eintrag dazu. */
+  var vorher = history.state && history.state.stand;
+  if (mit && vorher !== 1) {
+    gewaehlt.set(weg[0], mit.antwort);
+    mit.antwort.setAttribute('aria-pressed', 'true');
+    weg[0].classList.remove('da');
+    mit.bild.classList.add('sofort', 'da');
+    void mit.bild.offsetWidth;
+    mit.bild.classList.remove('sofort');
+    weg.push(mit.bild); stand = 2;
+    if (vorher) history.replaceState({ stand: 2 }, '');
+    else { history.replaceState({ stand: 1 }, ''); history.pushState({ stand: 2 }, ''); }
+  } else history.replaceState({ stand: 1 }, '');
+  rand(weg[stand - 1]);
   document.documentElement.setAttribute('data-geladen', 'ja');   // sagt der Leiste, dass die Seite bereit ist (js/leiste.js bereitet dann ihre Formen vor)
 })();

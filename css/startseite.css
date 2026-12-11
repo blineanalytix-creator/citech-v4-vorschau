@@ -55,7 +55,8 @@
    Ein CSS-Verlauf wie die beiden anderen Scheine: Stark vergrößert zeigt er das feine Punktraster des Browsers (Regel A.10), mit bloßem Auge nicht. Soll das weg, alle drei Scheine zusammen in eine Leinwand rechnen. */
 .himmel-ende { opacity: .002; }
 /* Das kleine Licht in der Bildmitte am Ende des Videos. Es geht, bevor das Bild des nächsten Abschnitts erscheint (js: WEGE_WANN.lichtGeht).
-   Nur die Deckkraft ändert sich. Ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (Grund bei .licht in grund.css). */
+   Nur die Deckkraft ändert sich. Ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (scale(4) ändert sich nie):
+   Die große Fläche in voller Auflösung ließ den Übergang beim allerersten Besuch einmal 80 ms haken, ein weicher Verlauf braucht die Auflösung nicht. */
 .licht-ende { position: absolute; left: 41.5cqw; top: 40cqh; width: 17cqw; height: 20cqh; transform: scale(4); pointer-events: none; opacity: .002; will-change: opacity;
               background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .34) 0%, rgba(var(--lichtblau-rgb), .17) 36%, rgba(var(--lichtblau-rgb), .05) 62%, rgba(var(--lichtblau-rgb), 0) 82%); }
 

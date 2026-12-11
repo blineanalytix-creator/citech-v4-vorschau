@@ -128,12 +128,6 @@ a, button { color: inherit; text-decoration: none; }
 /* Bläulicher Schein oben in der Mitte der Karte: Gegen ihn hebt sich der Schatten der Leiste ab */
 .himmel { position: absolute; inset: 0; pointer-events: none;
           background: radial-gradient(58% 30% at 50% 0%, rgba(38, 74, 102, .78) 0%, rgba(22, 44, 64, .34) 50%, rgba(10, 20, 30, 0) 100%); }
-/* Das eine Cyan-Licht (hinter den vier Wegen der Startseite, hinter den Antworten im Dialog). Wo es steht (left, top), sagt die Datei der Seite.
-   Ein Viertel so breit und hoch gerechnet und fest vierfach vergrößert (scale(4) ändert sich nie): Die große Fläche in voller Auflösung
-   ließ den Übergang der Startseite beim allerersten Besuch einmal 80 ms haken, ein weicher Verlauf braucht die Auflösung nicht.
-   Seit 06.12.2026 nutzt sie nur noch der Dialog der Seite Erstgespräch (das Ende der Startseite hat kein großes Licht mehr). */
-.licht { position: absolute; width: 25cqw; height: 31cqh; transform: scale(4); pointer-events: none;
-         background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .6) 0%, rgba(2, 176, 244, .4) 22%, rgba(var(--lichtblau-rgb), .2) 46%, rgba(var(--lichtblau-rgb), .07) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
 /* Unterer Rand der Karte: eine feine Linie, auf der ein Strich mitwächst (.weit, die Länge setzt das Skript der Seite), darunter die Angaben */
 .fuss { position: absolute; z-index: 5; left: var(--rand); right: var(--rand); bottom: var(--fuss-unten); }
 .fuss .linie { position: relative; height: 1px; background: var(--linie); overflow: hidden; }
@@ -143,8 +137,6 @@ a, button { color: inherit; text-decoration: none; }
   .fest { padding: 2.4vw; }
   .karte { border-radius: 6vw; }
   .himmel { background: radial-gradient(90% 20% at 50% 0%, rgba(24, 52, 74, .55) 0%, rgba(10, 20, 30, 0) 100%); }
-  .licht { width: 47.5cqw; height: 40cqw;
-           background: radial-gradient(ellipse closest-side at 50% 50%, rgba(var(--prueflicht-rgb), .5) 0%, rgba(2, 176, 244, .3) 24%, rgba(var(--lichtblau-rgb), .14) 48%, rgba(var(--lichtblau-rgb), .05) 68%, rgba(var(--lichtblau-rgb), 0) 88%); }
 }
 
 

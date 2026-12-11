@@ -48,6 +48,12 @@
    Die zwei Zeilen (class="zeile") gelten nur im Hochformat. */
 .bild h2 { margin: 0; font: 600 min(3.6cqw, 10cqh)/1.08 var(--titel); letter-spacing: -.03em; text-align: center; }
 .bild h2:focus { outline: none; }   /* bekommt nach jedem Wechsel den Fokus, damit Tastatur und Vorleseprogramm im neuen Bild stehen */
+/* Was der Besucher mitbringt (Modul und Starttermin von einer Modulseite): eine abgehakte Zeile über der Frage. Bewusst ohne Rahmen: Ein Feld sähe anklickbar aus.
+   Sichtbar macht sie das Skript; ohne Angabe bleibt sie hidden. */
+.mitgebracht { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 calc(-1 * max(1.4cqh, 6px)); font: 600 var(--gr-text)/1.3 var(--lese); white-space: nowrap; }
+.mitgebracht[hidden] { display: none; }
+.mitgebracht::before { content: ""; flex: none; width: 20px; aspect-ratio: 1; border-radius: 50%; background: var(--schrift) var(--haken) center / 100% no-repeat; }
+@media (min-aspect-ratio: 1/1) and (max-height: 420px) { .mitgebracht { display: none; } }   /* Handy quer: kein Platz, die Angabe steht dann erst in der Übersicht */
 /* Ein Hinweis unter den Antworten (im HTML mit data-nur an einen Weg gebunden). Cyan auf ihren Wunsch (04.12.2026), damit er sich abhebt. */
 .hinweis { margin: 0; color: var(--hinweis); font: 400 max(min(1.25cqw, 3.4cqh), 16px)/1.45 var(--lese); text-align: center; }
 
@@ -146,6 +152,10 @@
   /* Größen nach der Breite, begrenzt durch die Höhe: Auf einem kurzen Handy (360 × 640) müssen Frage und vier Antworten über den unteren Rand passen */
   .bild h2 { font-size: min(10.4cqw, 6cqh); text-align: left; }
   .bild h2 .zeile { display: block; white-space: nowrap; }
+  .bild h2.lang { font-size: min(8.2cqw, 4.8cqh); }   /* eine lange Frage: drei Zeilen, etwas kleiner, damit jede Zeile in die Breite passt */
+  .bild h2.lang br { display: none; }                  /* der Umbruch für den Rechner gilt hier nicht */
+  .mitgebracht { justify-content: flex-start; margin: 0 0 min(4cqw, 2cqh); font-size: 16px; }
+  .mitgebracht::before { width: 18px; }
   .hinweis { margin-top: min(5cqw, 2.4cqh); font-size: 16px; text-align: left; }
   .antworten, .mehrfach { margin-top: min(9cqw, 4.5cqh); }
   .abschluss { margin-top: min(9cqw, 3cqh); }   /* am kurzen Handy näher an der Frage: Der Kasten mit Titel, vier Zeilen, Anmerkung und Knopf braucht die Höhe */
@@ -174,6 +184,16 @@
   .feld svg { right: 3.6cqw; top: 13px; width: 18px; height: 18px; }
   .eingabe { height: max(46px, min(22cqw, 11cqh)); padding: 9px calc(7.2cqw + 18px) 9px 3.6cqw; border-radius: 3cqw; font-size: 17px; }
   .eingabe:focus-visible { border-radius: 3cqw; }
+}
+
+/* Kurzes Handy (bis 720 Pixel hoch, etwa 375 × 667 und 360 × 640): Mit der Zeile über der Frage geben die Antworten etwas Höhe ab,
+   und die Übersicht mit fünf Zeilen bekommt ein niedrigeres Textfeld und engere Zeilen. Sonst ragt beides über die Fußlinie (gemessen 11.12.2026). */
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .bild:has(.mitgebracht:not([hidden])) .antworten { margin-top: min(9cqw, 3.4cqh); }
+  .bild:has(.mitgebracht:not([hidden])) .antwort { padding-top: 1.6cqh; padding-bottom: 1.6cqh; }
+  .eingabe { height: 46px; }
+  .auswahl { gap: 7px; }
+  .zusatz-frage { margin-top: 10px; }
 }
 
 
