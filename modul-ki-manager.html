@@ -18,21 +18,21 @@
     3 Lernpfad   Foto links, Titel unten links; rechts die drei Module als Felder, jedes ein Stück weiter eingerückt (eine Treppe), jedes führt auf seine Seite
     4 Termine    Foto links, rechts eine große helle Karte über die ganze Höhe mit Titel, drei Terminen als Zeilen und Knopf
   Eingerückte Felder und Tafel mit Terminen stammen aus der Fassung von Modul 3 ohne die Idee (im Archiv), sie hat sie dort gesehen.
-  Echt sind: "Module 1 bis 3", der Name, die Dauer (46 Werktage), Namen und Kurztitel der drei Module (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026).
+  Echt sind: "Module 1 bis 3", der Name, die Dauer (46 Werktage), Namen und Kurztitel der drei Module (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026). Seit 10.12.2026 sind auch die Texte im ersten Bildschirm echt (Zeile, Satz, Knopf, "Lehrplan ansehen"; von ihr gewählt, Projekt/HOOKS-STARTSEITE.md).
   Die helle Karte im ersten Bildschirm (.gesamt) hat sie am 10.12.2026 aus vier Darstellungen gewählt, mit den Texten "Die Komplettausbildung" und "Lehrgang anfragen"
   (Projekt/HOOKS-STARTSEITE.md). Ihr Ziel: sichtbar machen, dass der KI-Manager kein viertes Modul ist, sondern die drei zusammen.
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter. Arbeitsstand, von ihr angenommen am 07.12.2026; Feinschliff kommt mit den echten Texten.
 -->
-<link rel="stylesheet" href="css/grund.css?v=120">
-<link rel="stylesheet" href="css/leiste.css?v=120">
-<link rel="stylesheet" href="css/bausteine.css?v=120">
+<link rel="stylesheet" href="css/grund.css?v=121">
+<link rel="stylesheet" href="css/leiste.css?v=121">
+<link rel="stylesheet" href="css/bausteine.css?v=121">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=120" defer blocking="render"></script>
-<script src="js/leiste.js?v=120" defer blocking="render"></script>
-<script src="js/fuss.js?v=120" defer></script>
-<script src="js/bausteine.js?v=120" defer></script>
-<script src="js/besuche.js?v=120" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=121" defer blocking="render"></script>
+<script src="js/leiste.js?v=121" defer blocking="render"></script>
+<script src="js/fuss.js?v=121" defer></script>
+<script src="js/bausteine.js?v=121" defer></script>
+<script src="js/besuche.js?v=121" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -169,16 +169,17 @@
       </ul>
     </div></section>
 
-    <!-- Bildschirm 3, der Lernpfad: das Foto links mit dem Titel unten links. Rechts die drei Module als Felder, jedes ein Stück weiter eingerückt,
-         so dass sie eine Treppe bilden; sie liegen über dem rechten Rand des Fotos. Jedes Feld führt auf die Seite seines Moduls (Pfeil im Kreis: anklickbar). -->
+    <!-- Bildschirm 3, der Lernpfad: das Foto links mit dem Titel unten links. Rechts die drei Module als gleich breite Felder über dem rechten Rand des Fotos
+         (ihre Wahl "Idee 2" vom 11.12.2026; die Treppe davor hat sie verworfen). Oben in jedem Feld die Werktage als große Zahl in Cyan, unten ein Balken: der Stand
+         auf dem Lernpfad nach diesem Modul (Werte in css/bausteine.css bei .zellen.versatz). Jedes Feld führt auf die Seite seines Moduls (Pfeil im Kreis: anklickbar). -->
     <section class="block schirm" id="lehrplan"><div class="ansicht versetzt">
       <div class="form"><img src="assets/platzhalter-raum-2.webp" alt="" loading="lazy" decoding="async">
         <div class="ecke unten-links"><h2><span class="zeile">Drei Module</span> <span class="zeile">in einem Lernpfad</span></h2></div>
       </div>
       <div class="zellen versatz">
-        <a class="zelle" href="modul-ki-anwender.html"><span class="vorzeile">Modul 1</span><strong>KI-Anwender</strong><span class="text">Für alle, die KI täglich nutzen</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="zelle" href="modul-ki-spezialist.html"><span class="vorzeile">Modul 2</span><strong>KI-Spezialist</strong><span class="text">Lösungen bauen, die im Haus bleiben</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="zelle" href="modul-ki-projektleiter.html"><span class="vorzeile">Modul 3</span><strong>KI-Projektleiter</strong><span class="text">führt KI mit klaren Regeln ein</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle" href="modul-ki-anwender.html"><span class="mass"><span class="paar"><b>13</b> Werktage</span></span><span class="vorzeile">Modul 1</span><strong>KI-Anwender</strong><span class="text">Für alle, die KI täglich nutzen</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle" href="modul-ki-spezialist.html"><span class="mass"><span class="paar"><b>20</b> Werktage</span></span><span class="vorzeile">Modul 2</span><strong>KI-Spezialist</strong><span class="text">Lösungen bauen, die im Haus bleiben</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle" href="modul-ki-projektleiter.html"><span class="mass"><span class="paar"><b>13</b> Werktage</span></span><span class="vorzeile">Modul 3</span><strong>KI-Projektleiter</strong><span class="text">führt KI mit klaren Regeln ein</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
       </div>
     </div></section>
 

@@ -225,7 +225,7 @@ html { --karten-fuge: 1.4vw; }
    Sie wählte die Fassung mit der Idee und dazu den Video-Bildschirm (.ecke.oben-mitte) aus der Fassung ohne Idee; die liegt im Archiv (modul-ki-projektleiter-ohne-idee.html).
    ohne die Idee (Versatz und Tafel mit .termine nutzt seit 07.12.2026 der KI-Manager, modul-ki-manager.html; die Treppe aus drei Feldern ersetzt dort seit 10.12.2026 die Karte .gesamt):
      .ansicht.ueberlappt mit .gesamt          das Bild steht oben, eine helle Karte steht vor seiner Unterkante und ragt darunter heraus
-     .ansicht.versetzt mit .zellen.versatz    drei Felder rechts, jedes ein Stück weiter eingerückt; sie liegen über dem rechten Rand des Bilds
+     .ansicht.versetzt mit .zellen.versatz    drei gleich breite Felder rechts, sie liegen über dem rechten Rand des Bilds; jedes mit der Dauer als großer Zahl und einem Balken (Lernpfad)
      .ecke.oben-mitte                         eine Aussparung oben in der Mitte (Kerbe) für den Titel
      .ansicht.halb mit .blickfang.tafel       das Bild links, rechts eine große Karte in der umgekehrten Farbe über die ganze Höhe (.termine: Liste von Terminen darin)
    mit der Idee (modul-ki-projektleiter.html):
@@ -285,9 +285,22 @@ html { --karten-fuge: 1.4vw; }
 .zellen.versatz > .zelle:not(.umgekehrt, .vorschau) { background: var(--flach); }
 .zellen.versatz > .zelle:is(.umgekehrt, .vorschau) { box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
 .ansicht.versetzt { --spalte: 24cqw; --fuge: 0px; }
-.zellen.versatz { top: 7cqh; bottom: 7cqh; width: 40cqw; grid-template: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr); }
-.zellen.versatz > :nth-child(2) { margin-left: 5cqw; }
-.zellen.versatz > :nth-child(3) { margin-left: 10cqw; }
+/* Der Lernpfad des KI-Managers (11.12.2026, ihre Wahl "Idee 2" aus drei Vorschaubildern). Bis dahin standen die drei Felder als Treppe, jedes weiter eingerückt.
+   Ihr Urteil: "diese absteigende Darstellung sieht auf dem Handy ganz schlimm aus", "Keine cyan Elemente, die sollte man versuchen einzubauen"; größere Schrift half nicht.
+   Jetzt drei gleich breite Felder: oben die Dauer als große Zahl in Cyan (.mass, wie in den Modulkarten der Seite Schulungen, hier steht das Wort neben der Zahl),
+   unten ein Balken: Er zeigt, wie weit man nach diesem Modul auf dem Lernpfad ist (--stand: 13, 33 und 46 von 46 Werktagen). Der Balken ist Schmuck, die Zahl steht im Text.
+   --seite und --fuss: Abstand des Balkens vom Rand des Felds (wie dessen Innenabstand); im flachen Fenster und am Handy andere Werte, siehe dort. */
+.zellen.versatz { --seite: 1.7cqw; --fuss: min(1.5cqw, 2.6cqh); --balken: max(.3cqw, 4px); --abstand: 1.2cqw;
+                  top: 0; bottom: 0; width: 36cqw; grid-template: repeat(3, minmax(0, 1fr)) / minmax(0, 1fr); }
+.zellen.versatz > :nth-child(1) { --stand: .283; }
+.zellen.versatz > :nth-child(2) { --stand: .717; }
+.zellen.versatz > :nth-child(3) { --stand: 1; }
+.zellen.versatz > .zelle { padding-bottom: calc(var(--fuss) + var(--balken) + var(--abstand)); }
+.zellen.versatz > .zelle::before, .zellen.versatz > .zelle::after { content: ""; position: absolute; left: var(--seite); bottom: var(--fuss); height: var(--balken); border-radius: 999px; }
+.zellen.versatz > .zelle::before { right: var(--seite); background: rgba(var(--schrift-rgb), .22); }
+.zellen.versatz > .zelle::after { width: calc((100% - 2 * var(--seite)) * var(--stand)); background: var(--prueflicht); }
+.zellen.versatz .mass .paar { flex-direction: row; align-items: baseline; gap: .5em; }
+.zellen.versatz .mass b { margin-bottom: 0; }
 .oben-mitte { top: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; padding: 0 2.2cqw 1.5cqw; border-radius: 0 0 var(--rund) var(--rund); text-align: center; }
 .oben-mitte::before { right: 100%; top: 0; --mitte: 0 100%; }
 .oben-mitte::after { left: 100%; top: 0; --mitte: 100% 100%; }
@@ -340,16 +353,17 @@ html.hell .umgekehrt .weiter.lehr { color: var(--prueflicht); }
 .mass { display: flex; gap: 2.2cqw; }
 .mass .paar { display: flex; flex-direction: column; font: 600 var(--gr-klein)/1.2 var(--lese); }
 .mass b { margin-bottom: .35cqw; font: 600 min(2.7cqw, 6.4cqh)/1 var(--titel); letter-spacing: -.04em; }
-.zellen.module .mass { margin-bottom: auto; padding-bottom: .8cqw; }   /* auto: Die Zahlen stehen oben im Feld, Name und Satz bleiben unten; nichts kann sich überlagern */
-.zellen.module .mass b { color: var(--prueflicht); }
-html.hell .zellen.module .mass b { color: inherit; }
+.zellen:is(.module, .versatz) .mass { margin-bottom: auto; padding-bottom: .8cqw; }   /* auto: Die Zahlen stehen oben im Feld, Name und Satz bleiben unten; nichts kann sich überlagern */
+.zellen:is(.module, .versatz) .mass b { color: var(--prueflicht); }
+html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
 .blickfang .mass { margin-bottom: 1cqw; }
 /* Niedriges oder sehr breites Fenster: Für große Zahlen sind die Felder zu niedrig (bei 1280 x 600 lagen sie auf "Modul 1"). Dann eine kleine Zeile über dem Namen. */
 @container (max-height: 580px) or (min-aspect-ratio: 12/5) {
   .mass { gap: 1.2em; }
   .mass .paar { flex-direction: row; align-items: baseline; gap: .3em; }
   .mass b { margin: 0; font: inherit; letter-spacing: 0; }
-  .zellen.module .mass { margin-bottom: .4cqw; padding-bottom: 0; }
+  .zellen:is(.module, .versatz) .mass { margin-bottom: .4cqw; padding-bottom: 0; }
+  .zellen.versatz .text { display: none; }   /* Lernpfad: Zahl, Kurztitel, Name und Balken brauchen die Höhe (bei 1280 x 600 ragte die Zahl sonst oben aus dem Feld) */
   .blickfang .mass { margin-bottom: .4cqw; }
 }
 .ansicht.foerder { --spalte: 31cqw; --fang-b: max(42cqw, 360px); --fang-h: max(30cqh, 15cqw, 200px); }
@@ -461,7 +475,7 @@ html.hell .zellen.module .mass b { color: inherit; }
 /* Flache Fenster (Handy quer, breites niedriges Fenster): Der Satz im großen Feld entfällt, die Felder werden enger */
 @container (max-height: 520px) {
   .zelle { padding: 1cqw 1.2cqw; }
-  .mass .paar + .paar, .ansicht.module .vorzeile { display: none; }   /* hier bleiben nur die Werktage über dem Namen: Am Handy quer ist das Feld für beide Angaben zu schmal */
+  .mass .paar + .paar, .ansicht.module .vorzeile, .zellen.versatz .vorzeile { display: none; }   /* hier bleiben nur die Werktage über dem Namen: Am Handy quer ist das Feld für beide Angaben zu schmal */
   .zelle strong:not(.wert) + .text { display: none; }   /* nur der Satz unter einem Stichwort; was eine Zahl benennt ("Werktage"), bleibt */
   .zelle .wert { font-size: var(--gr-kartentitel); }
   .zellen.quer { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
@@ -474,6 +488,7 @@ html.hell .zellen.module .mass b { color: inherit; }
   .stichzeile li { padding-top: .8cqw; }
   .stichzeile span { display: none; }
   .zellen.versatz > .zelle > .kreis { display: none; }   /* wie beim kleinen Feld: kein Platz für den Kreis über dem Namen, das Feld bleibt anklickbar */
+  .zellen.versatz { --seite: 1.2cqw; --fuss: 1cqw; --abstand: .6cqw; }   /* Balken am engeren Rand des Felds (.zelle oben) */
   .zellen.module > .zelle > .kreis { display: none; }
   .ansicht.module > .blickfang { padding: 1cqw 5cqw 1cqw 1.4cqw; }
   .ansicht.module > .blickfang .text { display: none; }
@@ -490,10 +505,9 @@ html.hell .zellen.module .mass b { color: inherit; }
   .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
   .naechster .knopf { margin-top: 0; }
 }
-/* Sehr breite, flache Fenster (etwa 1920 × 700): Die eingerückten Felder bekommen die volle Höhe, der Kurztitel darin entfällt */
+/* Sehr breite, flache Fenster (etwa 1920 × 700): Der Kurztitel in den Feldern entfällt */
 @container (min-aspect-ratio: 12/5) {
   .mass .paar + .paar, .ansicht.module .vorzeile { display: none; }   /* wie im flachen Fenster */
-  .zellen.versatz { top: 0; bottom: 0; }
   .zellen.versatz .text { display: none; }
   .zellen.module .text { display: none; }
   .ansicht.foerder { --fang-h: max(30cqh, 180px); }   /* 15cqw wäre hier zu hoch: Die Liste darüber hätte keinen Platz */
@@ -651,9 +665,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .gesamt-module strong { font-size: 4.6cqw; }
   @container (max-height: 620px) { .gesamt { gap: 1.6cqh; } .gesamt-module li { padding: .8cqh 0; } }   /* kurze Handys (375 x 667, 360 x 640): engere Zeilen, damit die Karte im ersten Bildschirm bleibt */
   .zelle .knopf { margin-top: 4.4cqw; }
-  .zellen.versatz { width: auto; grid-template-rows: minmax(32cqw, auto) minmax(17cqw, auto) minmax(17cqw, auto); }
-  .zellen.versatz > :nth-child(2) { margin-left: 6cqw; }
-  .zellen.versatz > :nth-child(3) { margin-left: 12cqw; }
+  .zellen.versatz { --seite: 5cqw; --fuss: 4.4cqw; --balken: 1.2cqw; --abstand: 4.4cqw; width: auto; grid-template-rows: repeat(3, minmax(31cqw, auto)); }   /* drei gleiche Felder in voller Breite, keine Treppe */
   /* Die Aussparung oben in der Mitte rückt am Handy in die Ecke oben links: In der Mitte blieben links und rechts nur schmale Reste Bild (Spitzen, siehe oben) */
   .oben-mitte { right: auto; margin: 0; padding: 0 5cqw 3.4cqw 0; border-radius: 0 0 var(--rund) 0; text-align: left; }
   .oben-mitte::before { right: auto; left: 0; top: 100%; --mitte: 100% 100%; }
@@ -678,7 +690,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
      Förderung: Bild, Liste, Karte untereinander. Abschluss: Das Video ist höher, die Frage darf in der Aussparung umbrechen. */
   .zellen.module { grid-template-rows: repeat(3, minmax(30cqw, auto)); }
   .mass { gap: 7cqw; }
-  .zellen.module .mass, .blickfang .mass { margin-bottom: 4cqw; padding-bottom: 0; }
+  .zellen:is(.module, .versatz) .mass, .blickfang .mass { margin-bottom: 4cqw; padding-bottom: 0; }
   .mass b { margin-bottom: 1cqw; font-size: 9cqw; }
   .ansicht.module > .blickfang { position: relative; right: auto; bottom: auto; width: auto; padding-right: 16cqw; box-shadow: none; }   /* relative: Der Kreis richtet sich an der Karte aus */
   .blickfang > .kreis { right: 4cqw; top: 4cqw; height: 40px; }
