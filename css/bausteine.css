@@ -214,6 +214,8 @@ html { --karten-fuge: 1.4vw; }
 .ansicht { --bei-b: max(36cqw, 380px); --bei-h: max(30cqh, 210px); }   /* Breite der großen Aussparung und Höhe ihres Textes */
 .ecke.ueber-text { bottom: var(--bei-h); width: var(--bei-b); box-sizing: border-box; }
 .ecke.ueber-text::after { bottom: calc(-1 * var(--bei-h)); }   /* das Eckstück sitzt am unteren Rand des Bilds, nicht unter dem Titel */
+.ecke.ueber-text p { margin-top: min(1cqw, 1.8cqh); }   /* der Satz, der den Titel weiterführt */
+@container (max-height: 640px) { .ecke.ueber-text p { display: none; } }   /* niedriges Fenster: Mit dem Satz bliebe über der Aussparung nur ein schmaler Streifen Bild (bei 1280 x 600 waren es 30 Pixel) */
 .beitext { position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: var(--bei-b); height: var(--bei-h); padding: 1.6cqw 0 0 2.2cqw; background: var(--flach); }
 .beitext ul { margin: 0; padding: 0; list-style: none; }
 .beitext li { display: flex; align-items: center; gap: 1cqw; padding: .7cqw 0; font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
@@ -502,6 +504,7 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .zellen.versatz > .zelle > .kreis { display: none; }   /* wie beim kleinen Feld: kein Platz für den Kreis über dem Namen, das Feld bleibt anklickbar */
   .zellen.versatz { --seite: 1.2cqw; --fuss: 1cqw; --abstand: .6cqw; }   /* Balken am engeren Rand des Felds (.zelle oben) */
   .zellen.module > .zelle > .kreis { display: none; }
+  .ansicht { --bei-h: max(30cqh, 150px); }   /* die Liste unter der großen Aussparung ist hier enger (siehe unter diesem Block) */
   .ansicht.module > .blickfang { padding: 1cqw 5cqw 1cqw 1.4cqw; }
   .ansicht.module > .blickfang .text { display: none; }
   .ansicht.foerder { --fang-h: max(34cqh, 100px); }   /* die Karte trägt hier nur den Link, die Liste nur die Stichworte */
@@ -516,6 +519,16 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .ansicht > .eintrag { padding-top: 1.6cqw; }
   .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
   .naechster .knopf { margin-top: 0; }
+}
+/* Große Aussparung mit Titel und Liste in flachen und in sehr breiten Fenstern: Sie füllt die ganze Höhe neben dem Bild (kein L mehr), der Titel steht unten über der Liste,
+   sein Satz entfällt, die Liste wird enger. Ein Titel in drei Zeilen ragte sonst oben aus dem Bild (Handy quer, gemessen am 11.12.2026: 34 Pixel),
+   oder über der Aussparung blieb nur ein Streifen Bild von 11 Pixeln (1920 x 700). */
+@container (max-height: 520px) or (min-aspect-ratio: 12/5) {
+  .ecke.ueber-text { top: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ecke.ueber-text p { display: none; }
+  .beitext { padding-top: .8cqw; }
+  .beitext li { padding: .3cqw 0; }
+  .beitext .weiter { margin-top: .6cqw; }
 }
 /* Sehr breite, flache Fenster (etwa 1920 × 700): Der Kurztitel in den Feldern entfällt */
 @container (min-aspect-ratio: 12/5) {
@@ -646,8 +659,14 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .zellen.unten-gross { grid-template-rows: 17cqw 34cqw; }
   .zellen.quer { grid-template: "klein klein-2" 30cqw "gross gross" 34cqw / minmax(0, 1fr) minmax(0, 1fr); }   /* die zwei kleinen oben, der große darunter (in .kopf ist es umgekehrt) */
   .oben-rechts { padding: 0 0 3.4cqw 5cqw; }
-  .ecke.ueber-text { bottom: 0; width: auto; }
-  .ecke.ueber-text::after { bottom: 0; }
+  /* Große Aussparung mit Titel und Liste (Modul 2): Am Handy steht das Video oben, Titel und Satz stehen frei darunter, dann die Liste.
+     Ein Titel in drei Zeilen ist für eine Aussparung zu breit (höchstens 72 % des Bilds, siehe oben): Er bräche in fünf Zeilen um und ließe vom Video nur einen Streifen stehen. */
+  .ansicht.mit-beitext > .form { height: auto; display: flex; flex-direction: column; }
+  .ansicht.mit-beitext > .form video { position: relative; inset: auto; flex: none; height: 62cqw; }
+  .ansicht.mit-beitext .ecke { position: static; max-width: none; width: auto; padding: 5cqw 0 0; background: none; }
+  .ansicht.mit-beitext .ecke::before, .ansicht.mit-beitext .ecke::after { display: none; }
+  .ansicht.mit-beitext .ecke p { margin-top: 2.4cqw; }
+  .ansicht.mit-beitext .video-halt { bottom: auto; top: calc(62cqw - 40px - 3.4cqw); }   /* unten links im Video: 40px ist die Höhe des Knopfs */
   .beitext { position: static; width: auto; height: auto; padding: 0; background: none; }
   .beitext li { gap: 3.4cqw; padding: 2.4cqw 0; }
   .beitext li svg { width: 22px; height: 22px; }
@@ -698,7 +717,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .zellen.drei { grid-template-rows: 34cqw 22cqw 22cqw; }
   /* Seite Schulungen. Förderung: Bild, Liste, Karte untereinander. Abschluss: Das Video ist höher, die Frage darf in der Aussparung umbrechen. */
   .mass { gap: 7cqw; }
-  .zellen:is(.module, .versatz) .mass, .blickfang .mass { margin-bottom: 4cqw; padding-bottom: 0; }
+  .zellen.versatz .mass { margin-bottom: 4cqw; padding-bottom: 0; }   /* Lernpfad; die Felder der Seite Schulungen haben am Handy eigene Regeln (weiter unten) */
   .mass b { margin-bottom: 1cqw; font-size: 9cqw; }
   .blickfang > .kreis { right: 4cqw; top: 4cqw; height: 40px; }
   /* Seite Schulungen, erster Bildschirm (11.12.2026, ihr Ja zum Vorschaubild): der Titel und vier gleich hohe Felder zum Antippen, die drei Module und die Karte des KI-Managers.
