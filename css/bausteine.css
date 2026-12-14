@@ -107,6 +107,8 @@ html { --karten-fuge: 1.4vw; }
 .fest:has(.ansicht) { height: calc(max(100svh, 17vw + 295px) - var(--unten)); }
 .fest:has(.auftakt) { height: calc(max(100svh, 420px) - var(--unten)); }   /* erster Bildschirm mit Text links und Bild rechts (Modul 3; seit 14.12.2026): Der Text braucht bis 315 Pixel;
                                                                               am Handy quer (Fenster bis 375 Pixel hoch) ragten Knopf und Bild sonst unten aus der Karte */
+.schirm:has(.klappen) { height: max(34vw, calc(100svh - 2.8vw), 440px); }   /* mit der Liste zum Aufklappen (Modul 3, Lehrplan; seit 14.12.2026): Mit einem offenen Thema braucht sie rund 330 Pixel;
+                                                                               am Handy quer ragten die erste und die letzte Zeile aus dem Kasten. Die Themen tragen im HTML denselben name: Es ist immer nur eines offen. */
 .schirm.hoeher { height: max(41vw, calc(100svh - 2.8vw)); }   /* für Bildschirme mit viel Inhalt in der Aussparung (Newsletter): Im flachen Fenster bleibt so über dem Text ein Streifen Bild stehen */   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
 .karte.flach { background: var(--flach); }
 /* Der Schein der Leiste endet hier über dem Inhalt (bei 14 Prozent der Höhe beginnt die Ansicht): Aussparungen am oberen Bildrand haben die glatte Farbe --flach
@@ -803,7 +805,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .bewertung > .kreis { right: 3cqw; top: 3cqw; height: 40px; }
   /* Zertifikat mit eigenem Namen: Titel, Aufforderung und Feld zuerst, direkt darunter das ganze Blatt auf dem Bild (wer tippt, sieht den Namen), dann die Karte mit dem Knopf */
   .ansicht > .eintrag { position: static; order: -1; width: auto; padding: 0 0 1cqw; background: none; }
-  .schirm.hoeher { height: auto; }
+  .schirm.hoeher, .schirm:has(.klappen) { height: auto; }
   .urkunde .eintrag h2 { font-size: min(var(--gr-titel), 8.6cqh); }   /* am Handy die Titelgröße aller Bildschirme: Die kleinere Größe gilt nur für die Aussparung am Rechner */
   .ansicht > .eintrag::before, .ansicht > .eintrag::after { display: none; }
   .eintrag .um { display: block; }   /* der Titel bricht am Handy an dieser Stelle ein zweites Mal um */
