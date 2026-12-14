@@ -420,7 +420,8 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
    Vorgaben des TÜV (Guideline im Ordner "TÜV Logo"): Die Datei bleibt, wie sie ist. Am Bild selbst deshalb keine Rundung, kein Rahmen, kein Schatten, kein Filter,
    nichts beschnitten oder verzerrt, in Hell und Dunkel dieselbe Datei. Die weiße Platte gehört zur Karte, nicht zum Zeichen: Sie hält es auf jedem Grund abgrenzbar.
    Feste Pixel: Die Datei ist 284 Pixel breit, größer als 142 würde sie auf dichten Bildschirmen unscharf. */
-.form > .zulassung { position: absolute; right: 1.6cqw; bottom: 1.6cqw; display: flex; align-items: center; gap: 16px; box-sizing: border-box; width: 348px; padding: 12px 20px 12px 12px;
+.form > .zulassung { position: absolute; right: 1.6cqw; bottom: 1.6cqw; display: flex; align-items: center; gap: 16px; box-sizing: border-box; padding: 12px 20px 12px 12px;
+                     width: min(348px, calc(100% - (var(--fang-b) - var(--spalte) - var(--fuge)) - var(--luft) - 3.2cqw));   /* endet vor der Aussparung der Karte: Das Zeichen wird nie verdeckt (14.12.2026) */
                      border-radius: var(--rund); background: var(--flaeche); color: var(--schrift); box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* Schatten wie bei den übrigen Karten auf einem Bild */
 .zulassung .platte { flex: none; padding: 8px; border-radius: 12px; background: #fff; }
 .form .zulassung img { position: static; width: 96px; height: 96px; border-radius: 0; object-fit: fill; }
@@ -517,7 +518,8 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .ansicht.foerder { --fang-h: max(34cqh, 100px); }   /* die Karte trägt hier nur den Link, die Liste nur die Stichworte */
   .ansicht.foerder .blickfang p, .ansicht > .punkte span { display: none; }
   .ansicht.foerder .blickfang { display: flex; padding: 1cqw 1.8cqw; }
-  .ansicht.foerder .blickfang .weiter { flex-direction: row; justify-content: space-between; align-self: stretch; }
+  .ansicht.foerder .blickfang .weiter { flex-direction: row; justify-content: space-between; align-self: stretch; font-size: var(--gr-kartentitel); }
+  .ansicht.foerder > .punkte strong { font-size: var(--gr-text); }   /* ihr Urteil vom 14.12.2026 zum Handy quer: die Stichworte "viel zu groß", der Link "viel zu klein". Der Link ist hier die Aussage der Karte. */
   .ansicht > .punkte li { padding: .5cqw 0; }
   .blickfang .weiter { margin-top: 0; }
   .form > .bewertung { padding: 1cqw 1.4cqw; }
@@ -540,6 +542,13 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .ansicht.mit-zellen:has(> .zellen.kopf) { --fang-h: max(26cqh, 12.5cqw, 124px); }
   .zellen.kopf { grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
   .zellen.kopf .zelle.klein { justify-content: center; }   /* ein Datum allein steht mittig im Feld */
+  .ansicht.foerder { --fang-b: max(42cqw, 300px); }   /* Förderung (seit 14.12.2026): Die Karte trägt hier nur den Link (207 Pixel breit, dazu der Kreis). Mit 360 Pixel verdeckte sie das Prüfzeichen. */
+}
+/* Sehr schmales Querformat (Fenster bis rund 680 Pixel breit, zum Beispiel 667 x 375): Neben dem Prüfzeichen bleiben unter 100 Pixel, "Weiterbildungen" passt nicht in eine Zeile.
+   Dort steht nur das Zeichen; was es bedeutet, sagt sein Alternativtext (mit ihr abgestimmt am 14.12.2026). */
+@container (max-height: 520px) and (max-width: 660px) {
+  .form > .zulassung { width: auto; padding: 12px; }
+  .zulassung p { display: none; }
 }
 /* Große Aussparung mit Titel und Liste in niedrigen und in sehr breiten Fenstern: Sie füllt die ganze Höhe neben dem Bild (kein L mehr), der Titel steht unten über der Liste,
    sein Satz entfällt, die Liste wird enger. Sonst bliebe über der Aussparung nur ein schmaler Streifen Bild (bei 1280 x 600 waren es 30 Pixel, bei 1920 x 700 11),
