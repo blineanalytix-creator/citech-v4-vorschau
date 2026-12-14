@@ -648,13 +648,14 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .zellen.quer { grid-template: "klein klein-2" 30cqw "gross gross" 34cqw / minmax(0, 1fr) minmax(0, 1fr); }   /* die zwei kleinen oben, der große darunter (in .kopf ist es umgekehrt) */
   .oben-rechts { padding: 0 0 3.4cqw 5cqw; }
   /* Große Aussparung mit Titel und Liste (Modul 2): Am Handy steht das Video oben, Titel und Satz stehen frei darunter, dann die Liste.
-     Ein Titel in drei Zeilen ist für eine Aussparung zu breit (höchstens 72 % des Bilds, siehe oben): Er bräche in fünf Zeilen um und ließe vom Video nur einen Streifen stehen. */
-  .ansicht.mit-beitext > .form { height: auto; display: flex; flex-direction: column; }
-  .ansicht.mit-beitext > .form video { position: relative; inset: auto; flex: none; height: 62cqw; }
-  .ansicht.mit-beitext .ecke { position: static; max-width: none; width: auto; padding: 5cqw 0 0; background: none; }
-  .ansicht.mit-beitext .ecke::before, .ansicht.mit-beitext .ecke::after { display: none; }
+     Ein Titel in drei Zeilen ist für eine Aussparung zu breit (höchstens 72 % des Bilds, siehe oben): Er bräche in fünf Zeilen um und ließe vom Video nur einen Streifen stehen.
+     Dasselbe mit .titel-frei für ein Video mit langem Titel ohne Liste (Modul 1, Bildschirm 2, seit 14.12.2026): Der Titel bräche in der Aussparung in vier Zeilen um. */
+  .ansicht:is(.mit-beitext, .titel-frei) > .form { height: auto; display: flex; flex-direction: column; }
+  .ansicht:is(.mit-beitext, .titel-frei) > .form video { position: relative; inset: auto; flex: none; height: 62cqw; }
+  .ansicht:is(.mit-beitext, .titel-frei) .ecke { position: static; max-width: none; width: auto; padding: 5cqw 0 0; background: none; }
+  .ansicht:is(.mit-beitext, .titel-frei) .ecke::before, .ansicht:is(.mit-beitext, .titel-frei) .ecke::after { display: none; }
   .ansicht.mit-beitext .ecke p { margin-top: 2.4cqw; font-size: 5cqw; }
-  .ansicht.mit-beitext .video-halt { bottom: auto; top: calc(62cqw - 40px - 3.4cqw); }   /* unten links im Video: 40px ist die Höhe des Knopfs */
+  .ansicht:is(.mit-beitext, .titel-frei) .video-halt { bottom: auto; top: calc(62cqw - 40px - 3.4cqw); }   /* unten links im Video: 40px ist die Höhe des Knopfs */
   .beitext { padding-top: 3.4cqw; }
   .beitext li { gap: 3.4cqw; padding: 2cqw 0; font-size: var(--gr-text); }
   .beitext li svg { width: 22px; height: 22px; }
