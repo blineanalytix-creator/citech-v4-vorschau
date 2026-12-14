@@ -516,6 +516,15 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
   .naechster .knopf { margin-top: 0; }
 }
+/* Flach und schmal (Handy quer: Ein iPhone ist dort rund 700 Pixel breit, Safari zieht die Ränder neben der Kamera ab; seit 14.12.2026): Die Felder mit den Terminen
+   waren schmaler als ein Datum, "00.00.0000" ragte hinaus. Im Band (Modul 2) steht der nächste Termin jetzt oben über die ganze Breite, die zwei weiteren darunter;
+   mit den Feldern oben rechts (Modul 1) ist die Spalte breiter und das Datum im kleinen Feld eine Stufe kleiner. Rechts vom Datum bleibt mindestens so viel Abstand
+   wie links (ihr Urteil zur ersten Fassung: "Zahlen noch zu nah am Rand"); gemessen von 640 bis 932 Pixel Fensterbreite. */
+@container (max-height: 520px) and (max-width: 860px) {
+  .zellen.quer { grid-template: "gross gross" minmax(0, 1.25fr) "klein klein-2" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+  .ansicht.mit-zellen:has(> .zellen.kopf) { --spalte: 34cqw; }
+  .zellen.kopf .zelle.klein strong { font-size: var(--gr-klein); }
+}
 /* Große Aussparung mit Titel und Liste in niedrigen und in sehr breiten Fenstern: Sie füllt die ganze Höhe neben dem Bild (kein L mehr), der Titel steht unten über der Liste,
    sein Satz entfällt, die Liste wird enger. Sonst bliebe über der Aussparung nur ein schmaler Streifen Bild (bei 1280 x 600 waren es 30 Pixel, bei 1920 x 700 11),
    oder ein Titel in drei Zeilen ragte oben aus dem Bild (Handy quer, gemessen am 11.12.2026: 34 Pixel). */
