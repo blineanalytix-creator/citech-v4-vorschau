@@ -105,6 +105,8 @@ html { --karten-fuge: 1.4vw; }
    Die Werte sind gemessen: 27 Fenstergrößen, überall mindestens 13 Pixel Luft zwischen Titel und Karte (bei 320 Breite 6). Ab 390 x 664 und am Rechner ändert sich nichts.
    Wird ein Text im ersten Bildschirm länger (Englisch), neu messen: pruefung/seiten_pruefen.mjs meldet "Teile im Bild" und "Auftakt". Nicht für die Startseite (dort steht keine Ansicht in .fest). */
 .fest:has(.ansicht) { height: calc(max(100svh, 17vw + 295px) - var(--unten)); }
+.fest:has(.auftakt) { height: calc(max(100svh, 420px) - var(--unten)); }   /* erster Bildschirm mit Text links und Bild rechts (Modul 3; seit 14.12.2026): Der Text braucht bis 315 Pixel;
+                                                                              am Handy quer (Fenster bis 375 Pixel hoch) ragten Knopf und Bild sonst unten aus der Karte */
 .schirm.hoeher { height: max(41vw, calc(100svh - 2.8vw)); }   /* für Bildschirme mit viel Inhalt in der Aussparung (Newsletter): Im flachen Fenster bleibt so über dem Text ein Streifen Bild stehen */   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
 .karte.flach { background: var(--flach); }
 /* Der Schein der Leiste endet hier über dem Inhalt (bei 14 Prozent der Höhe beginnt die Ansicht): Aussparungen am oberen Bildrand haben die glatte Farbe --flach
