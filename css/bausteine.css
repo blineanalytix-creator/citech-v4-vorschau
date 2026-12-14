@@ -49,7 +49,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 
 
 /* ---------- 3. Erster Bildschirm ---------- */
-.auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: 39cqw 1fr; gap: 3cqw; }
+.auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: max(39cqw, 275px) 1fr; gap: 3cqw; }   /* mindestens 275 Pixel: so breit wie der Knopf (Handy quer) */
 .auftakt-text { align-self: center; }
 .auftakt .vorzeile { margin: 0 0 1cqw; max-width: none; font: 600 max(21px, 1.5cqw)/1.2 var(--lese); }   /* kurze Zeile über dem Titel, etwa "Modul 1, KI-Anwender": Die Nummer steht nie im Titel */
 .auftakt h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
@@ -261,6 +261,8 @@ html { --karten-fuge: 1.4vw; }
 .stichzeile strong { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
 .stichzeile span { margin-top: .4cqw; font: 400 var(--gr-text)/1.45 var(--lese); }
 .ansicht.halb { --spalte: 38cqw; --fuge: var(--luft); }
+.ansicht.halb:has(> .blickfang.tafel:not(.breit)) { --spalte: max(38cqw, 290px); }   /* die schmale Karte (KI-Manager, Starttermine) ist nie schmaler als ihr Knopf (255 Pixel plus Innenabstand);
+                                                                                        nicht für .tafel.breit: Die nimmt den Rest neben der Spalte und würde dadurch schmaler */
 .ansicht.ueberlappt { --ueber: 13cqh; }   /* so weit ragen die Felder unter dem Bild heraus */
 .ansicht.ueberlappt > .form { bottom: var(--ueber); }
 /* Der KI-Manager als Rechnung (.gesamt; ihre Wahl vom 10.12.2026 aus vier Darstellungen): eine helle Karte vor der Unterkante des Bilds. Links Zeile, Satz, Hauptknopf

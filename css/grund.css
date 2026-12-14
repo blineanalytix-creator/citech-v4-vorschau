@@ -150,9 +150,12 @@ a, button { color: inherit; text-decoration: none; }
    Auf heller Fläche (Hellmodus): Tinte mit heller Schrift, der Pfeil im Cyan-Kreis (entschieden am 28.11.2026: Cyan hebt sich von Off White nur 1,6 : 1 ab).
    Höhe 5,6 % der Kartenhöhe, mindestens 48 Pixel. Der Abstand nach oben gehört zu seinem Platz unter dem Text. */
 .knopf { --knopf-hoch: max(5.6cqh, 48px);
-         display: inline-flex; align-items: center; gap: 2.2cqw; margin-top: min(2.6cqw, 5cqh); height: var(--knopf-hoch); padding: 0 .4cqw 0 1.2cqw; border-radius: 999px;
+         display: inline-flex; align-items: center; gap: max(2.2cqw, 28px); margin-top: min(2.6cqw, 5cqh); height: var(--knopf-hoch); padding: 0 max(.4cqw, 5px) 0 max(1.2cqw, 16px); border-radius: 999px;
          background: var(--knopf-grund); color: var(--knopf-schrift); font: 400 max(1.22cqw, 16px)/1 var(--titel); white-space: nowrap; }   /* die Schrift nah am linken Rand, mehr Abstand zum Pfeil: Mit 2cqw links stand sie ihr "viel zu mittig" (10.12.2026) */
-.knopf .rund { display: grid; place-items: center; height: calc(var(--knopf-hoch) - .8cqw); aspect-ratio: 1; border-radius: 50%; background: var(--knopf-kreis); color: var(--knopf-pfeil); }
+/* Die Mindestwerte in Pixel (28, 5, 16, im Kreis 10; seit 14.12.2026): Die Schrift wird nie kleiner als 16 Pixel, die Abstände hingen aber nur an der Kartenbreite.
+   Unter rund 1300 Pixel Breite (Handy quer, iPad quer) stand der Text deshalb 8 Pixel vom Rand, "die Pillen wirken zu kurz und der Text zu linksbündig".
+   Mit den Mindestwerten behält der Knopf die Verhältnisse vom Rechner (links 1, Lücke zum Kreis 1,8 der Schriftgröße). Ab rund 1340 Pixel gilt wie bisher cqw. */
+.knopf .rund { display: grid; place-items: center; height: calc(var(--knopf-hoch) - max(.8cqw, 10px)); aspect-ratio: 1; border-radius: 50%; background: var(--knopf-kreis); color: var(--knopf-pfeil); }
 .knopf svg { width: 36%; height: 36%; }
 @media (max-aspect-ratio: 1/1) {
   .knopf { margin-top: 6cqw; gap: 4.6cqw; padding: 0 1.4cqw 0 4cqw; font-size: max(4.2cqw, 16px); }
