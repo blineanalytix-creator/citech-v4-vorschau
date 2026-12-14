@@ -531,6 +531,11 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .zellen.quer { grid-template: "gross gross" minmax(0, 1.25fr) "klein klein-2" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
   .ansicht.mit-zellen:has(> .zellen.kopf) { --spalte: 34cqw; }
   .zellen.kopf .zelle.klein strong { font-size: var(--gr-klein); }
+  /* Die Karte unter den Terminen ist hier niedriger (124 statt 150 Pixel), die Felder darüber bekommen den Platz (seit 14.12.2026): Das große Feld war am Handy quer
+     56 Pixel hoch, Zeile und Datum brauchen 61, "Nächster Start hängt voll an der oberen Kante der Box". Frage und Knopf der Karte brauchen rund 103 Pixel. */
+  .ansicht.mit-zellen:has(> .zellen.kopf) { --fang-h: max(26cqh, 12.5cqw, 124px); }
+  .zellen.kopf { grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .zellen.kopf .zelle.klein { justify-content: center; }   /* ein Datum allein steht mittig im Feld */
 }
 /* Große Aussparung mit Titel und Liste in niedrigen und in sehr breiten Fenstern: Sie füllt die ganze Höhe neben dem Bild (kein L mehr), der Titel steht unten über der Liste,
    sein Satz entfällt, die Liste wird enger. Sonst bliebe über der Aussparung nur ein schmaler Streifen Bild (bei 1280 x 600 waren es 30 Pixel, bei 1920 x 700 11),
