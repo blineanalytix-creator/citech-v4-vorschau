@@ -282,8 +282,8 @@ html { --karten-fuge: 1.4vw; }
    (ihr Einwand am 10.12.2026: "nicht bündig, sieht nicht gut aus") */
 .gesamt .wege { display: grid; align-self: flex-start; width: max-content; gap: min(1cqw, 1.8cqh); }
 .gesamt .wege .knopf { margin-top: 0; }
-.gesamt .wege .weiter { justify-content: space-between; margin-top: 0; padding: 0 .4cqw 0 1.2cqw; }
-.gesamt .wege .weiter .kreis { height: calc(max(5.6cqh, 48px) - .8cqw); }
+.gesamt .wege .weiter { justify-content: space-between; margin-top: 0; padding: 0 max(.4cqw, 5px) 0 var(--knopf-links); }   /* dieselben Werte wie der Knopf in grund.css, auch die Mindestwerte: Sonst stand die Schrift des Links unter rund 1340 Pixel Breite links von der des Knopfs */
+.gesamt .wege .weiter .kreis { height: calc(max(5.6cqh, 48px) - max(.8cqw, 10px)); }
 .gesamt-module { margin: 0; padding: 0; list-style: none; }
 .gesamt-module li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr) auto; align-items: baseline; column-gap: 1cqw; padding: .95cqw 0; border-top: 1px solid rgba(var(--schrift-rgb), .25); }
 .gesamt-module li:first-child { padding-top: 0; border-top: 0; }
@@ -503,7 +503,8 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .zellen.quer { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
   .zelle > svg, .zelle > .kreis { right: 1cqw; top: 1cqw; }
   .zelle.klein > .kreis { display: none; }   /* neben dem Datum ist dort kein Platz für den Kreis; das Feld bleibt als Ganzes anklickbar */
-  .form > .blickfang { padding: 1cqw 1.4cqw; }
+  .form > .blickfang { padding: max(1cqw, 12px) max(1.4cqw, 26px); }   /* Mindestwerte in Pixel (seit 14.12.2026): Am Handy quer stand der Titel der Karte 7 Pixel unter ihrer Kante */
+  .form > .blickfang.unten { width: max(27cqw, 380px); }   /* dafür breiter: Der Satz steht in zwei Zeilen, die Karte bleibt unter dem Titel der Seite */
   .blickfang.tafel { padding: 1.4cqw 1.8cqw; }
   .termine a { padding: .5cqw 0; }
   .termine .kreis { display: none; }   /* wie beim Datum im kleinen Feld: kein Platz für den Kreis, die Zeile bleibt anklickbar */
@@ -528,6 +529,21 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .ansicht > .eintrag { padding-top: 1.6cqw; }
   .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
   .naechster .knopf { margin-top: 0; }
+  /* Die Schrift im Hauptknopf steht auf der Linie des Texts darüber (ihr Urteil vom 14.12.2026: "der Inhalt vom Button ist nicht bündig mit dem Fließtext").
+     Der Knopf rückt dafür um seinen Innenabstand nach links, die Karte hat links 26 Pixel: So bleiben 10 Pixel zwischen Knopf und Kartenrand.
+     Die Karten in einer Aussparung sind um diese 14 Pixel breiter, in der Karte des KI-Managers gibt die Spalte "Modul 1" den Platz her.
+     Bisher nur hier, im flachen Fenster: Hochformat und Rechner sind noch nicht umgestellt (Stand 14.12.2026). */
+  .blickfang:has(> .knopf) { padding-left: max(1.8cqw, 26px); }
+  .blickfang > .knopf, .gesamt .wege { margin-left: calc(-1 * var(--knopf-links)); }
+  .ansicht.ganz:has(> .blickfang.pitch) { --fang-b: max(31cqw, 1.8cqw + 322px); }
+  .ansicht.mit-zellen:has(> .blickfang > .knopf) { --fang-b: max(38cqw, 344px); }
+  .ansicht.band:has(> .blickfang > .knopf) { --fang-b: max(30cqw, 344px); }
+  .gesamt { padding-left: max(2.2cqw, 26px); grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.25fr); }
+  .gesamt-module li { grid-template-columns: 4.4em minmax(0, 1fr) auto; }
+  /* "Lehrplan ansehen" im Feld der Säule (Modul 2): Schrift und Kreis eine Stufe kleiner, wie im Hochformat. In dem Feld von rund 100 x 90 Pixel waren sie ihr
+     "viel zu groß" (14.12.2026). Das ganze Feld bleibt anklickbar, der Kreis ist nur das Zeichen dafür. */
+  .zelle.lehrplan .weiter { font-size: var(--gr-klein); line-height: 1.2; }
+  .zelle.lehrplan .weiter .kreis { height: 28px; }
 }
 /* Flach und schmal (Handy quer: Ein iPhone ist dort rund 700 Pixel breit, Safari zieht die Ränder neben der Kamera ab; seit 14.12.2026): Die Felder mit den Terminen
    waren schmaler als ein Datum, "00.00.0000" ragte hinaus. Im Band (Modul 2) steht der nächste Termin jetzt oben über die ganze Breite, die zwei weiteren darunter;

@@ -61,6 +61,7 @@
   --luft-innen: 1.8cqw;    /* Innenabstand einer Karte */
   --luft-text: 1.8cqw;     /* vom Titel zum Satz darunter */
   --luft-titel: 3.6cqw;    /* vom Titel eines Abschnitts zu seinem Inhalt */
+  --knopf-links: max(1.2cqw, 16px);   /* Abstand der Schrift im Hauptknopf zu seinem linken Rand. Steht hier und nicht am Knopf, weil Karten ihn brauchen: Sie rücken den Knopf um diesen Wert nach links, damit seine Schrift auf der Linie des Texts darüber steht */
   --luft-block: 6.4cqw;    /* Innenabstand eines Abschnitts oben und unten */
 
   /* Farben nach ihrer Aufgabe. Hier stehen die Werte für dunklen Grund; eine Seite mit heller Fläche setzt sie für den Hellmodus neu
@@ -81,7 +82,7 @@
 @media (max-aspect-ratio: 1/1) {
   :root { --rand: 6cqw;
           --gr-klein: max(3.7cqw, 14px); --gr-text: max(4.4cqw, 17px); --gr-kartentitel: 6cqw; --gr-titel: 8.6cqw; --gr-seitentitel: min(10.4cqw, 6.4cqh);
-          --luft-karten: 2.6cqw; --luft-innen: 5cqw; --luft-text: 5cqw; --luft-titel: 8cqw; --luft-block: 13cqw; }
+          --luft-karten: 2.6cqw; --luft-innen: 5cqw; --luft-text: 5cqw; --luft-titel: 8cqw; --luft-block: 13cqw; --knopf-links: 4cqw; }
 }
 
 /* Hellmodus, was auf jeder Seite mit Schalter gleich ist (Seiten: Erstgespräch, Schulungen). Entschieden am 28.11.2026 (DESIGN.md 3):
@@ -150,7 +151,7 @@ a, button { color: inherit; text-decoration: none; }
    Auf heller Fläche (Hellmodus): Tinte mit heller Schrift, der Pfeil im Cyan-Kreis (entschieden am 28.11.2026: Cyan hebt sich von Off White nur 1,6 : 1 ab).
    Höhe 5,6 % der Kartenhöhe, mindestens 48 Pixel. Der Abstand nach oben gehört zu seinem Platz unter dem Text. */
 .knopf { --knopf-hoch: max(5.6cqh, 48px);
-         display: inline-flex; align-items: center; gap: max(2.2cqw, 28px); margin-top: min(2.6cqw, 5cqh); height: var(--knopf-hoch); padding: 0 max(.4cqw, 5px) 0 max(1.2cqw, 16px); border-radius: 999px;
+         display: inline-flex; align-items: center; gap: max(2.2cqw, 28px); margin-top: min(2.6cqw, 5cqh); height: var(--knopf-hoch); padding: 0 max(.4cqw, 5px) 0 var(--knopf-links); border-radius: 999px;
          background: var(--knopf-grund); color: var(--knopf-schrift); font: 400 max(1.22cqw, 16px)/1 var(--titel); white-space: nowrap; }   /* die Schrift nah am linken Rand, mehr Abstand zum Pfeil: Mit 2cqw links stand sie ihr "viel zu mittig" (10.12.2026) */
 /* Die Mindestwerte in Pixel (28, 5, 16, im Kreis 10; seit 14.12.2026): Die Schrift wird nie kleiner als 16 Pixel, die Abstände hingen aber nur an der Kartenbreite.
    Unter rund 1300 Pixel Breite (Handy quer, iPad quer) stand der Text deshalb 8 Pixel vom Rand, "die Pillen wirken zu kurz und der Text zu linksbündig".
@@ -158,6 +159,6 @@ a, button { color: inherit; text-decoration: none; }
 .knopf .rund { display: grid; place-items: center; height: calc(var(--knopf-hoch) - max(.8cqw, 10px)); aspect-ratio: 1; border-radius: 50%; background: var(--knopf-kreis); color: var(--knopf-pfeil); }
 .knopf svg { width: 36%; height: 36%; }
 @media (max-aspect-ratio: 1/1) {
-  .knopf { margin-top: 6cqw; gap: 4.6cqw; padding: 0 1.4cqw 0 4cqw; font-size: max(4.2cqw, 16px); }
+  .knopf { margin-top: 6cqw; gap: 4.6cqw; padding: 0 1.4cqw 0 var(--knopf-links); font-size: max(4.2cqw, 16px); }
   .knopf .rund { height: 40px; }
 }
