@@ -690,6 +690,14 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.gespiegelt .form .video-halt { right: 3.4cqw; }
   .dauer { left: 3.4cqw; top: 3.4cqw; min-width: 0; padding: 3cqw 4.4cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
   .dauer .text { margin-top: 1cqw; }
+  /* Dauer neben einer Aussparung oben rechts (Modul 1, Bildschirm 1, seit 14.12.2026): Die Box lag auf dem Link "Lehrplan ansehen". Sie sitzt jetzt im Streifen Bild
+     links neben der Aussparung, kleiner, mit demselben Abstand nach links, oben und rechts (ihre Vorgabe: mittig in der Kurve). Die Form ist dafür ein Raster aus
+     zwei Spalten: rechts die Aussparung in ihrer Breite (höchstens 72 % wie sonst), links der Rest für die Box. So passt es auch, wenn der Link länger oder kürzer
+     wird (Englisch). Der Abstand schrumpft auf schmalen Handys, damit "Werktage" in die Box passt: 3 Pixel bei 320 Breite, 11 bei 390. */
+  .form:has(> .dauer):has(> .ecke.oben-rechts) { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(72%); align-content: start; align-items: start; }
+  .form:has(> .dauer) > .ecke.oben-rechts { position: relative; max-width: none; }
+  .form:has(> .ecke.oben-rechts) > .dauer { position: relative; left: auto; top: auto; margin: clamp(3px, 17.5cqw - 54px, 3.4cqw); padding: 2cqw 2.4cqw; }
+  .form:has(> .ecke.oben-rechts) > .dauer .text { margin-top: .4cqw; font-size: var(--gr-klein); }
   .ansicht.kino > .form { bottom: auto; }
   .stichzeile { position: static; height: auto; grid-template-columns: minmax(0, 1fr); gap: 0; }
   .stichzeile li { column-gap: 3.4cqw; padding: 4cqw 0; }
