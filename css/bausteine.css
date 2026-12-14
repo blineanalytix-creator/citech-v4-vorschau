@@ -148,6 +148,11 @@ html { --karten-fuge: 1.4vw; }
 .blickfang strong { font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; text-wrap: balance; }
 .blickfang .text { font: 400 var(--gr-text)/1.45 var(--lese); }
 .blickfang.pitch strong { font-size: max(var(--gr-kartentitel), 1.5cqw); line-height: 1.18; }   /* die Karte im ersten Bildschirm einer Modulseite: Zeile, Satz, Hauptknopf */
+/* Die Karte .pitch neben dem Bild über die ganze Breite (Modul 1, Bildschirm 1; seit 14.12.2026): In Fenstern bis rund 1024 Pixel Breite war sie zu niedrig für ihren Text,
+   am Handy quer ragten die erste Zeile und der Knopf heraus. Sie ist dort jetzt breit genug für zwei Zeilen Satz (296 Pixel plus Innenabstand) und so hoch, wie ihr Inhalt
+   braucht (gemessen in 15 Fenstergrößen, 3 bis 5 Pixel Reserve). Ab 1440 x 900 und bei 1920 x 740 gelten die Werte der Ansicht wie bisher. Wird der Text länger (Englisch),
+   meldet pruefung/seiten_pruefen.mjs "Karte ... zu niedrig für ihren Text": dann hier nachmessen. */
+.ansicht.ganz:has(> .blickfang.pitch) { --fang-b: max(31cqw, 3.6cqw + 296px); --fang-h: max(26cqh, 12.5cqw, 5.4cqw + 122px); }
 .blickfang .dazu { display: block; margin-top: .7cqw; font: 400 max(var(--gr-text), 1.08cqw)/1.4 var(--lese); }
 .blickfang .knopf { flex: none; align-self: flex-start; margin-top: min(1.4cqw, 2.6cqh); }   /* flex: none: Der Knopf wird nie gestaucht */
 /* Video in der Form: der Knopf zum Anhalten unten links im Bild, in beiden Modi hell auf dem dunklen Video */
