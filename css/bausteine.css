@@ -696,7 +696,8 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
      wird (Englisch). Der Abstand schrumpft auf schmalen Handys, damit "Werktage" in die Box passt: 3 Pixel bei 320 Breite, 11 bei 390. */
   .form:has(> .dauer):has(> .ecke.oben-rechts) { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(72%); align-content: start; align-items: start; }
   .form:has(> .dauer) > .ecke.oben-rechts { position: relative; max-width: none; }
-  .form:has(> .ecke.oben-rechts) > .dauer { position: relative; left: auto; top: auto; margin: clamp(3px, 17.5cqw - 54px, 3.4cqw); padding: 2cqw 2.4cqw; }
+  .form:has(> .ecke.oben-rechts) > .dauer { position: relative; left: auto; top: auto; margin: clamp(3px, 17.5cqw - 54px, 3.4cqw); padding: 2cqw 2.4cqw;
+                                            display: grid; justify-content: center; }   /* Zahl und Wort als Block mittig in der Box, beide mit derselben linken Kante (ihre Wahl vom 14.12.2026) */
   .form:has(> .ecke.oben-rechts) > .dauer .text { margin-top: .4cqw; font-size: var(--gr-klein); }
   .ansicht.kino > .form { bottom: auto; }
   .stichzeile { position: static; height: auto; grid-template-columns: minmax(0, 1fr); gap: 0; }
