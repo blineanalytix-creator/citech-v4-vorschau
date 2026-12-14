@@ -99,6 +99,12 @@ html { --karten-fuge: 1.4vw; }
    Anordnung: ohne Zusatz steht die Spalte rechts; .gespiegelt: Spalte links; .ganz: keine Spalte, das Bild füllt die Breite. Die Karte sitzt immer unten auf der Seite der Spalte.
    Die Varianz zwischen den Bildschirmen entsteht daraus, wo Bild, Aussparungen, Karte und Felder sitzen. Welche Anordnung auf welcher Seite steht: baukasten.html. */
 .schirm { position: relative; container-type: size; height: max(34vw, calc(100svh - 2.8vw)); background: var(--flach); }
+/* Mindesthöhe für den ersten Bildschirm mit einer Ansicht (Modulseiten, Schulungen; seit 14.12.2026): Die Karte ist sonst genau so hoch wie das Fenster (.fest in grund.css).
+   Im niedrigen Fenster wurde das Bild zu flach für Titel und Karte: In Modul 2 lag die helle Karte auf dem Titel, beim KI-Manager ragte die Karte unten heraus
+   (kleines iPhone mit Browserleisten 375 x 553, Tablet hochkant, Handy quer). Jetzt ist der erste Bildschirm dort etwas höher als das Fenster, man scrollt ein Stück.
+   Die Werte sind gemessen: 27 Fenstergrößen, überall mindestens 13 Pixel Luft zwischen Titel und Karte (bei 320 Breite 6). Ab 390 x 664 und am Rechner ändert sich nichts.
+   Wird ein Text im ersten Bildschirm länger (Englisch), neu messen: pruefung/seiten_pruefen.mjs meldet "Teile im Bild" und "Auftakt". Nicht für die Startseite (dort steht keine Ansicht in .fest). */
+.fest:has(.ansicht) { height: calc(max(100svh, 17vw + 295px) - var(--unten)); }
 .schirm.hoeher { height: max(41vw, calc(100svh - 2.8vw)); }   /* für Bildschirme mit viel Inhalt in der Aussparung (Newsletter): Im flachen Fenster bleibt so über dem Text ein Streifen Bild stehen */   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
 .karte.flach { background: var(--flach); }
 /* Der Schein der Leiste endet hier über dem Inhalt (bei 14 Prozent der Höhe beginnt die Ansicht): Aussparungen am oberen Bildrand haben die glatte Farbe --flach
@@ -599,6 +605,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
 
   /* Ansicht: eine Spalte. Oben das Bild mit dem Titel in der Aussparung, darunter die Felder, dann die Karte in voller Breite (sie ragt hier nicht ins Bild).
      Im ersten Bildschirm füllt das Bild die Höhe, die Leiste und Karte übrig lassen; in den folgenden hat es eine feste Höhe. */
+  .fest:has(.ansicht) { height: calc(max(100svh, 120vw + 200px) - var(--unten)); }   /* Hochformat: Mindesthöhe des ersten Bildschirms, siehe oben bei .schirm */
   .schirm { container-type: inline-size; height: auto; overflow-x: clip; }   /* overflow-x: Rand und Eckstück einer Aussparung, die so breit ist wie das Bild, ragten über die Karte
                                                                             und den Bildschirm hinaus (Seite Schulungen am Handy 4 Pixel zu breit, seitlich verschiebbar; gefunden am 07.12.2026). Beides hat die Farbe
                                                                             der Karte; Schrift ragt nirgends hinaus (gemessen). clip statt hidden: Die Karte wird so nicht zum Scrollbereich, sticky wirkt weiter */
