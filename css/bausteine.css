@@ -712,7 +712,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .oben-rechts { padding: 0 0 3.4cqw 5cqw; }
   /* Große Aussparung mit Titel und Liste (Modul 2): Am Handy steht das Video oben, Titel und Satz stehen frei darunter, dann die Liste.
      Ein Titel in drei Zeilen ist für eine Aussparung zu breit (höchstens 72 % des Bilds, siehe oben): Er bräche in fünf Zeilen um und ließe vom Video nur einen Streifen stehen.
-     Dasselbe mit .titel-frei für ein Video mit langem Titel ohne Liste (Modul 1, Bildschirm 2, seit 14.12.2026; Modul 3, Bildschirm 2, seit 15.12.2026):
+     Dasselbe mit .titel-frei für ein Video mit langem Titel ohne Liste (Modul 1, Bildschirm 2, seit 14.12.2026; Modul 3 und KI-Manager, Bildschirm 2, seit 15.12.2026):
      Der Titel bräche in der Aussparung in vier Zeilen um. Der zweite Selektor gilt der gespiegelten Ansicht (Modul 3): Ihre feste Höhe weiter oben
      (.schirm .ansicht.gespiegelt > .form) wiegt sonst schwerer, und die Zeile unter dem Bild läge auf dem Titel. */
   .ansicht:is(.mit-beitext, .titel-frei) > .form, .schirm .ansicht.gespiegelt.titel-frei > .form { height: auto; display: flex; flex-direction: column; }
