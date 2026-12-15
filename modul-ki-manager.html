@@ -18,21 +18,21 @@
     3 Lernpfad   Foto links, Titel unten links; rechts die drei Module als Felder, jedes ein Stück weiter eingerückt (eine Treppe), jedes führt auf seine Seite
     4 Termine    Foto links, rechts eine große helle Karte über die ganze Höhe mit Titel, drei Terminen als Zeilen und Knopf
   Eingerückte Felder und Tafel mit Terminen stammen aus der Fassung von Modul 3 ohne die Idee (im Archiv), sie hat sie dort gesehen.
-  Echt sind: "Module 1 bis 3", der Name, die Dauer (46 Werktage), Namen und Kurztitel der drei Module (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026). Seit 10.12.2026 sind auch die Texte im ersten Bildschirm echt (Zeile, Satz, Knopf; von ihr gewählt, Projekt/HOOKS-STARTSEITE.md). "Lehrplan ansehen" stand bis 15.12.2026 unter dem Knopf der Karte; ihr Urteil: "darf nicht unter dem CTA-Button sein", an anderer Stelle der Karte "gestaucht und fehl am Platz". Der Link braucht einen neuen Platz (offen).
+  Echt sind: "Module 1 bis 3", der Name, die Dauer (46 Werktage), Namen und Kurztitel der drei Module (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026). Seit 10.12.2026 sind auch die Texte im ersten Bildschirm echt (Zeile, Satz, Knopf; von ihr gewählt, Projekt/HOOKS-STARTSEITE.md). "Lehrplan ansehen" stand bis 15.12.2026 unter dem Knopf der Karte; ihr Urteil: "darf nicht unter dem CTA-Button sein", an anderer Stelle der Karte "gestaucht und fehl am Platz". Seit 15.12.2026 steht er oben beim Namen in der Aussparung (ihr "ja" zum Vorschaubild).
   Die helle Karte im ersten Bildschirm (.gesamt) hat sie am 10.12.2026 aus vier Darstellungen gewählt, mit den Texten "Die Komplettausbildung" und "Lehrgang anfragen"
   (Projekt/HOOKS-STARTSEITE.md). Ihr Ziel: sichtbar machen, dass der KI-Manager kein viertes Modul ist, sondern die drei zusammen.
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter. Arbeitsstand, von ihr angenommen am 07.12.2026; Feinschliff kommt mit den echten Texten.
 -->
-<link rel="stylesheet" href="css/grund.css?v=147">
-<link rel="stylesheet" href="css/leiste.css?v=147">
-<link rel="stylesheet" href="css/bausteine.css?v=147">
+<link rel="stylesheet" href="css/grund.css?v=148">
+<link rel="stylesheet" href="css/leiste.css?v=148">
+<link rel="stylesheet" href="css/bausteine.css?v=148">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=147" defer blocking="render"></script>
-<script src="js/leiste.js?v=147" defer blocking="render"></script>
-<script src="js/fuss.js?v=147" defer></script>
-<script src="js/bausteine.js?v=147" defer></script>
-<script src="js/besuche.js?v=147" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=148" defer blocking="render"></script>
+<script src="js/leiste.js?v=148" defer blocking="render"></script>
+<script src="js/fuss.js?v=148" defer></script>
+<script src="js/bausteine.js?v=148" defer></script>
+<script src="js/besuche.js?v=148" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -124,13 +124,14 @@
         <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
       </header>
 
-      <!-- Bildschirm 1, Auftakt: das Foto über die ganze Breite, "Module 1 bis 3" und der Name oben rechts in der Aussparung. Vor der Unterkante des Fotos
+      <!-- Bildschirm 1, Auftakt: das Foto über die ganze Breite, "Module 1 bis 3", der Name und der Link "Lehrplan ansehen" oben rechts in der Aussparung (.mit-link). Vor der Unterkante des Fotos
            steht eine helle Karte und ragt darunter heraus: links Zeile, Satz und Knopf, rechts die drei Module als Liste mit Summe (46 Werktage). -->
       <section class="ansicht ganz ueberlappt">
         <div class="form"><img src="assets/platzhalter-abschnitt-1.webp" alt="" decoding="async">
-          <div class="ecke oben-rechts">
+          <div class="ecke oben-rechts mit-link">
             <p class="vorzeile">Module 1 bis 3</p>
             <h1><span class="zeile">KI-Manager</span></h1>
+            <a class="weiter lehr" href="#lehrplan">Lehrplan ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-runter"/></svg></span></a>
           </div>
         </div>
         <div class="gesamt umgekehrt">
