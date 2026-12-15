@@ -411,7 +411,14 @@ html.hell .weiter.lehr .kreis { color: inherit; box-shadow: inset 0 0 0 2px curr
 .klappen summary .kreis { flex: none; }
 .klappen summary .kreis svg { transition: transform .28s var(--weich); }
 .klappen details[open] summary .kreis svg { transform: rotate(45deg); }   /* aus dem Plus wird ein Kreuz */
-.klappen details p { padding: 0 3cqw 1.6cqw 0; }
+.klappen details p { margin-top: -1.2cqw; padding: 0 3cqw 1.6cqw 0; }   /* der Satz rückt dicht unter sein Stichwort (Regel E 15); ohne den Abzug stünde er um den Innenabstand der Zeile tiefer */
+/* Am Rechner wachsen Stichwort und Satz mit dem Fenster, wie in .ansicht.zur-liste (Regel E 14: 21 und 17 Pixel wirkten in der großen Liste zu klein) */
+@media (min-aspect-ratio: 1001/1000) {
+  @container (height > 520px) {
+    .klappen summary { font-size: max(1.55cqw, 24px); }
+    .klappen details p { font-size: max(1.12cqw, 19px); }
+  }
+}
 .zellen.drei { grid-template: "gross" minmax(0, 1.4fr) "klein" minmax(0, 1fr) "klein-2" minmax(0, 1fr) / minmax(0, 1fr); }   /* mit Namen: .zelle.gross und .klein bringen ihren Platz mit */
 
 /* Seite Schulungen (07.12.2026): drei Fügungen, die keine Modulseite hat. Die Seite folgt Regel 0b: wie Fassung A, gespiegelt, ruhiges Video.
@@ -846,7 +853,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .termine .kreis, .klappen .kreis { height: 40px; }
   .klappen { padding: 1cqw 5cqw; }
   .klappen summary { gap: 4cqw; padding: 4.4cqw 0; }
-  .klappen details p { padding: 0 0 5cqw; }
+  .klappen details p { margin-top: -3.4cqw; padding: 0 0 5cqw; }
   .zellen.drei { grid-template-rows: 34cqw 22cqw 22cqw; }
   /* Seite Schulungen. Förderung: Bild, Liste, Karte untereinander. Abschluss: Das Video ist höher, die Frage darf in der Aussparung umbrechen. */
   .mass { gap: 7cqw; }
