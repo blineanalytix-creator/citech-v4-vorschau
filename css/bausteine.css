@@ -353,12 +353,12 @@ html { --karten-fuge: 1.4vw; }
              font: 600 var(--gr-kartentitel)/1.1 var(--titel); letter-spacing: -.02em; }
 .ecke .weiter { margin-top: 0; }
 /* "Lehrplan ansehen" im ersten Bildschirm jeder Modulseite (.weiter.lehr; ihr Wunsch vom 10.12.2026: auf allen Modulseiten, Kontur und Pfeil in Cyan, nicht gefüllt).
-   Die Schrift ist nur auf dunkler Fläche Cyan: Auf heller hat Cyan 1,6 : 1 (grund.css). Jede Seite stellt den Link an eine andere Stelle:
+   Schrift, Ring und Pfeil sind nur auf dunkler Fläche Cyan: Auf heller hat Cyan 1,6 : 1 (grund.css). Jede Seite stellt den Link an eine andere Stelle:
    Modul 1 in einer Aussparung oben rechts, Modul 2 als Feld der Säule (.zelle.lehrplan), Modul 3 in der Aussparung unten rechts, KI-Manager ebenfalls unten rechts (bis 15.12.2026 unter dem Knopf der Karte, siehe .gesamt). */
 .weiter.lehr { color: var(--prueflicht); }
 .weiter.lehr .kreis { color: var(--prueflicht); box-shadow: inset 0 0 0 2px var(--prueflicht); }
-html.hell .weiter.lehr, .umgekehrt .weiter.lehr { color: inherit; }
-html.hell .umgekehrt .weiter.lehr { color: var(--prueflicht); }
+html.hell .weiter.lehr { color: inherit; }
+html.hell .weiter.lehr .kreis { color: inherit; box-shadow: inset 0 0 0 2px currentColor; }   /* im Hellmodus auch Ring und Pfeil in der Schriftfarbe (ihre Wahl vom 15.12.2026): Cyan hob sich auf dem hellen Grund schlecht ab */
 .zelle.lehrplan { position: relative; justify-content: flex-end; }
 .zelle.lehrplan .weiter { flex-direction: column-reverse; align-items: flex-start; gap: 1cqw; margin: 0; }
 .zelle.lehrplan .weiter::after { content: ""; position: absolute; inset: 0; border-radius: var(--rund); }   /* das ganze Feld ist anklickbar */
@@ -624,6 +624,7 @@ a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewer
   a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, a.bewertung:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .klappen summary:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
   .ansicht.foerder .blickfang .weiter:hover .kreis { background-color: transparent; color: var(--schrift); }   /* der gefüllte Kreis wird zum Ring: die Antwort auf den Zeiger, umgekehrt zu den übrigen Kreisen */
   .weiter.lehr:hover .kreis { background-color: var(--prueflicht); color: var(--nacht); }
+  html.hell .weiter.lehr:hover .kreis { background-color: var(--schrift); color: var(--gegen); }   /* im Hellmodus füllt sich der Kreis dunkel wie die übrigen Kreise */
   a.reihe:active, a.zelle:active, a.blickfang:active, a.bewertung:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
 }
 
