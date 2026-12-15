@@ -269,19 +269,23 @@ html { --karten-fuge: 1.4vw; }
                                                                                         nicht für .tafel.breit: Die nimmt den Rest neben der Spalte und würde dadurch schmaler */
 .ansicht.ueberlappt { --ueber: 13cqh; }   /* so weit ragen die Felder unter dem Bild heraus */
 .ansicht.ueberlappt > .form { bottom: var(--ueber); }
-/* Aussparung mit Name und Link (.ecke.mit-link, KI-Manager): Im Querformat steht "Lehrplan ansehen" in der ersten Zeile rechts neben "Module 1 bis 3", der Name darunter
-   über beide Spalten. So bleibt der Link weit weg vom Hauptknopf der Karte, und die Aussparung wird kaum höher. Im Hochformat steht er unter dem Namen (weiter unten). */
+/* "Lehrplan ansehen" beim KI-Manager steht in der Aussparung unten rechts im Bild (.ecke.unten-rechts; ihre Wahl vom 15.12.2026). Im schmalen Querformat (Handy quer) reicht die Karte
+   bis an den rechten Bildrand, die Aussparung läge dahinter (gemessen an ihrem iPhone: Karte 620, Bild 641 Pixel breit). Dort wird sie zu einem dunklen Feld oben links im Bild:
+   der einzige freie Platz. Das Feld ist in beiden Farbmodi dunkel mit weißer Schrift, weil es auf dem Foto liegt. */
 @media (min-aspect-ratio: 1001/1000) {
-  .ecke.mit-link { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: max(2cqw, 18px); }
-  .ecke.mit-link .vorzeile { margin-bottom: 0; }
-  .ecke.mit-link h1 { grid-row: 2; grid-column: 1 / -1; }
-  .ecke.mit-link .weiter { grid-row: 1; grid-column: 2; justify-self: end; }
+  @container (max-height: 520px) or (max-width: 990px) {
+    .ansicht.ueberlappt .ecke.unten-rechts { left: 14px; top: 12px; right: auto; bottom: auto; padding: 0; border-radius: 0; background: none; }
+    .ansicht.ueberlappt .ecke.unten-rechts::before, .ansicht.ueberlappt .ecke.unten-rechts::after { display: none; }
+    .ansicht.ueberlappt .ecke.unten-rechts .weiter { gap: 10px; padding: 5px 5px 5px 16px; border-radius: 999px; color: #fff; background: rgba(3, 8, 13, .78);
+                                                     box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28), 0 6px 18px -6px rgba(0, 0, 0, .7); }
+    .ansicht.ueberlappt .ecke.unten-rechts .weiter .kreis { color: var(--prueflicht); box-shadow: inset 0 0 0 1.5px var(--prueflicht); }
+  }
 }
 /* Der KI-Manager als Rechnung (.gesamt; ihre Wahl vom 10.12.2026 aus vier Darstellungen): eine helle Karte vor der Unterkante des Bilds. Links Zeile, Satz und Hauptknopf,
    rechts die drei Module als Liste mit Summenstrich. So ist zu sehen, dass der KI-Manager kein viertes Modul ist, sondern die drei zusammen
    (ihre Worte: "Menschen brauchen halt visuelle Hinweise"). Die Farben kommen von .umgekehrt.
    "Lehrplan ansehen" stand bis 15.12.2026 unter dem Knopf; ihr Urteil: "darf nicht unter dem CTA-Button sein", auch rechts unter der Liste "gestaucht und fehl am Platz".
-   Der Link steht deshalb nicht mehr in der Karte, sondern oben beim Namen (.ecke.mit-link). */
+   Der Link steht deshalb nicht mehr in der Karte, sondern in einer Aussparung des Bilds (siehe oben). */
 .gesamt { position: absolute; left: 3cqw; bottom: 0; z-index: 1; box-sizing: border-box; width: max(58cqw, 620px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 3.4cqw;
           padding: 2cqw 2.2cqw; border-radius: var(--rund); box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
 .gesamt p { margin: 0; }
@@ -350,7 +354,7 @@ html { --karten-fuge: 1.4vw; }
 .ecke .weiter { margin-top: 0; }
 /* "Lehrplan ansehen" im ersten Bildschirm jeder Modulseite (.weiter.lehr; ihr Wunsch vom 10.12.2026: auf allen Modulseiten, Kontur und Pfeil in Cyan, nicht gefüllt).
    Die Schrift ist nur auf dunkler Fläche Cyan: Auf heller hat Cyan 1,6 : 1 (grund.css). Jede Seite stellt den Link an eine andere Stelle:
-   Modul 1 in einer Aussparung oben rechts, Modul 2 als Feld der Säule (.zelle.lehrplan), Modul 3 in der Aussparung unten rechts, KI-Manager oben beim Namen (.ecke.mit-link; bis 15.12.2026 unter dem Knopf der Karte, siehe .gesamt). */
+   Modul 1 in einer Aussparung oben rechts, Modul 2 als Feld der Säule (.zelle.lehrplan), Modul 3 in der Aussparung unten rechts, KI-Manager ebenfalls unten rechts (bis 15.12.2026 unter dem Knopf der Karte, siehe .gesamt). */
 .weiter.lehr { color: var(--prueflicht); }
 .weiter.lehr .kreis { color: var(--prueflicht); box-shadow: inset 0 0 0 2px var(--prueflicht); }
 html.hell .weiter.lehr, .umgekehrt .weiter.lehr { color: inherit; }
@@ -742,11 +746,15 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.band > .form { bottom: auto; }
   /* Modul 3. Treppe: die helle Karte liegt über der Unterkante des Bilds, darunter zwei Felder nebeneinander. Versatz: die Felder stehen unter dem Bild, jedes weiter eingerückt.
      Tafel, Liste zum Aufklappen und die drei Felder stehen unter dem Bild in voller Breite; das Zickzack wird eine Spalte aus vier verschieden hohen Feldern. */
-  /* KI-Manager: Das Bild behält eine Mindesthöhe für den Titel, die Karte liegt über seiner Unterkante. In der Karte von oben nach unten: Zeile und Satz, die drei Module
-     mit Ziffer im Kreis (das Wort "Modul" entfällt, die Zeile wäre sonst zu breit), die Summe, der Knopf */
-  .ansicht.ueberlappt > .form { bottom: auto; min-height: max(34cqw, min(54cqw, 100cqw - 155px, 205px)); }   /* am Handy höher als 34cqw: Unter dem Namen steht der Link, zwischen Aussparung und Karte bleibt sonst kaum Bild.
-                                                                                                              100cqw - 155px greift nur bei 320 Breite: Mit 54cqw ragte die Karte dort 10 Pixel aus dem ersten Bildschirm */
-  .ecke.mit-link .weiter { margin-top: 2cqw; }
+  /* KI-Manager (seit 15.12.2026; ihr Urteil: das Bild "dürfte sich eigentlich bis nach ganz unten ziehen und das Fenster mit Komplettausbildung könnte einfach darüber liegen"):
+     Bild und Karte liegen im selben Rasterfeld. Das Bild füllt die ganze Höhe, die Karte liegt unten darüber, unter ihr bleibt Platz für die Aussparung mit "Lehrplan ansehen"
+     (40 Pixel Kreis plus ihr Innenabstand oben). In der Karte von oben nach unten: Zeile und Satz, die drei Module mit Ziffer im Kreis (das Wort "Modul" entfällt,
+     die Zeile wäre sonst zu breit), die Summe, der Knopf. */
+  .ansicht.ueberlappt { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; bottom: 1.6cqh; }
+  .ansicht.ueberlappt > .form { grid-area: 1 / 1 / -1 / -1; bottom: auto; }
+  .ansicht.ueberlappt > .gesamt { grid-area: 2 / 1; margin: 0 3.4cqw calc(40px + 3.4cqw + 2.6cqw); }
+  .ansicht.ueberlappt .ecke.unten-rechts .kreis { height: 40px; }
+  .fest:has(.ansicht.ueberlappt) { height: calc(max(100svh, 120vw + 200px, 626px) - var(--unten)); }   /* 626px greift nur bei 320 Breite: Die Karte lag dort sonst 13 Pixel auf dem Titel */
   .gesamt { position: relative; left: auto; width: auto; display: flex; flex-direction: column; gap: min(4.2cqw, 2.2cqh); margin: -10cqw 3.4cqw 0; padding: min(var(--luft-innen), 2.6cqh) var(--luft-innen); }   /* Abstände auch an der Höhe bemessen: Auf kurzen Handys (375 x 667) ragte die Karte sonst unten aus dem ersten Bildschirm */
   .gesamt-kopf { display: contents; }
   .gesamt-kopf > p { order: 1; }
