@@ -198,7 +198,7 @@ html { --karten-fuge: 1.4vw; }
                      box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel */
 .zelle.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); box-shadow: none; }   /* ein Feld als der eine helle Punkt des Bildschirms */
 
-/* .ansicht.zur-liste (15.12.2026, Lehrplan von Modul 1): Am Rechner werden die Felder zur Liste unter dem Titel, beides zusammen in der Aussparung; das Bild geht über die ganze Breite.
+/* .ansicht.zur-liste (15.12.2026, Lehrplan von Modul 1 und 2): Am Rechner werden die Felder zur Liste unter dem Titel, beides zusammen in der Aussparung; das Bild geht über die ganze Breite.
    Ihr Urteil zu den Feldern am Rechner: Schrift "viel zu klein", "das muss ganz anders dargestellt werden" (Regel E 14). Am Handy, hoch und quer, bleiben die Felder.
    Das HTML bleibt dasselbe. Die Ansicht ist ein Raster aus Bild (oben), Titel und Liste; .form und .ecke reichen die Zeilen nach innen weiter (subgrid):
    So ist die Aussparung immer so hoch wie Titel und Liste zusammen, bei jeder Textlänge. Ohne subgrid (alte Browser) bleiben die Felder. */
@@ -215,6 +215,25 @@ html { --karten-fuge: 1.4vw; }
       html.hell .ansicht.zur-liste .zelle > svg { color: inherit; }   /* Cyan trägt auf hellem Grund nicht (Regel E 13) */
       .ansicht.zur-liste .zelle strong { font-size: max(1.55cqw, 24px); letter-spacing: -.02em; }   /* wächst mit dem Fenster: 29 Pixel bei 1920 Breite */
       .ansicht.zur-liste .zelle .text { display: block; margin-top: .5cqw; font-size: max(1.12cqw, 19px); }
+      /* Bild in der Mitte (.ansicht.mitte, Lehrplan von Modul 2): zwei Listen mit je zwei Stichworten, die Aussparung sitzt unten links.
+         Ihre Wahl vom 15.12.2026 ("aufbau 2"): wie bei Modul 1, gespiegelt, die Stichworte untereinander. Das helle Feld nimmt in der Liste wieder die Farben des Abschnitts. */
+      .ansicht.mitte.zur-liste { grid-template: minmax(0, 1fr) auto auto auto / auto minmax(0, 1fr); }
+      .ansicht.mitte.zur-liste > .form { inset: auto; }
+      .ansicht.mitte.zur-liste .ecke { grid-area: 2 / 1 / -1 / 2; }
+      .ansicht.mitte.zur-liste > .zellen { grid-area: 4 / 1; padding: 0 2.2cqw .2cqw 0; }
+      .ansicht.mitte.zur-liste > .zellen.links { grid-area: 3 / 1; padding-top: 1.2cqw; }
+      .ansicht.mitte.zur-liste .zelle { padding: .7cqw 0 .7cqw 3cqw; }
+      .ansicht.mitte.zur-liste .zelle > svg { top: .9cqw; }
+      .ansicht.mitte.zur-liste .zelle.umgekehrt { color: inherit; --schrift: inherit; --schrift-rgb: inherit; --gegen: inherit; --flach: inherit; }
+      /* flaches Fenster: Vier Stichworte untereinander wären fast so hoch wie das Bild (bei 1920 x 740 blieben 6 Pixel Bild über der Aussparung). Dann stehen die zwei Listen nebeneinander */
+      @container (min-aspect-ratio: 22/10) {
+        .ansicht.mitte.zur-liste { grid-template: minmax(0, 1fr) auto auto / auto auto minmax(0, 1fr); }
+        .ansicht.mitte.zur-liste .ecke { grid-area: 2 / 1 / -1 / 3; }
+        .ansicht.mitte.zur-liste > .zellen { grid-area: 3 / 2; max-width: 30cqw; padding: 1.5cqw 2.2cqw .2cqw 0; }
+        .ansicht.mitte.zur-liste > .zellen.links { grid-area: 3 / 1; padding-right: 3.4cqw; }
+        .ansicht.mitte.zur-liste .zelle { padding: .85cqw 0 .85cqw 3cqw; }
+        .ansicht.mitte.zur-liste .zelle > svg { top: 1.05cqw; }
+      }
     }
   }
 }
@@ -549,7 +568,7 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .zelle { padding: 1cqw 1.2cqw; }
   .mass .paar + .paar, .ansicht.module .vorzeile, .zellen.versatz .vorzeile { display: none; }   /* hier bleiben nur die Werktage über dem Namen: Am Handy quer ist das Feld für beide Angaben zu schmal */
   .zelle strong:not(.wert) + .text { display: none; }   /* nur der Satz unter einem Stichwort; was eine Zahl benennt ("Werktage"), bleibt */
-  .zellen.stufen .zelle strong { font-size: var(--gr-text); }   /* drei Stichworte auf engem Raum: In der Größe des Kartentitels füllte "Datenschutz im Blick" sein Feld zweizeilig bis an den Rand */
+  .zellen:is(.stufen, .oben-gross, .unten-gross) .zelle strong { font-size: var(--gr-text); }   /* Stichworte auf engem Raum: In der Größe des Kartentitels füllte "Datenschutz im Blick" sein Feld zweizeilig bis an den Rand, "Bilderkennung" ragte hinaus */
   .zelle .wert { font-size: var(--gr-kartentitel); }
   .zellen.quer { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
   .zelle > svg, .zelle > .kreis { right: 1cqw; top: 1cqw; }
@@ -733,7 +752,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   /* Zellen: das Raster bleibt auch am Handy (zwei Spalten, Felder verschieden hoch), die Karte schwebt weiter auf dem Bild (Style Guide: Formensprache auch am Handy erhalten) */
   .zellen, .ansicht.gespiegelt > .zellen { position: static; width: auto; gap: var(--luft-karten); }
   .zellen.stufen { grid-template-rows: 36cqw 40cqw 17cqw; }
-  .zellen.stufen .zelle .text { font-size: max(5.1cqw, 17px); }   /* der Satz unter einem Stichwort: wie in .stichzeile (Regel E 12) */
+  .zellen:is(.stufen, .oben-gross, .unten-gross) .zelle .text { font-size: max(5.1cqw, 17px); }   /* der Satz unter einem Stichwort: wie in .stichzeile (Regel E 12) */
   .zellen.kopf { grid-template-rows: 40cqw 28cqw; }
   .zelle { padding: 4.4cqw 5cqw; }
   .zelle .text { margin-top: 1.6cqw; }
@@ -747,7 +766,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.mitte > .zellen.links, .zellen.quer { position: static; width: auto; height: auto; }
   .zellen.saeule { grid-template: 30cqw / minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); }
   .zellen.saeule > .zelle { padding: 4cqw; }
-  .zellen.oben-gross { grid-template-rows: 30cqw 17cqw; }
+  .zellen.oben-gross { grid-template-rows: 36cqw 17cqw; }   /* 36: Stichwort und zwei Zeilen Satz in der größeren Schrift (mit 30 ragte der Text 7 Pixel in den Rand) */
   .zellen.unten-gross { grid-template-rows: 17cqw 34cqw; }
   .zellen.quer { grid-template: "klein klein-2" 30cqw "gross gross" 34cqw / minmax(0, 1fr) minmax(0, 1fr); }   /* die zwei kleinen oben, der große darunter (in .kopf ist es umgekehrt) */
   .oben-rechts { padding: 0 0 3.4cqw 5cqw; }
