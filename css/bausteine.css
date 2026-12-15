@@ -198,6 +198,27 @@ html { --karten-fuge: 1.4vw; }
                      box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel */
 .zelle.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); box-shadow: none; }   /* ein Feld als der eine helle Punkt des Bildschirms */
 
+/* .ansicht.zur-liste (15.12.2026, Lehrplan von Modul 1): Am Rechner werden die Felder zur Liste unter dem Titel, beides zusammen in der Aussparung; das Bild geht über die ganze Breite.
+   Ihr Urteil zu den Feldern am Rechner: Schrift "viel zu klein", "das muss ganz anders dargestellt werden" (Regel E 14). Am Handy, hoch und quer, bleiben die Felder.
+   Das HTML bleibt dasselbe. Die Ansicht ist ein Raster aus Bild (oben), Titel und Liste; .form und .ecke reichen die Zeilen nach innen weiter (subgrid):
+   So ist die Aussparung immer so hoch wie Titel und Liste zusammen, bei jeder Textlänge. Ohne subgrid (alte Browser) bleiben die Felder. */
+@media (min-aspect-ratio: 1001/1000) {
+  @container (height > 520px) {
+    @supports (grid-template-rows: subgrid) {
+      .ansicht.zur-liste { display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr) auto; }
+      .ansicht.zur-liste > .form { position: relative; inset: auto; grid-area: 1 / 1 / -1 / -1; display: grid; grid-template: subgrid / subgrid; }
+      .ansicht.zur-liste .ecke { position: relative; grid-area: 2 / 2 / -1 / -1; display: grid; grid-template-rows: subgrid; }
+      .ansicht.zur-liste > .zellen { position: relative; inset: auto; z-index: 1; grid-area: 3 / 2; display: block; width: auto; max-width: 56cqw; padding: 1.5cqw 0 .2cqw 2.2cqw; }   /* links eingerückt wie der Titel in der Aussparung */
+      .ansicht.zur-liste .zelle.vorschau { display: none; }
+      .ansicht.zur-liste .zelle { display: block; padding: .85cqw 0 .85cqw 3cqw; border-radius: 0; background: none; box-shadow: none; }
+      .ansicht.zur-liste .zelle > svg { left: 0; right: auto; top: 1.05cqw; width: max(1.6cqw, 22px); height: max(1.6cqw, 22px); color: var(--prueflicht); }
+      html.hell .ansicht.zur-liste .zelle > svg { color: inherit; }   /* Cyan trägt auf hellem Grund nicht (Regel E 13) */
+      .ansicht.zur-liste .zelle strong { font-size: max(1.55cqw, 24px); letter-spacing: -.02em; }   /* wächst mit dem Fenster: 29 Pixel bei 1920 Breite */
+      .ansicht.zur-liste .zelle .text { display: block; margin-top: .5cqw; font-size: max(1.12cqw, 19px); }
+    }
+  }
+}
+
 /* Weitere Anordnungen (07.12.2026, Modul 2). Ihre Vorgabe: "es darf kein sich wiederholendes muster zu erkennen sein". Jede steht für eine andere Fügung von Bild und Feldern:
      .zellen.saeule         schmale Säule aus drei Feldern, jedes anders hoch (dazu .ansicht.mit-saeule: die Spalte ist schmal)
      .zellen.oben-gross     zwei Felder untereinander, das obere größer;  .zellen.unten-gross: das untere größer
@@ -528,6 +549,7 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .zelle { padding: 1cqw 1.2cqw; }
   .mass .paar + .paar, .ansicht.module .vorzeile, .zellen.versatz .vorzeile { display: none; }   /* hier bleiben nur die Werktage über dem Namen: Am Handy quer ist das Feld für beide Angaben zu schmal */
   .zelle strong:not(.wert) + .text { display: none; }   /* nur der Satz unter einem Stichwort; was eine Zahl benennt ("Werktage"), bleibt */
+  .zellen.stufen .zelle strong { font-size: var(--gr-text); }   /* drei Stichworte auf engem Raum: In der Größe des Kartentitels füllte "Datenschutz im Blick" sein Feld zweizeilig bis an den Rand */
   .zelle .wert { font-size: var(--gr-kartentitel); }
   .zellen.quer { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
   .zelle > svg, .zelle > .kreis { right: 1cqw; top: 1cqw; }
@@ -711,6 +733,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   /* Zellen: das Raster bleibt auch am Handy (zwei Spalten, Felder verschieden hoch), die Karte schwebt weiter auf dem Bild (Style Guide: Formensprache auch am Handy erhalten) */
   .zellen, .ansicht.gespiegelt > .zellen { position: static; width: auto; gap: var(--luft-karten); }
   .zellen.stufen { grid-template-rows: 36cqw 40cqw 17cqw; }
+  .zellen.stufen .zelle .text { font-size: max(5.1cqw, 17px); }   /* der Satz unter einem Stichwort: wie in .stichzeile (Regel E 12) */
   .zellen.kopf { grid-template-rows: 40cqw 28cqw; }
   .zelle { padding: 4.4cqw 5cqw; }
   .zelle .text { margin-top: 1.6cqw; }
