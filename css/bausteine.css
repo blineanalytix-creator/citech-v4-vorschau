@@ -755,6 +755,13 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.ueberlappt > .gesamt { grid-area: 2 / 1; margin: 0 3.4cqw calc(40px + 3.4cqw + 2.6cqw); }
   .ansicht.ueberlappt .ecke.unten-rechts .kreis { height: 40px; }
   .fest:has(.ansicht.ueberlappt) { height: calc(max(100svh, 120vw + 200px, 626px) - var(--unten)); }   /* 626px greift nur bei 320 Breite: Die Karte lag dort sonst 13 Pixel auf dem Titel */
+  /* Licht an der unteren Bildkante, nur im Dunkelmodus (ihre Wahl vom 15.12.2026: Fassung A, dezent). Das Foto ist unten fast schwarz wie der Grund: Ohne das Licht sah man
+     die Kurve unten links nicht, und "Lehrplan ansehen" stand scheinbar frei im Raum. Das Licht liegt im Bild (ein Schein außen liefe auch unter der Aussparung entlang, wo kein Bild ist).
+     Die Aussparungen liegen darüber (z-index), isolation hält diese Reihenfolge im Bild: Die Karte bleibt immer vor ihm. Im Hellmodus braucht es das nicht (ihr Wort). */
+  html:not(.hell) .ansicht.ueberlappt > .form { isolation: isolate; }
+  html:not(.hell) .ansicht.ueberlappt > .form::after { content: ""; position: absolute; inset: 0; border-radius: var(--rund); pointer-events: none;
+                                                       background: linear-gradient(to top, rgba(var(--lichtblau-rgb), .38), rgba(var(--lichtblau-rgb), 0) 30%); }
+  html:not(.hell) .ansicht.ueberlappt > .form > .ecke { z-index: 1; }
   .gesamt { position: relative; left: auto; width: auto; display: flex; flex-direction: column; gap: min(4.2cqw, 2.2cqh); margin: -10cqw 3.4cqw 0; padding: min(var(--luft-innen), 2.6cqh) var(--luft-innen); }   /* Abstände auch an der Höhe bemessen: Auf kurzen Handys (375 x 667) ragte die Karte sonst unten aus dem ersten Bildschirm */
   .gesamt-kopf { display: contents; }
   .gesamt-kopf > p { order: 1; }
