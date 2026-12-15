@@ -214,7 +214,7 @@ html { --karten-fuge: 1.4vw; }
       .ansicht.zur-liste .zelle > svg { left: 0; right: auto; top: 1.05cqw; width: max(1.6cqw, 22px); height: max(1.6cqw, 22px); color: var(--prueflicht); }
       html.hell .ansicht.zur-liste .zelle > svg { color: inherit; }   /* Cyan trägt auf hellem Grund nicht (Regel E 13) */
       .ansicht.zur-liste .zelle strong { font-size: max(1.55cqw, 24px); letter-spacing: -.02em; }   /* wächst mit dem Fenster: 29 Pixel bei 1920 Breite */
-      .ansicht.zur-liste .zelle .text { display: block; margin-top: .5cqw; font-size: max(1.12cqw, 19px); }
+      .ansicht.zur-liste .zelle .text { display: block; margin-top: .2cqw; font-size: max(1.12cqw, 19px); }   /* .2: Der Satz gehört dicht an sein Stichwort (mit .5 wirkte der Abstand auf sie zu groß, 15.12.2026) */
       /* Bild in der Mitte (.ansicht.mitte, Lehrplan von Modul 2): zwei Listen mit je zwei Stichworten, die Aussparung sitzt unten links.
          Ihre Wahl vom 15.12.2026 ("aufbau 2"): wie bei Modul 1, gespiegelt, die Stichworte untereinander. Das helle Feld nimmt in der Liste wieder die Farben des Abschnitts. */
       .ansicht.mitte.zur-liste { grid-template: minmax(0, 1fr) auto auto auto / auto minmax(0, 1fr); }
@@ -752,7 +752,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   /* Zellen: das Raster bleibt auch am Handy (zwei Spalten, Felder verschieden hoch), die Karte schwebt weiter auf dem Bild (Style Guide: Formensprache auch am Handy erhalten) */
   .zellen, .ansicht.gespiegelt > .zellen { position: static; width: auto; gap: var(--luft-karten); }
   .zellen.stufen { grid-template-rows: 36cqw 40cqw 17cqw; }
-  .zellen:is(.stufen, .oben-gross, .unten-gross) .zelle .text { font-size: max(5.1cqw, 17px); }   /* der Satz unter einem Stichwort: wie in .stichzeile (Regel E 12) */
+  .zellen:is(.stufen, .oben-gross, .unten-gross) .zelle .text { margin-top: .5cqw; font-size: max(5.1cqw, 17px); }   /* der Satz unter einem Stichwort: wie in .stichzeile (Regel E 12), dicht am Stichwort */
   .zellen.kopf { grid-template-rows: 40cqw 28cqw; }
   .zelle { padding: 4.4cqw 5cqw; }
   .zelle .text { margin-top: 1.6cqw; }
