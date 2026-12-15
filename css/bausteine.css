@@ -49,7 +49,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 
 
 /* ---------- 3. Erster Bildschirm ---------- */
-.auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: max(39cqw, 275px) 1fr; gap: 3cqw; }   /* mindestens 275 Pixel: so breit wie der Knopf (Handy quer) */
+.auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: max(39cqw, 286px) 1fr; gap: 3cqw; }   /* mindestens 286 Pixel: so breit wie der breiteste Knopf am Handy quer ("Klare KI-Regeln schaffen", 282 Pixel) */
 .auftakt-text { align-self: center; }
 .auftakt .vorzeile { margin: 0 0 1cqw; max-width: none; font: 600 max(21px, 1.5cqw)/1.2 var(--lese); }   /* kurze Zeile über dem Titel, etwa "Modul 1, KI-Anwender": Die Nummer steht nie im Titel */
 .auftakt h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
