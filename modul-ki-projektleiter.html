@@ -23,16 +23,16 @@
   Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026). Seit 10.12.2026 sind auch die Texte im ersten Bildschirm echt (Zeile, Satz, Knopf, "Lehrplan ansehen"; von ihr gewählt, Projekt/HOOKS-STARTSEITE.md).
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=150">
-<link rel="stylesheet" href="css/leiste.css?v=150">
-<link rel="stylesheet" href="css/bausteine.css?v=150">
+<link rel="stylesheet" href="css/grund.css?v=151">
+<link rel="stylesheet" href="css/leiste.css?v=151">
+<link rel="stylesheet" href="css/bausteine.css?v=151">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=150" defer blocking="render"></script>
-<script src="js/leiste.js?v=150" defer blocking="render"></script>
-<script src="js/fuss.js?v=150" defer></script>
-<script src="js/bausteine.js?v=150" defer></script>
-<script src="js/besuche.js?v=150" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=151" defer blocking="render"></script>
+<script src="js/leiste.js?v=151" defer blocking="render"></script>
+<script src="js/fuss.js?v=151" defer></script>
+<script src="js/bausteine.js?v=151" defer></script>
+<script src="js/besuche.js?v=151" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -147,12 +147,14 @@
     <!-- Bildschirm 2, nach der Weiterbildung (aus der Fassung ohne Idee, ihr "supergut"): ruhiges Video über die ganze Breite, der Titel in einer Kerbe
          oben in der Mitte, unten links die Zeile zu allen Modulen.
          Titel (ihre Wahl vom 15.12.2026, ihre Vorgabe: "etwas mit der KI-Verordnung und audit ready"): Er nennt, wofür der Betrieb bereit ist, und sagt nichts Rechtliches zu.
+         Seit 15.12.2026 "EU AI Act" statt "KI-Verordnung" (ihr "ja"): Auf Bildschirm 1 steht derselbe Name, zwei Namen läsen sich wie zwei Gesetze. "KI-Verordnung" kommt mit den Texten
+         als echter Text dazu, damit die Suche beide Namen findet (Projekt/FAHRPLAN.md, Parkplatz).
          Nicht schreiben: "erfüllt", "konform", "umgesetzt" (CITECH macht keine Rechtsberatung). Am Handy steht er frei unter dem Video (.titel-frei), in der Aussparung bräche er in vier Zeilen um.
          PLATZHALTER: Video aus der Startseite. -->
     <section class="block schirm"><div class="ansicht ganz gespiegelt mit-zeile titel-frei">
       <div class="form">
         <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
-        <div class="ecke oben-mitte"><h2><span class="zeile">Bereit für Audit</span> <span class="zeile">und KI-Verordnung</span></h2></div>
+        <div class="ecke oben-mitte"><h2><span class="zeile">Bereit für Audit</span> <span class="zeile">und EU&nbsp;AI&nbsp;Act</span></h2></div>
         <div class="ecke leer unten-links"></div>
         <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
       </div>
