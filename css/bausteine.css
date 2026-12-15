@@ -269,29 +269,37 @@ html { --karten-fuge: 1.4vw; }
                                                                                         nicht für .tafel.breit: Die nimmt den Rest neben der Spalte und würde dadurch schmaler */
 .ansicht.ueberlappt { --ueber: 13cqh; }   /* so weit ragen die Felder unter dem Bild heraus */
 .ansicht.ueberlappt > .form { bottom: var(--ueber); }
-/* Der KI-Manager als Rechnung (.gesamt; ihre Wahl vom 10.12.2026 aus vier Darstellungen): eine helle Karte vor der Unterkante des Bilds. Links Zeile, Satz, Hauptknopf
-   und "Lehrplan ansehen", rechts die drei Module als Liste mit Summenstrich. So ist zu sehen, dass der KI-Manager kein viertes Modul ist, sondern die drei zusammen
-   (ihre Worte: "Menschen brauchen halt visuelle Hinweise"). Die Farben kommen von .umgekehrt. */
+/* Der KI-Manager als Rechnung (.gesamt; ihre Wahl vom 10.12.2026 aus vier Darstellungen): eine helle Karte vor der Unterkante des Bilds. Links Zeile, Satz und Hauptknopf,
+   rechts die drei Module als Liste mit Summenstrich. So ist zu sehen, dass der KI-Manager kein viertes Modul ist, sondern die drei zusammen
+   (ihre Worte: "Menschen brauchen halt visuelle Hinweise"). Die Farben kommen von .umgekehrt.
+   "Lehrplan ansehen" stand bis 15.12.2026 unter dem Knopf; ihr Urteil: "darf nicht unter dem CTA-Button sein", auch rechts unter der Liste "gestaucht und fehl am Platz".
+   Der Link steht deshalb nicht mehr in der Karte. */
 .gesamt { position: absolute; left: 3cqw; bottom: 0; z-index: 1; box-sizing: border-box; width: max(58cqw, 620px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 3.4cqw;
           padding: 2cqw 2.2cqw; border-radius: var(--rund); box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
 .gesamt p { margin: 0; }
 .gesamt-kopf { display: flex; flex-direction: column; justify-content: space-between; gap: 1.6cqw; }
 .gesamt-kopf strong { display: block; font: 600 max(var(--gr-kartentitel), 1.5cqw)/1.18 var(--titel); letter-spacing: -.02em; }
 .gesamt-kopf .dazu { display: block; margin-top: .5cqw; font: 400 max(var(--gr-text), 1.08cqw)/1.4 var(--lese); }
-/* Knopf und Link sind gleich breit: Die Schrift des Links beginnt auf der Linie der Schrift im Knopf, sein Kreis steht unter dem Kreis des Knopfs
-   (ihr Einwand am 10.12.2026: "nicht bündig, sieht nicht gut aus") */
-.gesamt .wege { display: grid; align-self: flex-start; width: max-content; gap: min(1cqw, 1.8cqh); }
+.gesamt .wege { display: grid; align-self: flex-start; width: max-content; }
 .gesamt .wege .knopf { margin-top: 0; }
-.gesamt .wege .weiter { justify-content: space-between; margin-top: 0; padding: 0 max(.4cqw, 5px) 0 var(--knopf-links); }   /* dieselben Werte wie der Knopf in grund.css, auch die Mindestwerte: Sonst stand die Schrift des Links unter rund 1340 Pixel Breite links von der des Knopfs */
-.gesamt .wege .weiter .kreis { height: calc(max(5.6cqh, 48px) - max(.8cqw, 10px)); }
 .gesamt-module { margin: 0; padding: 0; list-style: none; }
 .gesamt-module li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr) auto; align-items: baseline; column-gap: 1cqw; padding: .95cqw 0; border-top: 1px solid rgba(var(--schrift-rgb), .25); }
 .gesamt-module li:first-child { padding-top: 0; border-top: 0; }
 .gesamt-module .summe { padding-bottom: 0; border-top: 2px solid currentColor; }
 .gesamt-module .nr { font: 600 max(var(--gr-text), 1.08cqw)/1.2 var(--lese); }
-.gesamt-module strong { font: 600 max(var(--gr-kartentitel), 1.3cqw)/1.15 var(--titel); letter-spacing: -.02em; }
+.gesamt-module strong { font: 600 max(var(--gr-kartentitel), 1.3cqw)/1.15 var(--titel); letter-spacing: -.02em; white-space: nowrap; }   /* die Namen brechen nie um: Am Handy quer trennten sie am Bindestrich ("KI-" / "Anwender"; ihr Bild vom 15.12.2026) */
 .gesamt-module .tage { font: 400 max(var(--gr-text), 1.08cqw)/1.3 var(--lese); }
 .gesamt-module .summe strong { grid-column: 3; font-size: max(var(--gr-kartentitel), 1.5cqw); }
+/* Schmale Karte im Querformat (Handy quer, Tablet quer, kleine Rechner): die Ziffer im Kreis statt "Modul 1" wie am Handy hochkant. So passen die Namen und
+   "Die Komplettausbildung" in je eine Zeile, die Karte bleibt niedrig und verdeckt den Titel der Seite nicht. Das Hochformat hat weiter unten eigene Werte. */
+@media (min-aspect-ratio: 1001/1000) {
+  @container (max-height: 520px) or (max-width: 1280px) {
+    .gesamt { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr); column-gap: 2.2cqw; }
+    .gesamt-module li { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+    .gesamt-module .wort { display: none; }
+    .gesamt-module li:not(.summe) .nr { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; font-size: var(--gr-klein); line-height: 1; }
+  }
+}
 /* Felder, die auf dem Bild liegen: deckend und mit Schatten (der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel) */
 .zellen.versatz > .zelle { background: var(--flach); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }
 .ansicht.versetzt { --spalte: 24cqw; --fuge: 0px; }
@@ -334,7 +342,7 @@ html { --karten-fuge: 1.4vw; }
 .ecke .weiter { margin-top: 0; }
 /* "Lehrplan ansehen" im ersten Bildschirm jeder Modulseite (.weiter.lehr; ihr Wunsch vom 10.12.2026: auf allen Modulseiten, Kontur und Pfeil in Cyan, nicht gefüllt).
    Die Schrift ist nur auf dunkler Fläche Cyan: Auf heller hat Cyan 1,6 : 1 (grund.css). Jede Seite stellt den Link an eine andere Stelle:
-   Modul 1 in einer Aussparung oben rechts, Modul 2 als Feld der Säule (.zelle.lehrplan), Modul 3 in der Aussparung unten rechts, KI-Manager unter dem Knopf (.gesamt). */
+   Modul 1 in einer Aussparung oben rechts, Modul 2 als Feld der Säule (.zelle.lehrplan), Modul 3 in der Aussparung unten rechts. Beim KI-Manager steht er seit 15.12.2026 nicht mehr im ersten Bildschirm (siehe .gesamt). */
 .weiter.lehr { color: var(--prueflicht); }
 .weiter.lehr .kreis { color: var(--prueflicht); box-shadow: inset 0 0 0 2px var(--prueflicht); }
 html.hell .weiter.lehr, .umgekehrt .weiter.lehr { color: inherit; }
@@ -539,13 +547,10 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
   .naechster .knopf { margin-top: 0; }
   /* Schrift im Hauptknopf auf der Linie des Texts (Regel weiter oben): Hier wiederholt, weil die Kurzformen dieses Blocks den Innenabstand links zurücksetzen.
-     Die Karten in einer Aussparung sind hier 14 Pixel breiter (sonst bricht ihr Titel in zwei Zeilen), in der Karte des KI-Managers gibt die Spalte "Modul 1"
-     den Platz her (sonst wird die Karte höher und verdeckt den Titel der Seite). */
+     Die Karten in einer Aussparung sind hier 14 Pixel breiter (sonst bricht ihr Titel in zwei Zeilen). Die Karte des KI-Managers hat ihre Werte für schmale Karten bei .gesamt. */
   .blickfang:has(> .knopf) { padding-left: calc(var(--knopf-links) + max(1cqw, 10px)); }
   .ansicht.mit-zellen:has(> .blickfang > .knopf) { --fang-b: max(38cqw, 344px); }
   .ansicht.band:has(> .blickfang > .knopf) { --fang-b: max(30cqw, 344px); }
-  .gesamt { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.25fr); }
-  .gesamt-module li { grid-template-columns: 4.4em minmax(0, 1fr) auto; }
   /* "Lehrplan ansehen" im Feld der Säule (Modul 2): Schrift und Kreis eine Stufe kleiner, wie im Hochformat. In dem Feld von rund 100 x 90 Pixel waren sie ihr
      "viel zu groß" (14.12.2026). Das ganze Feld bleibt anklickbar, der Kreis ist nur das Zeichen dafür. */
   .zelle.lehrplan .weiter { font-size: var(--gr-klein); line-height: 1.2; }
@@ -730,17 +735,15 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   /* Modul 3. Treppe: die helle Karte liegt über der Unterkante des Bilds, darunter zwei Felder nebeneinander. Versatz: die Felder stehen unter dem Bild, jedes weiter eingerückt.
      Tafel, Liste zum Aufklappen und die drei Felder stehen unter dem Bild in voller Breite; das Zickzack wird eine Spalte aus vier verschieden hohen Feldern. */
   /* KI-Manager: Das Bild behält eine Mindesthöhe für den Titel, die Karte liegt über seiner Unterkante. In der Karte von oben nach unten: Zeile und Satz, die drei Module
-     mit Ziffer im Kreis (das Wort "Modul" entfällt, die Zeile wäre sonst zu breit), die Summe, Knopf und Link */
+     mit Ziffer im Kreis (das Wort "Modul" entfällt, die Zeile wäre sonst zu breit), die Summe, der Knopf */
   .ansicht.ueberlappt > .form { bottom: auto; min-height: 34cqw; }
   .gesamt { position: relative; left: auto; width: auto; display: flex; flex-direction: column; gap: min(4.2cqw, 2.2cqh); margin: -10cqw 3.4cqw 0; padding: min(var(--luft-innen), 2.6cqh) var(--luft-innen); }   /* Abstände auch an der Höhe bemessen: Auf kurzen Handys (375 x 667) ragte die Karte sonst unten aus dem ersten Bildschirm */
   .gesamt-kopf { display: contents; }
   .gesamt-kopf > p { order: 1; }
   .gesamt-module { order: 2; }
-  .gesamt .wege { order: 3; gap: min(3cqw, 1.55cqh); }
+  .gesamt .wege { order: 3; }
   .gesamt-kopf strong { font-size: 5cqw; white-space: nowrap; }
   .gesamt-kopf .dazu { margin-top: 1.6cqw; }
-  .gesamt .wege .weiter { padding: 0 1.4cqw 0 var(--knopf-links); }
-  .gesamt .wege .weiter .kreis { height: 40px; }
   .gesamt-module li { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 3cqw; padding: min(2.1cqw, 1.1cqh) 0; }
   .gesamt-module .nr, .gesamt-module .tage { font-size: var(--gr-klein); }
   .gesamt-module .wort { display: none; }
