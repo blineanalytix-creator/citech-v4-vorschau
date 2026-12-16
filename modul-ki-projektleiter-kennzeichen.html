@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fassung 5 · KI-Projektleiter, Modul 3 der KI-Weiterbildung, CITECH AI (Entwurf)</title>
+<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.">
+<!--
+  CITECH AI, Seite eines Moduls (Modul 3, KI-Projektleiter). Am 07.12.2026 in zwei Fassungen gebaut: ohne und mit der Anordnung aus ihrer Ideen-Datei
+  (Downloads, CITECH_AI_Organic_Anthrazit_Cyan.html). Ihre Wahl, wörtlich: "mit idee allerdings gefällt mir das hier ohne idee supergut" (dazu ein Bild des Video-Bildschirms).
+  Deshalb: die Fassung mit der Idee und dazu der Video-Bildschirm aus der Fassung ohne Idee (die liegt im Archiv: modul-ki-projektleiter-ohne-idee.html).
+  Aus der Idee nur die Anordnung, nichts von ihrem Zierrat (keine Kleinzeilen in Großbuchstaben, keine Nummern 01/02, keine Schlagwort-Pillen, kein Laufband,
+  keine Zierlinien, keine Schrift Arial, keine eigenen Farben).
+  Seit 07.12.2026 steht "danach" auf jeder Modulseite direkt nach dem Auftakt (Regel Nr. 1: sehen, wer man wird; ihr "ja, stell das so um").
+    1 Auftakt    Text links, Bild rechts, unten rechts im Bild eine Aussparung mit einem Link (Idee); oben links im Bild schwebt die Dauer
+    2 danach     Video über die ganze Breite, Titel in einer Kerbe oben in der Mitte, die Zeile zu allen Modulen unten links (ohne Idee, ihr "supergut")
+    3 Lehrplan   Fläche links, Liste zum Aufklappen rechts (Idee)
+    4 Termine    drei Felder links untereinander, große Karte rechts (Idee, gespiegelt seit 07.12.2026: sonst stünde dieselbe Anordnung wie beim Lehrplan direkt dahinter, Regel 0b)
+  Nach meiner Prüfung, mit ihrer Zustimmung (07.12.2026): Der Bildschirm "Das Modul auf einen Blick" (vier Felder im Zickzack, fast leer) ist gestrichen,
+  die Dauer steht wie auf jeder Modulseite im ersten Bildschirm.
+  Teile aus unserem Baukasten (css/bausteine.css), unsere Farben und Schriften. Arbeitsstand, von ihr angenommen am 07.12.2026; Feinschliff kommt mit den echten Texten.
+  Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026). Seit 10.12.2026 sind auch die Texte im ersten Bildschirm echt (Zeile, Satz, Knopf, "Lehrplan ansehen"; von ihr gewählt, Projekt/HOOKS-STARTSEITE.md).
+  Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
+-->
+<link rel="stylesheet" href="css/grund.css?v=159">
+<link rel="stylesheet" href="css/leiste.css?v=159">
+<link rel="stylesheet" href="css/bausteine.css?v=159">
+<link rel="stylesheet" href="css/kennzeichen.css?v=159">
+
+<!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
+<script src="js/modus.js?v=159" defer blocking="render"></script>
+<script src="js/leiste.js?v=159" defer blocking="render"></script>
+<script src="js/fuss.js?v=159" defer></script>
+<script src="js/bausteine.js?v=159" defer></script>
+<script src="js/besuche.js?v=159" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+</head>
+<body>
+
+<!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
+<svg class="symbole" aria-hidden="true">
+  <defs>
+    <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
+    <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="plus" d="M8 3.5v9M3.5 8h9"/>
+    <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <!-- Zeichen der Bereiche in der Leiste unten am Handy (data-zeichen an den Wörtern der Leiste und an der Aktion) -->
+    <path id="zeichen-schulungen" d="M1.7 6.3 8 3.3l6.3 3L8 9.3zM4.3 7.7v2.8c0 .9 1.7 1.7 3.7 1.7s3.7-.8 3.7-1.7V7.7M14.3 6.3v3.4"/>
+    <path id="zeichen-foerderung" d="M8 2.3a5.7 5.7 0 1 0 0 11.4a5.7 5.7 0 0 0 0-11.4M10.1 5.9a2.7 2.7 0 1 0 0 4.2M5.1 7.3h3.5M5.1 8.8h2.9"/>
+    <path id="zeichen-beratung" d="M2.7 3.7h10.6v7H7.2L4 13.2v-2.5H2.7zM5.3 6.4h5.4M5.3 8.3h3.3"/>
+    <path id="zeichen-erstgespraech" d="M3 4.5h10v8.5H3zM3 7.2h10M5.7 3v2.6M10.3 3v2.6"/>
+    <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
+    <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+    <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
+    <path id="pause" d="M5.6 4v8M10.4 4v8"/>
+    <path id="abspielen" d="M5.6 3.8l6.4 4.2-6.4 4.2z"/>
+    <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
+  </defs>
+</svg>
+
+<main id="seitenanfang">
+  <div class="fest">
+    <div class="karte flach" id="karte">
+
+      <!-- Ebene hinter den Inhalten: bläulicher Schein oben -->
+      <div class="himmel"></div>
+
+      <!-- Kopf: Logo, Menü, Aktion. Derselbe Aufbau wie auf der Startseite. -->
+      <div class="schleier" id="schleier"></div>
+      <header class="leiste mit-schalter">
+        <a class="logo" href="./"><img class="fuer-dunkel" src="assets/logo-quer.png" alt="CITECH AI, zur Startseite"><img class="fuer-hell" src="assets/logo-quer-hell.png" alt="CITECH AI, zur Startseite"></a>
+
+        <nav class="menue" id="menue" aria-label="Hauptnavigation">
+          <span class="schatten zu" aria-hidden="true"></span>
+          <span class="glas zu" aria-hidden="true"></span>
+          <span class="ton zu" aria-hidden="true"></span>
+
+          <a href="schulungen.html" aria-current="true" aria-expanded="false" aria-controls="flaeche1" data-zeichen="zeichen-schulungen">Schulungen</a>
+          <div class="flaeche" id="flaeche1" inert>
+            <ul>
+              <li><a href="#"><strong>Lorem ipsum</strong><span>Dolor sit amet consectetur elit.</span></a></li>
+              <li><a href="#"><strong>Sed do eiusmod</strong><span>Tempor incididunt ut labore.</span></a></li>
+              <li><a href="#"><strong>Ut enim ad minim</strong><span>Quis nostrud exercitation ullamco.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche2" data-zeichen="zeichen-foerderung">Förderung</a>
+          <div class="flaeche" id="flaeche2" inert>
+            <ul>
+              <li><a href="#"><strong>Duis aute irure</strong><span>Dolor in reprehenderit voluptate.</span></a></li>
+              <li><a href="#"><strong>Excepteur sint</strong><span>Occaecat cupidatat non proident.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche3" data-zeichen="zeichen-beratung">Beratung</a>
+          <div class="flaeche" id="flaeche3" inert>
+            <ul>
+              <li><a href="#"><strong>Nisi ut aliquip</strong><span>Ex ea commodo consequat duis.</span></a></li>
+              <li><a href="#"><strong>Velit esse cillum</strong><span>Dolore eu fugiat nulla pariatur.</span></a></li>
+              <li><a href="#"><strong>Sunt in culpa</strong><span>Qui officia deserunt mollit anim.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
+          </div>
+
+          <a href="#" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
+          <div class="flaeche" id="flaeche4" inert>
+            <ul>
+              <li><a href="#"><strong>Magna aliqua</strong><span>Ut enim ad minim veniam quis.</span></a></li>
+              <li><a href="#"><strong>Consectetur elit</strong><span>Sed do eiusmod tempor incididunt.</span></a></li>
+              <li><a href="#"><strong>Labore et dolore</strong><span>Lorem ipsum dolor sit amet.</span></a></li>
+              <li><a href="#"><strong>Nulla pariatur</strong><span>Excepteur sint occaecat cupidatat.</span></a></li>
+            </ul>
+            <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
+          </div>
+        </nav>
+
+        <a class="aktion" href="erstgespraech.html" data-kurz="Erstgespräch" data-zeichen="zeichen-erstgespraech">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        <!-- Schalter für hell und dunkel (js/modus.js). Die zwei Beschriftungen stehen hier im HTML: Das Skript setzt die jeweils passende als Namen des Knopfs ein. -->
+        <button class="modus-knopf" type="button" data-modus-knopf data-zu-hell="Zur hellen Ansicht wechseln" data-zu-dunkel="Zur dunklen Ansicht wechseln" aria-label="Zur hellen Ansicht wechseln"><svg class="zu-hell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sonne"/></svg><svg class="zu-dunkel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mond"/></svg></button>
+        <!-- Knopf für das Menü am Handy (nur Hochformat). js/leiste.js setzt ihn dort in die Leiste am unteren Rand: Sie zeigt die Bereiche mit data-zeichen,
+             in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste; was dort unter den Bereichen steht, holt es aus dem Seitenfuß (Links mit data-menue, Sprache, Pflichtseiten).
+             Hier stehen nur die Wörter des Knopfs: "Menü", offen data-schliessen; dazu data-zurueck für das Menü. -->
+        <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
+      </header>
+
+      <!-- Bildschirm 1, Auftakt (Anordnung aus der Ideen-Datei): links Nummer, Name, die Zeile "für wen" (.pitch), der Satz "was man lernt" (.dazu) und der Knopf;
+           rechts das Bild, unten rechts darin eine Aussparung mit dem Link zum Lehrplan. Texte und Knopf von ihr gewählt am 10.12.2026 (Projekt/HOOKS-STARTSEITE.md). -->
+      <section class="auftakt">
+        <div class="auftakt-text">
+          <p class="vorzeile">Modul 3</p>
+          <h1><span class="zeile">KI-Projektleiter</span></h1>
+          <p class="pitch">Für Entscheider, IT, QM und Datenschutz</p>
+          <p class="dazu">KI-Projekte konform leiten und verstehen, was EU&nbsp;AI&nbsp;Act und ISO/IEC&nbsp;42001 verlangen.</p>
+          <a class="knopf" href="erstgespraech.html?modul=ki-projektleiter">Klare KI-Regeln schaffen <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+        </div>
+        <div class="auftakt-bild"><img src="assets/platzhalter-ende-quer.webp" alt="" decoding="async">
+          <p class="dauer"><span class="wert">13</span> <span class="text">Werktage</span></p>
+          <div class="ecke unten-rechts"><a class="weiter lehr" href="#lehrplan">Lehrplan ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-runter"/></svg></span></a><!-- Pfeil nach unten: der Link bleibt auf dieser Seite (der schräge Pfeil heißt überall "andere Seite") --></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="folge">
+
+    <!-- Bildschirm 2, nach der Weiterbildung (aus der Fassung ohne Idee, ihr "supergut"): ruhiges Video über die ganze Breite, der Titel in einer Kerbe
+         oben in der Mitte, unten links die Zeile zu allen Modulen.
+         Titel (ihre Wahl vom 15.12.2026, ihre Vorgabe: "etwas mit der KI-Verordnung und audit ready"): Er nennt, wofür der Betrieb bereit ist, und sagt nichts Rechtliches zu.
+         Seit 15.12.2026 "EU AI Act" statt "KI-Verordnung" (ihr "ja"): Auf Bildschirm 1 steht derselbe Name, zwei Namen läsen sich wie zwei Gesetze. "KI-Verordnung" kommt mit den Texten
+         als echter Text dazu, damit die Suche beide Namen findet (Projekt/FAHRPLAN.md, Parkplatz).
+         Nicht schreiben: "erfüllt", "konform", "umgesetzt" (CITECH macht keine Rechtsberatung). Am Handy steht er frei unter dem Video (.titel-frei), in der Aussparung bräche er in vier Zeilen um.
+         PLATZHALTER: Video aus der Startseite. -->
+    <section class="block schirm" id="ueberblick"><div class="ansicht ganz gespiegelt mit-zeile titel-frei">
+      <div class="form">
+        <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="ecke oben-mitte"><p class="kennzeichen">KI-Projektleiter <strong>Überblick</strong></p><h2><span class="zeile">Bereit für Audit</span> <span class="zeile">und EU&nbsp;AI&nbsp;Act</span></h2></div>
+        <div class="ecke leer unten-links"></div>
+        <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
+      </div>
+      <a class="reihe eckzeile" href="schulungen.html"><strong>Alle Module ansehen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+    </div></section>
+
+    <!-- Bildschirm 3, Lehrplan (aus der Ideen-Datei: Fläche links, Liste zum Aufklappen rechts): das Foto mit dem Titel unten links
+         (ihre Wahl vom 11.12.2026 statt "Was Ihr Team hier lernt"; ohne das Wort "Recht": CITECH macht keine Rechtsberatung),
+         rechts die Themen zum Aufklappen (details und summary, ohne Skript; das erste ist offen). Alle tragen denselben name: Es ist immer nur eines offen,
+         sonst ragt die Liste aus ihrem Kasten. Ein neues Thema bekommt denselben name.
+         Texte: ihre Wahl vom 15.12.2026 (Fassung 1). Der Satz führt das Stichwort weiter und beginnt klein. "KI-Verordnung" steht hier als echter Text,
+         damit die Suche beide Namen des Gesetzes findet; sichtbar heißt es sonst überall "EU AI Act". -->
+    <section class="block schirm" id="lehrplan"><div class="ansicht halb">
+      <div class="form"><img src="assets/platzhalter-raum-1.webp" alt="" loading="lazy" decoding="async">
+        <div class="ecke unten-links"><p class="kennzeichen">KI-Projektleiter <strong>Lehrplan</strong></p><h2><span class="zeile">Sicher mit KI</span> <span class="zeile">und Daten arbeiten</span></h2></div>
+      </div>
+      <div class="klappen">
+        <details name="lehrplan" open><summary>EU&nbsp;AI&nbsp;Act <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary><p>die KI-Verordnung der EU und ihre Risikoklassen.</p></details>
+        <details name="lehrplan"><summary>Privacy by Design <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary><p>der Datenschutz ist von der ersten Idee an eingeplant.</p></details>
+        <details name="lehrplan"><summary>KI-Richtlinie <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary><p>legt fest, was KI im Betrieb darf.</p></details>
+        <details name="lehrplan"><summary>Audit-Simulation <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><use href="#plus"/></svg></span></summary><p>einmal selbst als Prüfer am Tisch sitzen.</p></details>
+      </div>
+    </div></section>
+
+    <!-- Bildschirm 4, Termine und Abschluss (aus der Ideen-Datei: große Karte und drei Felder untereinander; seit 07.12.2026 gespiegelt, weil der Lehrplan davor
+         dieselbe Anordnung hat, Regel 0b): links der nächste Termin groß, darunter zwei weitere; rechts die Karte in der umgekehrten Farbe mit Titel, Satz und Knopf.
+         "00.00.0000" ist ein Platzhalter. -->
+    <section class="block schirm" id="termine"><div class="ansicht halb gespiegelt">
+      <div class="blickfang umgekehrt tafel breit">
+        <div>
+          <p class="kennzeichen">KI-Projektleiter <strong>Termine</strong></p><h2><span class="zeile">Die nächsten</span> <span class="zeile">Starttermine</span></h2>
+          <p class="einleitung">Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p>
+        </div>
+        <a class="knopf" href="erstgespraech.html?modul=ki-projektleiter">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      </div>
+      <div class="zellen drei hoch">
+        <a class="zelle gross" href="erstgespraech.html?modul=ki-projektleiter&amp;start=00.00.0000"><span class="vorzeile">Nächster Start</span><strong class="wert">00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle klein" href="erstgespraech.html?modul=ki-projektleiter&amp;start=00.00.0000"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle klein" href="erstgespraech.html?modul=ki-projektleiter&amp;start=00.00.0000"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+      </div>
+    </div></section>
+
+  </div>
+</main>
+
+<!-- Seitenfuß (zweite Fassung, von ihr bestätigt am 07.12.2026: "ja passt"; Aufbau nach dem einzigen Seitenfuß unter den Bildern im Ordner Regeln).
+     Steht gleich auf allen Seiten außer Erstgespräch. NUR HIER ÄNDERN, dann übertragen mit: python -I werkzeuge/fuss_abgleichen.py. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
+     Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten und die Firma in der unteren Zeile.
+     Keine Anschrift und kein Link "Kontakt" mehr (ihre Entscheidung vom 07.12.2026, "ja, bau es so"): Die Anschrift steht im Impressum, das in der unteren Zeile verlinkt ist;
+     die Spalte Kontakt nennt nur Telefon und E-Mail. Angaben stehen im Seitenfuß nur einmal.
+     Kein Feld für den Newsletter im Seitenfuß: Er stand hier als helle Karte rechts, als Zeile unter den Spalten und als Feld gleich neben dem Hauptknopf;
+     alle drei Fassungen hat sie abgelehnt (Regeln 0e.6 und 0e.7 in REGELN-VOR-DEM-BAUEN.md). Neben dem Hauptknopf steht kein zweites Bedienelement.
+     Seit 08.12.2026 hat der Newsletter einen eigenen Bereich auf der Startseite (#newsletter); in der Spalte CITECH AI führt der Link "Newsletter" dorthin.
+     Platzhalter: Texte, Telefon, E-Mail und alle Linkziele mit "#". -->
+<footer class="seitenfuss">
+  <div class="block fuss-block">
+    <div class="fuss-kopf">
+      <h2><span class="zeile">Lorem ipsum dolor</span> <span class="zeile">sit amet consectetur</span></h2>
+      <a class="knopf" href="erstgespraech.html?modul=ki-projektleiter">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+    </div>
+    <!-- data-menue: Dieser Link steht am Handy auch im Menü als Feld (js/leiste.js); die Zahl ist die Reihenfolge dort, data-kurz das kurze Wort. -->
+    <div class="fuss-spalten">
+      <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html" aria-current="page">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="#">Termine</a></li></ul></nav>
+      <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="#">Förderwege</a></li><li><a href="#">Förder-Check</a></li><li><a href="#">AZAV-Zertifikat</a></li></ul></nav>
+      <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="#">EU AI Act</a></li><li><a href="#">AI-Act-Check</a></li><li><a href="#">KI-Kompetenz-Check</a></li></ul></nav>
+      <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="#">Offline-Wissenssystem</a></li><li><a href="#">CITECH-Box</a></li><li><a href="#">Weitere Lösungen</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#" data-menue="1">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="./#newsletter" data-menue="3">Newsletter</a></li><li><a href="#" data-menue="4" data-kurz="Bewertungen">Google-Bewertungen</a></li></ul></nav>
+      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="#" data-menue="2" data-kurz="Kontakt">Lorem ipsum dolor</a></li><li><a href="#">Lorem ipsum</a></li></ul></nav>
+    </div>
+    <p class="fuss-marke" aria-hidden="true">citechAI</p>
+    <div class="fuss-zeile">
+      <span>© 2026 CITECH AI GmbH</span>
+      <nav class="fuss-recht" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#">AGB</a><a href="#">KI-Transparenz</a><a href="#">Cookie-Einstellungen</a></nav>
+      <nav class="fuss-sprache" aria-label="Sprache"><a href="#" aria-current="true">Deutsch</a><a href="#" lang="en" hreflang="en">English</a></nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

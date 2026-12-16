@@ -21,25 +21,25 @@
   Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026). Seit 10.12.2026 sind auch die Texte im ersten Bildschirm echt (Zeile, Satz, Knopf, "Lehrplan ansehen"; von ihr gewählt, Projekt/HOOKS-STARTSEITE.md).
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=158">
-<link rel="stylesheet" href="css/leiste.css?v=158">
-<link rel="stylesheet" href="css/bausteine.css?v=158">
-<link rel="stylesheet" href="css/standort.css?v=158">
+<link rel="stylesheet" href="css/grund.css?v=159">
+<link rel="stylesheet" href="css/leiste.css?v=159">
+<link rel="stylesheet" href="css/bausteine.css?v=159">
+<link rel="stylesheet" href="css/standort.css?v=159">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=158" defer blocking="render"></script>
-<script src="js/leiste.js?v=158" defer blocking="render"></script>
-<script src="js/fuss.js?v=158" defer></script>
-<script src="js/bausteine.js?v=158" defer></script>
-<script src="js/standort.js?v=158" defer></script>
-<script src="js/besuche.js?v=158" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=159" defer blocking="render"></script>
+<script src="js/leiste.js?v=159" defer blocking="render"></script>
+<script src="js/fuss.js?v=159" defer></script>
+<script src="js/bausteine.js?v=159" defer></script>
+<script src="js/standort.js?v=159" defer></script>
+<script src="js/besuche.js?v=159" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 
-<!-- Standortzeile: "Wo bin ich gerade?" Erscheint, sobald die Leiste oben weggescrollt ist (css/standort.css, js/standort.js) -->
+<!-- Standortanzeige: "Wo bin ich gerade?" Erscheint, sobald die Leiste oben weggescrollt ist (css/standort.css, js/standort.js) -->
 <nav class="standort" aria-label="Standort">
-  <ol class="weg"><li><a href="schulungen.html">Schulungen</a></li><li><a href="#seitenanfang" aria-current="page">KI-Anwender</a></li></ol>
-  <ol class="teile"><li><a href="#ueberblick">Überblick</a></li><li><a href="#lehrplan">Lehrplan</a></li><li><a href="#termine">Termine</a></li></ol>
+  <a class="seite" href="#seitenanfang" aria-current="page">KI-Anwender</a>
+  <ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#lehrplan">Lehrplan</a></li><li><a href="#termine">Termine</a></li></ol>
 </nav>
 
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->

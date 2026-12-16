@@ -1,19 +1,19 @@
 /* CITECH AI · standort.js
    Gehört zu css/standort.css. Zwei Aufgaben:
-   1. Die Standortzeile (nav.standort) zeigen, sobald die Leiste oben aus dem Bild gescrollt ist, und wieder verstecken, wenn sie zurückkommt.
-   2. Den Abschnitt markieren, der gerade im Bild ist. Ein Abschnitt gehört zu dem Link in .teile, der auf seine ID zeigt; Abschnitte ohne eigenen Link
+   1. Die Standortanzeige (nav.standort) zeigen, sobald die Leiste oben aus dem Bild gescrollt ist, und wieder verstecken, wenn sie zurückkommt.
+   2. Den Abschnitt markieren, der gerade im Bild ist. Ein Abschnitt gehört zu dem Link der Liste (ol), der auf seine ID zeigt; Abschnitte ohne eigenen Link
       (der erste Bildschirm) zählen zum ersten Link. Im Seitenfuß ist kein Abschnitt markiert, dort steht nur noch die Seite.
    Der Browser meldet die Wechsel selbst (IntersectionObserver), beim Scrollen wird nichts gerechnet.
-   Das Skript steht für sich (Regel D.4): Es liest die Leiste nur, es ändert sie nicht. Ohne das Skript bleibt die Zeile unsichtbar. */
+   Das Skript steht für sich (Regel D.4): Es liest die Leiste nur, es ändert sie nicht. Ohne das Skript bleibt die Anzeige unsichtbar. */
 (function () {
   'use strict';
 
-  var zeile = document.querySelector('.standort'), leiste = document.querySelector('header.leiste');
-  if (!zeile || !leiste || !('IntersectionObserver' in window)) return;
-  var links = Array.prototype.slice.call(zeile.querySelectorAll('.teile a'));
+  var anzeige = document.querySelector('.standort'), leiste = document.querySelector('header.leiste');
+  if (!anzeige || !leiste || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(anzeige.querySelectorAll('ol a'));
 
   new IntersectionObserver(function (treffer) {
-    zeile.classList.toggle('da', !treffer[treffer.length - 1].isIntersecting);
+    anzeige.classList.toggle('da', !treffer[treffer.length - 1].isIntersecting);
   }).observe(leiste);
 
   function markiere(teil) {
