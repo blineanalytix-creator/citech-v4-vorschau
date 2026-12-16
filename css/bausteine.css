@@ -107,8 +107,6 @@ html { --karten-fuge: 1.4vw; }
 body:has(.fest .ansicht) { --buehne-hoch: max(100svh, 17vw + 295px); }
 body:has(.fest .auftakt) { --buehne-hoch: max(100svh, 420px); }   /* erster Bildschirm mit Text links und Bild rechts (Modul 3; seit 14.12.2026): Der Text braucht bis 315 Pixel;
                                                                               am Handy quer (Fenster bis 375 Pixel hoch) ragten Knopf und Bild sonst unten aus der Karte */
-.schirm:has(.klappen) { height: max(34vw, calc(100svh - 2.8vw), 440px); }   /* mit der Liste zum Aufklappen (Modul 3, Lehrplan; seit 14.12.2026): Mit einem offenen Thema braucht sie rund 330 Pixel;
-                                                                               am Handy quer ragten die erste und die letzte Zeile aus dem Kasten. Die Themen tragen im HTML denselben name: Es ist immer nur eines offen. */
 .schirm.hoeher { height: max(41vw, calc(100svh - 2.8vw)); }   /* für Bildschirme mit viel Inhalt in der Aussparung (Newsletter): Im flachen Fenster bleibt so über dem Text ein Streifen Bild stehen */   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
 .karte.flach { background: var(--flach); }
 /* Der Schein der Leiste endet hier über dem Inhalt (bei 14 Prozent der Höhe beginnt die Ansicht): Aussparungen am oberen Bildrand haben die glatte Farbe --flach
@@ -198,7 +196,7 @@ body:has(.fest .auftakt) { --buehne-hoch: max(100svh, 420px); }   /* erster Bild
                      box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* der Schatten fällt auf das Bild, deshalb in beiden Modi dunkel */
 .zelle.umgekehrt { background: var(--um-flaeche); color: var(--um-schrift); box-shadow: none; }   /* ein Feld als der eine helle Punkt des Bildschirms */
 
-/* .ansicht.zur-liste (15.12.2026, Lehrplan von Modul 1 und 2): Am Rechner werden die Felder zur Liste unter dem Titel, beides zusammen in der Aussparung; das Bild geht über die ganze Breite.
+/* .ansicht.zur-liste (15.12.2026, Lehrplan von Modul 1 und 2, seit 16.12.2026 auch Modul 3): Am Rechner werden die Felder zur Liste unter dem Titel, beides zusammen in der Aussparung; das Bild geht über die ganze Breite.
    Ihr Urteil zu den Feldern am Rechner: Schrift "viel zu klein", "das muss ganz anders dargestellt werden" (Regel E 14). Am Handy, hoch und quer, bleiben die Felder.
    Das HTML bleibt dasselbe. Die Ansicht ist ein Raster aus Bild (oben), Titel und Liste; .form und .ecke reichen die Zeilen nach innen weiter (subgrid):
    So ist die Aussparung immer so hoch wie Titel und Liste zusammen, bei jeder Textlänge. Ohne subgrid (alte Browser) bleiben die Felder. */
@@ -230,9 +228,21 @@ body:has(.fest .auftakt) { --buehne-hoch: max(100svh, 420px); }   /* erster Bild
         .ansicht.mitte.zur-liste { grid-template: minmax(0, 1fr) auto auto / auto auto minmax(0, 1fr); }
         .ansicht.mitte.zur-liste .ecke { grid-area: 2 / 1 / -1 / 3; }
         .ansicht.mitte.zur-liste > .zellen { grid-area: 3 / 2; max-width: 30cqw; padding: 1.5cqw 2.2cqw .2cqw 0; }
-        .ansicht.mitte.zur-liste > .zellen.links { grid-area: 3 / 1; padding-right: 3.4cqw; }
+        .ansicht.mitte.zur-liste > .zellen.links { grid-area: 3 / 1; padding-top: 1.5cqw; padding-right: 3.4cqw; }
         .ansicht.mitte.zur-liste .zelle { padding: .85cqw 0 .85cqw 3cqw; }
         .ansicht.mitte.zur-liste .zelle > svg { top: 1.05cqw; }
+      }
+      /* .mit-saetzen (Lehrplan von Modul 3, seit 16.12.2026): Jedes Stichwort hat einen Satz, untereinander wird die Liste früher zu hoch. Deshalb stehen die zwei Listen
+         schon in jedem üblichen breiten Fenster nebeneinander (wie oben, aber mit gemeinsamen Zeilen: Bricht links ein Satz um, beginnt auch rechts das nächste Stichwort tiefer), und im schmalen Fenster rücken die Zeilen enger zusammen. */
+      .ansicht.mit-saetzen.zur-liste .zelle { padding: .55cqw 0 .55cqw 3cqw; }
+      .ansicht.mit-saetzen.zur-liste .zelle > svg { top: .75cqw; }
+      @container (min-aspect-ratio: 18/10) {
+        .ansicht.mit-saetzen.zur-liste { grid-template: minmax(0, 1fr) auto auto auto / auto auto minmax(0, 1fr); }
+        .ansicht.mit-saetzen.zur-liste .ecke { grid-area: 2 / 1 / -1 / 3; }
+        .ansicht.mit-saetzen.zur-liste > .zellen { grid-area: 3 / 2 / -1 / 3; display: grid; grid-template: subgrid / minmax(0, 1fr); gap: 0; max-width: 30cqw; padding: 1.5cqw 2.2cqw .2cqw 0; }
+        .ansicht.mit-saetzen.zur-liste > .zellen.links { grid-area: 3 / 1 / -1 / 2; padding-top: 1.5cqw; padding-right: 3.4cqw; }
+        .ansicht.mit-saetzen.zur-liste .zelle { padding: .85cqw 0 .85cqw 3cqw; }
+        .ansicht.mit-saetzen.zur-liste .zelle > svg { top: 1.05cqw; }
       }
     }
   }
@@ -281,7 +291,6 @@ body:has(.fest .auftakt) { --buehne-hoch: max(100svh, 420px); }   /* erster Bild
      .ansicht.halb mit .blickfang.tafel       das Bild links, rechts eine große Karte in der umgekehrten Farbe über die ganze Höhe (.termine: Liste von Terminen darin)
    mit der Idee (modul-ki-projektleiter.html):
      .ecke in .auftakt-bild                   erster Bildschirm aus Teil 3 (Aussage links, Bild rechts), im Bild eine Aussparung mit einem Link
-     .klappen                                 Liste zum Aufklappen (details und summary, ohne Skript) neben dem Bild
      .blickfang.tafel.breit mit .zellen.drei  links die große Karte mit Titel, Satz und Knopf, rechts drei Felder untereinander, das erste höher (mit .gespiegelt: Felder links, Karte rechts)
    Die vier Felder im Zickzack (.zellen.zickzack) sind am 07.12.2026 mit ihrer Zustimmung gestrichen: viel Form, wenig Inhalt.
    .dauer   die Dauer des Moduls (große Zahl, darunter "Werktage") schwebt oben links auf dem Bild des ersten Bildschirms. Seit 07.12.2026 steht die Dauer
@@ -402,23 +411,6 @@ html.hell .weiter.lehr .kreis { color: inherit; box-shadow: inset 0 0 0 2px curr
 .zelle.lehrplan { position: relative; justify-content: flex-end; }
 .zelle.lehrplan .weiter { flex-direction: column-reverse; align-items: flex-start; gap: 1cqw; margin: 0; }
 .zelle.lehrplan .weiter::after { content: ""; position: absolute; inset: 0; border-radius: var(--rund); }   /* das ganze Feld ist anklickbar */
-.klappen { position: absolute; right: 0; top: 0; bottom: 0; box-sizing: border-box; width: var(--spalte); display: flex; flex-direction: column; justify-content: center;
-           padding: 1cqw 2.2cqw; border-radius: var(--rund); background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }
-.klappen details + details { border-top: 1px solid var(--linie); }
-.klappen summary { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: 1.5cqw 0; list-style: none; cursor: pointer;
-                   font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
-.klappen summary::-webkit-details-marker { display: none; }
-.klappen summary .kreis { flex: none; }
-.klappen summary .kreis svg { transition: transform .28s var(--weich); }
-.klappen details[open] summary .kreis svg { transform: rotate(45deg); }   /* aus dem Plus wird ein Kreuz */
-.klappen details p { margin-top: -1.2cqw; padding: 0 3cqw 1.6cqw 0; }   /* der Satz rückt dicht unter sein Stichwort (Regel E 15); ohne den Abzug stünde er um den Innenabstand der Zeile tiefer */
-/* Am Rechner wachsen Stichwort und Satz mit dem Fenster, wie in .ansicht.zur-liste (Regel E 14: 21 und 17 Pixel wirkten in der großen Liste zu klein) */
-@media (min-aspect-ratio: 1001/1000) {
-  @container (height > 520px) {
-    .klappen summary { font-size: max(1.55cqw, 24px); }
-    .klappen details p { font-size: max(1.12cqw, 19px); }
-  }
-}
 .zellen.drei { grid-template: "gross" minmax(0, 1.4fr) "klein" minmax(0, 1fr) "klein-2" minmax(0, 1fr) / minmax(0, 1fr); }   /* mit Namen: .zelle.gross und .klein bringen ihren Platz mit */
 
 /* Seite Schulungen (07.12.2026): drei Fügungen, die keine Modulseite hat. Die Seite folgt Regel 0b: wie Fassung A, gespiegelt, ruhiges Video.
@@ -664,12 +656,12 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
    Nur was sich anklicken lässt (a.zelle, a.blickfang, a.bewertung, a.reihe, .weiter), in derselben Art wie die Antworten im Dialog: Die Karte hebt sich ein Stück, bekommt Rand und Schatten,
    der Kreis mit dem Pfeil füllt sich. Am Handy gibt es das nicht (kein Zeiger). Mit der Tastatur zeigt der Ring aus grund.css die Karte an. */
 a.reihe, a.zelle, a.blickfang, a.bewertung { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
-.reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
+.reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
 a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewertung:focus-visible { border-radius: var(--rund); }
 @media (hover: hover) {
   a.reihe:hover, a.zelle:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
   a.blickfang:hover, a.bewertung:hover { transform: translate3d(0, -.5cqw, 0); }   /* die Karte auf dem Bild hebt sich nur; ihren Schatten hat sie schon */
-  a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, a.bewertung:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .klappen summary:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
+  a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, a.bewertung:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
   .ansicht.foerder .blickfang .weiter:hover .kreis { background-color: transparent; color: var(--schrift); }   /* der gefüllte Kreis wird zum Ring: die Antwort auf den Zeiger, umgekehrt zu den übrigen Kreisen */
   .weiter.lehr:hover .kreis { background-color: var(--prueflicht); color: var(--nacht); }
   html.hell .weiter.lehr:hover .kreis { background-color: var(--schrift); color: var(--gegen); }   /* im Hellmodus füllt sich der Kreis dunkel wie die übrigen Kreise */
@@ -681,8 +673,8 @@ a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewer
    js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
    "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
 @keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
-html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .klappen, .beitext > *, .stichzeile > li) { opacity: 0; }
-html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .klappen, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
 :is(.zellen, .stichzeile) > :nth-child(2) { --platz: 1; }
 :is(.zellen, .stichzeile) > :nth-child(3) { --platz: 2; }
 :is(.zellen, .stichzeile) > :nth-child(4) { --platz: 3; }
@@ -691,9 +683,9 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
 .schirm .blickfang, .schirm .bewertung, .schirm .naechster, .schirm .ausgabe, .schirm .eckzeile { --platz: 4; }   /* die Karte auf dem Bild kommt zuletzt */
 
 @media (prefers-reduced-motion: reduce) {
-  a.reihe, a.zelle, a.blickfang, a.bewertung, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .klappen .kreis, .klappen summary .kreis svg, .video-halt { transition: none; }
+  a.reihe, a.zelle, a.blickfang, a.bewertung, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .video-halt { transition: none; }
   a.reihe:hover, a.zelle:hover, a.blickfang:hover, a.bewertung:hover { transform: none; }
-  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .klappen, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
 }
 
 
@@ -775,6 +767,8 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .zellen.saeule > .zelle { padding: 4cqw; }
   .zellen.oben-gross { grid-template-rows: 36cqw 17cqw; }   /* 36: Stichwort und zwei Zeilen Satz in der größeren Schrift (mit 30 ragte der Text 7 Pixel in den Rand) */
   .zellen.unten-gross { grid-template-rows: 17cqw 34cqw; }
+  .mit-saetzen > .zellen { grid-template-rows: auto auto; }   /* jedes Feld mit Satz: so hoch wie sein Text, oben Platz für den Haken */
+  .mit-saetzen .zelle { min-height: 17cqw; padding-top: 9cqw; }
   .zellen.quer { grid-template: "klein klein-2" 30cqw "gross gross" 34cqw / minmax(0, 1fr) minmax(0, 1fr); }   /* die zwei kleinen oben, der große darunter (in .kopf ist es umgekehrt) */
   .oben-rechts { padding: 0 0 3.4cqw 5cqw; }
   /* Große Aussparung mit Titel und Liste (Modul 2): Am Handy steht das Video oben, Titel und Satz stehen frei darunter, dann die Liste.
@@ -795,7 +789,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.mitte > .form { left: auto; }
   .ansicht.band > .form { bottom: auto; }
   /* Modul 3. Treppe: die helle Karte liegt über der Unterkante des Bilds, darunter zwei Felder nebeneinander. Versatz: die Felder stehen unter dem Bild, jedes weiter eingerückt.
-     Tafel, Liste zum Aufklappen und die drei Felder stehen unter dem Bild in voller Breite; das Zickzack wird eine Spalte aus vier verschieden hohen Feldern. */
+     Tafel und die drei Felder stehen unter dem Bild in voller Breite; das Zickzack wird eine Spalte aus vier verschieden hohen Feldern. */
   /* KI-Manager (seit 15.12.2026; ihr Urteil: das Bild "dürfte sich eigentlich bis nach ganz unten ziehen und das Fenster mit Komplettausbildung könnte einfach darüber liegen"):
      Bild und Karte liegen im selben Rasterfeld. Das Bild füllt die ganze Höhe, die Karte liegt unten darüber, unter ihr bleibt Platz für die Aussparung mit "Lehrplan ansehen"
      (40 Pixel Kreis plus ihr Innenabstand oben). In der Karte von oben nach unten: Zeile und Satz, die drei Module mit Ziffer im Kreis (das Wort "Modul" entfällt,
@@ -847,13 +841,10 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .stichzeile li { column-gap: 3.4cqw; padding: 4cqw 0; }
   .stichzeile svg { width: 22px; height: 22px; }
   .stichzeile span { margin-top: 1.4cqw; font-size: max(5.1cqw, 17px); }   /* 19 Pixel am iPhone; wächst mit der Breite und bleibt kleiner als das Stichwort (6cqw), auch bei 320 Breite */
-  .blickfang.tafel, .blickfang.tafel.breit, .klappen { position: static; width: auto; }
+  .blickfang.tafel, .blickfang.tafel.breit { position: static; width: auto; }
   .blickfang.tafel { gap: 6cqw; padding: var(--luft-innen); }
   .termine a { padding: 3.4cqw 0; }
-  .termine .kreis, .klappen .kreis { height: 40px; }
-  .klappen { padding: 1cqw 5cqw; }
-  .klappen summary { gap: 4cqw; padding: 4.4cqw 0; }
-  .klappen details p { margin-top: -3.4cqw; padding: 0 0 5cqw; }
+  .termine .kreis { height: 40px; }
   .zellen.drei { grid-template-rows: 34cqw 22cqw 22cqw; }
   /* Seite Schulungen. Förderung: Bild, Liste, Karte untereinander. Abschluss: Das Video ist höher, die Frage darf in der Aussparung umbrechen. */
   .mass { gap: 7cqw; }
@@ -916,7 +907,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .bewertung > .kreis { right: 3cqw; top: 3cqw; height: 40px; }
   /* Zertifikat mit eigenem Namen: Titel, Aufforderung und Feld zuerst, direkt darunter das ganze Blatt auf dem Bild (wer tippt, sieht den Namen), dann die Karte mit dem Knopf */
   .ansicht > .eintrag { position: static; order: -1; width: auto; padding: 0 0 1cqw; background: none; }
-  .schirm.hoeher, .schirm:has(.klappen) { height: auto; }
+  .schirm.hoeher { height: auto; }
   .urkunde .eintrag h2 { font-size: min(var(--gr-titel), 8.6cqh); }   /* am Handy die Titelgröße aller Bildschirme: Die kleinere Größe gilt nur für die Aussparung am Rechner */
   .ansicht > .eintrag::before, .ansicht > .eintrag::after { display: none; }
   .eintrag .um { display: block; }   /* der Titel bricht am Handy an dieser Stelle ein zweites Mal um */
