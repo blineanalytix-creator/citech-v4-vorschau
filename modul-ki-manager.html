@@ -23,18 +23,27 @@
   (Projekt/HOOKS-STARTSEITE.md). Ihr Ziel: sichtbar machen, dass der KI-Manager kein viertes Modul ist, sondern die drei zusammen.
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter. Arbeitsstand, von ihr angenommen am 07.12.2026; Feinschliff kommt mit den echten Texten.
 -->
-<link rel="stylesheet" href="css/grund.css?v=157">
-<link rel="stylesheet" href="css/leiste.css?v=157">
-<link rel="stylesheet" href="css/bausteine.css?v=157">
+<link rel="stylesheet" href="css/grund.css?v=158">
+<link rel="stylesheet" href="css/leiste.css?v=158">
+<link rel="stylesheet" href="css/bausteine.css?v=158">
+<link rel="stylesheet" href="css/standort.css?v=158">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=157" defer blocking="render"></script>
-<script src="js/leiste.js?v=157" defer blocking="render"></script>
-<script src="js/fuss.js?v=157" defer></script>
-<script src="js/bausteine.js?v=157" defer></script>
-<script src="js/besuche.js?v=157" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=158" defer blocking="render"></script>
+<script src="js/leiste.js?v=158" defer blocking="render"></script>
+<script src="js/fuss.js?v=158" defer></script>
+<script src="js/bausteine.js?v=158" defer></script>
+<script src="js/standort.js?v=158" defer></script>
+<script src="js/besuche.js?v=158" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
+
+<!-- Standortzeile: "Wo bin ich gerade?" Erscheint, sobald die Leiste oben weggescrollt ist (css/standort.css, js/standort.js) -->
+<nav class="standort" aria-label="Standort">
+  <ol class="weg"><li><a href="schulungen.html">Schulungen</a></li><li><a href="#seitenanfang" aria-current="page">KI-Manager</a></li></ol>
+  <ol class="teile"><li><a href="#ueberblick">Überblick</a></li><li><a href="#lehrplan">Lehrplan</a></li><li><a href="#termine">Termine</a></li></ol>
+</nav>
+
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
 <svg class="symbole" aria-hidden="true">
   <defs>
@@ -57,7 +66,7 @@
   </defs>
 </svg>
 
-<main>
+<main id="seitenanfang">
   <div class="fest">
     <div class="karte flach" id="karte">
 
@@ -161,7 +170,7 @@
          Am Handy steht er frei unter dem Video (.titel-frei), in der Aussparung bräche er in vier Zeilen um.
          Die drei Stichworte (ihre Wahl vom 15.12.2026, "Fassung 2"): je ein Können aus Modul 1, 2 und 3, der Satz darunter führt es klein weiter.
          Kein Wort doppelt in Stichwort und Satz ("passend" fiel deshalb aus dem ersten Satz). PLATZHALTER: Video aus der Startseite. -->
-    <section class="block schirm"><div class="ansicht ganz kino titel-frei">
+    <section class="block schirm" id="ueberblick"><div class="ansicht ganz kino titel-frei">
       <div class="form">
         <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
         <div class="ecke oben-links"><h2><span class="zeile">Selbst können,</span> <span class="zeile">was andere auslagern</span></h2></div>
@@ -190,7 +199,7 @@
 
     <!-- Bildschirm 4, Termine und Abschluss: links das Foto, rechts eine große Karte in der umgekehrten Farbe über die ganze Höhe:
          Titel, drei Termine als Zeilen (jede führt ins Erstgespräch), unten der Knopf. "00.00.0000" ist ein Platzhalter. -->
-    <section class="block schirm"><div class="ansicht halb">
+    <section class="block schirm" id="termine"><div class="ansicht halb">
       <div class="form"><img src="assets/platzhalter-raum-3.webp" alt="" loading="lazy" decoding="async"></div>
       <div class="blickfang umgekehrt tafel">
         <h2><span class="zeile">Die nächsten</span> <span class="zeile">Starttermine</span></h2>

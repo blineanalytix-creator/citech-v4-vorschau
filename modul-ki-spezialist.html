@@ -20,18 +20,27 @@
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin, "Nächster Start" ist eine Arbeitsfassung.
   Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=157">
-<link rel="stylesheet" href="css/leiste.css?v=157">
-<link rel="stylesheet" href="css/bausteine.css?v=157">
+<link rel="stylesheet" href="css/grund.css?v=158">
+<link rel="stylesheet" href="css/leiste.css?v=158">
+<link rel="stylesheet" href="css/bausteine.css?v=158">
+<link rel="stylesheet" href="css/standort.css?v=158">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=157" defer blocking="render"></script>
-<script src="js/leiste.js?v=157" defer blocking="render"></script>
-<script src="js/fuss.js?v=157" defer></script>
-<script src="js/bausteine.js?v=157" defer></script>
-<script src="js/besuche.js?v=157" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=158" defer blocking="render"></script>
+<script src="js/leiste.js?v=158" defer blocking="render"></script>
+<script src="js/fuss.js?v=158" defer></script>
+<script src="js/bausteine.js?v=158" defer></script>
+<script src="js/standort.js?v=158" defer></script>
+<script src="js/besuche.js?v=158" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
+
+<!-- Standortzeile: "Wo bin ich gerade?" Erscheint, sobald die Leiste oben weggescrollt ist (css/standort.css, js/standort.js) -->
+<nav class="standort" aria-label="Standort">
+  <ol class="weg"><li><a href="schulungen.html">Schulungen</a></li><li><a href="#seitenanfang" aria-current="page">KI-Spezialist</a></li></ol>
+  <ol class="teile"><li><a href="#ueberblick">Überblick</a></li><li><a href="#lehrplan">Lehrplan</a></li><li><a href="#termine">Termine</a></li></ol>
+</nav>
+
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
 <svg class="symbole" aria-hidden="true">
   <defs>
@@ -54,7 +63,7 @@
   </defs>
 </svg>
 
-<main>
+<main id="seitenanfang">
   <div class="fest">
     <div class="karte flach" id="karte">
 
@@ -154,7 +163,7 @@
          Titel und Satz sind echt (Titel des Handouts, von ihr gewählt am 06.12.2026). Sie standen bis 11.12.2026 im ersten Bildschirm der Seite Schulungen und waren ihr dort
          fehl am Platz; hier lehrt das Modul genau diese Lösung (ihr Ja vom 11.12.2026). Vorher hieß der Titel hier "Was Ihr Team danach kann".
          Am Handy steht das Video oben und der Titel frei darunter: Für die Aussparung ist er zu breit (.ansicht.mit-beitext in css/bausteine.css). -->
-    <section class="block schirm"><div class="ansicht ganz mit-beitext">
+    <section class="block schirm" id="ueberblick"><div class="ansicht ganz mit-beitext">
       <div class="form">
         <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
         <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
@@ -193,7 +202,7 @@
     <!-- Bildschirm 4, Termine und Abschluss: oben das Foto mit dem Titel oben rechts. Darunter ein Band: der nächste Termin breit, zwei weitere schmal
          (jedes Feld führt ins Erstgespräch). Die Karte mit der Frage und dem Knopf unten rechts ist höher als das Band und greift ins Foto.
          "00.00.0000" ist ein Platzhalter, es stehen keine erfundenen Termine auf der Seite. -->
-    <section class="block schirm"><div class="ansicht band">
+    <section class="block schirm" id="termine"><div class="ansicht band">
       <div class="form"><img src="assets/platzhalter-abschnitt-2.webp" alt="" loading="lazy" decoding="async">
         <div class="ecke leer unten-rechts"></div>
         <div class="ecke oben-rechts"><h2><span class="zeile">Die nächsten</span> <span class="zeile">Starttermine</span></h2></div>

@@ -1,0 +1,41 @@
+/* CITECH AI · standort.css
+   Standortzeile: "Wo bin ich gerade?" (16.12.2026, nach der Rückmeldung von zwei Leuten, dass man sich auf der Seite schnell verliert; ihre Wahl: Ausführung 2).
+   Eine Zeile fest am oberen Rand des Fensters. Sie erscheint, sobald die Leiste oben weggescrollt ist (Klasse "da" aus js/standort.js).
+     Rechner              links der Weg (Bereich, Seite), rechts alle Abschnitte der Seite, der aktuelle in Cyan
+     Handy hoch und quer  eine Zeile: Bereich, Seite, aktueller Abschnitt
+   Die Wörter stehen nur im HTML (nav.standort direkt nach <body>). Die Zeile steht für sich: Sie ändert nichts an der Leiste (css/leiste.css, js/leiste.js).
+   Ohne Skript bleibt sie unsichtbar. Ebene 50: unter dem Menü fürs Handy (58) und der Leiste unten (60).
+   In beiden Modi dunkel und deckend wie die Leiste: Text, der darunter durchscrollt, darf nicht durchscheinen. */
+.standort { --hoch: 48px; --ring: var(--prueflicht);
+            position: fixed; z-index: 50; left: 0; right: 0; top: 0; box-sizing: border-box; display: flex; justify-content: space-between; height: calc(var(--hoch) + env(safe-area-inset-top, 0px));
+            padding: env(safe-area-inset-top, 0px) max(5.9vw, env(safe-area-inset-right, 0px)) 0 max(5.9vw, env(safe-area-inset-left, 0px));
+            background: rgb(14, 22, 31); color: var(--offwhite); box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 -1px 0 rgba(var(--offwhite-rgb), .16);
+            font: 400 clamp(15px, .95vw, 22px)/1 var(--titel); letter-spacing: -.01em; white-space: nowrap;
+            opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s; }
+.standort.da { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease, visibility 0s; }
+.standort ol { display: flex; margin: 0; padding: 0; list-style: none; }
+.standort a { display: flex; align-items: center; height: var(--hoch); color: inherit; text-decoration: none; }
+.standort a:focus-visible { outline-offset: -4px; }
+.standort .weg [aria-current] { font-weight: 600; }
+.standort .teile { gap: 34px; }
+.standort .teile [aria-current] { color: var(--prueflicht); font-weight: 600; }
+.standort .weg li + li a::before { content: ""; flex: none; width: 6px; height: 6px; margin: 0 12px 0 9px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }   /* Pfeil im Weg */
+@media (hover: hover) { .standort a:hover { text-decoration: underline; text-underline-offset: .35em; } }
+
+/* Sprünge ("Lehrplan ansehen", die Abschnitte der Zeile) halten so, dass der Inhalt des Bildschirms unter der Zeile beginnt */
+.standort ~ main section[id] { scroll-margin-top: 14px; }
+
+/* Handy hoch und quer: kein Platz für alle Abschnitte. Der aktuelle setzt den Weg fort, die übrigen sind ausgeblendet. */
+@media (max-aspect-ratio: 1/1), (max-height: 520px) {
+  .standort { --hoch: 44px; justify-content: flex-start; }
+  .standort .weg [aria-current] { font-weight: 400; }
+  .standort .teile { gap: 0; }
+  .standort .teile a:not([aria-current]) { display: none; }
+  .standort .teile a::before { content: ""; flex: none; width: 6px; height: 6px; margin: 0 9px 0 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); color: var(--offwhite); }
+  .standort .weg li + li a::before { margin: 0 9px 0 6px; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1001/1000) { .standort { --hoch: 38px; } }
+@media (max-aspect-ratio: 1/1) { .standort ~ main section[id] { scroll-margin-top: max(6px, 54px - 5.9vw); } }   /* Höhe der Zeile plus 10 Pixel Luft, weniger der Innenrand der Karte */
+@media (max-width: 345px) { .standort .weg li:first-child { display: none; } .standort .weg li + li a::before { display: none; } }   /* sehr schmales Handy: "Schulungen" steht auch in der Leiste unten */
+@media (prefers-reduced-motion: reduce) { .standort, .standort.da { transform: none; transition: none; } }
+@media print { .standort { display: none; } }

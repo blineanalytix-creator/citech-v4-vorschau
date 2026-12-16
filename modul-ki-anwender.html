@@ -21,18 +21,27 @@
   Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026). Seit 10.12.2026 sind auch die Texte im ersten Bildschirm echt (Zeile, Satz, Knopf, "Lehrplan ansehen"; von ihr gewählt, Projekt/HOOKS-STARTSEITE.md).
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=157">
-<link rel="stylesheet" href="css/leiste.css?v=157">
-<link rel="stylesheet" href="css/bausteine.css?v=157">
+<link rel="stylesheet" href="css/grund.css?v=158">
+<link rel="stylesheet" href="css/leiste.css?v=158">
+<link rel="stylesheet" href="css/bausteine.css?v=158">
+<link rel="stylesheet" href="css/standort.css?v=158">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=157" defer blocking="render"></script>
-<script src="js/leiste.js?v=157" defer blocking="render"></script>
-<script src="js/fuss.js?v=157" defer></script>
-<script src="js/bausteine.js?v=157" defer></script>
-<script src="js/besuche.js?v=157" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=158" defer blocking="render"></script>
+<script src="js/leiste.js?v=158" defer blocking="render"></script>
+<script src="js/fuss.js?v=158" defer></script>
+<script src="js/bausteine.js?v=158" defer></script>
+<script src="js/standort.js?v=158" defer></script>
+<script src="js/besuche.js?v=158" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
+
+<!-- Standortzeile: "Wo bin ich gerade?" Erscheint, sobald die Leiste oben weggescrollt ist (css/standort.css, js/standort.js) -->
+<nav class="standort" aria-label="Standort">
+  <ol class="weg"><li><a href="schulungen.html">Schulungen</a></li><li><a href="#seitenanfang" aria-current="page">KI-Anwender</a></li></ol>
+  <ol class="teile"><li><a href="#ueberblick">Überblick</a></li><li><a href="#lehrplan">Lehrplan</a></li><li><a href="#termine">Termine</a></li></ol>
+</nav>
+
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
 <svg class="symbole" aria-hidden="true">
   <defs>
@@ -55,7 +64,7 @@
   </defs>
 </svg>
 
-<main>
+<main id="seitenanfang">
   <div class="fest">
     <div class="karte flach" id="karte">
 
@@ -151,7 +160,7 @@
          Titel (ihre Wahl vom 14.12.2026 aus vier Vorschaubildern): Er sagt nur das Urteil zu, das Modul 1 gibt. Nichts über Kosten oder eigenes Hosten schreiben:
          In Modul 1 wird an eine API angeknüpft, selbst hosten lernt man erst in Modul 2. Am Handy steht er frei unter dem Video (.titel-frei), in der Aussparung bräche er in vier Zeilen um.
          PLATZHALTER: Video aus der Startseite. -->
-    <section class="block schirm"><div class="ansicht ganz mit-zeile titel-frei">
+    <section class="block schirm" id="ueberblick"><div class="ansicht ganz mit-zeile titel-frei">
       <div class="form">
         <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
         <div class="ecke leer unten-rechts"></div>
@@ -180,7 +189,7 @@
     <!-- Bildschirm 4, Termine und Abschluss: links das Foto mit dem Titel oben. Rechts der nächste Termin als großes Feld, darunter zwei weitere als kleine Felder
          (jedes führt ins Erstgespräch), unten rechts greift die Karte mit der Frage und dem Knopf ins Bild.
          "00.00.0000" ist ein Platzhalter, es stehen keine erfundenen Termine auf der Seite. "Nächster Start" ist eine Arbeitsfassung. -->
-    <section class="block schirm"><div class="ansicht mit-zellen">
+    <section class="block schirm" id="termine"><div class="ansicht mit-zellen">
       <div class="form"><img src="assets/platzhalter-abschnitt-1.webp" alt="" loading="lazy" decoding="async">
         <div class="ecke leer unten-rechts"></div>
         <div class="ecke oben-links"><h2><span class="zeile">Die nächsten</span> <span class="zeile">Starttermine</span></h2></div>
