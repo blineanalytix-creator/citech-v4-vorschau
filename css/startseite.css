@@ -13,7 +13,7 @@
      .dunkel-ende   das Dunkel seines Bildschirms am Ende der Fahrt
      .himmel-ende   derselbe bläuliche Schein oben, am Ende über dem Dunkel
      .licht-ende    das eine Cyan-Licht in der Bildmitte am Ende der Fahrt
-     .schleier, .leiste         Kopf mit Menü (leiste.css)
+     (Kopf mit Menü und Schleier: eigener Rahmen davor, leiste.css)
      .aussage, .wege, .hinweis, .fuss   die Inhalte
 
    Rahmen, Karte, Schein, Licht und unterer Rand stehen mit allem, was auf jeder Seite gleich ist, in grund.css. Hier steht nur, was die Startseite dazu braucht.
@@ -27,6 +27,10 @@
 .geschichte { --weg-video: 460; --weg-auftritt: 100; --weg-ruhe: 30;
               position: relative; height: calc((var(--weg-video) + var(--weg-auftritt) + var(--weg-ruhe) + 100) * 1vh); }
 .fest { position: sticky; top: 0; }   /* die Karte bleibt stehen, solange die Geschichte scrollt */
+/* Die Leiste steht während der Geschichte, wo sie immer stand, samt Logo und Aktion. Erst wenn die Karte wegscrollt, wird sie schmal (Klasse "gerollt", css/leiste.css). */
+.leisten-rahmen { position: sticky; top: 0; margin-bottom: calc(-1 * var(--hoch)); transition: top .2s ease; }
+.gerollt .leisten-rahmen { top: var(--weg); }
+@media (max-aspect-ratio: 1/1) { .gerollt .leisten-rahmen .logo { opacity: 0; visibility: hidden; } }
 .karte { background: var(--buehne); --ende: #04070A;   /* das Dunkel seines Bildschirms am Ende des Videos: Fläche .dunkel-ende und die Aussparungen im Bild danach */
         
          /* Maße des unteren Rands (erklärt in grund.css). Auch der Scroll-Hinweis (.hinweis) rechnet damit, wo er über der Linie steht */

@@ -1,9 +1,0 @@
-/* CITECH AI · kennzeichen.css
-   Standortanzeige, zweite Fassung zum Vergleich (Variation 5 aus dem Vorschaubild 21, 16.12.2026): Über dem Titel jedes Abschnitts stehen die Seite und der Abschnitt,
-   der Abschnitt in der blauen Pille. Kein Skript, nichts schwebt. Nur auf modul-ki-projektleiter-kennzeichen.html, bis sie zwischen den Fassungen gewählt hat. */
-.block p.kennzeichen { display: flex; align-items: center; gap: .6em; margin: 0 0 1.1cqw; font: 600 clamp(17px, 1.06vw, 26px)/1 var(--titel); letter-spacing: -.015em; white-space: nowrap; }
-.block .ansicht p.kennzeichen strong { margin: 0; padding: .42em .85em; border-radius: 99px; background: var(--prueflicht); color: var(--nacht); font: inherit; letter-spacing: inherit; }   /* so genau benannt, weil ein strong in der Karte der Termine sonst die Größe eines Kartentitels bekommt */
-.oben-mitte .kennzeichen { justify-content: center; }
-.kennzeichen ~ h2 { margin-top: 0; }
-@media (max-aspect-ratio: 1/1) { .block p.kennzeichen { margin-bottom: 2.6cqw; gap: 8px; } }
-@media (max-height: 520px) and (min-aspect-ratio: 1001/1000) { .block p.kennzeichen { font-size: 15px; gap: 7px; } }

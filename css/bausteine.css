@@ -104,8 +104,8 @@ html { --karten-fuge: 1.4vw; }
    (kleines iPhone mit Browserleisten 375 x 553, Tablet hochkant, Handy quer). Jetzt ist der erste Bildschirm dort etwas höher als das Fenster, man scrollt ein Stück.
    Die Werte sind gemessen: 27 Fenstergrößen, überall mindestens 13 Pixel Luft zwischen Titel und Karte (bei 320 Breite 6). Ab 390 x 664 und am Rechner ändert sich nichts.
    Wird ein Text im ersten Bildschirm länger (Englisch), neu messen: pruefung/seiten_pruefen.mjs meldet "Teile im Bild" und "Auftakt". Nicht für die Startseite (dort steht keine Ansicht in .fest). */
-.fest:has(.ansicht) { height: calc(max(100svh, 17vw + 295px) - var(--unten)); }
-.fest:has(.auftakt) { height: calc(max(100svh, 420px) - var(--unten)); }   /* erster Bildschirm mit Text links und Bild rechts (Modul 3; seit 14.12.2026): Der Text braucht bis 315 Pixel;
+body:has(.fest .ansicht) { --buehne-hoch: max(100svh, 17vw + 295px); }
+body:has(.fest .auftakt) { --buehne-hoch: max(100svh, 420px); }   /* erster Bildschirm mit Text links und Bild rechts (Modul 3; seit 14.12.2026): Der Text braucht bis 315 Pixel;
                                                                               am Handy quer (Fenster bis 375 Pixel hoch) ragten Knopf und Bild sonst unten aus der Karte */
 .schirm:has(.klappen) { height: max(34vw, calc(100svh - 2.8vw), 440px); }   /* mit der Liste zum Aufklappen (Modul 3, Lehrplan; seit 14.12.2026): Mit einem offenen Thema braucht sie rund 330 Pixel;
                                                                                am Handy quer ragten die erste und die letzte Zeile aus dem Kasten. Die Themen tragen im HTML denselben name: Es ist immer nur eines offen. */
@@ -727,7 +727,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
 
   /* Ansicht: eine Spalte. Oben das Bild mit dem Titel in der Aussparung, darunter die Felder, dann die Karte in voller Breite (sie ragt hier nicht ins Bild).
      Im ersten Bildschirm füllt das Bild die Höhe, die Leiste und Karte übrig lassen; in den folgenden hat es eine feste Höhe. */
-  .fest:has(.ansicht) { height: calc(max(100svh, 120vw + 200px) - var(--unten)); }   /* Hochformat: Mindesthöhe des ersten Bildschirms, siehe oben bei .schirm */
+  body:has(.fest .ansicht) { --buehne-hoch: max(100svh, 120vw + 200px); }   /* Hochformat: Mindesthöhe des ersten Bildschirms, siehe oben bei .schirm */
   .schirm { container-type: inline-size; height: auto; overflow-x: clip; }   /* overflow-x: Rand und Eckstück einer Aussparung, die so breit ist wie das Bild, ragten über die Karte
                                                                             und den Bildschirm hinaus (Seite Schulungen am Handy 4 Pixel zu breit, seitlich verschiebbar; gefunden am 07.12.2026). Beides hat die Farbe
                                                                             der Karte; Schrift ragt nirgends hinaus (gemessen). clip statt hidden: Die Karte wird so nicht zum Scrollbereich, sticky wirkt weiter */
@@ -804,7 +804,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.ueberlappt > .form { grid-area: 1 / 1 / -1 / -1; bottom: auto; }
   .ansicht.ueberlappt > .gesamt { grid-area: 2 / 1; margin: 0 3.4cqw calc(40px + 3.4cqw + 2.6cqw); }
   .ansicht.ueberlappt .ecke.unten-rechts .kreis { height: 40px; }
-  .fest:has(.ansicht.ueberlappt) { height: calc(max(100svh, 120vw + 200px, 626px) - var(--unten)); }   /* 626px greift nur bei 320 Breite: Die Karte lag dort sonst 13 Pixel auf dem Titel */
+  body:has(.fest .ansicht.ueberlappt) { --buehne-hoch: max(100svh, 120vw + 200px, 626px); }   /* 626px greift nur bei 320 Breite: Die Karte lag dort sonst 13 Pixel auf dem Titel */
   /* Licht an der unteren Bildkante, nur im Dunkelmodus (ihre Wahl vom 15.12.2026: Fassung A, dezent). Das Foto ist unten fast schwarz wie der Grund: Ohne das Licht sah man
      die Kurve unten links nicht, und "Lehrplan ansehen" stand scheinbar frei im Raum. Das Licht liegt im Bild (ein Schein außen liefe auch unter der Aussparung entlang, wo kein Bild ist).
      Die Aussparungen liegen darüber (z-index), isolation hält diese Reihenfolge im Bild: Die Karte bleibt immer vor ihm. Im Hellmodus braucht es das nicht (ihr Wort). */

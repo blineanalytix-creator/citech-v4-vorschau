@@ -32,23 +32,23 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=159">
-<link rel="stylesheet" href="css/leiste.css?v=159">
-<link rel="stylesheet" href="css/bausteine.css?v=159">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=159">
+<link rel="stylesheet" href="css/grund.css?v=160">
+<link rel="stylesheet" href="css/leiste.css?v=160">
+<link rel="stylesheet" href="css/bausteine.css?v=160">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
+<link rel="stylesheet" href="css/startseite.css?v=160">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=159" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=160" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=159" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=160" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=159" defer blocking="render"></script>
-<script src="js/fuss.js?v=159" defer></script>
-<script src="js/startseite.js?v=159" defer blocking="render"></script>
-<script src="js/bausteine.js?v=159" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
-<script src="js/besuche.js?v=159" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/leiste.js?v=160" defer blocking="render"></script>
+<script src="js/fuss.js?v=160" defer></script>
+<script src="js/startseite.js?v=160" defer blocking="render"></script>
+<script src="js/bausteine.js?v=160" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
+<script src="js/besuche.js?v=160" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
@@ -70,6 +70,73 @@
   </defs>
 </svg>
 
+<!-- Kopf: Logo, Menü, Aktion. Auf allen Seiten gleich aufgebaut. Er steht vor dem Inhalt in einem eigenen Rahmen, so groß wie die erste Karte: Beim Scrollen bleibt die Leiste
+     darin oben stehen, der Bereich mit aria-current ist blau (css/leiste.css, "Die Leiste geht mit"). Der Schleier dunkelt die Seite ab, solange ein Bereich des Menüs offen ist. -->
+<div class="leisten-rahmen">
+  <div class="leisten-karte">
+    <div class="schleier" id="schleier"></div>
+    <header class="leiste">
+      <a class="logo" href="#"><img src="assets/logo-quer.png" alt="CITECH AI, zur Startseite"></a>
+
+      <!-- Menü: je Bereich ein Wort und direkt dahinter seine Fläche (so läuft die Tabulator-Taste vom Wort in seine Unterpunkte).
+           Mit der Maus auf einem Wort öffnet sich die Fläche darunter, ein Klick auf das Wort führt zur Seite des Bereichs.
+           Die drei span am Anfang sind die geschlossene Lasche (Schatten, Unschärfe, Tönung); die offenen Formen legt js/leiste.js an.
+           Unterpunkte und Bilder sind Platzhalter, die Zahl der Unterpunkte ist absichtlich verschieden (3, 2, 3, 4). -->
+      <nav class="menue" id="menue" aria-label="Hauptnavigation">
+        <span class="schatten zu" aria-hidden="true"></span>
+        <span class="glas zu" aria-hidden="true"></span>
+        <span class="ton zu" aria-hidden="true"></span>
+
+        <a href="schulungen.html" aria-expanded="false" aria-controls="flaeche1" data-zeichen="zeichen-schulungen">Schulungen</a>
+        <div class="flaeche" id="flaeche1" inert>
+          <ul>
+            <li><a href="#"><strong>Lorem ipsum</strong><span>Dolor sit amet consectetur elit.</span></a></li>
+            <li><a href="#"><strong>Sed do eiusmod</strong><span>Tempor incididunt ut labore.</span></a></li>
+            <li><a href="#"><strong>Ut enim ad minim</strong><span>Quis nostrud exercitation ullamco.</span></a></li>
+          </ul>
+          <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="#" aria-expanded="false" aria-controls="flaeche2" data-zeichen="zeichen-foerderung">Förderung</a>
+        <div class="flaeche" id="flaeche2" inert>
+          <ul>
+            <li><a href="#"><strong>Duis aute irure</strong><span>Dolor in reprehenderit voluptate.</span></a></li>
+            <li><a href="#"><strong>Excepteur sint</strong><span>Occaecat cupidatat non proident.</span></a></li>
+          </ul>
+          <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="#" aria-expanded="false" aria-controls="flaeche3" data-zeichen="zeichen-beratung">Beratung</a>
+        <div class="flaeche" id="flaeche3" inert>
+          <ul>
+            <li><a href="#"><strong>Nisi ut aliquip</strong><span>Ex ea commodo consequat duis.</span></a></li>
+            <li><a href="#"><strong>Velit esse cillum</strong><span>Dolore eu fugiat nulla pariatur.</span></a></li>
+            <li><a href="#"><strong>Sunt in culpa</strong><span>Qui officia deserunt mollit anim.</span></a></li>
+          </ul>
+          <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="#" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
+        <div class="flaeche" id="flaeche4" inert>
+          <ul>
+            <li><a href="#"><strong>Magna aliqua</strong><span>Ut enim ad minim veniam quis.</span></a></li>
+            <li><a href="#"><strong>Consectetur elit</strong><span>Sed do eiusmod tempor incididunt.</span></a></li>
+            <li><a href="#"><strong>Labore et dolore</strong><span>Lorem ipsum dolor sit amet.</span></a></li>
+            <li><a href="#"><strong>Nulla pariatur</strong><span>Excepteur sint occaecat cupidatat.</span></a></li>
+          </ul>
+          <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
+        </div>
+      </nav>
+
+      <a class="aktion" href="erstgespraech.html" data-kurz="Erstgespräch" data-zeichen="zeichen-erstgespraech">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+      <!-- Knopf für das Menü am Handy (nur Hochformat). js/leiste.js setzt ihn dort in die Leiste am unteren Rand: Sie zeigt die Bereiche mit data-zeichen,
+           in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste; was dort unter den Bereichen steht, holt es aus dem Seitenfuß (Links mit data-menue, Sprache, Pflichtseiten).
+           Hier stehen nur die Wörter des Knopfs: "Menü", offen data-schliessen; dazu data-zurueck für das Menü. -->
+      <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
+    </header>
+  </div>
+</div>
+
 <main>
   <section class="geschichte" id="geschichte" aria-label="Erster Eindruck und seine Geschichte">
     <div class="fest">
@@ -87,67 +154,6 @@
         <div class="himmel himmel-ende" id="himmelende"></div>   <!-- der Schein oben kommt am Ende mit dem Dunkel zurück (von ihr bestätigt am 07.12.2026: "ja gefällt mir") -->
         <div class="licht-ende" id="lichtende"></div>
 
-        <!-- Kopf: Logo, Menü, Aktion. Der Schleier dunkelt die Seite ab, solange ein Bereich des Menüs offen ist. -->
-        <div class="schleier" id="schleier"></div>
-        <header class="leiste">
-          <a class="logo" href="#"><img src="assets/logo-quer.png" alt="CITECH AI, zur Startseite"></a>
-
-          <!-- Menü: je Bereich ein Wort und direkt dahinter seine Fläche (so läuft die Tabulator-Taste vom Wort in seine Unterpunkte).
-               Mit der Maus auf einem Wort öffnet sich die Fläche darunter, ein Klick auf das Wort führt zur Seite des Bereichs.
-               Die drei span am Anfang sind die geschlossene Lasche (Schatten, Unschärfe, Tönung); die offenen Formen legt js/leiste.js an.
-               Unterpunkte und Bilder sind Platzhalter, die Zahl der Unterpunkte ist absichtlich verschieden (3, 2, 3, 4). -->
-          <nav class="menue" id="menue" aria-label="Hauptnavigation">
-            <span class="schatten zu" aria-hidden="true"></span>
-            <span class="glas zu" aria-hidden="true"></span>
-            <span class="ton zu" aria-hidden="true"></span>
-
-            <a href="schulungen.html" aria-expanded="false" aria-controls="flaeche1" data-zeichen="zeichen-schulungen">Schulungen</a>
-            <div class="flaeche" id="flaeche1" inert>
-              <ul>
-                <li><a href="#"><strong>Lorem ipsum</strong><span>Dolor sit amet consectetur elit.</span></a></li>
-                <li><a href="#"><strong>Sed do eiusmod</strong><span>Tempor incididunt ut labore.</span></a></li>
-                <li><a href="#"><strong>Ut enim ad minim</strong><span>Quis nostrud exercitation ullamco.</span></a></li>
-              </ul>
-              <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
-            </div>
-
-            <a href="#" aria-expanded="false" aria-controls="flaeche2" data-zeichen="zeichen-foerderung">Förderung</a>
-            <div class="flaeche" id="flaeche2" inert>
-              <ul>
-                <li><a href="#"><strong>Duis aute irure</strong><span>Dolor in reprehenderit voluptate.</span></a></li>
-                <li><a href="#"><strong>Excepteur sint</strong><span>Occaecat cupidatat non proident.</span></a></li>
-              </ul>
-              <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
-            </div>
-
-            <a href="#" aria-expanded="false" aria-controls="flaeche3" data-zeichen="zeichen-beratung">Beratung</a>
-            <div class="flaeche" id="flaeche3" inert>
-              <ul>
-                <li><a href="#"><strong>Nisi ut aliquip</strong><span>Ex ea commodo consequat duis.</span></a></li>
-                <li><a href="#"><strong>Velit esse cillum</strong><span>Dolore eu fugiat nulla pariatur.</span></a></li>
-                <li><a href="#"><strong>Sunt in culpa</strong><span>Qui officia deserunt mollit anim.</span></a></li>
-              </ul>
-              <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
-            </div>
-
-            <a href="#" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
-            <div class="flaeche" id="flaeche4" inert>
-              <ul>
-                <li><a href="#"><strong>Magna aliqua</strong><span>Ut enim ad minim veniam quis.</span></a></li>
-                <li><a href="#"><strong>Consectetur elit</strong><span>Sed do eiusmod tempor incididunt.</span></a></li>
-                <li><a href="#"><strong>Labore et dolore</strong><span>Lorem ipsum dolor sit amet.</span></a></li>
-                <li><a href="#"><strong>Nulla pariatur</strong><span>Excepteur sint occaecat cupidatat.</span></a></li>
-              </ul>
-              <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
-            </div>
-          </nav>
-
-          <a class="aktion" href="erstgespraech.html" data-kurz="Erstgespräch" data-zeichen="zeichen-erstgespraech">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-          <!-- Knopf für das Menü am Handy (nur Hochformat). js/leiste.js setzt ihn dort in die Leiste am unteren Rand: Sie zeigt die Bereiche mit data-zeichen,
-               in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste; was dort unter den Bereichen steht, holt es aus dem Seitenfuß (Links mit data-menue, Sprache, Pflichtseiten).
-               Hier stehen nur die Wörter des Knopfs: "Menü", offen data-schliessen; dazu data-zurueck für das Menü. -->
-          <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
-        </header>
 
         <!-- Erster Bildschirm: Titel, Text, Hauptknopf -->
         <div class="aussage" id="aussage">

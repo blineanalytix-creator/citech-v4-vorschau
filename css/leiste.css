@@ -5,8 +5,35 @@
 
    Aufbau im HTML: header.leiste > a.logo, nav.menue, a.aktion, button.modus-knopf (nur Seiten mit Hellmodus), button.menue-knopf (nur Hochformat, dort in der Leiste unten). Davor div.schleier.
    An den body hängt das Skript nav.unten (Leiste unten im Hochformat) und div.handymenue (Menü fürs Handy), beide gebaut aus nav.menue (eigene Abschnitte unten).
+   Der Kopf steht vor dem Inhalt in div.leisten-rahmen > div.leisten-karte (auf der Seite Erstgespräch, einem einzigen Bildschirm ohne Scrollweg, direkt in der Karte).
    In nav.menue liegen zuerst die Formen (span.schatten, span.glas, span.ton), dann je Bereich das Wort (a) und seine Fläche (div.flaeche).
    Die geschlossene Lasche (Klasse "zu") steht im HTML, die offenen Formen (Klasse "offen") legt das Skript an, eine je Bereich. */
+
+
+/* ---------- Die Leiste geht mit (16.12.2026, ihr Wunsch: "die sticky navigationsleiste die beim scrollen mitgeht und der bereich wo man ist ist halt in blau markiert") ----------
+   Vor dem Inhalt liegt ein Rahmen, so groß wie der erste Bildschirm (.fest) und ohne eigene Fläche; im Ablauf der Seite zählt seine Höhe nicht (margin-bottom).
+   Er bleibt beim Scrollen stehen (sticky), um --weg nach oben gerückt: Die Schwünge der Lasche (--r) liegen dann über dem Fensterrand, übrig bleibt ein schmaler Streifen mit den vier Wörtern.
+   Logo, Aktion und Schalter blenden aus, sobald der erste Bildschirm wegscrollt (Klasse "gerollt" am html-Element, js/leiste.js).
+   Nicht in der Karte: Sie schneidet ab, was über sie hinausragt, und scrollt weg. Kein zweites Menü: Es ist immer dieselbe Leiste, deshalb gehen Aufklappen und Form unverändert mit.
+   Hochformat: Hier steht die Leiste unten schon fest; der Kopf (Logo, Schalter) scrollt mit der Seite weg. */
+.leisten-rahmen { --hoch: calc(var(--buehne-hoch, 100svh) - var(--unten)); --weg: calc(6px - 1.4vw - max(1.264vw, 16px));   /* 1,264vw = --r (1,3 % der Kartenbreite); 6px Luft über der Pille */
+                  position: sticky; z-index: 50; top: var(--weg); box-sizing: border-box; height: var(--hoch); margin-bottom: calc(-1 * var(--hoch)); padding: 1.4vw; pointer-events: none; }
+.leisten-karte { position: relative; height: 100%; container-type: size; color: var(--schrift); }
+.leisten-rahmen .leiste > * { pointer-events: auto; }
+.leisten-rahmen .schleier { inset: -1.4vw -1.4vw -5vw; }   /* über das ganze Fenster, auch solange der Rahmen nach oben gerückt ist */
+.leisten-rahmen :is(.logo, .aktion, .modus-knopf) { transition: opacity .18s ease, visibility 0s, background-color .15s ease, color .15s ease; }
+.gerollt .leisten-rahmen :is(.logo, .aktion, .modus-knopf) { opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility 0s linear .18s; }
+html:not(.hell).gerollt .leiste { --glas: rgba(22, 31, 42, .88); }   /* dichter und etwas heller: hebt sich von den schwarzen Karten ab und trägt die weiße Schrift auch über einer hellen */
+main section[id] { scroll-margin-top: 14px; }   /* Sprünge ("Lehrplan ansehen") halten so, dass der Inhalt des Bildschirms unter der Leiste beginnt */
+@media (max-height: 520px) and (min-aspect-ratio: 1001/1000) {
+  main section[id] { scroll-margin-top: 28px; }
+  .gerollt .leisten-rahmen .menue .schatten.zu { box-shadow: 0 8px 12px -8px rgba(0, 0, 0, .8); }   /* Handy quer: kurz, sonst liegt er dunkel auf dem Titel darunter */
+}
+@media (max-aspect-ratio: 1/1) {
+  .leisten-rahmen { position: absolute; top: 0; left: 0; right: 0; margin: 0; padding: 2.4vw; }
+  .gerollt .leisten-rahmen :is(.logo, .modus-knopf) { opacity: 1; visibility: visible; }
+  main section[id] { scroll-margin-top: 6px; }
+}
 
 
 /* ---------- Kopf: Logo und Aktion stehen auf einer Linie bei 5,3 % der Kartenhöhe, die Lasche hängt oben bündig am Rand der Karte ---------- */
@@ -96,6 +123,11 @@
                      border-radius: 999px; background: var(--prueflicht); opacity: .002; will-change: opacity; transition: opacity .16s ease; }
 .menue > a.an { color: var(--nacht); text-shadow: 0 1px 8px rgba(0, 0, 0, 0); }
 .menue > a.an::before { opacity: .998; }
+/* Der Bereich, in dem man ist (aria-current im HTML), ist immer blau. Öffnet man dabei einen anderen, bekommt dieser nur eine zarte helle Pille: Es gibt nie zwei blaue. */
+.menue > a[aria-current] { color: var(--nacht); font-weight: 400; text-shadow: none; }
+.menue > a[aria-current]::before { opacity: .998; }
+.menue:has(> a[aria-current]) > a.an:not([aria-current]) { color: inherit; }
+.menue:has(> a[aria-current]) > a.an:not([aria-current])::before { background: rgba(var(--offwhite-rgb), .16); }
 /* Tastatur: heller Ring um die Pille (der Cyan-Ring der übrigen Seite wäre auf der Cyan-Pille nicht zu sehen) */
 .menue > a:focus-visible { outline: none; }
 .menue > a:focus-visible::after { content: ""; position: absolute; left: calc(var(--einzug) - 4px); right: calc(var(--einzug) - 4px); top: 50%; height: calc(var(--pille) + 8px);
@@ -163,9 +195,13 @@
   .menue > a { padding: 0 .9cqw; }
 }
 @media (max-width: 999px) {
+  .menue { --einzug: .4cqw; }
+  .menue > a { padding: 0 1.5cqw; }   /* ohne die Aktion ist Platz: Die blaue Pille klebt sonst an der Schrift */
   .aktion { display: none; }
 }
 @media (max-width: 719px) {
+  .menue { --einzug: .3cqw; }
+  .menue > a { padding: 0 .9cqw; }   /* hier fehlt der Platz wieder (bei 568 Pixel ragte das letzte Wort hinaus) */
   .logo img { min-height: 20px; }
 }
 
@@ -187,6 +223,7 @@
 /* ---------- Einstellung "weniger Bewegung": alles schaltet sofort um ----------
    Die Regeln der offenen Formen haben mehr Klassen als ".menue .glas", deshalb stehen sie hier mit vollem Namen. */
 @media (prefers-reduced-motion: reduce) {
+  .leisten-rahmen, .leisten-rahmen :is(.logo, .aktion, .modus-knopf), .gerollt .leisten-rahmen :is(.logo, .aktion, .modus-knopf) { transition: none; }
   .schleier, .menue .schatten, .menue .ton, .menue.auf .schatten.zu, .menue.auf .ton.zu,
   .menue .schatten.offen, .menue .ton.offen, .menue .glas.offen, .menue .schatten.offen.da, .menue .ton.offen.da, .menue .glas.offen.da, .menue .glas.offen.bleibt,
   .menue > a, .menue > a::before, .flaeche, .flaeche.da, .flaeche ul a, .modus-knopf { transition: none; }
@@ -234,6 +271,11 @@ nav.unten { display: none; }   /* nav davor: .unten heißt auch die Karte unten 
   nav.unten svg { display: block; width: 24px; height: 24px; }
   nav.unten .zeichen { display: grid; }
   nav.unten > [aria-current], nav.unten > [aria-expanded="true"] { color: var(--prueflicht); font-weight: 600; }   /* hier bin ich; beim Knopf: Das Menü ist offen */
+  /* Blaues Feld hinter dem Zeichen des Bereichs (16.12.2026): Blaue Schrift allein übersah man */
+  nav.unten > a[aria-current] .zeichen { position: relative; isolation: isolate; color: var(--nacht); }
+  nav.unten > a[aria-current] .zeichen::before { content: ""; position: absolute; z-index: -1; inset: -3px -15px; border-radius: 99px; background: var(--prueflicht); }
+  html.hm-offen nav.unten > a[aria-current] .zeichen { color: inherit; }
+  html.hm-offen nav.unten > a[aria-current] .zeichen::before { display: none; }
   html.hm-offen nav.unten > a[aria-current] { color: inherit; font-weight: 400; }   /* solange das Menü offen ist, leuchtet nur "Schließen": Der Bereich ist dort im Menü markiert */
   .menue-knopf .auf, .menue-knopf[aria-expanded="true"] .zu { display: none; }
   .menue-knopf[aria-expanded="true"] .auf { display: block; }

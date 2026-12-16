@@ -46,8 +46,8 @@
      Fünf Formen bei vier Bereichen, jede für sich EINE Kontur: Nummer 0 ist die geschlossene Lasche (steht im HTML, Klasse "zu"),
      danach je Bereich die Lasche samt seiner Fläche (Klasse "offen", hier angelegt). Jede Form hat einen Schatten und zwei
      deckungsgleiche Lagen mit derselben Maske: Unschärfe (glaeser) und Tönung (toene). */
-  var bezug = menue.closest('.fest') || document.documentElement;   // der feste Rahmen: Auf ihn bezogen liegen alle Kanten auf ganzen Gerätepixeln
-  var karte = menue.closest('.karte');
+  var bezug = menue.closest('.leisten-rahmen, .fest') || document.documentElement;   // der feste Rahmen: Auf ihn bezogen liegen alle Kanten auf ganzen Gerätepixeln
+  var karte = menue.closest('.leisten-karte, .karte');
   var schleier = document.getElementById('schleier');
   var worte = [].slice.call(menue.querySelectorAll(':scope > a')), flaechen = [].slice.call(menue.querySelectorAll('.flaeche'));
   ['schatten', 'glas', 'ton'].forEach(function (art) {
@@ -336,6 +336,14 @@
     /* Zurück mit dem Browser auf eine Seite, die noch im Speicher lag: Das Menü ist zu */
     window.addEventListener('pageshow', function (e) { if (e.persisted) schliessen(false); });
   })();
+
+
+  /* ===== Die Leiste geht mit (16.12.2026) =====
+     Das Stehenbleiben macht das CSS (css/leiste.css, "Die Leiste geht mit"). Hier nur die Klasse "gerollt" am html-Element: Der erste Bildschirm scrollt weg,
+     Logo und Aktion blenden aus. Gemessen wird an ihm und nicht am Scrollstand, weil er auf der Startseite während der Geschichte stehen bleibt. */
+  var rahmen = menue.closest('.leisten-rahmen'), ersterSchirm = document.querySelector('.fest');
+  function rollstand() { document.documentElement.classList.toggle('gerollt', ersterSchirm.getBoundingClientRect().top < -30); }
+  if (rahmen && ersterSchirm) { rollstand(); window.addEventListener('scroll', rollstand, { passive: true }); }
 
 
   /* ===== Start ===== */

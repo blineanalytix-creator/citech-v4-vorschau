@@ -17,16 +17,10 @@
    Texte Lorem ipsum. */
 
 
-/* ---------- Kopf: die Karte trägt nur die Leiste ----------
-   Die Karte bleibt so groß wie überall (grund.css) und liegt über der Textkarte (z-index 3 über 1). Der Rahmen um die Karte (.fest) behält seinen Verlauf und liegt darunter.
-   Zeiger gehen durch die Karte hindurch auf den Text; nur Leiste und Menü fürs Handy nehmen sie an. */
-.fest.nur-kopf { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; }
-.nur-kopf .karte { z-index: 3; background: none; box-shadow: none; }
-.nur-kopf :is(.leiste, .handymenue) { pointer-events: auto; }
-.nur-kopf + .folge { position: relative; z-index: 1; padding-top: 1.4vw; background: none; }   /* die Textkarte beginnt dort, wo sonst die Karte beginnt */
-/* Der Schleier (abgedunkelt, solange ein Bereich der Leiste offen ist) steht hier außerhalb der Karte und deckt das ganze Fenster, zwischen Text (1) und Karte (3).
-   In der Karte deckte er nur ihren Bereich: Darunter blieb der Text hell, mit harter Kante quer durch eine Zeile (gesehen am 07.12.2026). */
-main > .schleier { position: fixed; z-index: 2; }
+/* ---------- Kopf ----------
+   Auf diesen Seiten gibt es keinen ersten Bildschirm: Die Textkarte beginnt dort, wo sonst die Karte beginnt. .fest ist nur der Verlauf dahinter; die Leiste liegt in ihrem eigenen Rahmen darüber (leiste.css). */
+.fest.nur-kopf { position: absolute; top: 0; left: 0; right: 0; }
+.nur-kopf + .folge { position: relative; z-index: 1; padding-top: 1.4vw; background: none; }
 
 
 /* ---------- Die Textkarte ---------- */
@@ -54,11 +48,11 @@ main > .schleier { position: fixed; z-index: 2; }
 .rechtstext li + li { margin-top: .3em; }
 .rechtstext .text a, .abschnitt a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }   /* Links im Lesetext sind unterstrichen, sonst fände man sie nicht */
 .rechtstext .text { grid-column: 2; }
-.rechtstext .text > section { scroll-margin-top: 2.8vw; }
+.rechtstext .text > section { scroll-margin-top: max(2.8vw, 84px); }   /* unter der Leiste, die oben stehen bleibt */
 .rechtstext .text > section + section { margin-top: var(--luft-titel); padding-top: var(--luft-titel); border-top: 1px solid var(--linie); }
 
 /* Inhaltsverzeichnis (Datenschutz): am Rechner offen und beim Lesen links stehend; höher als das Fenster wird es nie, sonst wäre sein Ende nicht erreichbar */
-.inhalt { position: sticky; top: 2.8vw; max-height: calc(100svh - 5.6vw); overflow: auto; }
+.inhalt { position: sticky; top: max(2.8vw, 84px); max-height: calc(100svh - 84px - 2.8vw); overflow: auto; }
 .inhalt summary { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; list-style: none; font: 600 var(--gr-kartentitel)/1.15 var(--titel); letter-spacing: -.02em; }
 .inhalt summary::-webkit-details-marker { display: none; }
 .inhalt summary .kreis { flex: none; }
