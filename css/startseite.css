@@ -187,7 +187,7 @@ h1 .zeile + .zeile { animation-delay: .12s; }
   .kacheln { left: 0; width: auto; top: calc(40cqh + 3cqw); bottom: 0; gap: min(2.6cqw, 1.2cqh); }
   .kachel { padding: 0 3.6cqw 0 5cqw; }
   .kachel strong { font-size: min(5.6cqw, 2.8cqh); }
-  .kachel .kreis { height: 40px; }
+  .kachel .kreis { height: min(40px, 6.1svh); }   /* auf kurzen Handys kleiner: Die Kachel ist dort nur 40 Pixel hoch, Kreis und Rand lagen aufeinander */
   .aussage { right: var(--rand); width: auto; top: 11cqh; bottom: 21cqh; justify-content: flex-start; padding-top: 7cqh; }
   h1 { margin: 0; font-size: 11.4cqw; line-height: 1.07; text-wrap: balance; }
   h1 .zeile { white-space: normal; }

@@ -742,7 +742,7 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .ansicht.foerder .ecke h2 .zeile { display: inline; }   /* die Frage bricht als ein Satz um (drei Zeilen, gleichmäßig verteilt), nicht jede ihrer zwei Zeilen für sich */
   .ansicht .vorzeile { margin-bottom: 1.6cqw; }
   .blickfang, .ansicht.gespiegelt > .blickfang, .eckzeile, .ansicht.gespiegelt > .eckzeile { position: static; width: auto; height: auto; }
-  .eckzeile { height: 17cqw; }
+  .eckzeile, .ansicht.gespiegelt > .eckzeile { height: 17cqw; }   /* beide nennen: Sonst gewinnt height: auto aus der Zeile darüber, und die Pille ist nur so hoch wie ihr Kreis (Modul 3, 16.12.2026) */
   .blickfang { padding: var(--luft-innen); }
   .blickfang .knopf { margin-top: 4.4cqw; }
   .blickfang .dazu { margin-top: 2cqw; }
