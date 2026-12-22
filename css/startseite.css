@@ -68,8 +68,9 @@
 /* ---------- Erster Bildschirm: Titel, Text, Hauptknopf ---------- */
 .aussage { position: absolute; z-index: 5; left: var(--rand); top: 13cqh; bottom: 15cqh; width: 70cqw;
            display: flex; flex-direction: column; justify-content: center; align-items: flex-start; will-change: opacity, transform; }
-/* Titel: größter Text der Website, 7,5 % der Kartenbreite, zwei Zeilen */
-h1 { margin: -1.2cqh 0 0; font: 600 min(7.5cqw, 20cqh)/1.06 var(--titel); letter-spacing: -.03em; }
+/* Titel: drei Zeilen in der Größe der Seitentitel (5,2 % der Kartenbreite). Seit 21.12.2026 nennt er die Leistung mit den Suchbegriffen (ihre Wahl, Vorschaubild 27);
+   vorher waren es zwei kurze Zeilen mit 7,5 %. Die Signalwörter stehen kräftig, die Zeile mit .leise leicht (grund.css; ihre Wahl, Vorschaubild 30, Fassung B). */
+h1 { margin: -1.2cqh 0 0; font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
 h1 .zeile { display: block; white-space: nowrap; }
 .unterzeile { margin: min(2.2cqw, 4.4cqh) 0 0; max-width: 36cqw; font: 400 max(1.35cqw, 17px)/1.5 var(--lese); text-wrap: balance; }
 @container (min-aspect-ratio: 2.3) { .unterzeile { max-width: 56cqw; } }   /* sehr breite, flache Fenster: der Text darf breiter laufen */
@@ -152,12 +153,28 @@ h1 .zeile { display: block; white-space: nowrap; }
 .abwaerts.da svg { animation: wippen 1.8s ease-in-out infinite; }
 @keyframes wippen { 0%, 100% { transform: translateY(-14%); } 50% { transform: translateY(20%); } }
 
-/* ---------- Erscheinen beim Laden: ruhig, Zeile für Zeile (Entscheidung 30.11.2026) ---------- */
+/* ---------- Erscheinen beim Laden ----------
+   Der Titel schreibt sich Buchstabe für Buchstabe (ihre Wahl vom 22.12.2026 nach einer Probe mit drei Bewegungen). Das Tippen macht js/startseite.js (tippeTitel).
+   Hier steht zuerst, was OHNE das Skript gilt: Jede Zeile steigt weich auf wie bis 22.12.2026 (Entscheidung 30.11.2026), wartet davor aber --titel-wartet auf das Skript.
+   Ohne das Warten blitzte der Titel in Browsern auf, die die Seite vor dem Skript zeichnen (Safari, Firefox), und verschwände wieder, sobald das Tippen beginnt. */
 @keyframes auf { from { opacity: .002; transform: translateY(.22em); } to { opacity: 1; transform: none; } }
-h1 .zeile { animation: auf .85s var(--weich) both; }
-h1 .zeile + .zeile { animation-delay: .12s; }
-.unterzeile, .knopf { animation: ein .8s ease .38s both; }
+.aussage { --titel-wartet: 1.2s; }
+h1 .zeile { animation: auf .85s var(--weich) var(--titel-wartet) both; }
+h1 .zeile + .zeile { animation-delay: calc(var(--titel-wartet) + .12s); }
+h1 .zeile:nth-child(3) { animation-delay: calc(var(--titel-wartet) + .24s); }
+.unterzeile, .knopf { animation: ein .8s ease calc(var(--titel-wartet, 0s) + .38s) both; }   /* 0s: für Knöpfe außerhalb des ersten Bildschirms */
 .hinweis-innen { animation: ein .8s ease .6s both; }
+/* Mit dem Skript: Es setzt data-tippen am Titel ("laeuft", dann "fertig") und zeigt die Buchstaben selbst. Satz und Knopf warten unsichtbar, bis der Titel steht,
+   und kommen dann sofort. Sie hängen an "fertig" und nicht an einer festen Zeit: Die Dauer richtet sich nach der Länge des Titels (auch der englischen Fassung). */
+h1[data-tippen] .zeile { animation: none; }
+h1[data-tippen="laeuft"] ~ .unterzeile, h1[data-tippen="laeuft"] ~ .knopf { animation: none; opacity: .002; }
+h1[data-tippen="fertig"] ~ .unterzeile, h1[data-tippen="fertig"] ~ .knopf { animation-delay: 0s; }
+/* Der noch nicht getippte Rest einer Zeile steht durchsichtig an seinem Platz: So verschiebt sich nichts, und Vorleseprogramme und Suchmaschinen lesen immer den ganzen Titel. */
+h1 .rest { color: transparent; }
+/* Schreibmarke: ein Strich ohne eigene Breite hinter dem letzten Buchstaben (mit Breite schöbe er den Rest der Zeile vor sich her). Sie blinkt erst, wenn das Tippen ruht. */
+h1 .marke { display: inline-block; position: relative; width: 0; height: .8em; vertical-align: -.06em; }
+h1 .marke::after { content: ""; position: absolute; left: .05em; top: 0; width: .05em; height: 100%; background: currentColor; animation: marke .9s steps(1) infinite; }
+@keyframes marke { 50% { opacity: 0; } }
 /* "Bewegung reduzieren": ein Standbild statt der Fahrt (js/startseite.js). Ohne Fahrt reichen 160 statt 460 Bildschirmhöhen für den Teil des Videos:
    Das Bild hellt sich auf, der Titel geht, das Dunkel kommt, dann die vier Wege. Das Skript liest die Zahl beim Laden. */
 @media (prefers-reduced-motion: reduce) {
@@ -189,8 +206,7 @@ h1 .zeile + .zeile { animation-delay: .12s; }
   .kachel strong { font-size: min(5.6cqw, 2.8cqh); }
   .kachel .kreis { height: min(40px, 6.1svh); }   /* auf kurzen Handys kleiner: Die Kachel ist dort nur 40 Pixel hoch, Kreis und Rand lagen aufeinander */
   .aussage { right: var(--rand); width: auto; top: 11cqh; bottom: 21cqh; justify-content: flex-start; padding-top: 7cqh; }
-  h1 { margin: 0; font-size: 11.4cqw; line-height: 1.07; text-wrap: balance; }
-  h1 .zeile { white-space: normal; }
+  h1 { margin: 0; font-size: 9.6cqw; line-height: 1.07; }   /* 9,6 %: Die längste Zeile ("KI-Weiterbildung") füllt rund 80 % der Breite, jede Zeile bleibt ganz (kein Umbruch im Wort) */
   .unterzeile { max-width: 100%; margin-top: 4.5cqw; font-size: max(4.4cqw, 16px); }
   .hinweis { gap: 1cqh; }
   .hinweis .maus { width: 24px; }
@@ -206,7 +222,8 @@ h1 .zeile + .zeile { animation-delay: .12s; }
 @media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
   .karte { --wege-unten: max(9.5cqh, 50px); }   /* Platz für den Kreis zum Weiterscrollen */
   .aussage { top: max(13cqh, 64px); bottom: 10.5cqh; }   /* 10,5 %: dort beginnt die Linie unten */
-  h1 { margin-top: 0; font-size: min(7.5cqw, 12cqh); }
+  h1 { margin-top: 0; font-size: min(5.2cqw, 8.4cqh); }
+  h1 .zeile:nth-child(-n+2) { display: inline; }   /* die ersten zwei Zeilen nebeneinander: Mit drei Zeilen rutschte der Titel unter die Leiste und der Knopf auf die Linie (gemessen 21.12.2026 bei 726 × 353) */
   .unterzeile { max-width: 54cqw; margin-top: 3cqh; }
   .wege { --spalte: max(29cqw, 205px); top: max(14cqh, 76px); }
   .kerbe, .hell { display: none; }

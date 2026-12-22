@@ -7,7 +7,7 @@
      2. Elemente und Maße
      3. Video           welches Bild gehört zu welcher Scroll-Stelle, Spulen
      4. Zeichnen        je Bild der Anzeige: Scroll-Stelle lesen, weich nachführen, Ebenen setzen
-     5. Start
+     5. Start           dazu der Titel, der sich beim Laden schreibt, und der Knopf, der das Video überspringt
      6. Zum Ablesen für die Prüfhilfen
 
    Grundsätze (Regel A.10, gemessen): Beim Scrollen ändern sich nur Deckkraft und Verschiebung, nie Größe, Filter oder Masken.
@@ -82,6 +82,9 @@
   var WEGE_NACH_KLICK = 900;      // Millisekunden: So lange dauert der Auftritt der vier Wege nach dem Klick auf den Knopf im ersten Bildschirm
   var NACHLAUF = 160;             // Millisekunden: So weich gleitet die Bewegung dem Scrollen nach
   var LICHT_VORWAERMEN = 1500;    // Millisekunden nach dem Laden, in denen die Lichtfläche wirklich gezeichnet wird (siehe zeichneEnde)
+  var TIPPEN_JE_ZEICHEN = 48;     // Millisekunden: So schnell schreibt sich der Titel beim Laden (43 Zeichen brauchen rund 2 Sekunden)
+  var MARKE_BLEIBT = 1300;        // Millisekunden: So lange blinkt die Schreibmarke nach dem letzten Buchstaben noch
+  var SCHRIFT_ABWARTEN = 800;     // Millisekunden: So lange wartet das Tippen höchstens auf die Schriften des Titels
 
 
   /* ===== 2. Elemente und Maße ===== */
@@ -313,6 +316,63 @@
   window.addEventListener('resize', waehleFassung);   // Handy gedreht oder Fenster vom Quer- ins Hochformat gezogen
   if (window.ResizeObserver) new ResizeObserver(messe).observe(karte);
   window.requestAnimationFrame(takt);
+
+
+  /* Der Titel schreibt sich beim Laden Buchstabe für Buchstabe (ihre Wahl vom 22.12.2026 nach einer Probe mit drei Bewegungen; davor stieg jede Zeile weich auf).
+     Jede Zeile wird in zwei Teile zerlegt: was schon getippt ist, und den Rest. Der Rest steht durchsichtig an seinem Platz (css/startseite.css): So verschiebt
+     sich nichts, und Vorleseprogramme und Suchmaschinen lesen jederzeit den ganzen Titel. Die Texte kommen aus dem HTML, die Dauer ergibt sich aus ihrer Länge.
+     Getippt wird im Takt der Anzeige: Es beginnt mit dem ersten gezeichneten Bild und ruht, solange der Tab nicht zu sehen ist.
+     Den Stand trägt data-tippen am Titel ("laeuft", dann "fertig"); daran hängen im CSS Satz und Knopf, die erst nach dem Titel kommen. */
+  function tippeTitel() {
+    var titel = hole('titel'), zeilen = [].slice.call(titel.querySelectorAll('.zeile'));
+    if (!zeilen.length) return;
+    /* Prüfbilder mit festem Punkt (?p=): Titel ohne Warten wie bis 22.12.2026, sonst entstünden die Aufnahmen mitten im Tippen */
+    if (festerPunkt !== null) { aussage.style.setProperty('--titel-wartet', '0s'); return; }
+    /* Ist der Titel schon zu sehen, bleibt er, wie er ist: Bei "Bewegung reduzieren" steht er sofort da, und kam das Skript sehr spät, steigt er schon von allein auf. */
+    if (parseFloat(getComputedStyle(zeilen[0]).opacity) > 0.01) return;
+
+    var zeichen = 0;
+    var teile = zeilen.map(function (zeile) {
+      var html = zeile.innerHTML, text = zeile.textContent, da = document.createTextNode(''), rest = document.createElement('span');
+      rest.className = 'rest'; rest.textContent = text;
+      zeile.textContent = ''; zeile.appendChild(da); zeile.appendChild(rest);
+      zeichen += text.length;
+      return { zeile: zeile, html: html, text: text, da: da, rest: rest, steht: 0 };
+    });
+    var marke = document.createElement('span'); marke.className = 'marke'; marke.setAttribute('aria-hidden', 'true');
+    titel.setAttribute('data-tippen', 'laeuft');
+
+    var beginn = 0, getippt = -1;
+    function schritt() {
+      var zeit = performance.now();   // nicht die Zeit, die der Browser dem Bild mitgibt: Beim allerersten Bild liegt sie rund 70 ms zurück, dann stünden schon zwei Buchstaben da (gemessen 22.12.2026)
+      beginn = beginn || zeit;
+      var n = Math.min(zeichen, Math.floor((zeit - beginn) / TIPPEN_JE_ZEICHEN));
+      if (n !== getippt) {
+        getippt = n;
+        var davor = 0, aktuell = teile[0];
+        teile.forEach(function (t) {
+          var steht = grenze(n - davor, 0, t.text.length); davor += t.text.length;
+          if (steht > 0) aktuell = t;
+          if (steht !== t.steht) { t.steht = steht; t.da.data = t.text.slice(0, steht); t.rest.textContent = t.text.slice(steht); }
+        });
+        aktuell.rest.before(marke);   // bei jedem Buchstaben neu eingesetzt: So beginnt ihr Blinken von vorn, sie steht beim Tippen still und blinkt erst danach
+      }
+      if (n < zeichen) { window.requestAnimationFrame(schritt); return; }
+      titel.setAttribute('data-tippen', 'fertig');
+      /* Aufräumen: Die Schreibmarke geht, jede Zeile ist wieder genau das, was im HTML steht */
+      window.setTimeout(function () { teile.forEach(function (t) { t.zeile.innerHTML = t.html; }); }, MARKE_BLEIBT);
+    }
+
+    /* Erst tippen, wenn die Schriften des Titels geladen sind: Beim allerersten Besuch erschienen die ersten Buchstaben sonst in der Ersatzschrift und sprängen um
+       (die Schriften laden mit font-display: swap, css/grund.css). Bleibt eine Schrift aus, geht es nach SCHRIFT_ABWARTEN mit dem los, was da ist. */
+    var begonnen = false;
+    function beginne() { if (!begonnen) { begonnen = true; window.requestAnimationFrame(schritt); } }
+    window.setTimeout(beginne, SCHRIFT_ABWARTEN);
+    if (document.fonts && document.fonts.load) {
+      Promise.all(zeilen.map(function (zeile) { var s = getComputedStyle(zeile); return document.fonts.load(s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily, zeile.textContent); })).then(beginne, beginne);
+    } else beginne();
+  }
+  tippeTitel();
 
 
   /* Der Knopf im ersten Bildschirm überspringt das Video: Die Seite springt ans Ende des Videos (dort ist das Bild schon dunkel), dann treten

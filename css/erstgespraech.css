@@ -70,7 +70,6 @@
    "balance" und "pretty" (beide am 04.12.2026 verworfen) verteilen die Wörter gleichmäßiger und kürzen dafür die erste Zeile:
    Der Satz steht dann schmal am linken Rand ("gestaucht"), und jeder Browser macht es anders. Wie voll die erste Zeile wird, prüft pruefung/dialog_test.mjs. */
 .antwort strong { font: 400 max(min(1.5cqw, 4.2cqh), 19px)/1.25 var(--titel); letter-spacing: -.01em; }
-.zusammen { white-space: nowrap; }   /* Wörter, die beim Umbruch nicht getrennt werden dürfen ("EU AI Act", "KI-Lösung") */
 .antwort .kreis { margin-left: auto; flex: none; transition: background-color .15s ease, color .15s ease; }
 .antwort:focus-visible { border-radius: 1.6cqw; }
 /* Zeiger darüber, gedrückt, schon gewählt (nach "Zurück" sieht man, was man gewählt hatte): heller Rand, gefüllter Kreis.

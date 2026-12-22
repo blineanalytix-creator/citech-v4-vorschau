@@ -49,7 +49,7 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 
 
 /* ---------- 3. Erster Bildschirm ---------- */
-.auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: max(39cqw, 286px) 1fr; gap: 3cqw; }   /* mindestens 286 Pixel: so breit wie der breiteste Knopf am Handy quer ("Klare KI-Regeln schaffen", 282 Pixel) */
+.auftakt { position: absolute; left: var(--rand); right: var(--rand); top: 15cqh; bottom: 6cqh; display: grid; grid-template-columns: var(--auftakt-spalte, max(39cqw, 286px)) 1fr; gap: 3cqw; }   /* mindestens 286 Pixel: so breit wie der breiteste Knopf am Handy quer ("Klare KI-Regeln schaffen", 282 Pixel) */
 .auftakt-text { align-self: center; }
 .auftakt .vorzeile { margin: 0 0 1cqw; max-width: none; font: 600 max(21px, 1.5cqw)/1.2 var(--lese); }   /* kurze Zeile über dem Titel, etwa "Modul 1, KI-Anwender": Die Nummer steht nie im Titel */
 .auftakt h1 { font: 600 var(--gr-seitentitel)/1.06 var(--titel); letter-spacing: -.03em; }
@@ -57,8 +57,20 @@ h1 .zeile, h2 .zeile { display: block; white-space: nowrap; }
 /* Zeile und Satz unter dem Namen eines Moduls (10.12.2026): .pitch sagt groß, für wen das Modul ist, .dazu darunter, was man dort lernt. Dieselben Namen in der Karte (.blickfang.pitch) */
 .auftakt .pitch { max-width: 32cqw; font: 600 max(var(--gr-kartentitel), 1.5cqw)/1.22 var(--titel); letter-spacing: -.02em; }
 .auftakt .dazu { margin-top: .8cqw; font-size: max(var(--gr-text), 1.08cqw); line-height: 1.45; }
+/* .auftakt.satz (Inhaltsseiten seit 18.12.2026): Der Titel ist ein Satz in zwei oder drei Zeilen, kein Name. In der Größe des Seitentitels lief "Weiterbildung, die"
+   am Rechner ins Bild (39 % der Karte fassen rund 15 Zeichen). Deshalb im Querformat eine Stufe kleiner und die Textspalte breiter; die Zeilen dürfen selbst umbrechen
+   (längere Titel, englische Fassung). Im Hochformat bleibt die Größe des Seitentitels. */
+@media (min-aspect-ratio: 1001/1000) {
+  .auftakt.satz { --auftakt-spalte: max(44cqw, 286px); }
+  .auftakt.satz h1 { font-size: min(4cqw, 10cqh); line-height: 1.1; }
+}
+.auftakt.satz h1 { text-wrap: balance; }
+.auftakt.satz h1 .zeile { white-space: normal; }
 .auftakt-bild { position: relative; }
 .auftakt-bild img { border-radius: var(--rund); }   /* die Rundung am Bild, nicht am Rahmen (wie bei .form): Der Rahmen schnitt den Kreis des Links in der Aussparung unten rechts an (gefunden am 10.12.2026) */
+/* .foto: ein echtes Foto, das kein Querformat 16:9 hat (Seite Team, 18.12.2026). Es füllt das Feld, ohne dessen Höhe zu bestimmen (ein Hochformat schob das Feld sonst
+   unten aus der Karte); vom Bild bleibt oben mehr stehen, dort ist der Kopf der Person. */
+.auftakt-bild.foto img { position: absolute; inset: 0; object-position: 50% 15%; }
 
 
 /* ---------- 4. Bildschirme: jeder eine eigene Karte, so breit wie die erste; Inhalte messen sich an ihrer Breite (cqw) ---------- */
@@ -107,6 +119,7 @@ html { --karten-fuge: 1.4vw; }
 body:has(.fest .ansicht) { --buehne-hoch: max(100svh, 17vw + 295px); }
 body:has(.fest .auftakt) { --buehne-hoch: max(100svh, 420px); }   /* erster Bildschirm mit Text links und Bild rechts (Modul 3; seit 14.12.2026): Der Text braucht bis 315 Pixel;
                                                                               am Handy quer (Fenster bis 375 Pixel hoch) ragten Knopf und Bild sonst unten aus der Karte */
+body:has(.fest .auftakt h1 .zeile + .zeile) { --buehne-hoch: max(100svh, 470px); }   /* Titel mit zwei Zeilen (Inhaltsseiten seit 18.12.2026, etwa Förderung): eine Zeile mehr, am Handy quer fehlten 4 Pixel */
 .schirm.hoeher { height: max(41vw, calc(100svh - 2.8vw)); }   /* für Bildschirme mit viel Inhalt in der Aussparung (Newsletter): Im flachen Fenster bleibt so über dem Text ein Streifen Bild stehen */   /* Fenster minus Rahmen oben und unten; die Untergrenze schützt sehr flache Fenster */
 .karte.flach { background: var(--flach); }
 /* Der Schein der Leiste endet hier über dem Inhalt (bei 14 Prozent der Höhe beginnt die Ansicht): Aussparungen am oberen Bildrand haben die glatte Farbe --flach
@@ -260,7 +273,7 @@ body:has(.fest .auftakt) { --buehne-hoch: max(100svh, 420px); }   /* erster Bild
 .zellen.saeule { grid-template: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.oben-gross { grid-template: minmax(0, 1.5fr) minmax(0, 1fr) / minmax(0, 1fr); }
 .zellen.unten-gross { grid-template: minmax(0, 1fr) minmax(0, 1.5fr) / minmax(0, 1fr); }
-.zellen:is(.saeule, .oben-gross, .unten-gross, .versatz, .module, .beleg) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
+.zellen:is(.saeule, .oben-gross, .unten-gross, .versatz, .module) > .zelle { grid-area: auto; }   /* hier gilt die Reihenfolge im HTML */
 .ansicht.mitte { --spalte: 21cqw; --fuge: var(--luft); }
 .ansicht.mitte > .form { left: calc(var(--spalte) + var(--fuge)); }
 .ansicht.mitte > .zellen.links { right: auto; left: 0; }
@@ -487,12 +500,13 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
 /* Prüfzeichen der TÜV NORD CERT (10.12.2026, ihre Wahl aus vier Vorschaubildern): eine kleine Karte unten rechts auf dem Bild der Förderung.
    Vorgaben des TÜV (Guideline im Ordner "TÜV Logo"): Die Datei bleibt, wie sie ist. Am Bild selbst deshalb keine Rundung, kein Rahmen, kein Schatten, kein Filter,
    nichts beschnitten oder verzerrt, in Hell und Dunkel dieselbe Datei. Die weiße Platte gehört zur Karte, nicht zum Zeichen: Sie hält es auf jedem Grund abgrenzbar.
-   Feste Pixel: Die Datei ist 284 Pixel breit, größer als 142 würde sie auf dichten Bildschirmen unscharf. */
+   Feste Pixel: Die Datei ist 284 Pixel breit, größer als 142 würde sie auf dichten Bildschirmen unscharf.
+   Seit 22.12.2026 steht das Zeichen auch in der Karte der Zulassung auf der Startseite (a.nachweis, siehe "Belege"): Platte und Maß gelten für beide. */
 .form > .zulassung { position: absolute; right: 1.6cqw; bottom: 1.6cqw; display: flex; align-items: center; gap: 16px; box-sizing: border-box; padding: 12px 20px 12px 12px;
                      width: min(348px, calc(100% - (var(--fang-b) - var(--spalte) - var(--fuge)) - var(--luft) - 3.2cqw));   /* endet vor der Aussparung der Karte: Das Zeichen wird nie verdeckt (14.12.2026) */
                      border-radius: var(--rund); background: var(--flaeche); color: var(--schrift); box-shadow: 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* Schatten wie bei den übrigen Karten auf einem Bild */
-.zulassung .platte { flex: none; padding: 8px; border-radius: 12px; background: #fff; }
-.form .zulassung img { position: static; width: 96px; height: 96px; border-radius: 0; object-fit: fill; }
+.zulassung .platte, .nachweis .platte { flex: none; padding: 8px; border-radius: 12px; background: #fff; }
+.form .zulassung img, .nachweis .platte img { position: static; width: 96px; height: 96px; border-radius: 0; object-fit: fill; }
 .zulassung p { margin: 0; font: 400 var(--gr-klein)/1.4 var(--lese); }
 .blickfang .weiter { margin-top: min(1.6cqw, 2.6cqh); }
 .unten-mitte { bottom: 0; left: 0; right: 0; width: fit-content; margin: 0 auto; padding: 1.8cqw 2.6cqw 0; border-radius: var(--rund) var(--rund) 0 0; text-align: center; }
@@ -500,25 +514,43 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
 .unten-mitte::after { left: 100%; bottom: 0; --mitte: 100% 0; }
 .unten-mitte .knopf { margin-top: min(1.6cqw, 3cqh); }
 
-/* Belege (07.12.2026, Startseite unter Fassung A, ohne Einwand geblieben, mit Auftritt beim Scrollen): was ein Besucher selbst prüfen kann. Nach Regel 0b folgt auf Fassung A die gespiegelte Art, mit eigener Fügung:
-   links das Zertifikat als Blatt über seinen Angaben, rechts das Bild mit dem Titel in der Aussparung oben rechts, unten rechts auf dem Bild schwebt die Bewertung bei Google
-   (wie in einem der drei verbindlichen Vorbilder: die Bewertung als kleine Karte auf dem Bild). Der eine helle Punkt ist hier das Blatt; die Bewertung ist deshalb dunkel und deckend wie .dauer.
-     .ansicht.beleg mit .zellen.beleg   die Spalte: oben das Blatt (a.zelle.dokument: links das Muster, rechts unten eine Zeile, oben rechts der Pfeil im Kreis; seit 08.12.2026 ein Link
-                                        zum Zertifikat mit eigenem Namen, Regel 0g.3), darunter die Angaben mit dem Link zum Zertifikat des Trägers
-     .form > .bewertung                 die schwebende Karte mit Sternen, Wert und Link zu den Bewertungen */
-.ansicht.beleg { --spalte: 26cqw; --fuge: var(--luft); }
-.zellen.beleg { grid-template: minmax(0, 2fr) minmax(0, 1fr) / minmax(0, 1fr); }
-.zelle.dokument { padding: min(1.6cqw, 2.8cqh); gap: min(1.2cqw, 2cqh); }
-.zelle.dokument img { flex: 1 1 0; min-height: 0; object-fit: contain; object-position: left center; filter: drop-shadow(0 .8cqw 1.2cqw rgba(0, 0, 0, .55)); }   /* das Blatt behält seine Form; der Schatten folgt dem Blatt, nicht dem Feld */
-.zelle.dokument strong { font: 600 var(--gr-text)/1.25 var(--titel); letter-spacing: -.01em; }
-.form > .bewertung { position: absolute; right: 1.6cqw; bottom: 1.6cqw; z-index: 1; display: flex; flex-direction: column; box-sizing: border-box; width: max(17cqw, 200px);
-                     padding: 1.4cqw 1.6cqw; border-radius: var(--rund); background: var(--flach); color: inherit;
-                     box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* deckend wie die Felder, Schatten wie die schwebende Karte */
-.bewertung .sterne { display: flex; gap: .25cqw; }
+/* Belege (Startseite unter Fassung A, mit Auftritt beim Scrollen): was ein Besucher selbst prüfen kann. Aufbau seit 22.12.2026 (ihre Wahl aus fünf Vorschaubildern, das ausgearbeitete Bild bestätigt):
+   Das Bild geht über die ganze Breite (.ansicht.ganz.beleg), der Titel steht in der Aussparung oben rechts. Davor (seit 07.12.2026) standen Blatt und Angaben in einer Spalte neben dem Bild:
+   Das hohe Blatt lag in einem breiten Feld, das Feld mit den Angaben blieb halb leer (ihr Urteil: "sieht fehlerhaft im format aus"). Jetzt hat jedes Teil die Form seines Inhalts.
+     a.papier     das Zertifikat für Teilnehmer als Blatt auf dem Bild, leicht schräg wie ein Papier, das dort liegt (der eine helle Punkt). Link zum Zertifikat mit eigenem Namen (Regel 0g.3);
+                  am Blatt der Knopf "Namen eintragen" (.weiter, hier mit eigener Fläche, weil er auf Blatt und Bild steht)
+     .nachweise   unten rechts auf dem Bild, hochkant unter dem Bild: a.nachweis (Zulassung nach AZAV: das Prüfzeichen auf seiner Platte, daneben die Angaben; Link zur Urkunde des Trägers)
+                  und a.bewertung (Note bei Google mit Sternen, Quelle und Stand). Beide dunkel und deckend wie .dauer. Vorgaben zum Prüfzeichen: siehe .zulassung */
+.papier { position: absolute; left: 4.4cqw; top: 0; bottom: 0; z-index: 1; height: min(78%, 40cqw); margin: auto 0; aspect-ratio: 720 / 1018; color: inherit; }   /* mittig über margin, nicht über transform: Der Auftritt beim Scrollen bewegt transform. 40cqw: In hohen Fenstern wüchse das Blatt sonst bis an die Karten */
+.form .papier img { position: static; border-radius: 0; object-fit: contain; transform: rotate(-3deg); filter: drop-shadow(0 1.6cqw 2.2cqw rgba(0, 0, 0, .65)); }   /* der Schatten folgt dem Blatt */
+.papier .weiter { position: absolute; left: 62%; bottom: 7%; margin: 0; gap: max(.9cqw, 10px); padding: max(.45cqw, 5px) max(.45cqw, 5px) max(.45cqw, 5px) max(1.3cqw, 16px); border-radius: 999px; white-space: nowrap;
+                  font-size: var(--gr-kartentitel); background: var(--flach); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1cqw 2cqw -1cqw rgba(0, 0, 0, .6); }   /* ragt rechts über das Blatt: Dort deckt er nichts vom Namen zu */
+.nachweise { position: absolute; right: 1.6cqw; bottom: 1.6cqw; z-index: 1; display: flex; align-items: stretch; gap: 1.2cqw; }
+.nachweis, .nachweise .bewertung { position: relative; display: flex; box-sizing: border-box; padding: 1.4cqw 1.6cqw; border-radius: var(--rund); background: var(--flach); color: inherit;
+                                   box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 1.6cqw 3.2cqw -1.2cqw rgba(0, 0, 0, .6); }   /* deckend wie die Felder, Schatten wie die schwebende Karte */
+.nachweis { align-items: center; gap: 1.3cqw; padding-right: max(4.6cqw, 70px); }   /* rechts bleibt Platz für den Kreis */
+.nachweis .angaben { display: flex; flex-direction: column; }
+.nachweis .vorzeile { margin-bottom: .5cqw; }
+.nachweis strong { font: 600 var(--gr-kartentitel)/1.12 var(--titel); letter-spacing: -.02em; }
+.nachweis .text { margin-top: .6cqw; font: 400 var(--gr-text)/1.45 var(--lese); }
+.nachweise .bewertung { flex-direction: column; justify-content: center; width: max(17cqw, 200px); }   /* mittig, wenn die Karte daneben höher ist */
+.bewertung .dazu { display: contents; }   /* am Rechner stehen die Sterne über der Note: Die Teile der Gruppe ordnen sich einzeln ein. Hochkant ist die Gruppe die rechte Hälfte der Karte */
+.bewertung .sterne { display: flex; order: -1; gap: .25cqw; }
 .bewertung .sterne svg { width: max(1.25cqw, 16px); height: max(1.25cqw, 16px); }
 .bewertung .wert { margin-top: .9cqw; font: 600 min(var(--gr-titel), 8.6cqh)/1 var(--titel); letter-spacing: -.03em; }
 .bewertung .text { margin-top: .5cqw; font: 400 var(--gr-text)/1.35 var(--lese); }
-.bewertung > .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
+.bewertung .stand { margin-top: .15cqw; }   /* der Stand gehört zur Zeile mit der Quelle darüber (seit 22.12.2026) */
+.nachweis > .kreis, .bewertung > .kreis { position: absolute; right: 1.4cqw; top: 1.4cqw; }
+@media (min-aspect-ratio: 1001/1000) {   /* nur im Querformat: Hochkant misst die Karte ihre Breite auch, dort stehen die Nachweise aber unter dem Bild */
+  @container (max-width: 1300px) {   /* schmalere Fenster: das Blatt kleiner und der Knopf ganz auf dem Blatt, damit er die Karten nicht erreicht */
+    .papier { height: min(78%, 32cqw); }
+    .papier .weiter { left: 8%; }
+  }
+  @container (max-width: 1080px) {   /* neben Blatt und Bewertung bleibt kein Platz für die Angaben: Dort steht nur das Zeichen (wie bei .zulassung; was es bedeutet, sagt sein Alternativtext) */
+    .nachweis { padding: 10px; }
+    .nachweis .angaben, .nachweis > .kreis { display: none; }
+  }
+}
 
 /* Zertifikat mit eigenem Namen (08.12.2026, Seite Schulungen; Anordnung von ihr bestätigt: "ja gerne so umsetzen"). Das Blatt selbst und sein Schutz: css/zertifikat.css, js/zertifikat.js.
    Das Bild über die ganze Breite (.ansicht.ganz.urkunde). Links schwebt das Blatt: im flachen Fenster ragt es unten aus dem Bild, im hohen passt es ganz hinein. Es ist der eine helle Punkt.
@@ -592,8 +624,13 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .ansicht.foerder > .punkte strong { font-size: var(--gr-text); }   /* ihr Urteil vom 14.12.2026 zum Handy quer: die Stichworte "viel zu groß", der Link "viel zu klein". Der Link ist hier die Aussage der Karte. */
   .ansicht > .punkte li { padding: .5cqw 0; }
   .blickfang .weiter { margin-top: 0; }
-  .form > .bewertung { padding: 1cqw 1.4cqw; }
-  .bewertung .text { display: none; }
+  .papier .weiter { left: 8%; font-size: var(--gr-text); }   /* Belege: der Knopf ganz auf dem Blatt und kleiner, die Karten enger */
+  .nachweise { right: max(1.6cqw, 10px); bottom: max(1.6cqw, 10px); gap: max(1.2cqw, 8px); }
+  .nachweis { padding-top: 10px; padding-bottom: 10px; }
+  .nachweis .vorzeile, .nachweis .text { font-size: var(--gr-klein); }
+  .nachweise .bewertung { padding: 1cqw 1.4cqw; }
+  .bewertung .wert { margin-top: .4cqw; }
+  .bewertung .text { margin-top: 0; font-size: var(--gr-klein); }   /* seit 22.12.2026 bleiben Quelle und Stand auch hier stehen, klein: Eine Note ohne Quelle sagt nichts */
   .eintrag .text, .naechster :is(strong, p) { display: none; }   /* Zertifikat mit eigenem Namen: Titel, Feld und der Satz zum Datenschutz bleiben; die Karte trägt nur den Knopf */
   .ansicht > .eintrag { padding-top: 1.6cqw; }
   .naechster { width: auto; padding: .8cqw; border-radius: 999px; }
@@ -645,27 +682,23 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   .zellen.module .text { display: none; }
   .ansicht.foerder { --fang-h: max(30cqh, 180px); }   /* 15cqw wäre hier zu hoch: Die Liste darüber hätte keinen Platz */
   .ansicht > .punkte span { display: none; }
-  .ansicht.beleg { --spalte: 24cqw; }   /* das Blatt richtet sich nach der Höhe; eine breitere Spalte bliebe neben Blatt und Zeile leer */
-  .zelle.dokument { flex-direction: row; justify-content: flex-start; align-items: flex-end; gap: 1.6cqw; }   /* hier steht die Zeile neben dem Blatt: Darunter nähme sie ihm zu viel von der geringen Höhe */
-  .zelle.dokument img { flex: none; width: auto; height: 100%; }
-  .zellen.beleg { grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }   /* die Angaben brauchen hier mehr von der geringen Höhe */
 }
 
 
 /* ---------- 5. Antwort auf die Maus (ihr Wunsch vom 06.12.2026) ----------
-   Nur was sich anklicken lässt (a.zelle, a.blickfang, a.bewertung, a.reihe, .weiter), in derselben Art wie die Antworten im Dialog: Die Karte hebt sich ein Stück, bekommt Rand und Schatten,
+   Nur was sich anklicken lässt (a.zelle, a.blickfang, a.bewertung, a.nachweis, a.papier, a.reihe, .weiter), in derselben Art wie die Antworten im Dialog: Die Karte hebt sich ein Stück, bekommt Rand und Schatten,
    der Kreis mit dem Pfeil füllt sich. Am Handy gibt es das nicht (kein Zeiger). Mit der Tastatur zeigt der Ring aus grund.css die Karte an. */
-a.reihe, a.zelle, a.blickfang, a.bewertung { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
-.reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
-a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewertung:focus-visible { border-radius: var(--rund); }
+a.reihe, a.zelle, a.blickfang, a.bewertung, a.nachweis, a.papier { transition: transform .28s var(--weich), box-shadow .28s var(--weich); }
+.reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, a.nachweis > .kreis, .weiter .kreis, .termine .kreis, .video-halt { transition: background-color .2s ease, color .2s ease; }
+a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewertung:focus-visible, a.nachweis:focus-visible, a.papier:focus-visible { border-radius: var(--rund); }
 @media (hover: hover) {
   a.reihe:hover, a.zelle:hover { transform: translate3d(0, -.5cqw, 0); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .9), 0 2cqw 2.4cqw -1.3cqw var(--tiefe); }
-  a.blickfang:hover, a.bewertung:hover { transform: translate3d(0, -.5cqw, 0); }   /* die Karte auf dem Bild hebt sich nur; ihren Schatten hat sie schon */
-  a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, a.bewertung:hover > .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
+  a.blickfang:hover, a.bewertung:hover, a.nachweis:hover, a.papier:hover { transform: translate3d(0, -.5cqw, 0); }   /* die Karte auf dem Bild hebt sich nur; ihren Schatten hat sie schon. Das Blatt hebt sich mit seinem Knopf */
+  a.reihe:hover .kreis, a.zelle:hover > .kreis, a.blickfang:hover > .kreis, a.bewertung:hover > .kreis, a.nachweis:hover > .kreis, a.papier:hover .kreis, .weiter:hover .kreis, .termine a:hover .kreis, .video-halt:hover { background-color: var(--schrift); color: var(--gegen); }
   .ansicht.foerder .blickfang .weiter:hover .kreis { background-color: transparent; color: var(--schrift); }   /* der gefüllte Kreis wird zum Ring: die Antwort auf den Zeiger, umgekehrt zu den übrigen Kreisen */
   .weiter.lehr:hover .kreis { background-color: var(--prueflicht); color: var(--nacht); }
   html.hell .weiter.lehr:hover .kreis { background-color: var(--schrift); color: var(--gegen); }   /* im Hellmodus füllt sich der Kreis dunkel wie die übrigen Kreise */
-  a.reihe:active, a.zelle:active, a.blickfang:active, a.bewertung:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
+  a.reihe:active, a.zelle:active, a.blickfang:active, a.bewertung:active, a.nachweis:active, a.papier:active { transform: none; }   /* beim Klick setzt sich die Karte wieder (Style Guide: Antwort auf Maus, Fokus und Klick) */
 }
 
 /* Auftritt beim Scrollen (07.12.2026, Style Guide: "Scroll Reveal", dezent): Kommt ein Bildschirm (.schirm) ins Bild, erscheinen seine Felder und seine Karte
@@ -673,19 +706,20 @@ a.reihe:focus-visible, a.zelle:focus-visible, a.blickfang:focus-visible, a.bewer
    js/bausteine.js setzt dafür "auftritt" am html-Element und "da" am Bildschirm; ohne Skript und bei "weniger Bewegung" ist alles sofort da.
    "backwards": Vor dem Start gilt das erste Bild der Bewegung, danach gelten wieder die gewöhnlichen Stile (sonst bliebe die Antwort auf die Maus aus). */
 @keyframes auftritt { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
-html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { opacity: 0; }
-html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
+html.auftritt .schirm:not(.da) :is(.zelle, .reihe, .blickfang, .bewertung, .nachweis, .papier, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { opacity: 0; }
+html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .nachweis, .papier, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { animation: auftritt .7s var(--weich) backwards; animation-delay: calc(var(--platz, 0) * 80ms); }
 :is(.zellen, .stichzeile) > :nth-child(2) { --platz: 1; }
 :is(.zellen, .stichzeile) > :nth-child(3) { --platz: 2; }
 :is(.zellen, .stichzeile) > :nth-child(4) { --platz: 3; }
 .zellen ~ .zellen > * { --platz: 2; }   /* die zweite Spalte (Bild in der Mitte) folgt auf die erste */
 .zellen ~ .zellen > :nth-child(2) { --platz: 3; }
 .schirm .blickfang, .schirm .bewertung, .schirm .naechster, .schirm .ausgabe, .schirm .eckzeile { --platz: 4; }   /* die Karte auf dem Bild kommt zuletzt */
+.schirm .nachweis { --platz: 3; }   /* Belege: erst das Blatt, dann die Zulassung, zuletzt die Bewertung */
 
 @media (prefers-reduced-motion: reduce) {
-  a.reihe, a.zelle, a.blickfang, a.bewertung, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, .weiter .kreis, .termine .kreis, .video-halt { transition: none; }
-  a.reihe:hover, a.zelle:hover, a.blickfang:hover, a.bewertung:hover { transform: none; }
-  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
+  a.reihe, a.zelle, a.blickfang, a.bewertung, a.nachweis, a.papier, .reihe .kreis, .zelle > .kreis, a.blickfang > .kreis, a.bewertung > .kreis, a.nachweis > .kreis, .weiter .kreis, .termine .kreis, .video-halt { transition: none; }
+  a.reihe:hover, a.zelle:hover, a.blickfang:hover, a.bewertung:hover, a.nachweis:hover, a.papier:hover { transform: none; }
+  html.auftritt .schirm :is(.zelle, .reihe, .blickfang, .bewertung, .nachweis, .papier, .naechster, .ausgabe, .beitext > *, .stichzeile > li) { opacity: 1; animation: none; }
 }
 
 
@@ -888,23 +922,29 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .naechster,
   .unten-mitte h2 .zeile { display: inline; }   /* die Frage bricht als ein Satz um, gleichmäßig verteilt (text-wrap: balance am Titel) */
   .unten-mitte .knopf { margin-top: 5cqw; }
   .ansicht.abschluss .form .video-halt { top: 3.4cqw; bottom: auto; }   /* unten steht die Aussparung mit dem Knopf */
-  /* Belege: oben das Bild mit dem Titel in der Aussparung und der schwebenden Bewertung, darunter Blatt und Angaben nebeneinander.
-     Der Titel bricht in der Aussparung um, damit links daneben noch Bild bleibt (sonst bliebe dort nur ein schmaler Streifen); die Bewertung schwebt deshalb unten links. */
-  .schirm .ansicht.beleg > .form { height: 96cqw; }
+  /* Belege: oben das Bild mit dem Titel in der Aussparung, unten links darauf das Blatt mit seinem Knopf; unter dem Bild die zwei Nachweise als Karten über die ganze Breite, quer gesetzt.
+     Der Titel bricht in der Aussparung um, damit links daneben noch Bild bleibt (sonst bliebe dort nur ein schmaler Streifen). Das Bild ist höher als sonst: Unter der Aussparung braucht das Blatt seinen Platz. */
+  .schirm .ansicht.beleg > .form { height: 124cqw; }
   .ansicht.beleg .ecke { max-width: 66%; }
   .ansicht.beleg .ecke h2 .zeile { display: inline; }
-  .ansicht.beleg .form > .bewertung { right: auto; left: 3.4cqw; }
-  .zellen.beleg { grid-template: 66cqw / minmax(0, .85fr) minmax(0, 1.15fr); }   /* die Angaben etwas breiter: "TÜV NORD CERT" bleibt so in einer Zeile */
-  .zellen.beleg .text { font-size: var(--gr-klein); }   /* Nummer und Datum sind Angaben in einer Karte (Schriftreihe in grund.css); so bleibt Platz unter dem Kreis */
-  .zelle.dokument { gap: 2.4cqw; padding: 3.4cqw; }
-  .zelle.dokument strong { min-height: 2.5em; font: 600 var(--gr-klein)/1.25 var(--lese); letter-spacing: 0; }   /* zwei Zeilen, in der schmaleren Leseschrift wie die Zeile über AZAV */
-  .zelle.dokument > .kreis { top: auto; right: calc(3.4cqw + 6px); bottom: calc(5.8cqw + 2.5 * var(--gr-klein) + 6px); background: var(--flach); }   /* unten rechts auf dem Blatt: Dort steht nichts Wichtiges */
-  .form > .bewertung { right: 3.4cqw; bottom: 3.4cqw; width: 50cqw; padding: 3.4cqw 4cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 5cqw 9cqw -4cqw rgba(0, 0, 0, .6); }
-  .bewertung .sterne { gap: .8cqw; }
+  .papier { left: 5cqw; top: auto; bottom: 6cqw; width: 50cqw; height: auto; margin: 0; }
+  .form .papier img { filter: drop-shadow(0 4cqw 6cqw rgba(0, 0, 0, .65)); }
+  .papier .weiter { left: 40%; bottom: 8%; gap: 2.4cqw; padding: 1.2cqw 1.2cqw 1.2cqw 4cqw; font-size: var(--gr-text); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 3cqw 6cqw -3cqw rgba(0, 0, 0, .6); }
+  .papier .weiter .kreis, .nachweis > .kreis, .bewertung > .kreis { height: 40px; }   /* groß genug für den Finger */
+  .nachweis > .kreis, .bewertung > .kreis { right: 4cqw; top: 4cqw; }
+  .nachweise { position: static; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--luft-karten); }
+  .nachweis, .nachweise .bewertung { padding: 4.4cqw 5cqw; box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32); }   /* unter dem Bild liegen sie flach wie die Felder: kein Schatten */
+  .nachweis { gap: 4cqw; }
+  .nachweis .platte img { width: clamp(96px, 22cqw, 142px); height: clamp(96px, 22cqw, 142px); }   /* auf dem Tablet größer; über 142 Pixel würde die Datei unscharf */
+  .nachweis .vorzeile { margin-bottom: 1.2cqw; font-size: var(--gr-klein); }   /* klein wie Nummer und Datum: Bei 360 Pixel Breite reichte die Zeile sonst bis unter den Kreis */
+  .nachweis .text { margin-top: 1.2cqw; font-size: var(--gr-klein); }
+  .nachweise .bewertung { flex-direction: row; justify-content: flex-start; align-items: center; gap: 4cqw; width: auto; }   /* quer: links die Note, rechts Sterne, Quelle und Stand */
+  .bewertung .dazu { display: flex; flex-direction: column; }
+  .bewertung .sterne { order: 0; gap: .8cqw; }
   .bewertung .sterne svg { width: 15px; height: 15px; }
-  .bewertung .wert { margin-top: 2.2cqw; font-size: var(--gr-titel); }
+  .bewertung .wert { margin-top: 0; font-size: 13cqw; }
   .bewertung .text { margin-top: 1cqw; }
-  .bewertung > .kreis { right: 3cqw; top: 3cqw; height: 40px; }
+  .bewertung .stand { margin-top: 0; }
   /* Zertifikat mit eigenem Namen: Titel, Aufforderung und Feld zuerst, direkt darunter das ganze Blatt auf dem Bild (wer tippt, sieht den Namen), dann die Karte mit dem Knopf */
   .ansicht > .eintrag { position: static; order: -1; width: auto; padding: 0 0 1cqw; background: none; }
   .schirm.hoeher { height: auto; }

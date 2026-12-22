@@ -1,0 +1,142 @@
+/* CITECH AI · lesetext.css
+   Ruhiger Lesetext auf den Inhaltsseiten (gebaut am 18.12.2026 im autarken Durchlauf, Projekt/FAHRPLAN.md).
+   Anlass, ihre Worte vom 18.12.2026: "Ich habe das Gefühl, dass wir mit unserem Design irgendwie zu verspielt werden", "aufpassen, dass es nicht zu kitschig wirkt".
+   Dazu die Umzugsliste: Was die Online-Website an Angaben hat (Umfang, Preise, Förderwege, Schulungsplan), muss als Text im HTML stehen. In einem Bildschirm
+   mit Foto und Aussparung haben nur wenige Zeilen Platz; fünf Punkte mit Sätzen passten nicht (Probe vom 18.12.2026).
+   Deshalb: Bildschirme (.schirm) tragen den Pitch, dieser Baustein trägt die Angaben. Aufbau wie auf den Rechtsseiten (css/rechtstext.css), die sie am 07.12.2026 bestätigt hat:
+   links die Überschrift, rechts der Text mit rund 65 bis 72 Zeichen je Zeile, feine Linien, keine Kästen. Schriftgrößen am Rechner fest (Regel 0e).
+   Reihenfolge in der Seite: grund.css, leiste.css, bausteine.css, lesetext.css.
+
+     .block.lese      der Abschnitt, eine Karte wie jeder Bildschirm, so hoch wie sein Inhalt
+     .lese-reihe      eine Zeile darin: links die Überschrift (h2), rechts der Text (.lese-text). Mehrere Zeilen in einer Karte trennt eine feine Linie.
+     .lese-text       Absätze, Zwischenüberschriften (h3), Listen, Tabellen, .klappe, .schritte, Knopf oder Link mit Pfeil
+     .klappe          <details>: ein Thema zum Aufklappen, für Langes (Schulungsplan, einzelne Fragen). Der Text steht im HTML, auch wenn die Klappe zu ist.
+     .schritte        <ol>: nummerierte Schritte, je Schritt ein Stichwort (strong) und ein Satz
+     .angabe          kleine Zeile unter einer Tabelle oder einem Absatz (Quelle, Stand)
+     .zeichen-zeile   Bild und Text nebeneinander (Prüfzeichen der TÜV NORD CERT; das Bild wird nie verändert)
+     table.plan       Tabelle, deren Zeilen sich am Handy stapeln; .paar: zwei Spalten (Begriff und Erklärung); .mitte-breit: die mittlere Spalte bricht nicht im Wort
+     figure           Bild im Lesetext (.portraet: kleines quadratisches Porträt, .hoch: Hochformat wie das Poster), figcaption darunter
+     .anmeldung       <form>: Anmeldung zum Newsletter (Feld, Zustimmung, Knopf) */
+
+
+.block.lese { --lese-titel: min(3.6cqw, 36px); --lese-luft: min(3.6cqw, 40px);
+              padding: min(var(--luft-block), 96px) var(--rand); }
+.lese-reihe { display: grid; grid-template-columns: minmax(0, 26cqw) minmax(0, 34em); column-gap: 7cqw; align-items: start; font-size: var(--gr-text); }
+.lese-reihe + .lese-reihe { margin-top: var(--lese-luft); padding-top: var(--lese-luft); border-top: 1px solid var(--linie); }
+.lese-reihe { scroll-margin-top: max(4vw, 96px); }   /* Sprungziel: unter der Leiste, die oben stehen bleibt */
+.block.lese h2 { font: 600 var(--lese-titel)/1.16 var(--titel); letter-spacing: -.03em; text-wrap: balance; }
+.block.lese h3 { margin-top: 1.7em; font: 600 var(--gr-kartentitel)/1.25 var(--titel); letter-spacing: -.02em; }
+.block.lese .lese-text > :first-child { margin-top: 0; }   /* mit .block.lese: stärker als die Abstände von h3 und .zeichen-zeile */
+.lese-text p { margin-top: .8em; }
+.lese-text h3 + p { margin-top: .35em; }
+.lese-text ul, .lese-text ol { margin: .8em 0 0; padding-left: 1.2em; }
+.lese-text li { font: 400 var(--gr-text)/1.5 var(--lese); }
+.lese-text li + li { margin-top: .3em; }
+.lese-text :is(p, li, td, th, .angabe, figcaption, label) a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }   /* Links im Lesetext sind unterstrichen, sonst fände man sie nicht */
+.lese-text .knopf { margin-top: 1.8em; }
+.lese-text .weiter { margin-top: 1.6em; gap: 14px; }
+.block .lese-text .angabe { margin-top: .9em; font: 400 var(--gr-klein)/1.45 var(--lese); }
+
+/* Tabelle: feine Linien, die erste Spalte trägt das Stichwort */
+.lese-text table { width: 100%; margin-top: 1.2em; border-collapse: collapse; font: 400 var(--gr-text)/1.4 var(--lese); }
+.lese-text :is(th, td) { padding: .7em 1.2em .7em 0; border-top: 1px solid var(--linie); text-align: left; vertical-align: top; }
+.lese-text :is(th, td):last-child { padding-right: 0; }
+.lese-text thead th { border-top: 0; font: 600 var(--gr-klein)/1.3 var(--lese); }
+.lese-text tbody th { font-weight: 600; }
+.lese-text tbody tr:last-child :is(th, td) { border-bottom: 1px solid var(--linie); }
+
+/* Tabellen mit drei oder vier Spalten (table.plan: Schulungsplan, Preise, Änderungshistorie). In schmalen Karten (Handy) stehen die Zellen einer Zeile untereinander,
+   davor der Name der Spalte (data-spalte im HTML); drei Spalten wären dort zu eng. Dieselbe Lösung wie in css/rechtstext.css. */
+.lese-text .klappe table { margin-top: 0; }
+.plan th[scope="row"] { white-space: nowrap; }
+.plan td a { white-space: nowrap; }
+.plan.paar td a { white-space: normal; }   /* zwei Spalten: Der Link ist oft ein ganzer Satz (Betreff einer Newsletter-Ausgabe) und darf umbrechen */
+.plan td { overflow-wrap: anywhere; hyphens: auto; }   /* lange Fachwörter ("Arbeitspaketbeschreibungen") trennen, statt aus der Karte zu ragen */
+.plan.mitte-breit td:first-of-type { min-width: 11.5em; }   /* kurze Angabe in der mittleren Spalte ("Transparenzpflichten"): Sie soll nicht mitten im Wort brechen, weil die Spalte daneben viel Text hat */
+@container (max-width: 700px) {
+  .lese-text table.plan, .plan tbody, .plan tr, .plan :is(th, td) { display: block; }
+  .plan thead { display: none; }
+  .plan tr { padding: .8em 0; border-top: 1px solid var(--linie); }
+  .lese-text .plan :is(th, td), .lese-text .plan tbody tr:last-child :is(th, td) { padding: 0; border: 0; }
+  .plan td { margin-top: .25em; }
+  .plan td::before { content: attr(data-spalte) ": "; font-weight: 600; }
+  .plan.paar td::before { content: none; }   /* zwei Spalten (Begriff und Erklärung): Der Text steht unter seinem Begriff, ein Spaltenname davor wäre nur Lärm */
+}
+
+/* Schritte: die Zahl links, daneben Stichwort und Satz */
+.lese-text .schritte { margin: 1.2em 0 0; padding: 0; list-style: none; counter-reset: schritt; }
+.lese-text .schritte li { position: relative; padding: .9em 0 .9em 3em; border-top: 1px solid var(--linie); counter-increment: schritt; }
+.lese-text .schritte li:last-child { border-bottom: 1px solid var(--linie); }
+.lese-text .schritte li + li { margin-top: 0; }
+.lese-text .schritte li::before { content: counter(schritt); position: absolute; left: 0; top: .8em; font: 600 var(--gr-kartentitel)/1.25 var(--titel); }
+.lese-text .schritte strong { display: block; font: 600 var(--gr-kartentitel)/1.25 var(--titel); letter-spacing: -.02em; }
+
+/* Thema zum Aufklappen */
+.klappe { border-top: 1px solid var(--linie); }
+.klappe:last-of-type { border-bottom: 1px solid var(--linie); }
+.lese-text > .klappe:first-of-type { margin-top: 1.2em; }
+.lese-text > .klappe:first-child { margin-top: 0; }
+.klappe summary { display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 48px; padding: .7em 0; list-style: none; cursor: pointer;
+                  font: 600 var(--gr-kartentitel)/1.25 var(--titel); letter-spacing: -.02em; }
+.klappe summary::-webkit-details-marker { display: none; }
+.klappe summary .zusatz { margin-left: auto; font: 400 var(--gr-klein)/1.3 var(--lese); letter-spacing: 0; white-space: nowrap; }
+.klappe summary .kreis { flex: none; height: 36px; }
+.klappe summary .kreis svg { transition: transform .28s var(--weich); }
+.klappe[open] summary .kreis svg { transform: rotate(45deg); }   /* aus dem Plus wird ein Kreuz */
+.klappe > div { padding: 0 0 1.3em; }
+.block.lese .klappe > div > :first-child { margin-top: 0; }
+.lese-text .klappe + p { margin-top: 1.2em; }
+
+/* Bild und Text nebeneinander (Prüfzeichen): Das Zeichen steht auf weißer Platte in seinen eigenen Farben und bleibt unverändert (Projekt, Ordner "TÜV Logo", Guideline) */
+.zeichen-zeile { display: flex; align-items: center; gap: 24px; margin-top: 1.4em; }
+.zeichen-zeile .platte { flex: none; padding: 10px; border-radius: 14px; background: #fff; }
+.block .zeichen-zeile img { width: 112px; height: 112px; object-fit: fill; }
+.zeichen-zeile p { margin: 0; }
+
+/* Bilder im Lesetext (Seite Team: Porträts, Fotos von Vorträgen): abgerundet wie die Karten, nie breiter als die Textspalte */
+.lese-text figure { margin: 1.2em 0 0; }
+.lese-text figure img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.lese-text figure.portraet img { width: 168px; aspect-ratio: 1; object-fit: cover; }   /* 168 Pixel: Das Porträt von Dr. Poschmann ist nur 171 Pixel groß, größer würde es unscharf */
+.lese-text figure.hoch img { width: min(100%, 300px); }
+.lese-text figcaption { margin-top: .6em; font: 400 var(--gr-klein)/1.45 var(--lese); }
+.lese-text .rolle { font-weight: 600; }
+
+/* Anmeldung zum Newsletter: ein Feld, eine Zustimmung, ein Knopf. Die Schrift im Feld ist nie kleiner als 16 Pixel (darunter vergrößert das iPhone beim Antippen die Seite) */
+.anmeldung .feldname { display: block; font: 600 var(--gr-text)/1.3 var(--lese); }
+.anmeldung input[type="email"] { box-sizing: border-box; width: min(100%, 24em); height: 52px; margin-top: .6em; padding: 0 22px; border: 0; border-radius: 999px; background: none;
+                                 box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); color: var(--schrift); font: 400 max(16px, var(--gr-text))/1 var(--lese); cursor: text; }
+.anmeldung input[type="email"]:focus-visible { box-shadow: inset 0 0 0 2px var(--schrift); }
+.anmeldung .zustimmung { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: start; margin-top: 1.2em; font: 400 var(--gr-klein)/1.45 var(--lese); cursor: pointer; }
+.anmeldung .zustimmung input { width: 22px; height: 22px; margin: 0; accent-color: var(--schrift); cursor: pointer; }
+.anmeldung .zustimmung input:focus-visible { border-radius: 4px; }
+.anmeldung button.knopf { margin-top: 1.4em; border: 0; cursor: pointer; }
+
+@media (hover: hover) {
+  .lese-text :is(p, li, td, th, .angabe, figcaption, label) a:hover { text-decoration-thickness: 2px; }
+  .klappe summary:hover .kreis { background-color: var(--schrift); color: var(--gegen); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .klappe summary .kreis svg { transition: none; }
+}
+
+
+/* ---------- Hochformat (Handy): eine Spalte ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .block.lese { --lese-titel: 7.4cqw; --lese-luft: 9cqw; padding: 13cqw var(--rand); }
+  .lese-reihe { grid-template-columns: minmax(0, 1fr); row-gap: 5cqw; }
+  .block.lese h3 { margin-top: 7cqw; }
+  .lese-text p, .lese-text ul, .lese-text ol { margin-top: 3cqw; }
+  .lese-text h3 + p { margin-top: 1.4cqw; }
+  .lese-text li + li { margin-top: 1.4cqw; }
+  .lese-text :is(th, td) { padding: 3cqw 3cqw 3cqw 0; }
+  .lese-text table { margin-top: 5cqw; }
+  .lese-text .schritte { margin-top: 5cqw; }
+  .lese-text .schritte li { padding: 4cqw 0 4cqw 11cqw; }
+  .lese-text .schritte li::before { top: 3.6cqw; }
+  .lese-text > .klappe:first-of-type { margin-top: 5cqw; }
+  .klappe summary { gap: 4cqw; padding: 3.4cqw 0; }
+  .klappe summary .kreis { height: 40px; }
+  .klappe > div { padding-bottom: 5cqw; }
+  .zeichen-zeile { gap: 4.4cqw; margin-top: 5cqw; }
+  .block .zeichen-zeile img { width: 84px; height: 84px; }
+}

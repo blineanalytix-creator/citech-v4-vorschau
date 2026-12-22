@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Förder-Check: Wie viel Förderung ist für Ihre KI-Weiterbildung drin? | CITECH AI</title>
+<meta name="description" content="Der Förder-Check zeigt in wenigen Schritten, welche Förderung für eine KI-Weiterbildung in Frage kommt: Qualifizierungschancengesetz, Bildungsgutschein oder Qualifizierungsgeld.">
+<!-- KOPFDATEN:ANFANG (erzeugt von werkzeuge/kopfdaten_abgleichen.py aus Titel, Beschreibung und werkzeuge/adressen.py; nicht von Hand ändern) -->
+<link rel="canonical" href="https://www.citech-ai.de/pages/foerder-check">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CITECH AI">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Förder-Check: Wie viel Förderung ist für Ihre KI-Weiterbildung drin? | CITECH AI">
+<meta property="og:description" content="Der Förder-Check zeigt in wenigen Schritten, welche Förderung für eine KI-Weiterbildung in Frage kommt: Qualifizierungschancengesetz, Bildungsgutschein oder Qualifizierungsgeld.">
+<meta property="og:url" content="https://www.citech-ai.de/pages/foerder-check">
+<meta property="og:image" content="https://www.citech-ai.de/assets/teilen.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<!-- KOPFDATEN:ENDE -->
+<!--
+  CITECH AI, Seite Förder-Check (Adresse online: /pages/foerder-check). Gebaut am 18.12.2026 im autarken Durchlauf (Projekt/FAHRPLAN.md), von ihr noch nicht gesehen.
+  Aufbau: die Karte mit dem Check gleich unter der Leiste (css/check.css, js/check.js), darunter ruhiger Lesetext und der Bildschirm mit Frage und Knopf.
+  Der Titel "Wie viel Förderung ist für Sie drin?" ist ihre Wahl vom 10.12.2026 (Seite Schulungen) und stand so auch online.
+  Fragen, Antworten, Ergebnistexte und Rechenregeln: von der Online-Website (§§ 81, 82, 82a SGB III, Stand dort 2026). Geändert am Wortlaut:
+    der Knopf heißt "Förderung besprechen" statt "Kostenlose Förderberatung anfragen" und führt ins Erstgespräch (keine Förderberatung versprechen, LESSONS-TEXTE.md 9d)
+    zwei Sätze mit "wir" führen jetzt ins Erstgespräch
+    "TÜV-NORD-zertifizierter Träger" heißt "zugelassener Träger, geprüft von der TÜV NORD CERT GmbH"
+    Gedankenstriche im Satz sind Kommas, die Zeichen vor den Hinweisen sind weg
+  Nicht übernommen: "ohne Datenübertragung" (absolute Aussage, Projekt/RECHT-KRITISCH.md). Es steht da, was stimmt: Die Antworten bleiben im Browser.
+-->
+<link rel="stylesheet" href="css/grund.css?v=163">
+<link rel="stylesheet" href="css/leiste.css?v=163">
+<link rel="stylesheet" href="css/bausteine.css?v=163">
+<link rel="stylesheet" href="css/rechtstext.css?v=163">
+<link rel="stylesheet" href="css/lesetext.css?v=163">
+<link rel="stylesheet" href="css/check.css?v=163">
+
+<!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
+<script src="js/modus.js?v=163" defer blocking="render"></script>
+<script src="js/leiste.js?v=163" defer blocking="render"></script>
+<script src="js/fuss.js?v=163" defer></script>
+<script src="js/bausteine.js?v=163" defer></script>
+<script src="js/check.js?v=163" defer></script>
+<script src="js/besuche.js?v=163" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+</head>
+<body>
+
+<!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
+<svg class="symbole" aria-hidden="true">
+  <defs>
+    <!-- auf allen Seiten derselbe Block: werkzeuge/kopf_abgleichen.py sammelt die Symbole aller Seiten -->
+    <path id="abspielen" d="M5.6 3.8l6.4 4.2-6.4 4.2z"/>
+    <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
+    <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+    <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
+    <path id="pause" d="M5.6 4v8M10.4 4v8"/>
+    <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
+    <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
+    <path id="pfeil-unten" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="plus" d="M8 3.5v9M3.5 8h9"/>
+    <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
+    <path id="spitze-runter" d="M4 6l4 4 4-4"/>
+    <path id="stern" d="M8 1.4l1.95 4.2 4.6.5-3.45 3.1 1 4.5L8 11.4l-4.1 2.3 1-4.5-3.45-3.1 4.6-.5z"/>
+    <path id="zeichen-beratung" d="M2.7 3.7h10.6v7H7.2L4 13.2v-2.5H2.7zM5.3 6.4h5.4M5.3 8.3h3.3"/>
+    <path id="zeichen-erstgespraech" d="M3 4.5h10v8.5H3zM3 7.2h10M5.7 3v2.6M10.3 3v2.6"/>
+    <path id="zeichen-foerderung" d="M8 2.3a5.7 5.7 0 1 0 0 11.4a5.7 5.7 0 0 0 0-11.4M10.1 5.9a2.7 2.7 0 1 0 0 4.2M5.1 7.3h3.5M5.1 8.8h2.9"/>
+    <path id="zeichen-schulungen" d="M1.7 6.3 8 3.3l6.3 3L8 9.3zM4.3 7.7v2.8c0 .9 1.7 1.7 3.7 1.7s3.7-.8 3.7-1.7V7.7M14.3 6.3v3.4"/>
+  </defs>
+</svg>
+
+<!-- Kopf: Logo, Menü, Aktion. Auf allen Seiten gleich aufgebaut. Er steht vor dem Inhalt in einem eigenen Rahmen, so groß wie die erste Karte: Beim Scrollen bleibt die Leiste
+     darin oben stehen, der Bereich mit aria-current ist blau (css/leiste.css, "Die Leiste geht mit"). Der Schleier dunkelt die Seite ab, solange ein Bereich des Menüs offen ist. -->
+<div class="leisten-rahmen">
+  <div class="leisten-karte">
+    <div class="schleier" id="schleier"></div>
+    <header class="leiste mit-schalter">
+      <a class="logo" href="./"><img class="fuer-dunkel" src="assets/logo-quer.png" alt="CITECH AI, zur Startseite"><img class="fuer-hell" src="assets/logo-quer-hell.png" alt="CITECH AI, zur Startseite"></a>
+
+      <nav class="menue" id="menue" aria-label="Hauptnavigation">
+        <span class="schatten zu" aria-hidden="true"></span>
+        <span class="glas zu" aria-hidden="true"></span>
+        <span class="ton zu" aria-hidden="true"></span>
+
+        <a href="schulungen.html" aria-expanded="false" aria-controls="flaeche1" data-zeichen="zeichen-schulungen">Schulungen</a>
+        <div class="flaeche" id="flaeche1" inert>
+          <ul>
+            <li><a href="modul-ki-anwender.html"><strong>KI-Anwender</strong><span>Für alle, die KI täglich nutzen.</span></a></li>
+            <li><a href="modul-ki-spezialist.html"><strong>KI-Spezialist</strong><span>Lösungen bauen, die im Haus bleiben.</span></a></li>
+            <li><a href="modul-ki-projektleiter.html"><strong>KI-Projektleiter</strong><span>KI mit klaren Regeln einführen.</span></a></li>
+            <li><a href="modul-ki-manager.html"><strong>KI-Manager</strong><span>Alle drei Module als ein Lehrgang.</span></a></li>
+          </ul>
+          <a class="vorschau" href="schulungen.html" aria-label="Alle Module ansehen"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="foerderung.html" aria-current="true" aria-expanded="false" aria-controls="flaeche2" data-zeichen="zeichen-foerderung">Förderung</a>
+        <div class="flaeche" id="flaeche2" inert>
+          <ul>
+            <li><a href="foerderung.html"><strong>Förderwege</strong><span>Für Beschäftigte und Arbeitsuchende.</span></a></li>
+            <li><a href="foerder-check.html"><strong>Förder-Check</strong><span>Wie viel Förderung ist für Sie drin?</span></a></li>
+          </ul>
+          <a class="vorschau" href="foerder-check.html" aria-label="Zum Förder-Check"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="beratung.html" aria-expanded="false" aria-controls="flaeche3" data-zeichen="zeichen-beratung">Beratung</a>
+        <div class="flaeche" id="flaeche3" inert>
+          <ul>
+            <li><a href="beratung.html"><strong>EU&nbsp;AI&nbsp;Act</strong><span>Von der Einstufung bis zum Audit.</span></a></li>
+            <li><a href="ai-act-check.html"><strong>AI-Act-Check</strong><span>Welche Risikoklasse betrifft Ihre KI?</span></a></li>
+            <li><a href="kompetenz-check.html"><strong>KI-Kompetenz-Check</strong><span>Wo Ihr Team bei Artikel 4 steht.</span></a></li>
+          </ul>
+          <a class="vorschau" href="beratung.html" aria-label="Zur Beratung"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="tools.html" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
+        <div class="flaeche" id="flaeche4" inert>
+          <ul>
+            <li><a href="tools.html#wissenssystem"><strong>Offline-Wissenssystem</strong><span>Antworten aus Ihren eigenen Dokumenten.</span></a></li>
+            <li><a href="tools.html#box"><strong>CITECH-Box</strong><span>Die Hardware dazu, fertig eingerichtet.</span></a></li>
+            <li><a href="tools.html#weitere"><strong>Weitere Lösungen</strong><span>Chatbots und der Anschluss an Ihre Systeme.</span></a></li>
+          </ul>
+          <a class="vorschau" href="tools.html" aria-label="Zu den KI-Lösungen"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
+        </div>
+      </nav>
+
+      <a class="aktion" href="erstgespraech.html" data-kurz="Erstgespräch" data-zeichen="zeichen-erstgespraech">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+      <!-- Schalter für hell und dunkel (js/modus.js). Die zwei Beschriftungen stehen hier im HTML: Das Skript setzt die jeweils passende als Namen des Knopfs ein. -->
+      <button class="modus-knopf" type="button" data-modus-knopf data-zu-hell="Zur hellen Ansicht wechseln" data-zu-dunkel="Zur dunklen Ansicht wechseln" aria-label="Zur hellen Ansicht wechseln"><svg class="zu-hell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sonne"/></svg><svg class="zu-dunkel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mond"/></svg></button>
+      <!-- Knopf für das Menü am Handy (nur Hochformat). js/leiste.js setzt ihn dort in die Leiste am unteren Rand: Sie zeigt die Bereiche mit data-zeichen,
+           in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste; was dort unter den Bereichen steht, holt es aus dem Seitenfuß (Links mit data-menue, Sprache, Pflichtseiten).
+           Hier stehen nur die Wörter des Knopfs: "Menü", offen data-schliessen; dazu data-zurueck für das Menü. -->
+      <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
+    </header>
+  </div>
+</div>
+
+<main>
+  <!-- Hintergrund oben: der Verlauf, der sonst den ersten Bildschirm umgibt (css/rechtstext.css, "Kopf"). Die Karte mit dem Check beginnt gleich unter der Leiste. -->
+  <div class="fest nur-kopf"></div>
+
+  <div class="folge">
+    <!-- Der Check: links Titel und Satz der Seite, rechts der Dialog (css/check.css, js/check.js). Immer ist eine Frage zu sehen (die erste ohne hidden).
+         Fragen, Antworten und Ergebnistexte stammen von der Online-Website; die Regeln dazu stehen in js/check.js. Was am Wortlaut geändert ist, steht im Kopf dieser Datei. -->
+    <article class="block rechtsblock pruefblock">
+      <div class="himmel"></div>
+      <div class="check-rahmen">
+        <div class="check-kopf">
+          <p class="vorzeile">Förder-Check</p>
+          <h1>Wie viel Förderung ist für Sie drin?</h1>
+          <p>Ein paar Fragen zu Ihrer Lage, dann sehen Sie, welcher Förderweg passt und welche Obergrenzen das Gesetz dafür nennt.</p>
+          <p class="angabe">Ohne Anmeldung. Ihre Antworten bleiben in Ihrem Browser. Das Ergebnis ist eine erste Einordnung, über die Förderung entscheidet die Agentur für Arbeit im Einzelfall.</p>
+        </div>
+        <div class="check" data-check="foerder">
+          <section class="frage" data-schritt="audience">
+            <h2 tabindex="-1">Worum geht es Ihnen?</h2>
+            <div class="antworten">
+              <button class="antwort" type="button" data-feld="audience" data-wert="arbeitgeber"><strong>Wir sind ein Unternehmen</strong><span>… und möchten Mitarbeitende weiterbilden</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="audience" data-wert="beschaeftigt"><strong>Ich bin beschäftigt</strong><span>… und möchte mich selbst weiterbilden</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="audience" data-wert="arbeitslos"><strong>Ich bin arbeitslos / arbeitsuchend</strong><span>… oder von Arbeitslosigkeit bedroht</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+            </div>
+          </section>
+          <section class="frage" data-schritt="sv" hidden>
+            <h2 tabindex="-1">Um welche Art der Beschäftigung geht es?</h2>
+            <p class="hinweis">Über das QCG sind nur sozialversicherungspflichtig Beschäftigte förderbar. Geschäftsführende zählen dazu, wenn sie SV-pflichtig angestellt sind.</p>
+            <div class="antworten">
+              <button class="antwort" type="button" data-feld="sv" data-wert="sv"><strong>Sozialversicherungspflichtig beschäftigt</strong><span>Voll- oder Teilzeit, auch Geschäftsführende, wenn SV-pflichtig angestellt</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="sv" data-wert="minijob"><strong>Minijob / geringfügig beschäftigt</strong><span>Ohne Sozialversicherungspflicht</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="sv" data-wert="werkstudent"><strong>Werkstudierende / Werkstudium</strong><span>In der Regel arbeitslosenversicherungsfrei</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="sv" data-wert="selbststaendig"><strong>Selbstständig / beherrschende Gesellschafter-Geschäftsführung</strong><span>Nicht sozialversicherungspflichtig</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+            </div>
+          </section>
+          <section class="frage" data-schritt="size" hidden>
+            <h2 tabindex="-1">Wie groß ist das Unternehmen?</h2>
+            <p class="hinweis">Die Förderhöhe ist nach Unternehmensgröße gestaffelt (§&nbsp;82 SGB III). <strong>Auszubildende, Praktikantinnen und Praktikanten sowie geringfügig Beschäftigte zählen dabei nicht mit</strong> (Fachliche Weisungen FbW der BA, Stand 01.01.2026, S. 32). Wer sie mitzählt, ordnet sich zu hoch ein und verschenkt bis zu 25 Prozentpunkte.</p>
+            <div class="antworten">
+              <button class="antwort" type="button" data-feld="size" data-wert="lt50"><strong>Unter 50</strong><span>Beschäftigte</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="size" data-wert="mid"><strong>50, 499</strong><span>Beschäftigte</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="size" data-wert="ge500"><strong>500 oder mehr</strong><span>Beschäftigte</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+            </div>
+          </section>
+          <section class="frage" data-schritt="bv" hidden>
+            <h2 tabindex="-1">Gibt es eine Betriebsvereinbarung oder einen Tarifvertrag zur Weiterbildung?</h2>
+            <p class="hinweis">Wenn ja, erhöht sich die Förderung um 5 Prozentpunkte.</p>
+            <div class="antworten">
+              <button class="antwort" type="button" data-feld="bv" data-wert="yes"><strong>Ja</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="bv" data-wert="no"><strong>Nein</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="bv" data-wert="unknown"><strong>Weiß ich nicht</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+            </div>
+          </section>
+          <section class="frage" data-schritt="age" hidden>
+            <h2 tabindex="-1">Geht es (auch) um Mitarbeitende ab 45 Jahren oder mit Schwerbehinderung?</h2>
+            <p class="hinweis">In Betrieben unter 500 Beschäftigten sind dann bis zu 100 % der Kurskosten möglich.</p>
+            <div class="antworten">
+              <button class="antwort" type="button" data-feld="age" data-wert="yes"><strong>Ja</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="age" data-wert="no"><strong>Nein</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+            </div>
+          </section>
+          <section class="frage" data-schritt="struct" hidden>
+            <h2 tabindex="-1">Ist ein größerer Teil der Belegschaft vom Wandel betroffen?</h2>
+            <p class="hinweis">z. B. weil KI oder Digitalisierung Tätigkeiten grundlegend verändert. Dann kann zusätzlich Qualifizierungsgeld (§&nbsp;82a) in Frage kommen.</p>
+            <div class="antworten">
+              <button class="antwort" type="button" data-feld="struct" data-wert="yes"><strong>Ja, mehrere / viele</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="struct" data-wert="no"><strong>Nein, einzelne Personen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+            </div>
+          </section>
+          <section class="frage" data-schritt="recent" hidden>
+            <h2 tabindex="-1">Gab es in den letzten 2 Jahren bereits eine über das QCG (§&nbsp;82) geförderte Weiterbildung?</h2>
+            <p class="hinweis">Wichtig: Nur eine bereits nach §&nbsp;82 geförderte Weiterbildung zählt, frühere Bildungsgutscheine oder selbst gezahlte Kurse nicht.</p>
+            <div class="antworten">
+              <button class="antwort" type="button" data-feld="recent" data-wert="no"><strong>Nein</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="recent" data-wert="yes"><strong>Ja</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+              <button class="antwort" type="button" data-feld="recent" data-wert="unknown"><strong>Weiß ich nicht</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
+            </div>
+          </section>
+          <section class="ergebnis" data-ergebnis hidden aria-live="polite">
+            <div data-block="qcg" hidden>
+              <p class="vorzeile">Ihre Orientierung · §&nbsp;82 SGB III · Qualifizierungschancengesetz</p>
+              <p data-hinweis="employee" hidden>Als beschäftigte Person läuft die QCG-Förderung über Ihren Arbeitgeber, er stellt den Antrag. Die folgenden Werte zeigen das Potenzial, das Sie ihm vorschlagen können.</p>
+              <div class="werte"><p class="wert"><strong>bis <strong data-aus="kurs">–</strong>&nbsp;%</strong><span>der Kurskosten</span></p><p class="wert"><strong>bis <strong data-aus="lohn">–</strong>&nbsp;%</strong><span>Zuschuss zum Arbeitsentgelt</span></p></div>
+              <p class="merk" data-hinweis="recent" hidden>Wichtig: Wer in den letzten 2 Jahren bereits über §&nbsp;82 gefördert wurde, ist so lange gesperrt. Für diese Personen entfällt die QCG-Förderung, andere Mitarbeitende können trotzdem förderbar sein.</p>
+              <p class="merk" data-hinweis="age" hidden>Sonderregel für Mitarbeitende ab 45 Jahren oder mit Schwerbehinderung: bis zu 100 % der Kurskosten.</p>
+              <p class="merk" data-hinweis="bvYes" hidden>+5 Prozentpunkte dank Betriebsvereinbarung / Tarifvertrag zur Weiterbildung.</p>
+              <p class="merk" data-hinweis="bvHint" hidden>Mit einer Betriebsvereinbarung oder einem Tarifvertrag zur Weiterbildung wären 5 Prozentpunkte mehr möglich.</p>
+              <p class="merk">Voraussetzung: Der Berufsabschluss muss bei Maßnahmebeginn in der Regel mindestens 2 Jahre zurückliegen (§&nbsp;82 Abs. 1 Nr. 2 SGB III). Einzelfall-Ausnahmen sind möglich.</p>
+              <div class="rechner">
+                <label for="fc-cost">Ihre Kurskosten (optional)</label>
+                <span class="eingabe"><input type="number" id="fc-cost" min="0" step="50" inputmode="numeric" placeholder="z. B. 4000" data-kosten><span>€</span></span>
+                <p data-kosten-aus hidden>Davon ca. <strong data-aus="costFunded">–</strong> € Förderung, Ihr Eigenanteil ca. <strong data-aus="costOwn">–</strong> €.</p>
+              </div>
+              <div class="rechner">
+                <label for="fc-wage">Beispiel: Bruttolohn pro Monat</label>
+                <span class="eingabe"><input type="number" id="fc-wage" min="0" step="100" inputmode="numeric" value="3500" data-lohn><span>€</span></span>
+                <p>Zuschuss zum Lohn während der Weiterbildung: bis ca. <strong data-aus="wageSub">–</strong> € pro Monat.</p>
+              <p class="merk"><strong>Wichtig seit 1. Januar 2026:</strong> Den Lohnzuschuss gibt es nur, wenn durch die Weiterbildung tatsächlich <strong>Arbeitszeit ausfällt</strong> und der Arbeitgeber für diese Zeit weiter Entgelt zahlt. Reine Selbstlernphasen oder Schulungen außerhalb der Arbeitszeit begründen <strong>keinen</strong> Zuschuss. Für die Kurskosten gilt diese Einschränkung nicht.</p>
+              </div>
+              <div class="zusatz" data-hinweis="struct" hidden>
+                <h3>Zusätzlich denkbar: Qualifizierungsgeld (§&nbsp;82a SGB III)</h3>
+              <p>Wenn der Strukturwandel mehr als 20 % der Belegschaft betrifft (bei unter 250 Beschäftigten mehr als 10 %) und eine Betriebsvereinbarung oder ein Tarifvertrag dazu besteht, kann für den Lohn während der Weiterbildung <strong>Qualifizierungsgeld</strong> gezahlt werden: 60 % (mit Kind im Haushalt 67 %) des Netto-Entgeltausfalls. Die Kurskosten trägt dann der Arbeitgeber selbst, eine Kombination mit §&nbsp;82 für dieselbe Maßnahme ist ausgeschlossen.</p>
+              </div>
+              <details class="klappe">
+                <summary>Wie kommt dieses Ergebnis zustande? <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#plus"/></svg></span></summary>
+                <div>
+              <p>Grundlage ist <strong>§&nbsp;82 SGB III</strong>. Der geförderte Anteil hängt von der Unternehmensgröße ab: unter 50 Beschäftigte → bis 100 % der Kurskosten und bis 75 % Lohnzuschuss; 50–499 → 50 % / 50 %; ab 500 → 25 % / 25 %. Eine Betriebsvereinbarung oder ein Tarifvertrag zur Weiterbildung erhöht beide Werte um 5 Prozentpunkte. Für Beschäftigte ab 45 Jahren oder mit Schwerbehinderung sind in Betrieben unter 500 bis zu 100 % der Kurskosten möglich.</p>
+              <p><strong>Voraussetzungen:</strong> Förderbar sind nur sozialversicherungspflichtig Beschäftigte (reine Minijobs und Werkstudierende ohne volle SV-Pflicht zählen nicht; Geschäftsführende nur, wenn sie SV-pflichtig angestellt sind). Weiter gilt: zugelassene AZAV-Maßnahme (CITECH AI ist zugelassener Träger, geprüft von der TÜV NORD CERT GmbH), mehr als 120 Stunden, der Berufsabschluss liegt in der Regel mindestens 2 Jahre zurück und in den letzten 2 Jahren wurde keine nach §&nbsp;82 geförderte Weiterbildung absolviert. Der Antrag wird vom Arbeitgeber beim Arbeitgeber-Service der Agentur für Arbeit gestellt, in der Regel <strong>mindestens 6 Wochen vor Kursbeginn</strong>. Der Arbeitsentgeltzuschuss setzt außerdem voraus, dass durch die Weiterbildung Arbeitszeit ausfällt und weiter Entgelt gezahlt wird (Fachliche Weisungen ab 01.01.2026).</p>
+                </div>
+              </details>
+            </div>
+            <div data-block="bg" hidden>
+              <p class="vorzeile">Ihre Orientierung · §&nbsp;81 SGB III · Bildungsgutschein</p>
+              <div class="werte"><p class="wert"><strong>bis <strong>100</strong>&nbsp;%</strong><span>der Kurskosten</span></p><p class="wert"><strong>+ Nebenkosten</strong><span>Fahrt, ggf. Kinderbetreuung</span></p></div>
+              <p class="merk">Bei einer abschlussorientierten (zu einem Berufsabschluss führenden) Weiterbildung zusätzlich möglich: Weiterbildungsgeld 150 € / Monat sowie Prämien von 1.000 € (Zwischenprüfung) und 1.500 € (Abschlussprüfung).</p>
+              <details class="klappe">
+                <summary>Wie läuft das ab? <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#plus"/></svg></span></summary>
+                <div>
+              <p>Für Arbeitslose, Arbeitsuchende oder von Arbeitslosigkeit bedrohte Beschäftigte übernimmt die Agentur für Arbeit die Kosten einer zugelassenen AZAV-Weiterbildung, in der Regel zu 100 %, per <strong>Bildungsgutschein</strong>, dazu Fahrtkosten und ggf. Kinderbetreuungskosten. Während des Bezugs von Arbeitslosengeld läuft dieses weiter.</p>
+              <p><strong>Wichtig:</strong> Voraussetzung ist ein vorheriges Beratungsgespräch bei Ihrer Agentur für Arbeit bzw. Ihrem Jobcenter, das den Bildungsgutschein ausstellt. Die Entscheidung trifft die Agentur.</p>
+                </div>
+              </details>
+              <p class="merk">Hinweis: Ob die Weiterbildung zu Ihrer Lage passt, klären Sie im Erstgespräch.</p>
+            </div>
+            <div data-block="qcgout" hidden>
+              <p class="vorzeile">Hinweis · §&nbsp;82 SGB III · Qualifizierungschancengesetz</p>
+              <p>Das Qualifizierungschancengesetz fördert ausschließlich <strong>sozialversicherungspflichtig Beschäftigte</strong>. Reine Minijobs ohne Sozialversicherungspflicht, werkstudentische Beschäftigungen sowie selbstständige Tätigkeiten bzw. eine beherrschende Gesellschafter-Geschäftsführung fallen leider nicht darunter.</p>
+              <p class="merk">Das heißt nicht, dass es keinen Weg gibt: Sonderfälle (z. B. aufstockende, SV-pflichtige Minijobs) und die Teilnahme als Selbstzahler lassen sich im Erstgespräch klären.</p>
+            </div>
+            <p class="angabe"><strong>Orientierung, keine Zusage.</strong> Die Förderung ist eine Ermessensleistung, die Agentur für Arbeit entscheidet immer im Einzelfall. Dieses Ergebnis ersetzt keine individuelle Förderberatung.</p>
+            <div class="check-aktionen">
+              <a class="knopf" href="erstgespraech.html">Förderung besprechen <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+            </div>
+            <p class="angabe">Rechtsgrundlagen: <a href="https://www.gesetze-im-internet.de/sgb_3/__82.html" rel="noopener">§&nbsp;82</a>, <a href="https://www.gesetze-im-internet.de/sgb_3/__81.html" rel="noopener">§&nbsp;81</a> und <a href="https://www.gesetze-im-internet.de/sgb_3/__82a.html" rel="noopener">§&nbsp;82a SGB III</a> (Stand 2026).</p>
+          </section>
+          <div class="check-leiste" data-leiste hidden>
+            <button type="button" data-zurueck><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-links"/></svg></span> Zurück</button>
+            <button type="button" data-neu>Neu starten</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Lesetext unter dem Check: die drei Förderwege in Kürze (Quelle: Online-Website), ausführlich auf der Seite Förderung. -->
+    <section class="block lese">
+      <div class="lese-reihe" id="wege">
+        <h2>Die drei Förderwege</h2>
+        <div class="lese-text">
+          <p>Der Check führt von allein zum passenden Weg. Was hinter jedem steht, in Kürze:</p>
+          <h3>Qualifizierungs&shy;chancen&shy;gesetz</h3>
+          <p>Für sozialversicherungspflichtig Beschäftigte (§&nbsp;82 SGB&nbsp;III). Den Antrag stellt der Arbeitgeber. Bezuschusst werden können die Kurskosten und der Lohn während der Weiterbildung.</p>
+          <h3>Bildungsgutschein</h3>
+          <p>Für Arbeitsuchende, Arbeitslose und Beschäftigte, deren Arbeitsplatz bedroht ist (§&nbsp;81 SGB&nbsp;III). Die Agentur für Arbeit oder das Jobcenter stellt ihn nach einem Beratungsgespräch aus.</p>
+          <h3>Qualifizierungsgeld</h3>
+          <p>Für Betriebe, in denen sich die Arbeit eines größeren Teils der Belegschaft grundlegend ändert (§&nbsp;82a SGB&nbsp;III). Es ersetzt einen Teil des Lohns, die Kurskosten trägt der Arbeitgeber.</p>
+          <a class="weiter" href="foerderung.html">Alle Förderwege im Einzelnen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abschluss (ruhiges Video, Regel 0b), derselbe Baustein wie auf der Seite Schulungen: Frage und Knopf in der Aussparung unten in der Mitte.
+         Nach der Förderung kommt die Wahl der Schulung. Titel und Knopf von mir, von ihr noch nicht gesehen. PLATZHALTER: Video aus der Startseite. -->
+    <section class="block schirm"><div class="ansicht ganz abschluss">
+      <div class="form">
+        <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="ecke unten-mitte">
+          <h2><span class="zeile">Welche Schulung</span> <span class="zeile">soll es werden?</span></h2>
+          <a class="knopf" href="schulungen.html">Schulung auswählen <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+        </div>
+        <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
+      </div>
+    </div></section>
+
+  </div>
+</main>
+
+<!-- Seitenfuß (zweite Fassung, von ihr bestätigt am 07.12.2026: "ja passt"; Aufbau nach dem einzigen Seitenfuß unter den Bildern im Ordner Regeln).
+     Steht gleich auf allen Seiten außer Erstgespräch. NUR HIER ÄNDERN, dann übertragen mit: python -I werkzeuge/fuss_abgleichen.py. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
+     Am Handy sind die sechs Bereiche zugeklappt und lassen sich einzeln aufklappen (js/fuss.js, von ihr als Beispielbild bestätigt am 08.12.2026); jede Seite mit Seitenfuß lädt dieses Skript.
+     Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten und die Firma in der unteren Zeile.
+     Keine Anschrift und kein Link "Kontakt" mehr (ihre Entscheidung vom 07.12.2026, "ja, bau es so"): Die Anschrift steht im Impressum, das in der unteren Zeile verlinkt ist;
+     die Spalte Kontakt nennt nur Telefon und E-Mail. Angaben stehen im Seitenfuß nur einmal.
+     Kein Feld für den Newsletter im Seitenfuß: Er stand hier als helle Karte rechts, als Zeile unter den Spalten und als Feld gleich neben dem Hauptknopf;
+     alle drei Fassungen hat sie abgelehnt (Regeln 0e.6 und 0e.7 in REGELN-VOR-DEM-BAUEN.md). Neben dem Hauptknopf steht kein zweites Bedienelement.
+     Seit 08.12.2026 hat der Newsletter einen eigenen Bereich auf der Startseite (#newsletter); in der Spalte CITECH AI führt der Link "Newsletter" dorthin.
+     Seit 18.12.2026 (autarker Durchlauf) mit echten Zielen: alle Seiten, Telefon und E-Mail wie auf der Online-Website. Neu in der Spalte Kontakt: "Kontakt und Anfahrt"
+     (die Adresse /pages/kontakt bleibt bestehen, Projekt/UMZUGSLISTE.md). "Cookie-Einstellungen" ist entfallen: Die Seite setzt keine Cookies (js/besuche.js), es gäbe nichts einzustellen.
+     Der Satz über dem Knopf ist seit 18.12.2026 echt (von mir, von ihr noch nicht gesehen). Platzhalter bleibt der Link "English" (die englische Fassung ist nicht entschieden). -->
+<footer class="seitenfuss">
+  <div class="block fuss-block">
+    <div class="fuss-kopf">
+      <h2><span class="zeile">Zuerst geht es um</span> <span class="zeile">Ihren Betrieb</span></h2>
+      <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+    </div>
+    <!-- data-menue: Dieser Link steht am Handy auch im Menü als Feld (js/leiste.js); die Zahl ist die Reihenfolge dort, data-kurz das kurze Wort. -->
+    <div class="fuss-spalten">
+      <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="termine.html">Termine</a></li></ul></nav>
+      <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="foerderung.html">Förderwege</a></li><li><a href="foerder-check.html" aria-current="page">Förder-Check</a></li><li><a href="https://www.citech-ai.de/assets/certificates/citech-azav-zertifikat.pdf">AZAV-Zertifikat</a></li></ul></nav>
+      <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="beratung.html">EU AI Act</a></li><li><a href="ai-act-check.html">AI-Act-Check</a></li><li><a href="kompetenz-check.html">KI-Kompetenz-Check</a></li></ul></nav>
+      <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="tools.html#wissenssystem">Offline-Wissenssystem</a></li><li><a href="tools.html#box">CITECH-Box</a></li><li><a href="tools.html#weitere">Weitere Lösungen</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="team.html" data-menue="1">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="newsletter.html" data-menue="3">Newsletter</a></li><li><a href="https://share.google/rgRlICl3kwmvbGMLa" rel="noopener" data-menue="4" data-kurz="Bewertungen">Google-Bewertungen</a></li></ul></nav>
+      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="tel:+4920189096817">0201 89096817</a></li><li><a href="#">E-Mail-Adresse (in der Vorschau ausgeblendet)</a></li><li><a href="kontakt.html" data-menue="2" data-kurz="Kontakt">Kontakt und Anfahrt</a></li></ul></nav>
+    </div>
+    <p class="fuss-marke" aria-hidden="true">citechAI</p>
+    <div class="fuss-zeile">
+      <span>© 2026 CITECH AI GmbH</span>
+      <nav class="fuss-recht" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="ki-transparenz.html">KI-Transparenz</a></nav>
+      <nav class="fuss-sprache" aria-label="Sprache"><a href="#" aria-current="true">Deutsch</a><a href="#" lang="en" hreflang="en">English</a></nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

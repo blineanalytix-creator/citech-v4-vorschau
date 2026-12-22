@@ -14,7 +14,7 @@
    ?ohnewarm           Leiste: Vorbereiten der offenen Formen abschalten                        leiste.js
    ?ohne=id1,id2       blendet einzelne Ebenen ganz aus (Ursachen von Hängern eingrenzen)       hier
    ?tab=Text           stellt Text vor den Titel im Tab (Fassungen nebeneinander zeigen)        hier
-   ?titel=Zeile|Zeile  ersetzt die Zeilen des Titels im ersten Bildschirm (Texte ausprobieren)  hier
+   ?titel=Zeile|Zeile|Zeile  ersetzt die (bis zu drei) Zeilen des Titels im ersten Bildschirm    hier
    ?unterzeile=Text    ersetzt den Text unter dem Titel                                         hier
    ?selbsttest=1       die Seite scrollt sich in 16 s selbst durch und meldet die Bildzeiten    hier
      &warten=2500      ... so viele Millisekunden nach dem Start des Videos (sonst 2500)

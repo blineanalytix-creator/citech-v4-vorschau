@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KI-Anwender, Modul 1 der KI-Weiterbildung, CITECH AI (Entwurf)</title>
-<meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.">
+<title>KI-Anwender: KI im Arbeitsalltag sicher anwenden | CITECH AI</title>
+<meta name="description" content="Modul KI-Anwender der KI-Weiterbildung: KI im Arbeitsalltag sicher und gezielt anwenden. 121 Unterrichtseinheiten in 13 Tagen, nach AZAV zugelassen und förderfähig.">
+<!-- KOPFDATEN:ANFANG (erzeugt von werkzeuge/kopfdaten_abgleichen.py aus Titel, Beschreibung und werkzeuge/adressen.py; nicht von Hand ändern) -->
+<link rel="canonical" href="https://www.citech-ai.de/pages/ki-anwender">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CITECH AI">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="KI-Anwender: KI im Arbeitsalltag sicher anwenden | CITECH AI">
+<meta property="og:description" content="Modul KI-Anwender der KI-Weiterbildung: KI im Arbeitsalltag sicher und gezielt anwenden. 121 Unterrichtseinheiten in 13 Tagen, nach AZAV zugelassen und förderfähig.">
+<meta property="og:url" content="https://www.citech-ai.de/pages/ki-anwender">
+<meta property="og:image" content="https://www.citech-ai.de/assets/teilen.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<!-- KOPFDATEN:ENDE -->
 <!--
   CITECH AI, Seite eines Moduls (Modul 1, KI-Anwender). Seit 06.12.2026 abends im Stil von Fassung A gebaut (ihr Favorit; Regel 0c in Projekt/REGELN-VOR-DEM-BAUEN.md):
   Jeder Bildschirm ist EINE Komposition aus einem großen Foto mit Aussparungen, dem Titel in der Aussparung, schmalen Zeilen und einer Karte in der umgekehrten Farbe.
@@ -21,38 +32,74 @@
   Echt sind nur: Nummer, Name und Kurztitel des Moduls und die Dauer (stehen so auf der Seite Schulungen, bestätigt am 06.12.2026). Seit 10.12.2026 sind auch die Texte im ersten Bildschirm echt (Zeile, Satz, Knopf, "Lehrplan ansehen"; von ihr gewählt, Projekt/HOOKS-STARTSEITE.md).
   Alles Übrige ist Lorem ipsum; die Titel sind Arbeitstitel, die sagen, was dort hinkommt; "00.00.0000" steht für einen Termin. Bilder und Video sind Platzhalter.
 -->
-<link rel="stylesheet" href="css/grund.css?v=162">
-<link rel="stylesheet" href="css/leiste.css?v=162">
-<link rel="stylesheet" href="css/bausteine.css?v=162">
+<link rel="stylesheet" href="css/grund.css?v=163">
+<link rel="stylesheet" href="css/leiste.css?v=163">
+<link rel="stylesheet" href="css/bausteine.css?v=163">
+<link rel="stylesheet" href="css/lesetext.css?v=163">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=162" defer blocking="render"></script>
-<script src="js/leiste.js?v=162" defer blocking="render"></script>
-<script src="js/fuss.js?v=162" defer></script>
-<script src="js/bausteine.js?v=162" defer></script>
-<script src="js/besuche.js?v=162" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=163" defer blocking="render"></script>
+<script src="js/leiste.js?v=163" defer blocking="render"></script>
+<script src="js/fuss.js?v=163" defer></script>
+<script src="js/bausteine.js?v=163" defer></script>
+<script src="js/besuche.js?v=163" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<!-- SUCHDATEN:ANFANG Daten für Suchmaschinen (JSON-LD, seit 18.12.2026). Dieselben Angaben wie sichtbar auf der Seite: Ändert sich dort Preis, Umfang, Termin oder Anschrift, hier mitändern. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "KI-Anwender",
+ "description": "KI im Arbeitsalltag sicher und gezielt anwenden. 121 Unterrichtseinheiten.",
+ "url": "https://www.citech-ai.de/pages/ki-anwender",
+ "provider": {
+  "@type": "Organization",
+  "name": "CITECH AI GmbH",
+  "url": "https://www.citech-ai.de"
+ },
+ "inLanguage": "de",
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": [
+   "onsite",
+   "online"
+  ],
+  "duration": "P13D"
+ },
+ "offers": {
+  "@type": "Offer",
+  "price": "2755",
+  "priceCurrency": "EUR",
+  "category": "Weiterbildung"
+ }
+}
+</script>
+<!-- SUCHDATEN:ENDE -->
 </head>
 <body>
 
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
 <svg class="symbole" aria-hidden="true">
   <defs>
-    <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
+    <!-- auf allen Seiten derselbe Block: werkzeuge/kopf_abgleichen.py sammelt die Symbole aller Seiten -->
+    <path id="abspielen" d="M5.6 3.8l6.4 4.2-6.4 4.2z"/>
+    <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
+    <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+    <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
+    <path id="pause" d="M5.6 4v8M10.4 4v8"/>
+    <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
     <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
     <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
-    <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
-    <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
-    <!-- Zeichen der Bereiche in der Leiste unten am Handy (data-zeichen an den Wörtern der Leiste und an der Aktion) -->
-    <path id="zeichen-schulungen" d="M1.7 6.3 8 3.3l6.3 3L8 9.3zM4.3 7.7v2.8c0 .9 1.7 1.7 3.7 1.7s3.7-.8 3.7-1.7V7.7M14.3 6.3v3.4"/>
-    <path id="zeichen-foerderung" d="M8 2.3a5.7 5.7 0 1 0 0 11.4a5.7 5.7 0 0 0 0-11.4M10.1 5.9a2.7 2.7 0 1 0 0 4.2M5.1 7.3h3.5M5.1 8.8h2.9"/>
+    <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
+    <path id="pfeil-unten" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="plus" d="M8 3.5v9M3.5 8h9"/>
+    <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
+    <path id="spitze-runter" d="M4 6l4 4 4-4"/>
+    <path id="stern" d="M8 1.4l1.95 4.2 4.6.5-3.45 3.1 1 4.5L8 11.4l-4.1 2.3 1-4.5-3.45-3.1 4.6-.5z"/>
     <path id="zeichen-beratung" d="M2.7 3.7h10.6v7H7.2L4 13.2v-2.5H2.7zM5.3 6.4h5.4M5.3 8.3h3.3"/>
     <path id="zeichen-erstgespraech" d="M3 4.5h10v8.5H3zM3 7.2h10M5.7 3v2.6M10.3 3v2.6"/>
-    <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
-    <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
-    <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
-    <path id="pause" d="M5.6 4v8M10.4 4v8"/>
-    <path id="abspielen" d="M5.6 3.8l6.4 4.2-6.4 4.2z"/>
-    <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
+    <path id="zeichen-foerderung" d="M8 2.3a5.7 5.7 0 1 0 0 11.4a5.7 5.7 0 0 0 0-11.4M10.1 5.9a2.7 2.7 0 1 0 0 4.2M5.1 7.3h3.5M5.1 8.8h2.9"/>
+    <path id="zeichen-schulungen" d="M1.7 6.3 8 3.3l6.3 3L8 9.3zM4.3 7.7v2.8c0 .9 1.7 1.7 3.7 1.7s3.7-.8 3.7-1.7V7.7M14.3 6.3v3.4"/>
   </defs>
 </svg>
 
@@ -72,41 +119,41 @@
         <a href="schulungen.html" aria-current="true" aria-expanded="false" aria-controls="flaeche1" data-zeichen="zeichen-schulungen">Schulungen</a>
         <div class="flaeche" id="flaeche1" inert>
           <ul>
-            <li><a href="#"><strong>Lorem ipsum</strong><span>Dolor sit amet consectetur elit.</span></a></li>
-            <li><a href="#"><strong>Sed do eiusmod</strong><span>Tempor incididunt ut labore.</span></a></li>
-            <li><a href="#"><strong>Ut enim ad minim</strong><span>Quis nostrud exercitation ullamco.</span></a></li>
+            <li><a href="modul-ki-anwender.html"><strong>KI-Anwender</strong><span>Für alle, die KI täglich nutzen.</span></a></li>
+            <li><a href="modul-ki-spezialist.html"><strong>KI-Spezialist</strong><span>Lösungen bauen, die im Haus bleiben.</span></a></li>
+            <li><a href="modul-ki-projektleiter.html"><strong>KI-Projektleiter</strong><span>KI mit klaren Regeln einführen.</span></a></li>
+            <li><a href="modul-ki-manager.html"><strong>KI-Manager</strong><span>Alle drei Module als ein Lehrgang.</span></a></li>
           </ul>
-          <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
+          <a class="vorschau" href="schulungen.html" aria-label="Alle Module ansehen"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
         </div>
 
-        <a href="#" aria-expanded="false" aria-controls="flaeche2" data-zeichen="zeichen-foerderung">Förderung</a>
+        <a href="foerderung.html" aria-expanded="false" aria-controls="flaeche2" data-zeichen="zeichen-foerderung">Förderung</a>
         <div class="flaeche" id="flaeche2" inert>
           <ul>
-            <li><a href="#"><strong>Duis aute irure</strong><span>Dolor in reprehenderit voluptate.</span></a></li>
-            <li><a href="#"><strong>Excepteur sint</strong><span>Occaecat cupidatat non proident.</span></a></li>
+            <li><a href="foerderung.html"><strong>Förderwege</strong><span>Für Beschäftigte und Arbeitsuchende.</span></a></li>
+            <li><a href="foerder-check.html"><strong>Förder-Check</strong><span>Wie viel Förderung ist für Sie drin?</span></a></li>
           </ul>
-          <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
+          <a class="vorschau" href="foerder-check.html" aria-label="Zum Förder-Check"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
         </div>
 
-        <a href="#" aria-expanded="false" aria-controls="flaeche3" data-zeichen="zeichen-beratung">Beratung</a>
+        <a href="beratung.html" aria-expanded="false" aria-controls="flaeche3" data-zeichen="zeichen-beratung">Beratung</a>
         <div class="flaeche" id="flaeche3" inert>
           <ul>
-            <li><a href="#"><strong>Nisi ut aliquip</strong><span>Ex ea commodo consequat duis.</span></a></li>
-            <li><a href="#"><strong>Velit esse cillum</strong><span>Dolore eu fugiat nulla pariatur.</span></a></li>
-            <li><a href="#"><strong>Sunt in culpa</strong><span>Qui officia deserunt mollit anim.</span></a></li>
+            <li><a href="beratung.html"><strong>EU&nbsp;AI&nbsp;Act</strong><span>Von der Einstufung bis zum Audit.</span></a></li>
+            <li><a href="ai-act-check.html"><strong>AI-Act-Check</strong><span>Welche Risikoklasse betrifft Ihre KI?</span></a></li>
+            <li><a href="kompetenz-check.html"><strong>KI-Kompetenz-Check</strong><span>Wo Ihr Team bei Artikel 4 steht.</span></a></li>
           </ul>
-          <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
+          <a class="vorschau" href="beratung.html" aria-label="Zur Beratung"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
         </div>
 
-        <a href="#" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
+        <a href="tools.html" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
         <div class="flaeche" id="flaeche4" inert>
           <ul>
-            <li><a href="#"><strong>Magna aliqua</strong><span>Ut enim ad minim veniam quis.</span></a></li>
-            <li><a href="#"><strong>Consectetur elit</strong><span>Sed do eiusmod tempor incididunt.</span></a></li>
-            <li><a href="#"><strong>Labore et dolore</strong><span>Lorem ipsum dolor sit amet.</span></a></li>
-            <li><a href="#"><strong>Nulla pariatur</strong><span>Excepteur sint occaecat cupidatat.</span></a></li>
+            <li><a href="tools.html#wissenssystem"><strong>Offline-Wissenssystem</strong><span>Antworten aus Ihren eigenen Dokumenten.</span></a></li>
+            <li><a href="tools.html#box"><strong>CITECH-Box</strong><span>Die Hardware dazu, fertig eingerichtet.</span></a></li>
+            <li><a href="tools.html#weitere"><strong>Weitere Lösungen</strong><span>Chatbots und der Anschluss an Ihre Systeme.</span></a></li>
           </ul>
-          <a class="vorschau" href="#" aria-label="Lorem ipsum"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
+          <a class="vorschau" href="tools.html" aria-label="Zu den KI-Lösungen"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
         </div>
       </nav>
 
@@ -184,6 +231,57 @@
       </ul>
     </div></section>
 
+    <!-- Lesetext (18.12.2026, autarker Durchlauf): die Angaben, die in den Bildschirmen keinen Platz haben und die es online schon gibt (Projekt/UMZUGSLISTE.md):
+         Umfang, Zeiten, Preis, der vollständige Schulungsplan und das Beispielzertifikat. Ruhig gebaut (css/lesetext.css): links die Überschrift, rechts der Text.
+         Quelle: Online-Website (Seite Schulungen samt Fenster "Schulungsplan", Seite Termine, AGB § 7). Preis und Termin bestätigt sie bei der Kontrolle.
+         Eingesetzt mit dem Arbeitswerkzeug module.py (siehe LIESMICH.md). -->
+    <section class="block lese" id="eckdaten">
+      <div class="lese-reihe">
+        <h2>Auf einen Blick</h2>
+        <div class="lese-text">
+          <p>Für alle, die KI in ihrer täglichen Arbeit nutzen, von der Verwaltung über Marketing und Vertrieb bis zum Qualitätswesen. Der Einstieg gelingt ohne Vorkenntnisse.</p>
+          <table>
+            <tbody>
+              <tr><th scope="row">Umfang</th><td>13 Werktage, 121 Unterrichtseinheiten</td></tr>
+              <tr><th scope="row">Zeiten</th><td>Montag bis Freitag, 08:00 bis 16:35 Uhr</td></tr>
+              <tr><th scope="row">Ort</th><td>Schulungszentrum in Essen oder online live</td></tr>
+              <tr><th scope="row">Nächster Start</th><td>06.01.2027, Ende am 22.01.2027</td></tr>
+              <tr><th scope="row">Abschluss</th><td>Prüfung in Theorie und Praxis, Zertifikat</td></tr>
+              <tr><th scope="row">Preis</th><td>2.755&nbsp;€</td></tr>
+              <tr><th scope="row">Förderung</th><td>über das Qualifizierungs&shy;chancen&shy;gesetz oder mit dem Bildungsgutschein, <a href="foerderung.html">so funktioniert sie</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lese-reihe" id="schulungsplan">
+        <h2>Der Schulungsplan</h2>
+        <div class="lese-text">
+          <p>13 Tage, jeder mit einem Vormittag (08:00 bis 12:30 Uhr) und einem Nachmittag (13:30 bis 16:35 Uhr). Jeder Tag beginnt mit einer Wiederholung.</p>
+          <details class="klappe">
+            <summary>Woche 1: Grundlagen &amp; Erste Praxis <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><use href="#plus"/></svg></span></summary>
+            <div><table class="plan"><thead><tr><th scope="col">Tag</th><th scope="col">Vormittag</th><th scope="col">Nachmittag</th></tr></thead><tbody><tr><th scope="row">Tag 1</th><td data-spalte="Vormittag">Einführung &amp; Kursziele / Geschichte und Entwicklung von KI</td><td data-spalte="Nachmittag">Grundlegende Begriffe (KI, NN, ML, DL) / Aktuelle Entwicklungen</td></tr><tr><th scope="row">Tag 2</th><td data-spalte="Vormittag">Technische Architektur von LLMs / Einführung Prompt Engineering</td><td data-spalte="Nachmittag">GPT in verschiedenen Stilen / KI-gestützte Informationsrecherche</td></tr><tr><th scope="row">Tag 3</th><td data-spalte="Vormittag">Dokumentenanalyse mit GPT (RAG-Simulation) / Evaluation von KI-Outputs</td><td data-spalte="Nachmittag">Faktencheck mit GPT / GPT für Textüberarbeitung</td></tr><tr><th scope="row">Tag 4</th><td data-spalte="Vormittag">Datenqualität &amp; Fehlerquellen / Bias &amp; Diskriminierung</td><td data-spalte="Nachmittag">Diskriminierende Beispiele erkennen / Bias-Vermeidung in Prompts</td></tr><tr><th scope="row">Tag 5</th><td data-spalte="Vormittag">Grundlagen neuronaler Netze / Grundlagen CNNs und Bilderkennung</td><td data-spalte="Nachmittag">Bildklassifizierungssysteme / Bild Fakes &amp; Deepfakes</td></tr></tbody></table></div>
+          </details>
+          <details class="klappe">
+            <summary>Woche 2: Vertiefung &amp; Anwendungen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><use href="#plus"/></svg></span></summary>
+            <div><table class="plan"><thead><tr><th scope="col">Tag</th><th scope="col">Vormittag</th><th scope="col">Nachmittag</th></tr></thead><tbody><tr><th scope="row">Tag 6</th><td data-spalte="Vormittag">Text-to-Speech Grundlagen / KI in Präsentationen</td><td data-spalte="Nachmittag">PowerPoint mit vertontem Text / Video &amp; Audio Deepfakes</td></tr><tr><th scope="row">Tag 7</th><td data-spalte="Vormittag">Übersicht über KI-Plattformen / Open-Source vs. Proprietär</td><td data-spalte="Nachmittag">Low-Code-Programmierung mit KI / API-Integration</td></tr><tr><th scope="row">Tag 8</th><td data-spalte="Vormittag">KI in Verwaltung, Buchhaltung / KI in Marketing und Vertrieb</td><td data-spalte="Nachmittag">Social-Media-Posts mit GPT / KI in Produktion und Logistik</td></tr><tr><th scope="row">Tag 9</th><td data-spalte="Vormittag">KI im Qualitätswesen / KI in der Weiterbildung</td><td data-spalte="Nachmittag">Quiz generieren mit GPT / KI in Forschung und Entwicklung</td></tr><tr><th scope="row">Tag 10</th><td data-spalte="Vormittag">KI-Governance und Compliance / Datenschutz und Urheberrecht</td><td data-spalte="Nachmittag">Checkliste Datenschutz bei KI / EU AI Act Überblick</td></tr></tbody></table></div>
+          </details>
+          <details class="klappe">
+            <summary>Woche 3: Projektarbeit &amp; Prüfung <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><use href="#plus"/></svg></span></summary>
+            <div><table class="plan"><thead><tr><th scope="col">Tag</th><th scope="col">Vormittag</th><th scope="col">Nachmittag</th></tr></thead><tbody><tr><th scope="row">Tag 11</th><td data-spalte="Vormittag">Transparenz und Erklärbarkeit von KI / Verantwortung und Haftung</td><td data-spalte="Nachmittag">Fallstudien-Diskussion / Kritische Evaluation von KI-Outputs</td></tr><tr><th scope="row">Tag 12</th><td data-spalte="Vormittag">Projektarbeit 1: KI für wirtschaftliche Abläufe</td><td data-spalte="Nachmittag">Projektarbeit 2: KI-Chatbot – Konzeption und Umsetzung</td></tr><tr><th scope="row">Tag 13</th><td data-spalte="Vormittag">KI-Chatbot (Fortsetzung) / Lernerfolgskontrolle: Theorie (MC)</td><td data-spalte="Nachmittag">Prüfung: Projektarbeit / KI-Anwendung zur Prozessautomatisierung</td></tr></tbody></table></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="lese-reihe" id="abschluss">
+        <h2>Prüfung und Zertifikat</h2>
+        <div class="lese-text">
+          <p>Wer mindestens 80&nbsp;% der Unterrichtszeit dabei war, erhält eine Teilnahmebescheinigung. Mit bestandener Prüfung erhalten Sie das Zertifikat KI-Anwender. Auf seiner zweiten Seite stehen die Inhalte des Kurses in Theorie und Praxis.</p>
+          <a class="weiter" href="https://www.citech-ai.de/assets/certificates/ki-anwender.pdf">Beispielzertifikat ansehen (PDF) <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Bildschirm 4, Termine und Abschluss: links das Foto mit dem Titel oben. Rechts der nächste Termin als großes Feld, darunter zwei weitere als kleine Felder
          (jedes führt ins Erstgespräch), unten rechts greift die Karte mit der Frage und dem Knopf ins Bild.
          "00.00.0000" ist ein Platzhalter, es stehen keine erfundenen Termine auf der Seite. "Nächster Start" ist eine Arbeitsfassung. -->
@@ -193,12 +291,12 @@
         <div class="ecke oben-links"><h2><span class="zeile">Die nächsten</span> <span class="zeile">Starttermine</span></h2></div>
       </div>
       <div class="zellen kopf">
-        <a class="zelle gross" href="erstgespraech.html?modul=ki-anwender&amp;start=00.00.0000"><span class="vorzeile">Nächster Start</span><strong class="wert">00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="zelle klein" href="erstgespraech.html?modul=ki-anwender&amp;start=00.00.0000"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
-        <a class="zelle klein" href="erstgespraech.html?modul=ki-anwender&amp;start=00.00.0000"><strong>00.00.0000</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle gross" href="erstgespraech.html?modul=ki-anwender&amp;start=06.01.2027"><span class="vorzeile">Nächster Start</span><strong class="wert">06.01.2027</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle klein" href="termine.html"><strong>Alle Termine</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
+        <a class="zelle klein" href="erstgespraech.html?modul=ki-anwender"><strong>Inhouse</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pfeil-schraeg"/></svg></span></a>
       </div>
       <div class="blickfang umgekehrt">
-        <strong>Lorem ipsum dolor sit amet?</strong>
+        <strong>Welcher Termin passt Ihnen?</strong>
         <a class="knopf" href="erstgespraech.html?modul=ki-anwender">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
       </div>
     </div></section>
@@ -208,32 +306,35 @@
 
 <!-- Seitenfuß (zweite Fassung, von ihr bestätigt am 07.12.2026: "ja passt"; Aufbau nach dem einzigen Seitenfuß unter den Bildern im Ordner Regeln).
      Steht gleich auf allen Seiten außer Erstgespräch. NUR HIER ÄNDERN, dann übertragen mit: python -I werkzeuge/fuss_abgleichen.py. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
+     Am Handy sind die sechs Bereiche zugeklappt und lassen sich einzeln aufklappen (js/fuss.js, von ihr als Beispielbild bestätigt am 08.12.2026); jede Seite mit Seitenfuß lädt dieses Skript.
      Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten und die Firma in der unteren Zeile.
      Keine Anschrift und kein Link "Kontakt" mehr (ihre Entscheidung vom 07.12.2026, "ja, bau es so"): Die Anschrift steht im Impressum, das in der unteren Zeile verlinkt ist;
      die Spalte Kontakt nennt nur Telefon und E-Mail. Angaben stehen im Seitenfuß nur einmal.
      Kein Feld für den Newsletter im Seitenfuß: Er stand hier als helle Karte rechts, als Zeile unter den Spalten und als Feld gleich neben dem Hauptknopf;
      alle drei Fassungen hat sie abgelehnt (Regeln 0e.6 und 0e.7 in REGELN-VOR-DEM-BAUEN.md). Neben dem Hauptknopf steht kein zweites Bedienelement.
      Seit 08.12.2026 hat der Newsletter einen eigenen Bereich auf der Startseite (#newsletter); in der Spalte CITECH AI führt der Link "Newsletter" dorthin.
-     Platzhalter: Texte, Telefon, E-Mail und alle Linkziele mit "#". -->
+     Seit 18.12.2026 (autarker Durchlauf) mit echten Zielen: alle Seiten, Telefon und E-Mail wie auf der Online-Website. Neu in der Spalte Kontakt: "Kontakt und Anfahrt"
+     (die Adresse /pages/kontakt bleibt bestehen, Projekt/UMZUGSLISTE.md). "Cookie-Einstellungen" ist entfallen: Die Seite setzt keine Cookies (js/besuche.js), es gäbe nichts einzustellen.
+     Der Satz über dem Knopf ist seit 18.12.2026 echt (von mir, von ihr noch nicht gesehen). Platzhalter bleibt der Link "English" (die englische Fassung ist nicht entschieden). -->
 <footer class="seitenfuss">
   <div class="block fuss-block">
     <div class="fuss-kopf">
-      <h2><span class="zeile">Lorem ipsum dolor</span> <span class="zeile">sit amet consectetur</span></h2>
-      <a class="knopf" href="erstgespraech.html?modul=ki-anwender">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+      <h2><span class="zeile">Zuerst geht es um</span> <span class="zeile">Ihren Betrieb</span></h2>
+      <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
     </div>
     <!-- data-menue: Dieser Link steht am Handy auch im Menü als Feld (js/leiste.js); die Zahl ist die Reihenfolge dort, data-kurz das kurze Wort. -->
     <div class="fuss-spalten">
-      <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html" aria-current="page">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="#">Termine</a></li></ul></nav>
-      <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="#">Förderwege</a></li><li><a href="#">Förder-Check</a></li><li><a href="#">AZAV-Zertifikat</a></li></ul></nav>
-      <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="#">EU AI Act</a></li><li><a href="#">AI-Act-Check</a></li><li><a href="#">KI-Kompetenz-Check</a></li></ul></nav>
-      <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="#">Offline-Wissenssystem</a></li><li><a href="#">CITECH-Box</a></li><li><a href="#">Weitere Lösungen</a></li></ul></nav>
-      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="#" data-menue="1">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="./#newsletter" data-menue="3">Newsletter</a></li><li><a href="#" data-menue="4" data-kurz="Bewertungen">Google-Bewertungen</a></li></ul></nav>
-      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="#" data-menue="2" data-kurz="Kontakt">Lorem ipsum dolor</a></li><li><a href="#">Lorem ipsum</a></li></ul></nav>
+      <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html" aria-current="page">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="termine.html">Termine</a></li></ul></nav>
+      <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="foerderung.html">Förderwege</a></li><li><a href="foerder-check.html">Förder-Check</a></li><li><a href="https://www.citech-ai.de/assets/certificates/citech-azav-zertifikat.pdf">AZAV-Zertifikat</a></li></ul></nav>
+      <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="beratung.html">EU AI Act</a></li><li><a href="ai-act-check.html">AI-Act-Check</a></li><li><a href="kompetenz-check.html">KI-Kompetenz-Check</a></li></ul></nav>
+      <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="tools.html#wissenssystem">Offline-Wissenssystem</a></li><li><a href="tools.html#box">CITECH-Box</a></li><li><a href="tools.html#weitere">Weitere Lösungen</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="team.html" data-menue="1">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="newsletter.html" data-menue="3">Newsletter</a></li><li><a href="https://share.google/rgRlICl3kwmvbGMLa" rel="noopener" data-menue="4" data-kurz="Bewertungen">Google-Bewertungen</a></li></ul></nav>
+      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="tel:+4920189096817">0201 89096817</a></li><li><a href="#">E-Mail-Adresse (in der Vorschau ausgeblendet)</a></li><li><a href="kontakt.html" data-menue="2" data-kurz="Kontakt">Kontakt und Anfahrt</a></li></ul></nav>
     </div>
     <p class="fuss-marke" aria-hidden="true">citechAI</p>
     <div class="fuss-zeile">
       <span>© 2026 CITECH AI GmbH</span>
-      <nav class="fuss-recht" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#">AGB</a><a href="#">KI-Transparenz</a><a href="#">Cookie-Einstellungen</a></nav>
+      <nav class="fuss-recht" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="ki-transparenz.html">KI-Transparenz</a></nav>
       <nav class="fuss-sprache" aria-label="Sprache"><a href="#" aria-current="true">Deutsch</a><a href="#" lang="en" hreflang="en">English</a></nav>
     </div>
   </div>

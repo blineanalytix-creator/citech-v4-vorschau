@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KI-Lösungen: Offline-RAG-Systeme und CITECH-Box | CITECH AI</title>
+<meta name="description" content="KI-Lösungen von CITECH AI: Offline-RAG-Systeme, die Fragen aus Ihren Dokumenten mit Quellenangabe beantworten, die CITECH-Box als fertige Hardware, Chatbots und Prozessautomatisierung. Betrieb im eigenen Netzwerk.">
+<!-- KOPFDATEN:ANFANG (erzeugt von werkzeuge/kopfdaten_abgleichen.py aus Titel, Beschreibung und werkzeuge/adressen.py; nicht von Hand ändern) -->
+<link rel="canonical" href="https://www.citech-ai.de/pages/tools">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CITECH AI">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="KI-Lösungen: Offline-RAG-Systeme und CITECH-Box | CITECH AI">
+<meta property="og:description" content="KI-Lösungen von CITECH AI: Offline-RAG-Systeme, die Fragen aus Ihren Dokumenten mit Quellenangabe beantworten, die CITECH-Box als fertige Hardware, Chatbots und Prozessautomatisierung. Betrieb im eigenen Netzwerk.">
+<meta property="og:url" content="https://www.citech-ai.de/pages/tools">
+<meta property="og:image" content="https://www.citech-ai.de/assets/teilen.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<!-- KOPFDATEN:ENDE -->
+<!--
+  CITECH AI, Seite KI-Lösungen (Adresse online: /pages/tools). Gebaut am 18.12.2026 im autarken Durchlauf (Projekt/FAHRPLAN.md), von ihr noch nicht gesehen.
+  Aufbau: erster Bildschirm wie Seite Förderung, darunter ruhiger Lesetext (css/lesetext.css) und der Bildschirm mit Frage und Knopf.
+  Sprungziele aus dem Menü: #wissenssystem, #box, #weitere.
+  Erhalten von der Online-Website (Projekt/UMZUGSLISTE.md): Offline-RAG, Ablauf, CITECH-Box, Anwendungsbereiche, weitere Leistungen, Technik.
+  Absolute Werbeaussagen der Online-Website stehen hier nicht mehr (Projekt/RECHT-KRITISCH.md Nr. 2). Beschrieben wird, was das System tut.
+-->
+<link rel="stylesheet" href="css/grund.css?v=163">
+<link rel="stylesheet" href="css/leiste.css?v=163">
+<link rel="stylesheet" href="css/bausteine.css?v=163">
+<link rel="stylesheet" href="css/lesetext.css?v=163">
+
+<!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
+<script src="js/modus.js?v=163" defer blocking="render"></script>
+<script src="js/leiste.js?v=163" defer blocking="render"></script>
+<script src="js/fuss.js?v=163" defer></script>
+<script src="js/bausteine.js?v=163" defer></script>
+<script src="js/besuche.js?v=163" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<!-- SUCHDATEN:ANFANG Daten für Suchmaschinen (JSON-LD, seit 18.12.2026). Dieselben Angaben wie sichtbar auf der Seite: Ändert sich dort Preis, Umfang, Termin oder Anschrift, hier mitändern. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "name": "KI-Lösungen im eigenen Netzwerk",
+ "description": "Wissenssysteme (RAG), die Fragen aus den eigenen Dokumenten eines Unternehmens beantworten und im eigenen Netzwerk laufen, dazu die CITECH-Box.",
+ "url": "https://www.citech-ai.de/pages/tools",
+ "provider": {
+  "@type": "Organization",
+  "name": "CITECH AI GmbH",
+  "url": "https://www.citech-ai.de"
+ },
+ "areaServed": "DE"
+}
+</script>
+<!-- SUCHDATEN:ENDE -->
+</head>
+<body>
+
+<!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
+<svg class="symbole" aria-hidden="true">
+  <defs>
+    <!-- auf allen Seiten derselbe Block: werkzeuge/kopf_abgleichen.py sammelt die Symbole aller Seiten -->
+    <path id="abspielen" d="M5.6 3.8l6.4 4.2-6.4 4.2z"/>
+    <path id="haken" d="M4.4 8.3l2.3 2.4 4.9-5.2"/>
+    <path id="kreuz" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+    <path id="menue-linien" d="M2.5 5.5h11M2.5 10.5h11"/>
+    <path id="mond" d="M13.2 9.7A5.7 5.7 0 1 1 6.3 2.8a4.5 4.5 0 0 0 6.9 6.9z"/>
+    <path id="pause" d="M5.6 4v8M10.4 4v8"/>
+    <path id="pfeil-links" d="M13 8H3M7 4L3 8l4 4"/>
+    <path id="pfeil-rechts" d="M3 8h10M9 4l4 4-4 4"/>
+    <path id="pfeil-runter" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="pfeil-schraeg" d="M4 12l8-8M6 4h6v6"/>
+    <path id="pfeil-unten" d="M8 3v10M4 9l4 4 4-4"/>
+    <path id="plus" d="M8 3.5v9M3.5 8h9"/>
+    <path id="sonne" d="M8 5.3a2.7 2.7 0 1 0 0 5.4a2.7 2.7 0 0 0 0-5.4M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
+    <path id="spitze-runter" d="M4 6l4 4 4-4"/>
+    <path id="stern" d="M8 1.4l1.95 4.2 4.6.5-3.45 3.1 1 4.5L8 11.4l-4.1 2.3 1-4.5-3.45-3.1 4.6-.5z"/>
+    <path id="zeichen-beratung" d="M2.7 3.7h10.6v7H7.2L4 13.2v-2.5H2.7zM5.3 6.4h5.4M5.3 8.3h3.3"/>
+    <path id="zeichen-erstgespraech" d="M3 4.5h10v8.5H3zM3 7.2h10M5.7 3v2.6M10.3 3v2.6"/>
+    <path id="zeichen-foerderung" d="M8 2.3a5.7 5.7 0 1 0 0 11.4a5.7 5.7 0 0 0 0-11.4M10.1 5.9a2.7 2.7 0 1 0 0 4.2M5.1 7.3h3.5M5.1 8.8h2.9"/>
+    <path id="zeichen-schulungen" d="M1.7 6.3 8 3.3l6.3 3L8 9.3zM4.3 7.7v2.8c0 .9 1.7 1.7 3.7 1.7s3.7-.8 3.7-1.7V7.7M14.3 6.3v3.4"/>
+  </defs>
+</svg>
+
+<!-- Kopf: Logo, Menü, Aktion. Auf allen Seiten gleich aufgebaut. Er steht vor dem Inhalt in einem eigenen Rahmen, so groß wie die erste Karte: Beim Scrollen bleibt die Leiste
+     darin oben stehen, der Bereich mit aria-current ist blau (css/leiste.css, "Die Leiste geht mit"). Der Schleier dunkelt die Seite ab, solange ein Bereich des Menüs offen ist. -->
+<div class="leisten-rahmen">
+  <div class="leisten-karte">
+    <div class="schleier" id="schleier"></div>
+    <header class="leiste mit-schalter">
+      <a class="logo" href="./"><img class="fuer-dunkel" src="assets/logo-quer.png" alt="CITECH AI, zur Startseite"><img class="fuer-hell" src="assets/logo-quer-hell.png" alt="CITECH AI, zur Startseite"></a>
+
+      <nav class="menue" id="menue" aria-label="Hauptnavigation">
+        <span class="schatten zu" aria-hidden="true"></span>
+        <span class="glas zu" aria-hidden="true"></span>
+        <span class="ton zu" aria-hidden="true"></span>
+
+        <a href="schulungen.html" aria-expanded="false" aria-controls="flaeche1" data-zeichen="zeichen-schulungen">Schulungen</a>
+        <div class="flaeche" id="flaeche1" inert>
+          <ul>
+            <li><a href="modul-ki-anwender.html"><strong>KI-Anwender</strong><span>Für alle, die KI täglich nutzen.</span></a></li>
+            <li><a href="modul-ki-spezialist.html"><strong>KI-Spezialist</strong><span>Lösungen bauen, die im Haus bleiben.</span></a></li>
+            <li><a href="modul-ki-projektleiter.html"><strong>KI-Projektleiter</strong><span>KI mit klaren Regeln einführen.</span></a></li>
+            <li><a href="modul-ki-manager.html"><strong>KI-Manager</strong><span>Alle drei Module als ein Lehrgang.</span></a></li>
+          </ul>
+          <a class="vorschau" href="schulungen.html" aria-label="Alle Module ansehen"><img src="assets/platzhalter-menue-1.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="foerderung.html" aria-expanded="false" aria-controls="flaeche2" data-zeichen="zeichen-foerderung">Förderung</a>
+        <div class="flaeche" id="flaeche2" inert>
+          <ul>
+            <li><a href="foerderung.html"><strong>Förderwege</strong><span>Für Beschäftigte und Arbeitsuchende.</span></a></li>
+            <li><a href="foerder-check.html"><strong>Förder-Check</strong><span>Wie viel Förderung ist für Sie drin?</span></a></li>
+          </ul>
+          <a class="vorschau" href="foerder-check.html" aria-label="Zum Förder-Check"><img src="assets/platzhalter-menue-2.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="beratung.html" aria-expanded="false" aria-controls="flaeche3" data-zeichen="zeichen-beratung">Beratung</a>
+        <div class="flaeche" id="flaeche3" inert>
+          <ul>
+            <li><a href="beratung.html"><strong>EU&nbsp;AI&nbsp;Act</strong><span>Von der Einstufung bis zum Audit.</span></a></li>
+            <li><a href="ai-act-check.html"><strong>AI-Act-Check</strong><span>Welche Risikoklasse betrifft Ihre KI?</span></a></li>
+            <li><a href="kompetenz-check.html"><strong>KI-Kompetenz-Check</strong><span>Wo Ihr Team bei Artikel 4 steht.</span></a></li>
+          </ul>
+          <a class="vorschau" href="beratung.html" aria-label="Zur Beratung"><img src="assets/platzhalter-menue-3.webp" alt="" decoding="async"></a>
+        </div>
+
+        <a href="tools.html" aria-current="page" aria-expanded="false" aria-controls="flaeche4">KI-Lösungen</a>
+        <div class="flaeche" id="flaeche4" inert>
+          <ul>
+            <li><a href="tools.html#wissenssystem"><strong>Offline-Wissenssystem</strong><span>Antworten aus Ihren eigenen Dokumenten.</span></a></li>
+            <li><a href="tools.html#box"><strong>CITECH-Box</strong><span>Die Hardware dazu, fertig eingerichtet.</span></a></li>
+            <li><a href="tools.html#weitere"><strong>Weitere Lösungen</strong><span>Chatbots und der Anschluss an Ihre Systeme.</span></a></li>
+          </ul>
+          <a class="vorschau" href="tools.html" aria-label="Zu den KI-Lösungen"><img src="assets/platzhalter-menue-4.webp" alt="" decoding="async"></a>
+        </div>
+      </nav>
+
+      <a class="aktion" href="erstgespraech.html" data-kurz="Erstgespräch" data-zeichen="zeichen-erstgespraech">Erstgespräch sichern <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+      <!-- Schalter für hell und dunkel (js/modus.js). Die zwei Beschriftungen stehen hier im HTML: Das Skript setzt die jeweils passende als Namen des Knopfs ein. -->
+      <button class="modus-knopf" type="button" data-modus-knopf data-zu-hell="Zur hellen Ansicht wechseln" data-zu-dunkel="Zur dunklen Ansicht wechseln" aria-label="Zur hellen Ansicht wechseln"><svg class="zu-hell" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#sonne"/></svg><svg class="zu-dunkel" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#mond"/></svg></button>
+      <!-- Knopf für das Menü am Handy (nur Hochformat). js/leiste.js setzt ihn dort in die Leiste am unteren Rand: Sie zeigt die Bereiche mit data-zeichen,
+           in der Mitte die Aktion mit ihrem kurzen Wort und ihrem Zeichen (data-kurz, data-zeichen), rechts diesen Knopf. Auch das Menü baut das Skript aus der Leiste; was dort unter den Bereichen steht, holt es aus dem Seitenfuß (Links mit data-menue, Sprache, Pflichtseiten).
+           Hier stehen nur die Wörter des Knopfs: "Menü", offen data-schliessen; dazu data-zurueck für das Menü. -->
+      <button class="menue-knopf" type="button" data-schliessen="Schließen" data-zurueck="Zurück"><svg class="zu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#menue-linien"/></svg><svg class="auf" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#kreuz"/></svg><span>Menü</span></button>
+    </header>
+  </div>
+</div>
+
+<main>
+  <div class="fest">
+    <div class="karte flach" id="karte">
+
+      <!-- Ebene hinter den Inhalten: bläulicher Schein oben -->
+      <div class="himmel"></div>
+
+      <!-- Bildschirm 1, Auftakt (Anordnung wie Modul 3, mit .satz für Titel aus zwei Zeilen): links Titel, Zeile, Satz und Knopf, rechts das Bild.
+           Titel, Zeile und Satz von mir (online: "Ihr Firmenwissen nutzbar machen: offline, sicher, auf Ihrer Infrastruktur"). PLATZHALTERBILD. -->
+      <section class="auftakt satz">
+        <div class="auftakt-text">
+          <p class="vorzeile">KI-Lösungen</p>
+          <h1><span class="zeile">Ihr Firmenwissen</span> <span class="zeile">antwortet auf Fragen</span></h1>
+          <p class="pitch">Ein Wissenssystem in Ihrem Netzwerk</p>
+          <p class="dazu">gebaut auf Ihren eigenen Dokumenten, mit der Quelle zu jeder Antwort.</p>
+          <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+        </div>
+        <div class="auftakt-bild"><img src="assets/platzhalter-raum-1.webp" alt="" decoding="async">
+          <div class="ecke unten-rechts"><a class="weiter lehr" href="#wissenssystem">So funktioniert es <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-runter"/></svg></span></a></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="folge">
+    <!-- Lesetext, Teil 1: Wissenssystem (RAG), Nutzen, CITECH-Box, Anwendungsbereiche. Inhalte von der Online-Website (UMZUGSLISTE.md: muss erhalten bleiben), Sätze von mir. Nicht übernommen (RECHT-KRITISCH.md Nr. 2): "100 % Offline", "Kein Byte verlässt Ihr Netzwerk", "DSGVO ohne Kompromisse", "Made in Germany". -->
+    <section class="block lese">
+      <div class="lese-reihe" id="wissenssystem">
+        <h2>Offline-Wissenssystem</h2>
+        <div class="lese-text">
+          <p>Mitarbeitende stellen eine Frage in Alltagssprache und bekommen eine Antwort mit Quellenangabe. Die Antwort kommt aus Ihren eigenen Unterlagen: PDFs, Word-Dateien, Wikis und Datenbanken.</p>
+          <p>Fachleute nennen das RAG (Retrieval-Augmented Generation): Ein Sprachmodell sucht zuerst in Ihren Dokumenten und formuliert daraus die Antwort. Das System läuft auf Ihrer Hardware in Ihrem Netzwerk (on-premise) und braucht dafür keine Verbindung ins Internet.</p>
+          <ol class="schritte">
+            <li><strong>Dokumente einlesen</strong>Ihre bestehenden Quellen werden erfasst und aufbereitet.</li>
+            <li><strong>Wissen ordnen</strong>Die Inhalte werden in Abschnitte geteilt und in einer Datenbank in Ihrem Netzwerk abgelegt.</li>
+            <li><strong>Fragen stellen</strong>So einfach wie eine Suche im Internet, nur in Ihren eigenen Unterlagen.</li>
+            <li><strong>Antwort mit Quelle</strong>Das System findet die passenden Stellen und formuliert daraus die Antwort. Die Quelle steht dabei und lässt sich nachlesen.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="lese-reihe" id="alltag">
+        <h2>Was sich im Alltag ändert</h2>
+        <div class="lese-text">
+          <h3>Daten bleiben im Haus</h3>
+          <p>Verträge, interne Unterlagen und personenbezogene Daten werden in Ihrem Netzwerk verarbeitet.</p>
+          <h3>Eine Frage genügt</h3>
+          <p>Bei der Einarbeitung, bei Fragen zu Vorschriften oder zu technischen Unterlagen kommt die Antwort in Sekunden.</p>
+          <h3>Offener Quellcode</h3>
+          <p>Das System baut auf Open-Source-Software. Sie erhalten den vollständigen Quellcode, ohne laufende Lizenzkosten.</p>
+          <h3>Wächst mit</h3>
+          <p>Vom ersten Versuch mit echten Daten bis zum Einsatz im ganzen Unternehmen. Neue Quellen und Abteilungen kommen später dazu.</p>
+        </div>
+      </div>
+
+      <div class="lese-reihe" id="box">
+        <h2>CITECH-Box</h2>
+        <div class="lese-text">
+          <p>Die Box bringt die Hardware für das Wissenssystem mit, fertig eingerichtet.</p>
+          <table class="plan paar">
+            <thead><tr><th scope="col">Thema</th><th scope="col">So ist es gelöst</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ausstattung</th><td data-spalte="So ist es gelöst">Grafikkarte und Speicher richten sich nach Ihrer Datenmenge und der Zahl der Nutzer.</td></tr>
+              <tr><th scope="row">Aufbau</th><td data-spalte="So ist es gelöst">Aufstellen, anschließen, starten. Das Wissenssystem ist vorinstalliert.</td></tr>
+              <tr><th scope="row">Betrieb</th><td data-spalte="So ist es gelöst">Die Box arbeitet eigenständig in Ihrem Netzwerk, Ihre Server bleiben, wie sie sind.</td></tr>
+              <tr><th scope="row">Ansprechpartner</th><td data-spalte="So ist es gelöst">Hardware, Software, Einrichtung, Schulung und Wartung kommen aus einer Hand.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lese-reihe" id="einsatz">
+        <h2>Wo es eingesetzt wird</h2>
+        <div class="lese-text">
+          <table class="plan paar">
+            <thead><tr><th scope="col">Bereich</th><th scope="col">Aufgabe</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Vorschriften und Audits</th><td data-spalte="Aufgabe">Vorschriften und Audit-Unterlagen durchsuchen, mit genauer Quellenangabe.</td></tr>
+              <tr><th scope="row">Bildung</th><td data-spalte="Aufgabe">Kursunterlagen und Lehrpläne an einer Stelle, eingebunden in die Lernplattform.</td></tr>
+              <tr><th scope="row">Produktion</th><td data-spalte="Aufgabe">Technische Dokumentation in Alltagssprache befragen.</td></tr>
+              <tr><th scope="row">Kundenservice</th><td data-spalte="Aufgabe">Antworten aus der Wissensdatenbank in Sekunden.</td></tr>
+              <tr><th scope="row">Vertragsmanagement</th><td data-spalte="Aufgabe">Archive durchsuchen, Klauseln vergleichen und Fristen überwachen.</td></tr>
+              <tr><th scope="row">Wissensmanagement</th><td data-spalte="Aufgabe">Firmen-Wiki, Prozessbeschreibungen und Richtlinien an einem Ort.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lesetext, Teil 2: weitere Lösungen, Vorgehen, Technik (online: "Über RAG hinaus", "In 4 Schritten zu Ihrer KI-Lösung", "Unser Stack & unsere Prinzipien"). -->
+    <section class="block lese">
+      <div class="lese-reihe" id="weitere">
+        <h2>Weitere Lösungen</h2>
+        <div class="lese-text">
+          <table class="plan paar">
+            <thead><tr><th scope="col">Lösung</th><th scope="col">Inhalt</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Chatbots</th><td data-spalte="Inhalt">Für Kundenservice und Personalfragen, auch mehrsprachig, angebunden an Ihre Wissensdatenbank.</td></tr>
+              <tr><th scope="row">Anbindung an Ihre Systeme</th><td data-spalte="Inhalt">ERP, CRM, Lernplattform oder SharePoint: Daten aus mehreren Systemen kommen zusammen.</td></tr>
+              <tr><th scope="row">Prozess&shy;automatisierung</th><td data-spalte="Inhalt">Dokumente verarbeiten, Texte aus Scans lesen (OCR), Daten auswerten und Bilder erkennen. Abläufe mit n8n und Make.</td></tr>
+              <tr><th scope="row">Individuelle Lösungen</th><td data-spalte="Inhalt">Vom Prototyp bis zum Betrieb, im eigenen Haus oder auf Servern in Deutschland.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lese-reihe" id="vorgehen">
+        <h2>In vier Schritten</h2>
+        <div class="lese-text">
+          <ol class="schritte">
+            <li><strong>Verstehen</strong>Welche Dokumente und Systeme gibt es, und was soll die KI können?</li>
+            <li><strong>Prüfen</strong>Ein Versuch mit Ihren echten Daten. Nach wenigen Tagen sehen Sie, was möglich ist, bevor Sie investieren.</li>
+            <li><strong>Aufbauen</strong>Entwicklung in Etappen auf Ihrer Infrastruktur, mit regelmäßiger Rückmeldung.</li>
+            <li><strong>Begleiten</strong>Start, Schulung der Teams und Betreuung danach. Ihr Team lernt, das System selbst zu betreuen.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="lese-reihe" id="technik">
+        <h2>Die Technik dahinter</h2>
+        <div class="lese-text">
+          <table class="plan paar">
+            <thead><tr><th scope="col">Baustein</th><th scope="col">Werkzeuge</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sprachmodelle</th><td data-spalte="Werkzeuge">Open-Source-Modelle wie Llama und Mistral</td></tr>
+              <tr><th scope="row">Betrieb der Modelle</th><td data-spalte="Werkzeuge">Ollama, LocalAI</td></tr>
+              <tr><th scope="row">Verarbeitung</th><td data-spalte="Werkzeuge">LangChain, LlamaIndex</td></tr>
+              <tr><th scope="row">Vektordatenbanken</th><td data-spalte="Werkzeuge">ChromaDB, Qdrant</td></tr>
+              <tr><th scope="row">Programmierung</th><td data-spalte="Werkzeuge">Python, FastAPI</td></tr>
+              <tr><th scope="row">Bereitstellung</th><td data-spalte="Werkzeuge">Docker, im eigenen Haus</td></tr>
+            </tbody>
+          </table>
+          <p>Open Source hat Vorrang: Der Quellcode ist einsehbar, und Sie bleiben unabhängig von einzelnen Anbietern.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abschluss (ruhiges Video, Regel 0b), derselbe Baustein wie auf der Seite Schulungen: Frage und Knopf in der Aussparung unten in der Mitte.
+         Die Frage steht so im Dialog der Seite Erstgespräch (Weg KI-Lösungen, Arbeitsfassung). Knopf von mir. PLATZHALTER: Video aus der Startseite. -->
+    <section class="block schirm"><div class="ansicht ganz abschluss">
+      <div class="form">
+        <video muted loop playsinline preload="none" poster="assets/platzhalter-film.webp" data-quelle="assets/platzhalter-film.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="ecke unten-mitte">
+          <h2><span class="zeile">Was soll KI</span> <span class="zeile">übernehmen?</span></h2>
+          <a class="knopf" href="erstgespraech.html">Aufgabe besprechen <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+        </div>
+        <button class="kreis video-halt" type="button" aria-pressed="false" aria-label="Video anhalten" data-halt="Video anhalten" data-weiter="Video abspielen"><span class="aus"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#pause"/></svg></span><span class="an"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#abspielen"/></svg></span></button>
+      </div>
+    </div></section>
+  </div>
+</main>
+
+<!-- Seitenfuß (zweite Fassung, von ihr bestätigt am 07.12.2026: "ja passt"; Aufbau nach dem einzigen Seitenfuß unter den Bildern im Ordner Regeln).
+     Steht gleich auf allen Seiten außer Erstgespräch. NUR HIER ÄNDERN, dann übertragen mit: python -I werkzeuge/fuss_abgleichen.py. Aufbau und Stile: css/bausteine.css, Abschnitt 8.
+     Am Handy sind die sechs Bereiche zugeklappt und lassen sich einzeln aufklappen (js/fuss.js, von ihr als Beispielbild bestätigt am 08.12.2026); jede Seite mit Seitenfuß lädt dieses Skript.
+     Echt sind die Namen der Seiten (aus der Leiste, der alten Website und den gebauten Seiten), die Pflichtseiten und die Firma in der unteren Zeile.
+     Keine Anschrift und kein Link "Kontakt" mehr (ihre Entscheidung vom 07.12.2026, "ja, bau es so"): Die Anschrift steht im Impressum, das in der unteren Zeile verlinkt ist;
+     die Spalte Kontakt nennt nur Telefon und E-Mail. Angaben stehen im Seitenfuß nur einmal.
+     Kein Feld für den Newsletter im Seitenfuß: Er stand hier als helle Karte rechts, als Zeile unter den Spalten und als Feld gleich neben dem Hauptknopf;
+     alle drei Fassungen hat sie abgelehnt (Regeln 0e.6 und 0e.7 in REGELN-VOR-DEM-BAUEN.md). Neben dem Hauptknopf steht kein zweites Bedienelement.
+     Seit 08.12.2026 hat der Newsletter einen eigenen Bereich auf der Startseite (#newsletter); in der Spalte CITECH AI führt der Link "Newsletter" dorthin.
+     Seit 18.12.2026 (autarker Durchlauf) mit echten Zielen: alle Seiten, Telefon und E-Mail wie auf der Online-Website. Neu in der Spalte Kontakt: "Kontakt und Anfahrt"
+     (die Adresse /pages/kontakt bleibt bestehen, Projekt/UMZUGSLISTE.md). "Cookie-Einstellungen" ist entfallen: Die Seite setzt keine Cookies (js/besuche.js), es gäbe nichts einzustellen.
+     Der Satz über dem Knopf ist seit 18.12.2026 echt (von mir, von ihr noch nicht gesehen). Platzhalter bleibt der Link "English" (die englische Fassung ist nicht entschieden). -->
+<footer class="seitenfuss">
+  <div class="block fuss-block">
+    <div class="fuss-kopf">
+      <h2><span class="zeile">Zuerst geht es um</span> <span class="zeile">Ihren Betrieb</span></h2>
+      <a class="knopf" href="erstgespraech.html">Erstgespräch sichern <span class="rund" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></a>
+    </div>
+    <!-- data-menue: Dieser Link steht am Handy auch im Menü als Feld (js/leiste.js); die Zahl ist die Reihenfolge dort, data-kurz das kurze Wort. -->
+    <div class="fuss-spalten">
+      <nav aria-label="Schulungen"><h3>Schulungen</h3><ul><li><a href="schulungen.html">Alle Module</a></li><li><a href="modul-ki-anwender.html">KI-Anwender</a></li><li><a href="modul-ki-spezialist.html">KI-Spezialist</a></li><li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></li><li><a href="modul-ki-manager.html">KI-Manager</a></li><li><a href="termine.html">Termine</a></li></ul></nav>
+      <nav aria-label="Förderung"><h3>Förderung</h3><ul><li><a href="foerderung.html">Förderwege</a></li><li><a href="foerder-check.html">Förder-Check</a></li><li><a href="https://www.citech-ai.de/assets/certificates/citech-azav-zertifikat.pdf">AZAV-Zertifikat</a></li></ul></nav>
+      <nav aria-label="Beratung"><h3>Beratung</h3><ul><li><a href="beratung.html">EU AI Act</a></li><li><a href="ai-act-check.html">AI-Act-Check</a></li><li><a href="kompetenz-check.html">KI-Kompetenz-Check</a></li></ul></nav>
+      <nav aria-label="KI-Lösungen"><h3>KI-Lösungen</h3><ul><li><a href="tools.html#wissenssystem">Offline-Wissenssystem</a></li><li><a href="tools.html#box">CITECH-Box</a></li><li><a href="tools.html#weitere">Weitere Lösungen</a></li></ul></nav>
+      <nav aria-label="CITECH AI"><h3>CITECH AI</h3><ul><li><a href="team.html" data-menue="1">Über uns</a></li><li><a href="erstgespraech.html">Erstgespräch</a></li><li><a href="newsletter.html" data-menue="3">Newsletter</a></li><li><a href="https://share.google/rgRlICl3kwmvbGMLa" rel="noopener" data-menue="4" data-kurz="Bewertungen">Google-Bewertungen</a></li></ul></nav>
+      <nav aria-label="Kontakt"><h3>Kontakt</h3><ul><li><a href="tel:+4920189096817">0201 89096817</a></li><li><a href="#">E-Mail-Adresse (in der Vorschau ausgeblendet)</a></li><li><a href="kontakt.html" data-menue="2" data-kurz="Kontakt">Kontakt und Anfahrt</a></li></ul></nav>
+    </div>
+    <p class="fuss-marke" aria-hidden="true">citechAI</p>
+    <div class="fuss-zeile">
+      <span>© 2026 CITECH AI GmbH</span>
+      <nav class="fuss-recht" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="ki-transparenz.html">KI-Transparenz</a></nav>
+      <nav class="fuss-sprache" aria-label="Sprache"><a href="#" aria-current="true">Deutsch</a><a href="#" lang="en" hreflang="en">English</a></nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

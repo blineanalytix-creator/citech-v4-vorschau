@@ -1,0 +1,102 @@
+/* CITECH AI · check.css
+   Die drei Checks (Förder-Check, AI-Act-Check, KI-Kompetenz-Check), gebaut am 18.12.2026 im autarken Durchlauf (Projekt/FAHRPLAN.md).
+   Vorbild ist der Dialog der Seite Erstgespräch (Regel 0a, "Keine klassischen Formulare"): eine Frage je Bild, Antworten zum Antippen.
+   Anders als dort steht der Dialog hier im Fluss der Seite: Das Ergebnis ist ein längerer Text und braucht Platz nach unten.
+   Aufbau der Karte wie auf den Rechtsseiten (css/rechtstext.css: .fest.nur-kopf, .rechtsblock): Sie beginnt gleich unter der Leiste, ohne ersten Bildschirm.
+   Am Rechner zwei Spalten: links Titel und Satz der Seite (bleibt beim Lesen stehen), rechts Frage oder Ergebnis. Am Handy eine Spalte.
+   Verhalten: js/check.js. Alle Texte stehen im HTML. Schriftgrößen am Rechner fest (Regel 0e).
+   Reihenfolge in der Seite: grund.css, leiste.css, bausteine.css, rechtstext.css, lesetext.css, check.css.
+
+     .check-rahmen   die zwei Spalten in der Karte (.rechtsblock.pruefblock)
+     .check-kopf     links: Zeile, Titel der Seite (h1), Satz, kleine Angabe
+     .check          rechts: der Dialog; data-check nennt, welche Logik js/check.js nimmt
+     .frage          ein Bild des Dialogs: Frage (h2), Hinweis, Antworten
+     .antworten      die Antworten untereinander; .mehrfach: mehrere wählbar, dann geht es mit dem Knopf weiter
+     .antwort        eine Antwort: Feld mit feinem Rand wie auf der Seite Erstgespräch; .gewaehlt: angetippt
+     .check-leiste   "Zurück" und "Neu starten" unter der Frage
+     .ergebnis       die Auswertung: .werte (zwei helle Felder mit der Kernaussage), Absätze, .merk (Hinweis mit Linie darüber),
+                     .rechner (Eingabefeld mit Rechnung), .zusatz, .klappe (aus lesetext.css), .check-aktionen (der Knopf zum nächsten Schritt) */
+
+
+.pruefblock .check-rahmen { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 27cqw) minmax(0, 36em); column-gap: 8cqw; align-items: start;
+                            min-height: calc(100svh - 2.8vw);
+                            padding: max(calc(.14 * (100svh - 2.8vw)), 72px) var(--rand) var(--luft-block);   /* oben wie .rechtstext: frei unter der Leiste */
+                            font-size: var(--gr-text); }
+.check [hidden], .check-kopf [hidden] { display: none; }   /* stärker als die Anordnungen unten (grid, flex), die sonst "hidden" aufheben */
+
+.check-kopf { position: sticky; top: max(2.8vw + 56px, 96px); }
+.check-kopf .vorzeile { margin: 0 0 .5em; font: 600 var(--gr-kartentitel)/1.2 var(--lese); }
+.check-kopf h1 { font: 600 var(--gr-titel)/1.1 var(--titel); letter-spacing: -.03em; text-wrap: balance; }
+.check-kopf p { margin-top: 1.1em; }
+.block .check-kopf .angabe, .block .ergebnis .angabe { margin-top: 1.1em; font: 400 var(--gr-klein)/1.45 var(--lese); }
+
+/* Frage und Antworten */
+.frage h2 { font: 600 calc(var(--gr-kartentitel) * 1.2)/1.2 var(--titel); letter-spacing: -.02em; text-wrap: balance; outline: 0; }
+.frage .hinweis { margin-top: .6em; }
+.antworten { display: grid; gap: 10px; margin-top: 1.4em; }
+.antwort { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; box-sizing: border-box; width: 100%; min-height: 64px;
+           padding: 13px 14px 13px 20px; border: 0; border-radius: 18px; background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32);
+           color: var(--schrift); font: 400 var(--gr-klein)/1.4 var(--lese); text-align: left; cursor: pointer; }
+.antwort strong { grid-column: 1; font: 600 var(--gr-text)/1.3 var(--lese); }
+.antwort > span:not(.kreis) { grid-column: 1; margin-top: 2px; }
+.antwort .kreis { grid-column: 2; grid-row: 1 / span 2; height: 36px; }
+.antwort:focus-visible { border-radius: 18px; }   /* der Ring folgt der Form des Feldes (grund.css setzt sonst die Pille) */
+.antwort.gewaehlt { box-shadow: inset 0 0 0 2px var(--schrift); }
+.antwort.gewaehlt .kreis { background: var(--schrift); color: var(--gegen); }
+.mehrfach .antwort:not(.gewaehlt) .kreis svg { opacity: 0; }   /* der Haken erscheint erst mit der Wahl */
+.check button.knopf { margin-top: 1.4em; border: 0; cursor: pointer; }
+
+/* "Zurück" und "Neu starten": ruhige Textknöpfe */
+.check-leiste { display: flex; align-items: center; gap: 28px; margin-top: 1.6em; padding-top: 1em; border-top: 1px solid var(--linie); }
+.check-leiste button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--schrift);
+                                    font: 600 var(--gr-text)/1 var(--titel); cursor: pointer; }
+.check-leiste .kreis { height: 36px; }
+
+/* Ergebnis */
+.ergebnis .vorzeile { margin: 0 0 1em; font: 600 var(--gr-klein)/1.3 var(--lese); }
+.werte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.block .wert { margin: 0; padding: 18px 20px 20px; border-radius: 18px; background: var(--schrift); color: var(--gegen); }   /* die zwei hellen Felder: der eine helle Punkt des Ergebnisses */
+.wert > strong { display: block; font: 600 calc(var(--gr-kartentitel) * 1.5)/1.1 var(--titel); letter-spacing: -.03em; }
+.wert > span { display: block; margin-top: .4em; font: 400 var(--gr-klein)/1.35 var(--lese); }
+.ergebnis p { margin-top: .9em; }
+.ergebnis .werte + p { margin-top: 1.4em; }
+.ergebnis .merk { margin-top: 1em; padding-top: 1em; border-top: 1px solid var(--linie); }
+.ergebnis a:not(.knopf), .frage .hinweis a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.rechner, .zusatz { margin-top: 1.2em; padding-top: 1.1em; border-top: 1px solid var(--linie); }
+.rechner label { display: block; font: 600 var(--gr-text)/1.3 var(--lese); }
+.eingabe { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 48px; margin-top: .6em; padding: 0 20px; border-radius: 999px;
+           box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); }
+.eingabe:focus-within { box-shadow: inset 0 0 0 2px var(--schrift); }
+.eingabe input { width: 6.5em; padding: 0; border: 0; outline: 0; background: none; color: var(--schrift); font: 400 max(16px, var(--gr-text))/1 var(--lese); cursor: text;
+                 appearance: textfield; -moz-appearance: textfield; }   /* nie unter 16 Pixel: Darunter vergrößert das iPhone beim Antippen die ganze Seite */
+.eingabe input::-webkit-outer-spin-button, .eingabe input::-webkit-inner-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+.eingabe input::placeholder { color: var(--schrift); opacity: 1; }   /* kein grauer Text */
+.zusatz h3 { font: 600 var(--gr-kartentitel)/1.25 var(--titel); letter-spacing: -.02em; }
+.ergebnis .klappe { margin-top: 1.4em; }
+.check-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 1.8em; }
+
+@media (hover: hover) {
+  .antwort:hover { background: rgba(var(--schrift-rgb), .08); }
+  .antwort:hover .kreis { background-color: var(--schrift); color: var(--gegen); }
+  .mehrfach .antwort:not(.gewaehlt):hover .kreis { background-color: transparent; }
+  .check-leiste button:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .ergebnis a:not(.knopf):hover, .frage .hinweis a:hover { text-decoration-thickness: 2px; }
+}
+
+/* Niedrige Querfenster (Handy quer): Der Kopf bleibt nicht stehen, er nähme der Frage die Höhe */
+@media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
+  .check-kopf { position: static; }
+}
+
+
+/* ---------- Hochformat (Handy): eine Spalte ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .pruefblock .check-rahmen { grid-template-columns: minmax(0, 1fr); row-gap: 9cqw; min-height: calc(100svh - 4.8vw); padding-top: max(calc(.125 * (100svh - 4.8vw)), 64px); }
+  .check-kopf { position: static; }
+  .check-kopf p { margin-top: 3.4cqw; }
+  .frage h2 { font-size: var(--gr-kartentitel); }
+  .antworten { margin-top: 5cqw; }
+  .check-leiste { margin-top: 6cqw; }
+  .wert > strong { font-size: 6.2cqw; overflow-wrap: anywhere; }   /* "genommen" (acht Buchstaben) muss in das halbe Feld passen */
+  .block .wert { padding: 4cqw 4.4cqw 4.6cqw; }
+}

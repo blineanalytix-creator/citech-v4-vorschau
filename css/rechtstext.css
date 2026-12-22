@@ -1,5 +1,5 @@
 /* CITECH AI · rechtstext.css
-   Seiten mit Rechtstext: Impressum und Datenschutz (gebaut am 07.12.2026; später auch AGB und KI-Transparenz).
+   Seiten mit Rechtstext: Impressum und Datenschutz (gebaut am 07.12.2026), AGB und KI-Transparenz (18.12.2026).
    Schlicht auf ihren Wunsch vom selben Tag, wörtlich: "Datenschutz muss nicht zwingenderweise noch ein Erstgespräch CTA sein. Generell darf der Datenschutz
    ein wenig weniger Design bekommen, also muss jetzt nicht so krass aussehen." Deshalb: kein erster Bildschirm, kein großer Titel, keine helle Karte,
    der Text beginnt direkt unter der Leiste; der Seitenfuß hat keinen Aufruf (werkzeuge/fuss_abgleichen.py, RECHTSSEITEN). Stand davor: Commit 2f2adcd.
@@ -14,7 +14,7 @@
                         mit details.inhalt   links das Inhaltsverzeichnis, das beim Lesen stehen bleibt (Datenschutz; js/rechtstext.js öffnet es am Rechner)
                         mit .abschnitt       links die Überschrift jedes Abschnitts, rechts sein Text (Impressum: kurz, ohne Verzeichnis)
                       Am Handy eine Spalte; das Verzeichnis steht oben zum Aufklappen.
-   Texte Lorem ipsum. */
+   Texte seit 18.12.2026 wörtlich von der Online-Website (scratchpad-Werkzeug recht.py, siehe LIESMICH.md). */
 
 
 /* ---------- Kopf ----------
@@ -43,10 +43,30 @@
 /* Abstände im Text in em, also nach der Schriftgröße (am Handy gelten die Werte im Abschnitt Hochformat) */
 .rechtstext h3 { margin-top: 1.4em; font: 600 var(--gr-text)/1.3 var(--titel); letter-spacing: -.01em; }
 .rechtstext p { margin-top: .8em; }
-.rechtstext ul { margin: .8em 0 0; padding-left: 1.2em; }
+.rechtstext h4 { margin-top: 1.2em; font: 600 var(--gr-text)/1.3 var(--lese); }   /* dritte Stufe (KI-Transparenz): fett in der Leseschrift */
+.rechtstext h3 + p, .rechtstext h4 + p { margin-top: .3em; }
+.rechtstext ul, .rechtstext ol { margin: .8em 0 0; padding-left: 1.2em; }
+.rechtstext code { font: inherit; overflow-wrap: anywhere; }   /* Namen von Cookies und Adressen: wie der Text, ohne eigene Schrift */
+/* Tabellen (KI-Transparenz): feine Linien. In schmalen Karten (Handy, Tablet hochkant) stehen die Zellen einer Zeile untereinander, vor jeder der Name ihrer Spalte
+   (data-spalte im HTML): Vier Spalten haben dort keinen Platz, und seitlich schieben soll man nichts müssen. */
+.rechtstext table { width: 100%; margin-top: 1.2em; border-collapse: collapse; font: 400 var(--gr-text)/1.4 var(--lese); }
+.rechtstext :is(th, td) { padding: .7em 1.2em .7em 0; border-top: 1px solid var(--linie); text-align: left; vertical-align: top; }
+.rechtstext :is(th, td):last-child { padding-right: 0; }
+.rechtstext thead th { border-top: 0; font: 600 var(--gr-klein)/1.3 var(--lese); }
+.rechtstext tbody tr:last-child td { border-bottom: 1px solid var(--linie); }
+@container (max-width: 900px) {
+  .rechtstext table, .rechtstext tbody, .rechtstext tr, .rechtstext td { display: block; }
+  .rechtstext thead { display: none; }   /* die Namen der Spalten stehen dann vor den Zellen */
+  .rechtstext tr { padding: .8em 0; border-top: 1px solid var(--linie); }
+  .rechtstext tbody tr:last-child { border-bottom: 1px solid var(--linie); }
+  .rechtstext td, .rechtstext tbody tr:last-child td { padding: 0; border: 0; }
+  .rechtstext td + td { margin-top: .25em; }
+  .rechtstext td:first-child { font-weight: 600; }
+  .rechtstext td + td::before { content: attr(data-spalte) ": "; font-weight: 600; }
+}
 .rechtstext li { font: 400 var(--gr-text)/1.5 var(--lese); }
 .rechtstext li + li { margin-top: .3em; }
-.rechtstext .text a, .abschnitt a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }   /* Links im Lesetext sind unterstrichen, sonst fände man sie nicht */
+.rechtstext .text a, .abschnitt a { overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }   /* Links im Lesetext sind unterstrichen, sonst fände man sie nicht */
 .rechtstext .text { grid-column: 2; }
 .rechtstext .text > section { scroll-margin-top: max(2.8vw, 84px); }   /* unter der Leiste, die oben stehen bleibt */
 .rechtstext .text > section + section { margin-top: var(--luft-titel); padding-top: var(--luft-titel); border-top: 1px solid var(--linie); }
@@ -94,7 +114,10 @@
   .rechtstext { grid-template-columns: minmax(0, 1fr); padding-top: max(calc(.125 * (100svh - 4.8vw)), 64px); }   /* oben wie .ansicht am Handy */
   .recht-kopf, .inhalt { margin-bottom: 9cqw; }   /* Abstand nur nach Titel und Verzeichnis: Die Zeilen des Impressums bringen ihren eigenen mit */
   .rechtstext h3 { margin-top: 5cqw; }
-  .rechtstext p, .rechtstext ul { margin-top: 3cqw; }
+  .rechtstext p, .rechtstext ul, .rechtstext ol { margin-top: 3cqw; }
+  .rechtstext h3 + p, .rechtstext h4 + p { margin-top: 1.4cqw; }
+  .rechtstext h4 { margin-top: 4cqw; }
+  .rechtstext table { margin-top: 5cqw; }
   .rechtstext li + li { margin-top: 1.4cqw; }
   .rechtstext .text { grid-column: auto; }
   .rechtstext .text > section { scroll-margin-top: 2.4vw; }
