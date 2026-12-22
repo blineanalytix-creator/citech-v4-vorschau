@@ -552,6 +552,72 @@ html.hell .zellen:is(.module, .versatz) .mass b { color: inherit; }
   }
 }
 
+/* Glaskarte auf dem Foto (.block.glasbild; 22.12.2026, Startseite: Absatz "CITECH AI auf einen Blick"). Ihr Anlass: Die schlichte Reihe im Lesetext war ihr "zu lahm", und
+   "wir haben sonst nirgends glas", das Bento-Design ermüde auf Dauer. Gewählt aus zehn Darstellungen (Vorschaubild 32, Fassung 9), ausgearbeitet und bestätigt mit Vorschaubild 36.
+   Sparsam einsetzen: höchstens eine solche Glasfläche je Seite. Der Abschnitt ist so hoch wie sein Inhalt (kein .schirm) und steht ruhig, ohne Auftritt beim Scrollen.
+     .glas-feld    das Foto als Feld, es trägt die Karte. Die Karte steht im Fluss, das Foto liegt dahinter und wächst mit: So passt jede Textlänge, auch die englische Fassung.
+     .glas-karte   so hoch wie ihr Text (kein halb leeres Feld), unten rechts auf dem Foto. Echte Unschärfe, feiner heller Rand mit Lichtkante oben links, weicher Schatten (Regel 13).
+   Breite, Innenabstand, Titel und Absatz haben Mindestwerte in Pixeln: Am Handy quer wird die Karte dadurch von selbst breiter, eine eigene Regel braucht es dort nicht.
+   Der Absatz misst mindestens 19 Pixel (Satz unter einem Titel, Regel E.12). Tönung .62: Bei .5 hob sich die Schrift über hellen Stellen nur 4,6 zu 1 ab; jetzt über dem hellen
+   Prüfbild und über dem mit harten Kanten (pruefung/pruef-hell.webp, pruef-fenster.webp) mindestens 6,5 zu 1. Die Farben stehen fest, auch im Hellmodus: Die Karte liegt immer auf einem Foto.
+   Das Foto braucht das Motiv links und rechts eine ruhige Fläche: Am Handy quer bedeckt die Karte zwei Drittel davon. */
+.block.glasbild { padding: var(--rand); }
+.glas-feld { position: relative; box-sizing: border-box; display: flex; justify-content: flex-end; align-items: flex-end; min-height: 35cqw; padding: max(2.2cqw, 14px); }
+.glas-feld img { position: absolute; inset: 0; border-radius: var(--rund); }
+.glas-karte { position: relative; box-sizing: border-box; width: max(37cqw, 420px); max-width: 100%; padding: max(2.4cqw, 16px); border-radius: var(--rund); color: var(--offwhite);
+              background: rgba(8, 14, 20, .62); -webkit-backdrop-filter: blur(24px) saturate(1.25); backdrop-filter: blur(24px) saturate(1.25);
+              box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 1px 1px 0 rgba(255, 255, 255, .22), 0 1.4cqw 3.4cqw rgba(0, 0, 0, .55); }
+.glas-karte h2 { font-size: max(2.7cqw, 24px); }
+.glas-karte p { margin-top: max(1.2cqw, 10px); font-size: max(1.1cqw, 19px); }
+/* Browser ohne Unschärfe und die Einstellung "weniger Durchsicht": das Glas dichter tönen, damit die Schrift lesbar bleibt (wie bei der Leiste) */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { .glas-karte { background: rgba(8, 14, 20, .88); } }
+@media (prefers-reduced-transparency: reduce) { .glas-karte { background: rgba(8, 14, 20, .95); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Bildkarten für die vier Bereiche (.block.bildkarten; 22.12.2026, Startseite). Ihr Anlass: Vier schlichte Reihen im Lesetext waren ihr "wieder ai slop".
+   Gewählt aus fünf Darstellungen (Vorschaubild 37, Fassung 1: "mach 1 merke 2"). Jeder Bereich ist ein Foto, der Text liegt unten darauf, die vier Module stehen
+   auf einer hellen Karte (der eine helle Punkt). Zwei Karten sind breit, zwei schmal, und sie stehen versetzt (13 Spalten: 8 und 5, darunter 5 und 8).
+     .kartenfeld    das Raster. Der Abschnitt ist so hoch wie sein Inhalt (kein .schirm) und steht ruhig, ohne Auftritt beim Scrollen.
+     .bildkarte     ein Bereich. Oben bleibt das Foto frei, unten steht der Text. Die Blende (::after) liegt in derselben Zeile des Rasters wie der Text und ist deshalb
+                    immer so hoch wie er: Die Schrift steht bei jeder Textlänge und jeder Breite auf mindestens 90 % Dunkel, gleich welches Foto dahinter liegt.
+                    Der Link mit dem Kreis reicht über die ganze Karte (.weiter::after): Auch ein Klick auf das Foto führt weiter (Regel 0g).
+     .modulkarte    die helle Karte mit der Liste der Module (.modulliste: Name als Link, Umfang, darunter der Inhalt). Sie liegt über dem Link der Karte.
+                    Passen Name und Umfang nicht in eine Zeile, rutscht der Umfang darunter; der Name bricht nie um.
+   Die Farben stehen fest, auch im Hellmodus: Der Text liegt immer auf einem Foto. Die Schriften haben Mindestwerte in Pixeln; der Absatz misst mindestens 19 Pixel (Regel E.12).
+   Schmale Fenster im Querformat (Tablet, Handy quer): zwei gleiche Spalten, die beiden breiten Karten über die ganze Breite. */
+.block.bildkarten { padding: var(--rand); }
+.kartenfeld { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: var(--luft-karten); }
+.bildkarte { --innen: max(2.2cqw, 16px); --blende: max(7cqw, 64px);
+             position: relative; isolation: isolate; grid-column: span 5; box-sizing: border-box; display: grid; grid-template: minmax(max(6cqw, 96px), 1fr) auto / minmax(0, 1fr); column-gap: 3.4cqw;
+             min-height: 28cqw; padding: var(--innen); border-radius: var(--rund); overflow: hidden; background: rgb(var(--buehne-rgb));
+             color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }
+.bildkarte.breit { grid-column: span 8; }
+.bildkarte.mit-liste { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.bildkarte > img { position: absolute; inset: 0; z-index: -1; }
+.bildkarte::after { content: ""; grid-area: 2 / 1 / -1 / -1; margin: calc(-1 * var(--blende)) calc(-1 * var(--innen)) calc(-1 * var(--innen));
+                    background: linear-gradient(to bottom, rgba(var(--buehne-rgb), 0) 0, rgba(var(--buehne-rgb), .9) var(--blende), rgba(var(--buehne-rgb), .96) 100%); }
+.bildkarte-text { grid-area: 2 / 1; z-index: 1; align-self: end; max-width: max(31cqw, 440px); }
+.bildkarte h2 { font-size: max(2.1cqw, 26px); }
+.bildkarte p { margin-top: max(.7cqw, 8px); font-size: max(1.1cqw, 19px); line-height: 1.45; }
+.bildkarte .weiter { margin-top: max(1.4cqw, 16px); gap: 14px; }
+.bildkarte .weiter::after { content: ""; position: absolute; inset: 0; }
+.modulkarte { grid-area: 2 / 2; z-index: 2; align-self: end; box-sizing: border-box; padding: max(.5cqw, 6px) clamp(12px, 1.6cqw, 28px); border-radius: var(--rund);
+              background: var(--offwhite); color: var(--tinte); --ring: var(--tinte); box-shadow: 0 1.2cqw 2.8cqw -.8cqw rgba(0, 0, 0, .6); }
+.modulliste { margin: 0; padding: 0; list-style: none; }
+.modulliste li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 16px; padding: max(.6cqw, 9px) 0; }
+.modulliste li + li { border-top: 1px solid rgba(var(--tinte-rgb), .22); }
+.modulliste a { font: 600 var(--gr-kartentitel)/1.2 var(--titel); letter-spacing: -.02em; white-space: nowrap; }
+.modulliste .umfang { font: 400 var(--gr-text)/1.2 var(--lese); white-space: nowrap; }
+.modulliste .wozu { flex-basis: 100%; margin-top: 2px; font: 400 max(var(--gr-text), 19px)/1.35 var(--lese); }
+@media (hover: hover) { .modulliste a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em; } }
+@media (min-aspect-ratio: 1001/1000) {
+  @container (max-width: 1100px) {
+    .kartenfeld { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bildkarte { grid-column: auto; }
+    .bildkarte.breit { grid-column: 1 / -1; }
+    .bildkarte-text { max-width: none; }
+  }
+}
+
 /* Zertifikat mit eigenem Namen (08.12.2026, Seite Schulungen; Anordnung von ihr bestätigt: "ja gerne so umsetzen"). Das Blatt selbst und sein Schutz: css/zertifikat.css, js/zertifikat.js.
    Das Bild über die ganze Breite (.ansicht.ganz.urkunde). Links schwebt das Blatt: im flachen Fenster ragt es unten aus dem Bild, im hohen passt es ganz hinein. Es ist der eine helle Punkt.
    Unten rechts die große Aussparung mit Titel, Aufforderung und Feld. Der Knopf zum Erstgespräch steht als eigener Schritt in einer dunklen Karte beim Blatt, weit weg vom Feld:
@@ -927,6 +993,26 @@ html.auftritt .schirm.da :is(.zelle, .reihe, .blickfang, .bewertung, .nachweis, 
   .schirm .ansicht.beleg > .form { height: 124cqw; }
   .ansicht.beleg .ecke { max-width: 66%; }
   .ansicht.beleg .ecke h2 .zeile { display: inline; }
+  /* Glaskarte auf dem Foto: oben bleibt das Foto frei, darunter liegt die Karte über die Breite. Das Foto reicht hinter die ganze Karte bis an ihr Ende (Regel E.10 e) */
+  .glas-feld { display: block; min-height: 0; padding: 58cqw 4cqw 4cqw; }
+  .glas-karte { width: auto; padding: 6.4cqw; }
+  .glas-karte h2 { font-size: 7.4cqw; }
+  .glas-karte p { margin-top: 4cqw; font-size: max(var(--gr-text), 19px); }   /* wächst auf dem Tablet mit dem übrigen Lesetext */
+  /* Bildkarten: eine Spalte. Das Foto steht oben in der Karte und läuft weich in ihr Dunkel aus, darunter der Text und beim ersten Bereich die helle Karte mit den Modulen.
+     Die feine Linie hält die Form der Karte, wo kein Foto liegt */
+  .kartenfeld { grid-template-columns: minmax(0, 1fr); }
+  .bildkarte, .bildkarte.breit { grid-column: auto; }
+  .bildkarte, .bildkarte.mit-liste { --innen: 5.4cqw; --blende: 16cqw; grid-template: 44cqw auto auto / minmax(0, 1fr); min-height: 0; padding-top: 0; padding-bottom: 6cqw; box-shadow: inset 0 0 0 1px rgba(var(--offwhite-rgb), .16); }
+  .bildkarte > img { inset: 0 0 auto 0; height: 44cqw; }
+  .bildkarte::after { background: linear-gradient(to bottom, rgba(var(--buehne-rgb), 0) 0, rgb(var(--buehne-rgb)) var(--blende)); }
+  .bildkarte-text { max-width: none; }
+  .bildkarte h2 { font-size: 7cqw; }
+  .bildkarte p { margin-top: 3cqw; font-size: max(var(--gr-text), 19px); }
+  .bildkarte .weiter { margin-top: 5cqw; }
+  .modulkarte { grid-area: 3 / 1; margin-top: 6cqw; padding: 1cqw 3.6cqw; box-shadow: none; }
+  .modulliste li { column-gap: 10px; padding: 3cqw 0; }
+  .modulliste a { font-size: max(var(--gr-kartentitel), 19px); }
+  @container (max-width: 320px) { .modulliste .umfang { flex-basis: 100%; } }   /* Handys bis 375 breit: Der Umfang steht in allen vier Zeilen unter dem Namen. Sonst rutschte er nur beim längsten Namen darunter */
   .papier { left: 5cqw; top: auto; bottom: 6cqw; width: 50cqw; height: auto; margin: 0; }
   .form .papier img { filter: drop-shadow(0 4cqw 6cqw rgba(0, 0, 0, .65)); }
   .papier .weiter { left: 40%; bottom: 8%; gap: 2.4cqw; padding: 1.2cqw 1.2cqw 1.2cqw 4cqw; font-size: var(--gr-text); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32), 0 3cqw 6cqw -3cqw rgba(0, 0, 0, .6); }

@@ -43,25 +43,24 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=163">
-<link rel="stylesheet" href="css/leiste.css?v=163">
-<link rel="stylesheet" href="css/bausteine.css?v=163">
-<link rel="stylesheet" href="css/lesetext.css?v=163">   <!-- seit 07.12.2026: für alles unter Fassung A (Belege, Seitenfuß) -->
-<link rel="stylesheet" href="css/startseite.css?v=163">
+<link rel="stylesheet" href="css/grund.css?v=164">
+<link rel="stylesheet" href="css/leiste.css?v=164">
+<link rel="stylesheet" href="css/bausteine.css?v=164">   <!-- auch für alles unter Fassung A (Belege, Glaskarte, Bildkarten, Seitenfuß). css/lesetext.css lädt diese Seite seit 22.12.2026 nicht mehr: Mit den Bildkarten ist ihr letzter Lesetext entfallen -->
+<link rel="stylesheet" href="css/startseite.css?v=164">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=163" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=164" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=163" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=164" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=163" defer blocking="render"></script>
-<script src="js/fuss.js?v=163" defer></script>
-<script src="js/startseite.js?v=163" defer blocking="render"></script>
-<script src="js/anmeldung.js?v=163" defer></script>   <!-- seit 18.12.2026: reicht die Adresse aus dem Feld zum Newsletter an die Seite Newsletter weiter -->
-<script src="js/bausteine.js?v=163" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
-<script src="js/besuche.js?v=163" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/leiste.js?v=164" defer blocking="render"></script>
+<script src="js/fuss.js?v=164" defer></script>
+<script src="js/startseite.js?v=164" defer blocking="render"></script>
+<script src="js/anmeldung.js?v=164" defer></script>   <!-- seit 18.12.2026: reicht die Adresse aus dem Feld zum Newsletter an die Seite Newsletter weiter -->
+<script src="js/bausteine.js?v=164" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
+<script src="js/besuche.js?v=164" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 <!-- SUCHDATEN:ANFANG Daten für Suchmaschinen (JSON-LD, seit 18.12.2026). Dieselben Angaben wie sichtbar auf der Seite: Ändert sich dort Preis, Umfang, Termin oder Anschrift, hier mitändern. -->
 <script type="application/ld+json">
 {
@@ -285,59 +284,69 @@
       </div>
     </div></section>
 
-    <!-- Die vier Bereiche als Text (seit 18.12.2026): Die Online-Startseite beschreibt Schulungen, Förderung, Beratung und KI-Lösungen in Worten; ohne diesen Block stünde davon nichts mehr im HTML (Projekt/UMZUGSLISTE.md). Ruhig gesetzt wie die Inhaltsseiten (css/lesetext.css). Zahlen zu den Modulen wie auf den Modulseiten. -->
-    <!-- Erste Reihe (seit 22.12.2026): drei Sätze, die für sich allein sagen, wer was für wen und wo anbietet. Für Suche und KI-Suche, die einzelne Absätze übernehmen;
+    <!-- CITECH AI auf einen Blick (seit 22.12.2026): drei Sätze, die für sich allein sagen, wer was für wen und wo anbietet. Für Suche und KI-Suche, die einzelne Absätze übernehmen;
          im sichtbaren Text fehlten davor "KI-Schulung", "Österreich" und "Schweiz". Der einzige Absatz der Seite, der die Firma nennt: ihre Entscheidung vom 22.12.2026,
-         Auffindbarkeit geht hier ihrer Regel "nur über den Kunden reden" vor (Projekt/LESSONS-TEXTE.md, Punkt 1). Die Förderung gilt nur für Deutschland, deshalb steht das Land dabei. -->
-    <section class="block lese">
-      <div class="lese-reihe" id="ueberblick">
+         Auffindbarkeit geht hier ihrer Regel "nur über den Kunden reden" vor (Projekt/LESSONS-TEXTE.md, Punkt 1). Die Förderung gilt nur für Deutschland, deshalb steht das Land dabei.
+         Als Glaskarte auf einem Foto (css/bausteine.css, .glasbild): Zuerst stand der Absatz als erste Reihe im Textblock darunter, ihr Urteil: "zu lahm". Gewählt aus zehn Darstellungen
+         (Vorschaubild 32, Fassung 9), ausgearbeitet und bestätigt mit Vorschaubild 36. Außer der Leiste die einzige Glasfläche der Seite.
+         Beide Fotos sind Platzhalter (das quere ist dasselbe wie am Ende der Fahrt). Das endgültige Foto braucht das Motiv links und rechts eine ruhige Fläche. -->
+    <section class="block glasbild" id="ueberblick"><div class="glas-feld">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/platzhalter-raum-2-hoch.webp"><img src="assets/platzhalter-ende-quer.webp" alt="" loading="lazy" decoding="async"></picture>
+      <div class="glas-karte">
         <h2>CITECH&nbsp;AI auf einen Blick</h2>
-        <div class="lese-text">
 <p>CITECH&nbsp;AI gibt KI-Schulungen für Unternehmen in Deutschland, Österreich und der Schweiz, in Präsenz in Essen oder online. Die Weiterbildung ist nach AZAV zugelassen und in Deutschland förderfähig. Dazu kommen Beratung zum EU&nbsp;AI&nbsp;Act und <span class="zusammen">KI-Lösungen</span>, die im eigenen Netzwerk laufen.</p>
-        </div>
       </div>
+    </div></section>
 
-      <div class="lese-reihe" id="weiterbildung">
-        <h2>Weiterbildung in&nbsp;vier Modulen</h2>
-        <div class="lese-text">
+    <!-- Die vier Bereiche (Text seit 18.12.2026, als Bildkarten seit 22.12.2026): Die Online-Startseite beschreibt Schulungen, Förderung, Beratung und KI-Lösungen in Worten;
+         ohne diesen Block stünde davon nichts mehr im HTML (Projekt/UMZUGSLISTE.md). Alle Texte stehen deshalb ganz im HTML, keiner ist eingeklappt. Zahlen zu den Modulen wie auf den Modulseiten.
+         Zuerst vier schlichte Reihen im Lesetext, ihr Urteil am 22.12.2026: "ab weiterbildung in 4 modulen wirds wieder ai slop". Gewählt aus fünf Darstellungen
+         (Vorschaubild 37, Fassung 1: "mach 1 merke 2"; Fassung 2 steht im Parkplatz von Projekt/FAHRPLAN.md). Aufbau und Stile: css/bausteine.css, .bildkarten.
+         Die Liste der Module ersetzt die Tabelle (Modul, Inhalt, Umfang). Der Link mit dem Kreis gilt für die ganze Karte, auch für das Foto.
+         PLATZHALTERBILDER: Die vier Motive stehen noch nicht fest. Jedes Foto braucht sein Motiv in der oberen Hälfte, unten liegt der Text. -->
+    <section class="block bildkarten"><div class="kartenfeld">
+      <article class="bildkarte breit mit-liste" id="weiterbildung">
+        <img src="assets/platzhalter-raum-3.webp" alt="" loading="lazy" decoding="async">
+        <div class="bildkarte-text">
+          <h2>Weiterbildung in&nbsp;vier Modulen</h2>
 <p>Die KI-Weiterbildung besteht aus vier Modulen. Jedes lässt sich einzeln buchen, in Präsenz in Essen oder online im Live-Unterricht. UE steht für Unterrichtseinheiten.</p>
-          <table class="plan">
-            <thead><tr><th scope="col">Modul</th><th scope="col">Inhalt</th><th scope="col">Umfang</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><a href="modul-ki-anwender.html">KI-Anwender</a></th><td data-spalte="Inhalt">KI im Arbeitsalltag sicher und gezielt anwenden</td><td data-spalte="Umfang">121&nbsp;UE, 13&nbsp;Tage</td></tr>
-              <tr><th scope="row"><a href="modul-ki-spezialist.html">KI-Spezialist</a></th><td data-spalte="Inhalt">eigene Lösungen bauen, die offline im Haus laufen</td><td data-spalte="Umfang">187&nbsp;UE, 20&nbsp;Tage</td></tr>
-              <tr><th scope="row"><a href="modul-ki-projektleiter.html">KI-Projektleiter</a></th><td data-spalte="Inhalt">KI geregelt einführen, bereit für Audit und EU AI Act</td><td data-spalte="Umfang">121&nbsp;UE, 13&nbsp;Tage</td></tr>
-              <tr><th scope="row"><a href="modul-ki-manager.html">KI-Manager</a></th><td data-spalte="Inhalt">alle drei Module in einem Lehrgang</td><td data-spalte="Umfang">429&nbsp;UE</td></tr>
-            </tbody>
-          </table>
           <a class="weiter" href="schulungen.html">Alle Module ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
         </div>
-      </div>
+        <div class="modulkarte"><ul class="modulliste">
+          <li><a href="modul-ki-anwender.html">KI-Anwender</a><span class="umfang">121&nbsp;UE, 13&nbsp;Tage</span><span class="wozu">KI im Arbeitsalltag sicher und gezielt anwenden</span></li>
+          <li><a href="modul-ki-spezialist.html">KI-Spezialist</a><span class="umfang">187&nbsp;UE, 20&nbsp;Tage</span><span class="wozu">eigene Lösungen bauen, die offline im Haus laufen</span></li>
+          <li><a href="modul-ki-projektleiter.html">KI-Projektleiter</a><span class="umfang">121&nbsp;UE, 13&nbsp;Tage</span><span class="wozu">KI geregelt einführen, bereit für Audit und EU AI Act</span></li>
+          <li><a href="modul-ki-manager.html">KI-Manager</a><span class="umfang">429&nbsp;UE</span><span class="wozu">alle drei Module in einem Lehrgang</span></li>
+        </ul></div>
+      </article>
 
-      <div class="lese-reihe">
-        <h2>Förderung für Kurs und Lohn</h2>
-        <div class="lese-text">
+      <article class="bildkarte">
+        <img src="assets/platzhalter-abschnitt-2.webp" alt="" loading="lazy" decoding="async">
+        <div class="bildkarte-text">
+          <h2>Förderung für Kurs und Lohn</h2>
 <p>Träger und Weiterbildungen sind nach AZAV zugelassen und damit förderfähig. Über das Qualifizierungschancengesetz können bei Beschäftigten der Kurs und ein Teil des Lohns für die Tage in der Schulung bezuschusst werden. Den Bildungsgutschein gibt es für Beschäftigte und für Arbeitsuchende.</p>
           <a class="weiter" href="foerder-check.html">Förderung prüfen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
         </div>
-      </div>
+      </article>
 
-      <div class="lese-reihe">
-        <h2>Beratung zum EU AI Act</h2>
-        <div class="lese-text">
+      <article class="bildkarte">
+        <img src="assets/platzhalter-raum-1.webp" alt="" loading="lazy" decoding="async">
+        <div class="bildkarte-text">
+          <h2>Beratung zum EU AI Act</h2>
 <p>Der EU AI Act (KI-Verordnung) ordnet jeden KI-Einsatz einer Risikoklasse zu. Die Beratung klärt, welche Klasse für Ihre KI gilt, was zu dokumentieren ist und welche KI-Kompetenz Artikel&nbsp;4 von Ihren Beschäftigten verlangt.</p>
           <a class="weiter" href="beratung.html">Leistungen ansehen <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
         </div>
-      </div>
+      </article>
 
-      <div class="lese-reihe">
-        <h2>KI-Lösungen im eigenen Netzwerk</h2>
-        <div class="lese-text">
+      <article class="bildkarte breit">
+        <img src="assets/platzhalter-abschnitt-1.webp" alt="" loading="lazy" decoding="async">
+        <div class="bildkarte-text">
+          <h2>KI-Lösungen im eigenen Netzwerk</h2>
 <p>Ein Wissenssystem beantwortet Fragen aus Ihren eigenen Dokumenten und nennt die Quelle dazu. Es läuft auf einem Rechner in Ihrem Netzwerk und braucht dafür keine Internetverbindung.</p>
           <a class="weiter" href="tools.html#wissenssystem">So funktioniert es <span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
         </div>
-      </div>
-    </section>
+      </article>
+    </div></section>
 
     <!-- Newsletter: ein eigener Bereich vor dem Seitenfuß (Anordnung von ihr als Beispielbild angenommen am 08.12.2026: "das passt erstmal so"; im Seitenfuß stand er dreimal falsch).
          Das Bild über die ganze Breite, links darauf eine Ausgabe als helles Blatt (der eine helle Punkt), unten rechts die große Aussparung mit Titel, einem Satz, dem Feld und der Zeile zum Datenschutz.
