@@ -412,14 +412,14 @@
     var von = mass.oben + VA * mass.weg, bis = mass.oben + (VA + WA) * mass.weg, beginn = 0;
     if (window.scrollY >= bis || vorhang || (unterwegs && unterwegs === fahrtNr)) return;
     var diese = unterwegs = ++fahrtNr;
-    if (wenigBewegung.matches || window.scrollY >= von || stelle / VA <= WANN.titelGeht[1]) { springe(); return; }
+    if (wenigBewegung.matches || window.scrollY >= von || stelle / VA <= WANN.titelGeht[1]) { zumEnde(); return; }
     window.requestAnimationFrame(function faellt(zeit) {
       beginn = beginn || zeit;
       vorhang = weich(Math.min(1, (zeit - beginn) / VORHANG));
-      if (vorhang < 1) window.requestAnimationFrame(faellt); else { beginn = 0; springe(); }
+      if (vorhang < 1) window.requestAnimationFrame(faellt); else { beginn = 0; zumEnde(); }
     });
 
-    function springe() {
+    function zumEnde() {
       window.scrollTo(0, wenigBewegung.matches ? bis : Math.max(von, window.scrollY));
       stelle = scrollAnteil(); vorhang = 0;
       if (wenigBewegung.matches) { unterwegs = 0; return; }
