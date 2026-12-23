@@ -134,7 +134,8 @@ h1 .zeile { display: block; white-space: nowrap; }
 
 /* ---------- Scroll-Hinweis unten in der Mitte (steht 3 % der Kartenhöhe über der Linie) ---------- */
 .hinweis { position: absolute; z-index: 5; left: 50%; bottom: calc(var(--fuss-unten) + 1px + var(--fuss-luft) + var(--fuss-schrift) + 3cqh); transform: translateX(-50%);
-           display: flex; flex-direction: column; align-items: center; gap: 1.1cqh; will-change: opacity; }
+           display: flex; flex-direction: column; align-items: center; gap: 1.1cqh; will-change: opacity;
+           pointer-events: none; }   /* nur ein Zeichen, nie ein Ziel: Am Handy steht "Überspringen" später an derselben Stelle, der unsichtbare Hinweis fing dort das Antippen ab (gemessen 23.12.2026) */
 .hinweis-innen { display: flex; flex-direction: column; align-items: center; gap: inherit; }
 .hinweis .maus { position: relative; width: max(1.35cqw, 22px); aspect-ratio: 22 / 34; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(var(--offwhite-rgb), .85); }
 .hinweis .punkt { position: absolute; left: 50%; top: 18%; width: 12%; aspect-ratio: 1 / 2.2; margin-left: -6%; border-radius: 999px; background: var(--offwhite);
@@ -143,6 +144,22 @@ h1 .zeile { display: block; white-space: nowrap; }
 .hinweis .wisch { display: none; }
 @keyframes gleiten { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(170%); opacity: 0; } 100% { transform: translateY(170%); opacity: 0; } }
 @keyframes wischen { 0% { transform: translateY(170%); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(0); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+
+
+/* ---------- "Überspringen" während der Fahrt: dunkle Pille mit dem Pfeil im Kreis ----------
+   Ihr Wunsch vom 21.12.2026 (die Geschichte "muss skippbar sein"), ihre Wahl vom 23.12.2026 (Vorschaubild 39): am Rechner rechts knapp über der Linie,
+   am Handy hochkant unten in der Mitte, wo zu Beginn der Scroll-Hinweis steht (Hochformat, weiter unten). Am Handy quer steht sie rechts wie am Rechner.
+   Das Skript blendet sie gleich nach dem ersten Scrollen ein, sobald der Scroll-Hinweis gegangen ist, und mit der Szene wieder aus (js: WANN.ueberspringenKommt, zeichneEnde).
+   Zuerst kam sie erst, wenn Titel und Knopf weg waren. Ihre Korrektur vom 23.12.2026: "sollte direkt nach dem ersten scrollen kommen" (Vorschaubild 40).
+   Solange sie nicht zu sehen ist, ist sie nicht bedienbar.
+   Dunkle Fläche statt freier Schrift: Freie Schrift war über dem hellen Büro am Handy nicht lesbar (gemessen 3,0 : 1, mit der Fläche mindestens 8,9 : 1).
+   Ohne Unschärfe dahinter: Die kostet beim Spulen Rechenzeit (Regel 13). */
+.ueberspringen { position: absolute; z-index: 5; right: var(--rand); bottom: calc(var(--fuss-unten) + 1px + var(--fuss-luft) + var(--fuss-schrift) + max(1.8cqh, 12px));
+                 display: flex; align-items: center; gap: max(.8cqw, 10px); box-sizing: border-box; height: max(5.6cqh, 48px); padding: 0 max(.45cqw, 6px) 0 max(1.5cqw, 20px);
+                 border-radius: 999px; color: inherit; white-space: nowrap; font: 300 max(1.2cqw, 16px)/1 var(--titel); letter-spacing: .01em;
+                 background: rgba(8, 14, 20, .72); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 .5cqw 1.6cqw rgba(0, 0, 0, .38);
+                 opacity: .002; pointer-events: none; will-change: opacity; }
+.ueberspringen .kreis { flex: none; height: calc(100% - max(.9cqw, 12px)); }
 
 
 /* ---------- Zeichen zum Weiterscrollen: Pfeilspitze im Kreis, mittig im Streifen unter dem Abschnitt nach dem Video ----------
@@ -211,6 +228,11 @@ h1 .marke::after { content: ""; position: absolute; left: .05em; top: 0; width: 
   .hinweis { gap: 1cqh; }
   .hinweis .maus { width: 24px; }
   .hinweis .wort { font-size: 13px; }
+  /* "Überspringen" unten in der Mitte, so hoch über der Linie wie der Scroll-Hinweis. Mittig über left, right und margin, ohne Verschiebung:
+     So hängt die Mitte nicht an der Länge des Worts (englische Fassung). Feste Maße: Die Fläche zum Antippen bleibt 48 Pixel hoch. */
+  .ueberspringen { left: 0; right: 0; width: max-content; margin: 0 auto; bottom: calc(var(--fuss-unten) + 1px + var(--fuss-luft) + var(--fuss-schrift) + 3cqh);
+                   height: 48px; gap: 10px; padding: 0 5px 0 18px; font-size: 16px; }
+  .ueberspringen .kreis { height: 38px; }
 }
 
 /* ---------- Niedriges Querformat: Handy quer, Fenster unter 500 Pixel Höhe (07.12.2026) ----------
@@ -228,6 +250,10 @@ h1 .marke::after { content: ""; position: absolute; left: .05em; top: 0; width: 
   .wege { --spalte: max(29cqw, 205px); top: max(14cqh, 76px); }
   .kerbe, .hell { display: none; }
   .kacheln { bottom: 0; }
+  /* "Überspringen" rechts wie am Rechner, etwas niedriger: Zwischen Knopf und Linie ist hier wenig Platz.
+     In der Mitte läge die Pille auf "Angebote ansehen", seit sie schon zum Titel kommt (gemessen 23.12.2026 bei 726 × 353, Vorschaubild 40; ihr Ja: "im querformat gerne ... wie von dir vorgeschlagen"). */
+  .ueberspringen { bottom: calc(var(--fuss-unten) + 1px + var(--fuss-luft) + var(--fuss-schrift) + 3cqh); height: 44px; }
+  .ueberspringen .kreis { height: 34px; }
 }
 /* Geräte mit Finger statt Maus: "Wischen" statt "Scrollen", der Punkt läuft nach oben */
 @media (pointer: coarse) {

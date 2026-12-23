@@ -7,7 +7,7 @@
      2. Elemente und Maße
      3. Video           welches Bild gehört zu welcher Scroll-Stelle, Spulen
      4. Zeichnen        je Bild der Anzeige: Scroll-Stelle lesen, weich nachführen, Ebenen setzen
-     5. Start           dazu der Titel, der sich beim Laden schreibt, und der Knopf, der das Video überspringt
+     5. Start           dazu der Titel, der sich beim Laden schreibt, und die zwei Wege, das Video zu überspringen (Knopf im ersten Bildschirm, "Überspringen" während der Fahrt)
      6. Zum Ablesen für die Prüfhilfen
 
    Grundsätze (Regel A.10, gemessen): Beim Scrollen ändern sich nur Deckkraft und Verschiebung, nie Größe, Filter oder Masken.
@@ -61,6 +61,8 @@
     insHelle:       [0.26, 0.42],  // durch die Tür ins helle Büro: Dunkel und Schein oben gehen ganz
     titelGeht:      [0.28, 0.37],  // Titel, Text, Knopf und die ruhige Zone gehen, wenn er aufsteht
     hinweisGeht:    [0, 0.03],     // der Scroll-Hinweis
+    ueberspringenKommt: [0.03, 0.05],   // "Überspringen" kommt gleich nach dem ersten Scrollen, sobald der Scroll-Hinweis gegangen ist (am Handy hochkant stehen beide an derselben Stelle).
+                                        // Zuerst kam es erst bei 0.35, als Titel und Knopf weg waren; ihre Korrektur vom 23.12.2026: "Bisher kommt es erst nach dem 3. oder 4. mal"
     endeKommt:      [0.91, 0.985]  // das Dunkel seines Bildschirms deckt das Video zu, KI-Hinweis und Linie gehen mit der Szene
   };
   /* Wie dunkel das Bild ist (Deckkraft der Ebene .dunkel). Der Anfangswert steht im CSS (.dunkel in css/startseite.css, 87 %) und wird von dort gelesen. */
@@ -80,6 +82,7 @@
   var KACHEL_KOMMT_VON = 2.4;     // helle Karte und Zeilen kommen so viele Prozent der Kartenhöhe von unten (wird in messe() auf ganze Bildpunkte gerundet)
 
   var WEGE_NACH_KLICK = 900;      // Millisekunden: So lange dauert der Auftritt der vier Wege nach dem Klick auf den Knopf im ersten Bildschirm
+  var VORHANG = 280;              // Millisekunden: Wird mitten in der Fahrt übersprungen, fällt so lange das Dunkel des Endes über die Szene, dann erst springt die Seite
   var NACHLAUF = 160;             // Millisekunden: So weich gleitet die Bewegung dem Scrollen nach
   var LICHT_VORWAERMEN = 1500;    // Millisekunden nach dem Laden, in denen die Lichtfläche wirklich gezeichnet wird (siehe zeichneEnde)
   var TIPPEN_JE_ZEICHEN = 48;     // Millisekunden: So schnell schreibt sich der Titel beim Laden (43 Zeichen brauchen rund 2 Sekunden)
@@ -94,6 +97,7 @@
   var dunkelende = hole('dunkelende'), himmelende = hole('himmelende'), lichtende = hole('lichtende');
   var wege = hole('wege'), schau = hole('schau'), hell = hole('hell'), kacheln = [].slice.call(wege.querySelectorAll('.kachel'));
   var fuss = hole('fuss'), weit = hole('weit'), abwaerts = hole('abwaerts'), abwaertsDa = false;
+  var hauptknopf = hole('hauptknopf'), ueberspringen = hole('ueberspringen'), kiLink = fuss.querySelector('a');
   var hoch = window.matchMedia('(max-aspect-ratio: 1/1)');   // Hochformat, dieselbe Bedingung wie in den Stil-Dateien
   /* "Bewegung reduzieren" (Einstellung im Gerät): ein Standbild statt der Fahrt (Entscheidung W16 vom 28.11.2026, gebaut am 07.12.2026).
      Das Video wird dann gar nicht geladen, das erste Bild bleibt stehen. Die Ebenen blenden beim Scrollen nur noch ein und aus, nichts wandert;
@@ -130,6 +134,12 @@
   function setze(el, eigenschaft, wert) {
     var gesetzt = el.citechGesetzt || (el.citechGesetzt = {});
     if (gesetzt[eigenschaft] !== wert) { el.style[eigenschaft] = wert; gesetzt[eigenschaft] = wert; }
+  }
+  /* Was gerade nicht zu sehen ist, lässt sich weder anklicken noch mit der Tab-Taste erreichen (inert). Bis 23.12.2026 hielt die Tab-Taste auf unsichtbaren Links.
+     Geschaltet wird nur beim Wechsel, nicht in jedem Bild. Am Aussehen ändert inert nichts, die Elemente bleiben gezeichnet. */
+  function bedienbar(el, ja) {
+    var gesetzt = el.citechGesetzt || (el.citechGesetzt = {});
+    if (gesetzt.bedienbar !== ja) { gesetzt.bedienbar = ja; el.inert = !ja; el.style.pointerEvents = ja ? 'auto' : 'none'; }
   }
 
 
@@ -232,6 +242,7 @@
     setze(aussage, 'opacity', Math.max(0.002, 1 - weg).toFixed(3));
     setze(aussage, 'transform', 'translate3d(0,' + (wenigBewegung.matches ? 0 : -weg * TITEL_HEBT_SICH).toFixed(2) + 'cqh,0)');
     setze(ruhe, 'opacity', Math.max(0.002, 1 - weg).toFixed(3));
+    bedienbar(hauptknopf, weg < 0.5);
     if (!gescrollt && window.scrollY > 4) gescrollt = true;
     setze(hinweis, 'opacity', (gescrollt || p > 0.01) ? Math.max(0.002, 1 - zwischen(p, WANN.hinweisGeht)).toFixed(3) : '1');
   }
@@ -240,12 +251,19 @@
      das Licht geht vorher, sonst stünde es hinter den Aussparungen des Bildes heller als darin.
      Vorwärmen (Regel A.10): Kurz nach dem Laden wird die Lichtfläche mit 3 % Deckkraft wirklich gezeichnet, danach mit 0,2 %
      nur noch am Leben gehalten (boden). Sonst hakte der Übergang beim allerersten Besuch einmal (79 ms gemessen).
-     Nur die Lichtfläche: Schrift wäre mit 3 % im ersten Bildschirm als Geisterschrift zu sehen (im Prüfbild aufgefallen). */
+     Nur die Lichtfläche: Schrift wäre mit 3 % im ersten Bildschirm als Geisterschrift zu sehen (im Prüfbild aufgefallen).
+     vorhang: Wird mitten in der Fahrt übersprungen, fällt dasselbe Dunkel vorab über die Szene (0 bis 1, gesetzt in zuDenWegen).
+     "Überspringen" kommt gleich nach dem Scroll-Hinweis und geht wie KI-Hinweis und Linie mit der Szene. */
+  var vorhang = 0;
   function zeichneEnde(p, w, boden) {
-    var e = weich(zwischen(p, WANN.endeKommt));
+    var e = Math.max(weich(zwischen(p, WANN.endeKommt)), vorhang);
     setze(dunkelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // nie ganz 1: sonst baut der Browser an dieser Stelle die Ebenen um
     setze(himmelende, 'opacity', grenze(e, 0.002, 0.998).toFixed(3));   // der Schein oben kommt mit dem Dunkel zurück (ihr Wunsch, bestätigt am 07.12.2026)
     setze(fuss, 'opacity', Math.max(0.002, 1 - e).toFixed(3));          // KI-Hinweis und Linie gehören zur Szene und gehen mit ihr
+    bedienbar(kiLink, e < 0.5);
+    var da = weich(zwischen(p, WANN.ueberspringenKommt)) * (1 - e);
+    setze(ueberspringen, 'opacity', Math.max(0.002, da).toFixed(3));
+    bedienbar(ueberspringen, da > 0.5);
     setze(lichtende, 'opacity', grenze(e * (1 - weich(zwischen(w, WEGE_WANN.lichtGeht))), boden, 0.998).toFixed(3));
   }
 
@@ -255,14 +273,17 @@
     setze(el, 'opacity', grenze(t, 0.002, 0.998).toFixed(3));
     setze(el, 'transform', 'translate3d(0,' + ((1 - t) * mass.kachelWeg).toFixed(3) + 'px,0)');
   }
+  var wegeBedienbar = false, abwaertsBedienbar = false;
   function zeichneWege(w) {
     setze(schau, 'opacity', grenze(weich(zwischen(w, WEGE_WANN.bild)), 0.002, 0.998).toFixed(3));
     kommt(hell, weich(zwischen(w, WEGE_WANN.karte)));
     for (var i = 0; i < kacheln.length; i++) kommt(kacheln[i], weich(teil(w, WEGE_WANN.ersteKachel[0] + i * WEGE_WANN.versatz, WEGE_WANN.ersteKachel[1] + i * WEGE_WANN.versatz)));
-    setze(wege, 'pointerEvents', w > WEGE_WANN.bedienbarAb ? 'auto' : 'none');
+    wegeBedienbar = w > WEGE_WANN.bedienbarAb;
+    setze(wege, 'pointerEvents', wegeBedienbar ? 'auto' : 'none');
     var t = weich(zwischen(w, WEGE_WANN.abwaerts));
+    abwaertsBedienbar = t > 0.5;
     setze(abwaerts, 'opacity', grenze(t, 0.002, 0.998).toFixed(3));
-    setze(abwaerts, 'pointerEvents', t > 0.5 ? 'auto' : 'none');
+    setze(abwaerts, 'pointerEvents', abwaertsBedienbar ? 'auto' : 'none');
     if ((t > 0) !== abwaertsDa) { abwaertsDa = t > 0; abwaerts.classList.toggle('da', abwaertsDa); }   // die Spitze wippt erst, wenn das Zeichen zu sehen ist
   }
 
@@ -375,28 +396,49 @@
   tippeTitel();
 
 
-  /* Der Knopf im ersten Bildschirm überspringt das Video: Die Seite springt ans Ende des Videos (dort ist das Bild schon dunkel), dann treten
-     die vier Wege auf wie beim Scrollen von Hand, nur von selbst. Eine Fahrt durch das ganze Video war zu lang (6 Sekunden, verworfen am 03.12.2026).
+  /* Das Video überspringen: Die Seite springt ans Ende des Videos (dort ist das Bild schon dunkel), dann treten die vier Wege auf wie beim Scrollen
+     von Hand, nur von selbst. Eine Fahrt durch das ganze Video war zu lang (6 Sekunden, verworfen am 03.12.2026).
      stelle wird beim Sprung mitgesetzt, sonst liefe das Video im Nachlauf einmal im Zeitraffer durch. Wer selbst scrollt, tippt oder eine Taste
-     drückt, übernimmt wieder. */
-  var fahrtNr = 0;
+     drückt, übernimmt wieder.
+     Drei Wege führen hierher: der Knopf im ersten Bildschirm, "Überspringen" während der Fahrt (ihr Wunsch vom 21.12.2026) und die Tab-Taste,
+     wenn sie den Abschnitt nach dem Video erreicht, bevor er zu sehen ist.
+     Mitten in der Fahrt ist das Bild hell. Ein Sprung ins Dunkel wäre dort ein harter Schnitt: Zuerst fällt das Dunkel des Endes über die Szene (vorhang),
+     dann erst springt die Seite. Der Vorhang läuft immer zu Ende, auch wenn das Mausrad noch nachläuft: Sonst bliebe ein Klick ohne Wirkung.
+     fahrtNr zählt die Fahrten und jedes Eingreifen von Hand; unterwegs ist die Nummer der Fahrt, die gerade läuft. Solange sie läuft, beginnt keine zweite:
+     Die Tab-Taste meldet sich bei jedem Halt im Abschnitt neu, die Fahrt begänne sonst jedes Mal von vorn. */
+  var fahrtNr = 0, unterwegs = 0;
   function zuDenWegen(ereignis) {
     ereignis.preventDefault();
-    var von = mass.oben + VA * mass.weg, bis = mass.oben + (VA + WA) * mass.weg, beginn = 0, diese = ++fahrtNr;
-    if (window.scrollY >= bis) return;
-    window.scrollTo(0, wenigBewegung.matches ? bis : Math.max(von, window.scrollY));
-    stelle = scrollAnteil();
-    if (wenigBewegung.matches) return;
-    von = window.scrollY;
-    window.requestAnimationFrame(function schritt(zeit) {
-      if (diese !== fahrtNr) return;
+    var von = mass.oben + VA * mass.weg, bis = mass.oben + (VA + WA) * mass.weg, beginn = 0;
+    if (window.scrollY >= bis || vorhang || (unterwegs && unterwegs === fahrtNr)) return;
+    var diese = unterwegs = ++fahrtNr;
+    if (wenigBewegung.matches || window.scrollY >= von || stelle / VA <= WANN.titelGeht[1]) { springe(); return; }
+    window.requestAnimationFrame(function faellt(zeit) {
       beginn = beginn || zeit;
-      var t = Math.min(1, (zeit - beginn) / WEGE_NACH_KLICK);
-      window.scrollTo(0, von + (bis - von) * weich(t));
-      if (t < 1) window.requestAnimationFrame(schritt);
+      vorhang = weich(Math.min(1, (zeit - beginn) / VORHANG));
+      if (vorhang < 1) window.requestAnimationFrame(faellt); else { beginn = 0; springe(); }
     });
+
+    function springe() {
+      window.scrollTo(0, wenigBewegung.matches ? bis : Math.max(von, window.scrollY));
+      stelle = scrollAnteil(); vorhang = 0;
+      if (wenigBewegung.matches) { unterwegs = 0; return; }
+      von = window.scrollY;
+      window.requestAnimationFrame(function schritt(zeit) {
+        if (diese !== fahrtNr) return;
+        beginn = beginn || zeit;
+        var t = Math.min(1, (zeit - beginn) / WEGE_NACH_KLICK);
+        window.scrollTo(0, von + (bis - von) * weich(t));
+        if (t < 1) window.requestAnimationFrame(schritt); else unterwegs = 0;
+      });
+    }
   }
-  hole('hauptknopf').addEventListener('click', zuDenWegen);
+  hauptknopf.addEventListener('click', zuDenWegen);
+  ueberspringen.addEventListener('click', zuDenWegen);
+  /* Tab-Taste: Der Abschnitt nach dem Video steht im HTML gleich nach dem ersten Bildschirm. Erreicht ihn der Fokus, bevor er zu sehen ist, fährt die Seite dorthin.
+     Mit der Maus kann das nicht geschehen: Solange der Abschnitt nicht bedienbar ist, nimmt er keine Klicks an. */
+  wege.addEventListener('focusin', function (ereignis) { if (!wegeBedienbar) zuDenWegen(ereignis); });
+  abwaerts.addEventListener('focus', function (ereignis) { if (!abwaertsBedienbar) zuDenWegen(ereignis); });
   /* Zeichen zum Weiterscrollen: sanft zum nächsten Abschnitt (bei "Bewegung reduzieren" ohne Fahrt). Ohne Skript springt der Link dorthin. */
   abwaerts.addEventListener('click', function (ereignis) {
     var ziel = document.querySelector(abwaerts.getAttribute('href'));
@@ -404,7 +446,8 @@
     ereignis.preventDefault();
     window.scrollTo({ top: ziel.getBoundingClientRect().top + window.scrollY, behavior: wenigBewegung.matches ? 'auto' : 'smooth' });
   });
-  ['wheel', 'touchstart', 'keydown'].forEach(function (art) { window.addEventListener(art, function () { fahrtNr++; }, { passive: true }); });
+  /* Von Hand übernommen: Mausrad, Berührung, Taste. Die Tab-Taste zählt nicht dazu, sie scrollt nicht (und führt selbst zum Abschnitt, siehe oben). */
+  ['wheel', 'touchstart', 'keydown'].forEach(function (art) { window.addEventListener(art, function (ereignis) { if (ereignis.key !== 'Tab') fahrtNr++; }, { passive: true }); });
 
 
   /* ===== 6. Zum Ablesen für die Prüfhilfen (js/pruefhilfen.js). Steuert nichts. ===== */

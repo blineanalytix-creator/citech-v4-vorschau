@@ -27,22 +27,24 @@
   Sichtbar heißt es "EU AI Act"; "KI-Verordnung" steht als Text im Satz der Seite und im Lesetext (beide Begriffe auffindbar, 15.12.2026).
   Nicht übernommen: "ohne Datenübertragung" (absolute Aussage, Projekt/RECHT-KRITISCH.md).
 -->
-<link rel="stylesheet" href="css/grund.css?v=164">
-<link rel="stylesheet" href="css/leiste.css?v=164">
-<link rel="stylesheet" href="css/bausteine.css?v=164">
-<link rel="stylesheet" href="css/rechtstext.css?v=164">
-<link rel="stylesheet" href="css/lesetext.css?v=164">
-<link rel="stylesheet" href="css/check.css?v=164">
+<link rel="stylesheet" href="css/grund.css?v=165">
+<link rel="stylesheet" href="css/leiste.css?v=165">
+<link rel="stylesheet" href="css/bausteine.css?v=165">
+<link rel="stylesheet" href="css/rechtstext.css?v=165">
+<link rel="stylesheet" href="css/lesetext.css?v=165">
+<link rel="stylesheet" href="css/check.css?v=165">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=164" defer blocking="render"></script>
-<script src="js/leiste.js?v=164" defer blocking="render"></script>
-<script src="js/fuss.js?v=164" defer></script>
-<script src="js/bausteine.js?v=164" defer></script>
-<script src="js/check.js?v=164" defer></script>
-<script src="js/besuche.js?v=164" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=165" defer blocking="render"></script>
+<script src="js/leiste.js?v=165" defer blocking="render"></script>
+<script src="js/fuss.js?v=165" defer></script>
+<script src="js/bausteine.js?v=165" defer></script>
+<script src="js/check.js?v=165" defer></script>
+<script src="js/besuche.js?v=165" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
+<!-- Sprunglink: erster Halt der Tab-Taste, führt am Menü vorbei zum Inhalt. Zu sehen nur, solange die Tastatur ihn hält (css/grund.css) -->
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
 <!-- Symbole, einmal gezeichnet und unten mit <use href="#name"> geholt -->
 <svg class="symbole" aria-hidden="true">
@@ -135,7 +137,7 @@
   </div>
 </div>
 
-<main>
+<main id="inhalt" tabindex="-1">
   <!-- Hintergrund oben: der Verlauf, der sonst den ersten Bildschirm umgibt (css/rechtstext.css, "Kopf"). Die Karte mit dem Check beginnt gleich unter der Leiste. -->
   <div class="fest nur-kopf"></div>
 

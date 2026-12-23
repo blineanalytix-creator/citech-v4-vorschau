@@ -108,6 +108,14 @@ button, [role="button"], label[for], summary { cursor: pointer; }
 a, button { color: inherit; text-decoration: none; }
 /* Tastatur: Der Ring folgt der Rundung des Elements. Elemente mit eigener Rundung behalten sie (ihre Regel steht weiter unten und gewinnt). */
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 999px; }
+/* Sprunglink (23.12.2026, zu ihrem Wunsch nach Barrierefreiheit): der erste Halt der Tab-Taste auf jeder Seite. Er führt am Menü vorbei zum Inhalt (<main id="inhalt">);
+   auf der Startseite waren es sonst 22 Tastendrucke. Zu sehen ist er nur, solange die Tastatur ihn hält, sonst nimmt er auch keine Klicks an (er läge über dem Logo).
+   Helle Pille in beiden Modi: Sie liegt oben links über Bühne, Karte und Logo. Das Ziel bekommt den Fokus, zeigt aber keinen Ring.
+   Ziel ist main; nur auf der Seite Erstgespräch steht der Kopf in main, dort ist es der Seitentitel direkt vor dem Dialog. */
+.sprung { position: fixed; z-index: 100; left: 16px; top: 16px; padding: 14px 22px; border-radius: 999px; background: var(--offwhite); color: var(--tinte);
+          font: 400 17px/1 var(--titel); box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
+.sprung:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+#inhalt:focus-visible { outline: none; border-radius: 0; }
 /* Sammlung der Symbole am Anfang der Seite (unsichtbar, die Symbole werden mit <use href="#name"> geholt) */
 .symbole { position: absolute; width: 0; height: 0; overflow: hidden; }
 
