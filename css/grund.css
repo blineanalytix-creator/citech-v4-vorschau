@@ -127,7 +127,7 @@ a, button { color: inherit; text-decoration: none; }
 .zusammen { white-space: nowrap; }
 /* Signalwörter im Titel (ihre Wahl vom 21.12.2026, Vorschaubild 30, Fassung B): Ein Titel steht kräftig (600). Was darin kein Signalwort ist, bekommt .leise und steht leicht (300).
    Eine Schrift, eine Farbe: betont wird nur über die Stärke. Der Titel bleibt ein Satz im HTML, .leise sitzt an einem span darin. Beide Schnitte lädt die Seite schon (oben). */
-h1 .leise { font-weight: 300; letter-spacing: -.035em; }
+h1 .leise, h2 .leise { font-weight: 300; letter-spacing: -.035em; }
 @keyframes ein { from { opacity: .002; } to { opacity: 1; } }   /* ruhiges Erscheinen beim Laden */
 
 
