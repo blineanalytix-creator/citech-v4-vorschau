@@ -26,21 +26,24 @@
   der Knopf heißt "Einordnung besprechen" statt "AI-Act-Beratung anfragen" und führt ins Erstgespräch, Gedankenstriche im Satz sind Kommas.
   Sichtbar heißt es "EU AI Act"; "KI-Verordnung" steht als Text im Satz der Seite und im Lesetext (beide Begriffe auffindbar, 15.12.2026).
   Nicht übernommen: "ohne Datenübertragung" (absolute Aussage, Projekt/RECHT-KRITISCH.md).
+  Seit 23.12.2026 als "Glas auf dem Foto" (ihre Wahl, Vorschaubilder 43 und 44; Kopf von css/check.css). Die kleine Angabe "Ohne Anmeldung ..." steht mit ihrem
+    ganzen Wortlaut unter den Antworten der ersten Frage. Der Titel steht in drei Zeilen, kräftig und leicht (.leise, grund.css); die Aufteilung ist ein Vorschlag
+    von Claude, der Wortlaut ist unverändert.
 -->
-<link rel="stylesheet" href="css/grund.css?v=168">
-<link rel="stylesheet" href="css/leiste.css?v=168">
-<link rel="stylesheet" href="css/bausteine.css?v=168">
-<link rel="stylesheet" href="css/rechtstext.css?v=168">
-<link rel="stylesheet" href="css/lesetext.css?v=168">
-<link rel="stylesheet" href="css/check.css?v=168">
+<link rel="stylesheet" href="css/grund.css?v=169">
+<link rel="stylesheet" href="css/leiste.css?v=169">
+<link rel="stylesheet" href="css/bausteine.css?v=169">
+<link rel="stylesheet" href="css/rechtstext.css?v=169">
+<link rel="stylesheet" href="css/lesetext.css?v=169">
+<link rel="stylesheet" href="css/check.css?v=169">
 
 <!-- Skripte im Kopf mit defer und blocking="render": Grund steht in startseite-ein-take.html und in den Regeln, Abschnitt D.8 -->
-<script src="js/modus.js?v=168" defer blocking="render"></script>
-<script src="js/leiste.js?v=168" defer blocking="render"></script>
-<script src="js/fuss.js?v=168" defer></script>
-<script src="js/bausteine.js?v=168" defer></script>
-<script src="js/check.js?v=168" defer></script>
-<script src="js/besuche.js?v=168" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/modus.js?v=169" defer blocking="render"></script>
+<script src="js/leiste.js?v=169" defer blocking="render"></script>
+<script src="js/fuss.js?v=169" defer></script>
+<script src="js/bausteine.js?v=169" defer></script>
+<script src="js/check.js?v=169" defer></script>
+<script src="js/besuche.js?v=169" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 </head>
 <body>
 <!-- Sprunglink: erster Halt der Tab-Taste, führt am Menü vorbei zum Inhalt. Zu sehen nur, solange die Tastatur ihn hält (css/grund.css) -->
@@ -142,18 +145,21 @@
   <div class="fest nur-kopf"></div>
 
   <div class="folge">
-    <!-- Der Check: links Titel und Satz der Seite, rechts der Dialog (css/check.css, js/check.js). Immer ist eine Frage zu sehen (die erste ohne hidden).
-         Fragen, Antworten und Ergebnistexte stammen von der Online-Website; die Regeln dazu stehen in js/check.js. Was am Wortlaut geändert ist, steht im Kopf dieser Datei. -->
+    <!-- Der Check als "Glas auf dem Foto" (css/check.css, js/check.js): das Foto, darauf der Titel der Seite und die Glaskarte mit dem Dialog.
+         Immer ist eine Frage zu sehen (die erste ohne hidden). Ab der zweiten Frage zeigt die Karte den Stand ("Frage 2 von 7"); die zwei Zahlen schreibt js/check.js.
+         Fragen, Antworten und Ergebnistexte stammen von der Online-Website; die Regeln dazu stehen in js/check.js. Was am Wortlaut geändert ist, steht im Kopf dieser Datei.
+         Das Foto ist ein Platzhalter: Es braucht ein eigenes, dunkles Foto je Check, mindestens 1600 Pixel breit, das Motiv in der Mitte oder links davon. -->
     <article class="block rechtsblock pruefblock">
-      <div class="himmel"></div>
       <div class="check-rahmen">
+        <div class="check-bild"><div><img src="assets/platzhalter-abschnitt-1.webp" alt="" decoding="async"></div></div>
         <div class="check-kopf">
           <p class="vorzeile">AI-Act-Check</p>
-          <h1>Was verlangt der EU AI Act von Ihrer KI?</h1>
+          <h1><span class="zeile">Was verlangt</span> <span class="zeile">der EU AI Act</span> <span class="zeile leise">von Ihrer KI?</span></h1>
           <p>Ein paar Fragen zu Ihrem KI-System, dann sehen Sie, in welche Risikoklasse der EU AI Act (KI-Verordnung) es einordnet und welche Pflichten daraus folgen.</p>
-          <p class="angabe">Ohne Anmeldung. Ihre Antworten bleiben in Ihrem Browser. Das Ergebnis ist eine erste Einordnung und ersetzt keine rechtliche Prüfung im Einzelfall.</p>
         </div>
         <div class="check" data-check="aiact">
+          <p class="check-stand" data-stand hidden>Frage <span data-aus="frageNr">2</span> von <span data-aus="frageVon">2</span></p>
+          <div class="check-gang" data-gang aria-hidden="true" hidden></div>
           <section class="frage" data-schritt="role">
             <h2 tabindex="-1">Welche Rolle haben Sie bei dem KI-System?</h2>
             <p class="hinweis">Die Rolle bestimmt, welche Pflichten gelten. Im Zweifel hilft „beides / unklar“.</p>
@@ -162,6 +168,7 @@
               <button class="antwort" type="button" data-feld="role" data-wert="anbieter"><strong>Wir entwickeln ein KI-System / bringen es in Verkehr</strong><span>Anbieter, unter eigenem Namen</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
               <button class="antwort" type="button" data-feld="role" data-wert="beides"><strong>Beides oder unklar</strong><span>Sie sehen beide Pflichtenseiten</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-rechts"/></svg></span></button>
             </div>
+            <p class="angabe">Ohne Anmeldung. Ihre Antworten bleiben in Ihrem Browser. Das Ergebnis ist eine erste Einordnung und ersetzt keine rechtliche Prüfung im Einzelfall.</p>
           </section>
           <section class="frage" data-schritt="roleMod" hidden>
             <h2 tabindex="-1">Wie setzen Sie das System ein?</h2>

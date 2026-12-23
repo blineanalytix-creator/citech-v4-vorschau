@@ -1,43 +1,81 @@
 /* CITECH AI · check.css
    Die drei Checks (Förder-Check, AI-Act-Check, KI-Kompetenz-Check), gebaut am 18.12.2026 im autarken Durchlauf (Projekt/FAHRPLAN.md).
    Vorbild ist der Dialog der Seite Erstgespräch (Regel 0a, "Keine klassischen Formulare"): eine Frage je Bild, Antworten zum Antippen.
-   Anders als dort steht der Dialog hier im Fluss der Seite: Das Ergebnis ist ein längerer Text und braucht Platz nach unten.
-   Aufbau der Karte wie auf den Rechtsseiten (css/rechtstext.css: .fest.nur-kopf, .rechtsblock): Sie beginnt gleich unter der Leiste, ohne ersten Bildschirm.
-   Am Rechner zwei Spalten: links Titel und Satz der Seite (bleibt beim Lesen stehen), rechts Frage oder Ergebnis. Am Handy eine Spalte.
-   Verhalten: js/check.js. Alle Texte stehen im HTML. Schriftgrößen am Rechner fest (Regel 0e).
-   Reihenfolge in der Seite: grund.css, leiste.css, bausteine.css, rechtstext.css, lesetext.css, check.css.
+   Neu gefasst am 23.12.2026 als "Glas auf dem Foto". Ihr Anlass: "Alles viel zu klein" (davor zwei schmale Spalten auf dunkler Fläche). Gewählt aus acht Fassungen
+   (Vorschaubilder 42 und 43), bestätigt mit Vorschaubild 44 ("sieht super aus"). Es gibt nur zwei Stellen zum Lesen: den Titel und die Frage.
+   Die Karte beginnt gleich unter der Leiste, ohne ersten Bildschirm (css/rechtstext.css: .fest.nur-kopf, .rechtsblock).
+   Titel und Glaskarte sind in beiden Modi dunkel mit heller Schrift: Sie liegen immer auf einem Foto (wie .glas-karte in bausteine.css, von dort stammt das Glas).
+   Am Rechner: das Foto über die ganze Karte, es bleibt beim Scrollen stehen; links unten der Titel, rechts unten die Glaskarte. Eine Frage passt ins Fenster,
+   das längere Ergebnis scrollt, Titel und Foto bleiben dabei stehen.
+   Gestapelt (Handy hochkant, Handy quer, schmale Fenster): das Foto als Band mit dem Titel, die Glaskarte greift darüber. Ab der zweiten Frage bleibt vom Band
+   ein Streifen mit dem Namen des Checks, im Ergebnis kommt der Titel zurück.
+   Verhalten: js/check.js. Alle Texte stehen im HTML.
+   Reihenfolge in der Seite: grund.css, leiste.css, bausteine.css, rechtstext.css, lesetext.css, check.css. Diese Datei laden nur die drei Checks.
 
-     .check-rahmen   die zwei Spalten in der Karte (.rechtsblock.pruefblock)
-     .check-kopf     links: Zeile, Titel der Seite (h1), Satz, kleine Angabe
-     .check          rechts: der Dialog; data-check nennt, welche Logik js/check.js nimmt
-     .frage          ein Bild des Dialogs: Frage (h2), Hinweis, Antworten
+     .check-rahmen   der Aufbau in der Karte (.rechtsblock.pruefblock); js/check.js setzt .unterwegs (ab der zweiten Frage und im Ergebnis) und .am-ziel (im Ergebnis)
+     .check-bild     das Foto (ein Bild für beide Aufbauten)
+     .check-kopf     Name des Checks (.vorzeile, schlicht wie auf den übrigen Seiten, keine Pille), Titel der Seite (h1 in festen Zeilen; .leise = leicht, grund.css), Satz
+     .check          die Glaskarte mit dem Dialog; data-check nennt, welche Regeln js/check.js nimmt
+     .check-stand    "Frage 2 von 7", darunter .check-gang (ein Stück je Frage); beides ab der zweiten Frage
+     .frage          ein Bild des Dialogs: Frage (h2), Hinweis, Antworten; in der ersten Frage darunter die kleine Angabe (.angabe)
      .antworten      die Antworten untereinander; .mehrfach: mehrere wählbar, dann geht es mit dem Knopf weiter
-     .antwort        eine Antwort: Feld mit feinem Rand wie auf der Seite Erstgespräch; .gewaehlt: angetippt
+     .antwort        eine Antwort: Feld mit feinem Rand; .gewaehlt: angetippt
      .check-leiste   "Zurück" und "Neu starten" unter der Frage
-     .ergebnis       die Auswertung: .werte (zwei helle Felder mit der Kernaussage), Absätze, .merk (Hinweis mit Linie darüber),
-                     .rechner (Eingabefeld mit Rechnung), .zusatz, .klappe (aus lesetext.css), .check-aktionen (der Knopf zum nächsten Schritt) */
+     .ergebnis       die Auswertung: .werte (die Kernaussage groß; .wert.prozent: ein Wert in Prozent, darunter sein Balken), Absätze, .merk (Hinweis mit Linie darüber),
+                     .zusatz, .klappe (aus lesetext.css), .check-aktionen (der Knopf zum nächsten Schritt) */
 
 
-.pruefblock .check-rahmen { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 27cqw) minmax(0, 36em); column-gap: 8cqw; align-items: start;
+/* ---------- Am Rechner: Foto über die ganze Karte, Titel links unten, Glaskarte rechts unten ---------- */
+.pruefblock .check-rahmen { --karte: max(52cqw, 560px); --rechts: max(2.4cqw, 28px);
+                            box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) var(--karte); column-gap: 4cqw; align-items: end;
                             min-height: calc(100svh - 2.8vw);
-                            padding: max(calc(.14 * (100svh - 2.8vw)), 72px) var(--rand) var(--luft-block);   /* oben wie .rechtstext: frei unter der Leiste */
-                            font-size: var(--gr-text); }
-.check [hidden], .check-kopf [hidden] { display: none; }   /* stärker als die Anordnungen unten (grid, flex), die sonst "hidden" aufheben */
+                            padding: max(11svh, 96px) var(--rechts) var(--rechts) var(--rand);   /* oben frei unter der Leiste und ihrem Schatten (Regel B.15) */
+                            font-size: var(--gr-text);
+                            /* die Farben für dunklen Grund, auch im Hellmodus */
+                            color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht);
+                            --linie: rgba(var(--offwhite-rgb), .22);
+                            --knopf-grund: var(--prueflicht); --knopf-schrift: var(--nacht); --knopf-kreis: var(--nacht); --knopf-pfeil: var(--prueflicht); }
+.check [hidden] { display: none; }   /* stärker als die Anordnungen unten (grid, flex), die sonst "hidden" aufheben */
 
-.check-kopf { position: sticky; top: max(2.8vw + 56px, 96px); }
-.check-kopf .vorzeile { margin: 0 0 .5em; font: 600 var(--gr-kartentitel)/1.2 var(--lese); }
-.check-kopf h1 { font: 600 var(--gr-titel)/1.1 var(--titel); letter-spacing: -.03em; text-wrap: balance; }
-.check-kopf p { margin-top: 1.1em; }
-.block .check-kopf .angabe, .block .ergebnis .angabe { margin-top: 1.1em; font: 400 var(--gr-klein)/1.45 var(--lese); }
+/* Das Foto liegt hinter allem und füllt die Karte (.rechtsblock ist der Bezug). Sein innerer Kasten ist so hoch wie das Fenster und bleibt beim Scrollen stehen;
+   clip-path schneidet ihn auf die Rundung der Karte. Zwei Abdunklungen: oben für die Leiste, von links für den Titel. */
+.check-bild { position: absolute; inset: 0; z-index: -1; clip-path: inset(0 round 2.2vw); }
+.check-bild > div { position: sticky; top: 0; height: 100svh; }
+.check-bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.check-bild > div::after { content: ""; position: absolute; inset: 0;
+                           background: linear-gradient(to bottom, rgba(4, 7, 10, .82) 0, rgba(4, 7, 10, .3) 15svh, rgba(4, 7, 10, 0) 30svh),
+                                       linear-gradient(78deg, rgba(4, 7, 10, .88) 0%, rgba(4, 7, 10, .58) 28%, rgba(4, 7, 10, .2) 56%, rgba(4, 7, 10, .12) 100%); }
+
+/* Titel: bleibt unten stehen, auch wenn die Glaskarte länger ist als das Fenster.
+   Seine Größe hängt an der Breite seiner Spalte im Ergebnis (dort ist sie am schmalsten): So reicht in jedem Fenster die längste Zeile ("Ihre KI-Kompetenz?", 9,4 em)
+   gerade bis an den Rand der Spalte und nie in die Glaskarte. Bei 1920 Pixeln Fensterbreite sind das 69 Pixel. */
+.check-kopf { position: sticky; bottom: var(--rechts); padding-bottom: .4cqw; }
+.check-kopf .vorzeile { margin: 0; font: 600 var(--gr-kartentitel)/1.2 var(--lese); }
+.check-kopf h1 { margin-top: max(.7cqw, 10px); letter-spacing: -.035em;
+                 font: 600 max(min(10svh, (100cqw - var(--rand) - 4cqw - max(54cqw, 600px) - var(--rechts)) * .106), 30px)/1.05 var(--titel); }
+.check-kopf > p:not(.vorzeile) { max-width: 27em; margin-top: 1em; font-size: 20px; line-height: 1.45; }   /* Satz unter einem Titel: mindestens 19 Pixel (Regel E.12) */
+.unterwegs .check-kopf > p:not(.vorzeile) { display: none; }   /* ab der zweiten Frage bleiben Name und Titel */
+
+/* Die Glaskarte: Tönung, Unschärfe, Rand und Schatten wie .glas-karte (bausteine.css). Die zwei Rückfälle dazu stehen am Ende der Datei. */
+.check { box-sizing: border-box; padding: max(1.8cqw, 22px) max(2.1cqw, 22px); border-radius: var(--rund);
+         background: rgba(8, 14, 20, .62); -webkit-backdrop-filter: blur(24px) saturate(1.25); backdrop-filter: blur(24px) saturate(1.25);
+         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 1px 1px 0 rgba(255, 255, 255, .22), 0 1.4cqw 3.4cqw rgba(0, 0, 0, .55); }
+
+/* Stand: "Frage 2 von 7" und ein Stück je Frage */
+.block .check-stand { margin: 0; font: 600 17px/1.2 var(--lese); }
+.check-gang { display: flex; gap: 5px; margin: 12px 0 max(2svh, 16px); }
+.check-gang i { flex: 1; height: 4px; border-radius: 2px; background: rgba(var(--schrift-rgb), .22); }
+.check-gang .voll { background: var(--prueflicht); }
 
 /* Frage und Antworten */
-.frage h2 { font: 600 calc(var(--gr-kartentitel) * 1.2)/1.2 var(--titel); letter-spacing: -.02em; text-wrap: balance; outline: 0; }
-.frage .hinweis { margin-top: .6em; }
-.antworten { display: grid; gap: 10px; margin-top: 1.4em; }
-.antwort { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; box-sizing: border-box; width: 100%; min-height: 64px;
-           padding: 13px 14px 13px 20px; border: 0; border-radius: 18px; background: rgba(var(--schrift-rgb), .04); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32);
-           color: var(--schrift); font: 400 var(--gr-klein)/1.4 var(--lese); text-align: left; cursor: pointer; }
-.antwort strong { grid-column: 1; font: 600 var(--gr-text)/1.3 var(--lese); }
+.frage h2 { font: 600 max(min(2.3cqw, 6.4svh), 26px)/1.1 var(--titel); letter-spacing: -.03em; text-wrap: balance; outline: 0; }
+.frage .hinweis { margin-top: .6em; font-size: 20px; line-height: 1.45; }
+.antworten { display: grid; gap: 10px; margin-top: max(2svh, 16px); }
+.antwort { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; box-sizing: border-box; width: 100%; min-height: max(6.6svh, 60px);
+           padding: 10px 18px 10px 24px; border: 0; border-radius: 18px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .32);
+           color: var(--schrift); font: 400 17px/1.35 var(--lese); text-align: left; cursor: pointer; }
+.antwort strong { grid-column: 1; font: 600 max(1.3cqw, 19px)/1.2 var(--titel); letter-spacing: -.015em; }
+.antwort strong:nth-last-child(2) { grid-row: 1 / span 2; }   /* Antwort ohne Unterzeile ("Ja", "Nein"): mittig im Feld wie der Kreis, nicht in der oberen Hälfte */
 .antwort > span:not(.kreis) { grid-column: 1; margin-top: 2px; }
 .antwort .kreis { grid-column: 2; grid-row: 1 / span 2; height: 36px; }
 .antwort:focus-visible { border-radius: 18px; }   /* der Ring folgt der Form des Feldes (grund.css setzt sonst die Pille) */
@@ -45,58 +83,119 @@
 .antwort.gewaehlt .kreis { background: var(--schrift); color: var(--gegen); }
 .mehrfach .antwort:not(.gewaehlt) .kreis svg { opacity: 0; }   /* der Haken erscheint erst mit der Wahl */
 .check button.knopf { margin-top: 1.4em; border: 0; cursor: pointer; }
+.block .frage .angabe, .block .ergebnis .angabe { margin-top: max(2svh, 14px); font: 400 var(--gr-klein)/1.45 var(--lese); }
 
 /* "Zurück" und "Neu starten": ruhige Textknöpfe */
-.check-leiste { display: flex; align-items: center; gap: 28px; margin-top: 1.6em; padding-top: 1em; border-top: 1px solid var(--linie); }
+.check-leiste { display: flex; align-items: center; gap: 28px; margin-top: max(1.8svh, 12px); }
 .check-leiste button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--schrift);
-                                    font: 600 var(--gr-text)/1 var(--titel); cursor: pointer; }
+                       font: 600 var(--gr-text)/1 var(--titel); cursor: pointer; }
 .check-leiste .kreis { height: 36px; }
 
-/* Ergebnis */
-.ergebnis .vorzeile { margin: 0 0 1em; font: 600 var(--gr-klein)/1.3 var(--lese); }
-.werte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.block .wert { margin: 0; padding: 18px 20px 20px; border-radius: 18px; background: var(--schrift); color: var(--gegen); }   /* die zwei hellen Felder: der eine helle Punkt des Ergebnisses */
-.wert > strong { display: block; font: 600 calc(var(--gr-kartentitel) * 1.5)/1.1 var(--titel); letter-spacing: -.03em; }
-.wert > span { display: block; margin-top: .4em; font: 400 var(--gr-klein)/1.35 var(--lese); }
+/* Ergebnis: Die Glaskarte ist etwas breiter und beginnt oben, sie wächst nach unten. Die Kernaussage steht groß da, darunter ihre Bezeichnung;
+   ein Wert in Prozent bekommt einen Balken (js/check.js schreibt die Zahl nach --p). Keine Rechenfelder: Ein Beispiel mit einem pauschalen Betrag
+   wollte sie nicht ("würde ich so nicht pauschalisieren", 23.12.2026). */
+.pruefblock .am-ziel.check-rahmen { --karte: max(54cqw, 600px); align-items: start; }
+.am-ziel .check-kopf { align-self: end; }
+.ergebnis .vorzeile { margin: 0 0 1em; font: 600 17px/1.3 var(--lese); outline: 0; }   /* js/check.js steuert die Zeile an (wie den Titel der Frage): ohne Ring, sie ist kein Bedienteil */
+.werte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: max(2.6cqw, 22px); }
+.block .wert { position: relative; margin: 0; }
+.block .wert.prozent { padding-bottom: 22px; }
+.wert > strong { display: block; font: 600 max(2.5cqw, 30px)/1.05 var(--titel); letter-spacing: -.03em; }
+.wert > span { display: block; margin-top: .3em; font: 400 20px/1.3 var(--lese); }
+.wert.prozent::before, .wert.prozent::after { content: ""; position: absolute; left: 0; bottom: 0; height: 6px; border-radius: 3px; }
+.wert.prozent::before { width: 100%; background: rgba(var(--schrift-rgb), .2); }
+.wert.prozent::after { width: calc(var(--p, 0) * 1%); background: var(--prueflicht); }
 .ergebnis p { margin-top: .9em; }
+.ergebnis p:not(.angabe):not(.vorzeile):not(.wert) { font-size: 20px; }
 .ergebnis .werte + p { margin-top: 1.4em; }
 .ergebnis .merk { margin-top: 1em; padding-top: 1em; border-top: 1px solid var(--linie); }
 .ergebnis a:not(.knopf), .frage .hinweis a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
-.rechner, .zusatz { margin-top: 1.2em; padding-top: 1.1em; border-top: 1px solid var(--linie); }
-.rechner label { display: block; font: 600 var(--gr-text)/1.3 var(--lese); }
-.eingabe { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 48px; margin-top: .6em; padding: 0 20px; border-radius: 999px;
-           box-shadow: inset 0 0 0 1.5px rgba(var(--schrift-rgb), .5); }
-.eingabe:focus-within { box-shadow: inset 0 0 0 2px var(--schrift); }
-.eingabe input { width: 6.5em; padding: 0; border: 0; outline: 0; background: none; color: var(--schrift); font: 400 max(16px, var(--gr-text))/1 var(--lese); cursor: text;
-                 appearance: textfield; -moz-appearance: textfield; }   /* nie unter 16 Pixel: Darunter vergrößert das iPhone beim Antippen die ganze Seite */
-.eingabe input::-webkit-outer-spin-button, .eingabe input::-webkit-inner-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
-.eingabe input::placeholder { color: var(--schrift); opacity: 1; }   /* kein grauer Text */
+.zusatz { margin-top: 1.2em; padding-top: 1.1em; border-top: 1px solid var(--linie); }
 .zusatz h3 { font: 600 var(--gr-kartentitel)/1.25 var(--titel); letter-spacing: -.02em; }
 .ergebnis .klappe { margin-top: 1.4em; }
-.check-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 1.8em; }
+.ergebnis .klappe + .merk { padding-top: 0; border-top: 0; }   /* die Klappe endet schon mit einer Linie, keine zweite gleich darunter */
+.check-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 1.6em; }
+.check-aktionen .knopf { margin-top: 0; }   /* der Abstand steht an der Reihe, nicht noch einmal am Knopf */
 
 @media (hover: hover) {
-  .antwort:hover { background: rgba(var(--schrift-rgb), .08); }
+  .antwort:hover { background: rgba(255, 255, 255, .13); }
   .antwort:hover .kreis { background-color: var(--schrift); color: var(--gegen); }
   .mehrfach .antwort:not(.gewaehlt):hover .kreis { background-color: transparent; }
   .check-leiste button:hover { text-decoration: underline; text-underline-offset: .25em; }
   .ergebnis a:not(.knopf):hover, .frage .hinweis a:hover { text-decoration-thickness: 2px; }
 }
 
-/* Niedrige Querfenster (Handy quer): Der Kopf bleibt nicht stehen, er nähme der Frage die Höhe */
-@media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
-  .check-kopf { position: static; }
+/* Nur im Aufbau für den Rechner: Unter Logo, "Erstgespräch sichern" und dem Schalter liegt hier das dunkle Foto. Im Hellmodus nähmen sie die dunkle Schrift
+   der hellen Fläche (leiste.css, "Hellmodus") und wären nicht zu lesen (Regel B.20). Sie behalten deshalb die Farben für dunklen Grund.
+   Die Karte selbst ist dunkel, damit an ihren runden Ecken nichts Helles hinter dem Foto hervorsieht. */
+@media (min-aspect-ratio: 1001/1000) and (min-height: 500.01px) and (min-width: 1000px) {
+  .pruefblock { background: #04070A; }
+  html.hell .leiste { color: var(--offwhite); --schrift: var(--offwhite); --schrift-rgb: var(--offwhite-rgb); --gegen: var(--nacht); --ring: var(--prueflicht); }
+  html.hell .leiste > .logo .fuer-dunkel { display: block; }
+  html.hell .leiste > .logo .fuer-hell { display: none; }
+  html.hell .leiste > .aktion { text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
 }
 
 
-/* ---------- Hochformat (Handy): eine Spalte ---------- */
+/* ---------- Gestapelt: Fotoband mit dem Titel, die Glaskarte greift darüber ----------
+   Für das Hochformat, für niedrige Querfenster (Handy quer) und für Querfenster unter 1000 Pixel Breite: Dort ist neben der Glaskarte kein Platz für den Titel.
+   Foto und Titel teilen sich das erste Feld des Rasters, so ist das Band von selbst so hoch wie sein Text. Die Maße, die sich unterscheiden, stehen
+   in den zwei Blöcken danach als --oben, --seite, --band, --ueber (so weit greift die Karte über das Band) und --innen.
+   Die Karte ist oben durchscheinend und darunter fast deckend: Über der hellen Fläche des Hellmodus würde durchscheinendes dunkles Glas grau. */
+@media (max-aspect-ratio: 1/1), (max-height: 500px), (max-width: 999px) {
+  .pruefblock .check-rahmen, .pruefblock .am-ziel.check-rahmen { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start;
+                                                               padding: var(--oben) var(--seite) var(--luft-block); }
+  .check-bild { position: relative; inset: auto; z-index: 0; grid-area: 1 / 1; align-self: stretch; clip-path: none; border-radius: var(--rund); overflow: hidden; }
+  .check-bild > div { position: absolute; inset: 0; height: auto; }
+  .check-bild > div::after { background: linear-gradient(to top, rgba(4, 7, 10, .45), rgba(4, 7, 10, .74)); }
+  .check-kopf, .am-ziel .check-kopf { position: relative; bottom: auto; grid-area: 1 / 1; align-self: start; padding: var(--band); }
+  .check-kopf > p:not(.vorzeile), .unterwegs .check-kopf h1 { display: none; }
+  .am-ziel .check-kopf h1 { display: block; }
+  .check { grid-area: 2 / 1; margin-top: calc(-1 * var(--ueber)); padding: var(--innen);
+           background: linear-gradient(to bottom, rgba(8, 14, 20, .62) calc(var(--ueber) * .55), rgba(8, 14, 20, .96) calc(var(--ueber) * 1.05)); }
+  .frage h2 { line-height: 1.12; }
+  .antworten { gap: 9px; }
+  .antwort { padding: 11px 12px 11px 18px; font: 400 var(--gr-klein)/1.4 var(--lese); }
+  .antwort strong { font: 600 var(--gr-text)/1.3 var(--lese); letter-spacing: 0; }
+  .wert > strong { overflow-wrap: anywhere; }   /* ein langes Wort ("genommen") muss in das halbe Feld passen */
+}
+
+/* Querfenster, niedrig oder schmal: der Titel in einer Zeile */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 500px), (min-aspect-ratio: 1001/1000) and (max-width: 999px) {
+  .pruefblock .check-rahmen { --oben: max(14svh, 80px); --seite: 1.4cqw; --band: 2.4cqw 3cqw 9cqw; --ueber: 7cqw; --innen: 2.6cqw 3cqw 2cqw; }
+  .check-kopf .vorzeile { font-size: 15px; }
+  .check-kopf h1 { margin-top: .6cqw; font-size: max(4cqw, 26px); }
+  .check-kopf h1 .zeile { display: inline; white-space: normal; }
+  .block .check-stand { font-size: 15px; }
+  .check-gang { margin-bottom: 2.4cqw; }
+  .frage h2 { font-size: max(3.3cqw, 22px); }
+  .frage .hinweis, .ergebnis p:not(.angabe):not(.vorzeile):not(.wert), .wert > span { font-size: 17px; }
+  .antworten { margin-top: 2.4cqw; }
+  .antwort { min-height: 56px; }
+  .ergebnis .vorzeile { font-size: 14px; }
+  .werte { gap: 4cqw; }
+  .wert > strong { font-size: max(4.4cqw, 28px); }
+}
+
+/* Hochformat (Handy, Tablet hochkant): der Titel in seinen Zeilen; eine Zeile, die zu lang ist, bricht um (auch für die englische Fassung) */
 @media (max-aspect-ratio: 1/1) {
-  .pruefblock .check-rahmen { grid-template-columns: minmax(0, 1fr); row-gap: 9cqw; min-height: calc(100svh - 4.8vw); padding-top: max(calc(.125 * (100svh - 4.8vw)), 64px); }
-  .check-kopf { position: static; }
-  .check-kopf p { margin-top: 3.4cqw; }
-  .frage h2 { font-size: var(--gr-kartentitel); }
+  .pruefblock .check-rahmen { --oben: max(calc(.125 * (100svh - 4.8vw)), 64px); --seite: 2.6cqw; --band: 5cqw 4.4cqw 18cqw; --ueber: 14cqw; --innen: 5cqw 4.4cqw 3.6cqw;
+                              min-height: calc(100svh - 4.8vw); }
+  .check-kopf .vorzeile { font-size: var(--gr-text); }
+  .check-kopf h1 { margin-top: 2.4cqw; font-size: 8.4cqw; }
+  .check-kopf h1 .zeile { white-space: normal; }
+  .block .check-stand { font-size: max(4cqw, 15px); }
+  .check-gang { margin-bottom: 5cqw; }
+  .frage h2 { font-size: 6.4cqw; }
+  .frage .hinweis, .ergebnis p:not(.angabe):not(.vorzeile):not(.wert), .wert > span { font-size: var(--gr-text); }
   .antworten { margin-top: 5cqw; }
-  .check-leiste { margin-top: 6cqw; }
-  .wert > strong { font-size: 6.2cqw; overflow-wrap: anywhere; }   /* "genommen" (acht Buchstaben) muss in das halbe Feld passen */
-  .block .wert { padding: 4cqw 4.4cqw 4.6cqw; }
+  .antwort { min-height: 64px; }
+  .ergebnis .vorzeile { font-size: var(--gr-klein); }
+  .werte { gap: 5cqw; }
+  .wert > strong { font-size: 8cqw; }
 }
+
+
+/* ---------- Browser ohne Unschärfe und die Einstellung "weniger Durchsicht": das Glas dichter tönen, damit die Schrift lesbar bleibt (wie bei .glas-karte) ---------- */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) { .check { background: rgba(8, 14, 20, .88); } }
+@media (prefers-reduced-transparency: reduce) { .check { background: rgba(8, 14, 20, .95); -webkit-backdrop-filter: none; backdrop-filter: none; } }

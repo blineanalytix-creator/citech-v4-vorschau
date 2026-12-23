@@ -11,7 +11,9 @@
      [data-ergebnis]   die Auswertung; darin [data-block] (eines davon wird gezeigt), [data-hinweis] (Sätze, die nur bei bestimmten Antworten gelten),
                        [data-aus] (Stellen, in die ein Wert oder eine Aufzählung geschrieben wird)
      [data-leiste]     "Zurück" [data-zurueck] und "Neu starten" [data-neu]
-     [data-kosten], [data-lohn], [data-kosten-aus]   die zwei Rechenfelder des Förder-Checks
+     [data-stand], [data-gang]   der Stand ab der zweiten Frage: "Frage 2 von 7" (die zwei Zahlen stehen in data-aus="frageNr" und "frageVon") und ein Stück je Frage
+   Dem Rahmen um den Dialog (.check-rahmen) setzt es .unterwegs (ab der zweiten Frage und im Ergebnis) und .am-ziel (im Ergebnis): Danach richtet css/check.css den Aufbau.
+   Die zwei Rechenfelder des Förder-Checks (Kurskosten, Bruttolohn) gibt es seit 23.12.2026 nicht mehr (ihr Wunsch); an den Regeln hat sich dabei nichts geändert.
    Ohne dieses Skript ist die erste Frage zu sehen, die Antworten tun nichts; der Text darunter (Hintergrund) bleibt lesbar.
    Das Skript steht für sich (Regel D.4). Auf www.citech-ai.de meldet es Matomo einmal je Seitenaufruf, dass ein Check zu Ende gerechnet wurde,
    mit der Art des Ergebnisses, nie mit den Antworten (wie in V3 und in der Datenschutzerklärung beschrieben). */
@@ -23,6 +25,8 @@
   var art = wurzel.getAttribute('data-check');
   var ergebnis = wurzel.querySelector('[data-ergebnis]');
   var leiste = wurzel.querySelector('[data-leiste]');
+  var rahmen = wurzel.closest('.check-rahmen') || wurzel;
+  var stand = wurzel.querySelector('[data-stand]'), gang = wurzel.querySelector('[data-gang]');
   var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var z = {};          /* Antworten: Name der Frage -> Wert, bei Mehrfachwahl eine Liste */
@@ -62,7 +66,6 @@
         if (alter) kurs = 100;
         var bv = z.bv === 'yes';
         if (bv) { kurs = Math.min(100, kurs + 5); lohn = Math.min(80, lohn + 5); }
-        this.kurs = kurs; this.lohn = lohn;
         aus('kurs', kurs); aus('lohn', lohn);
         hinweis('employee', z.audience === 'beschaeftigt');
         hinweis('age', alter);
@@ -70,21 +73,6 @@
         hinweis('bvHint', !bv);
         hinweis('struct', z.audience === 'arbeitgeber' && z.struct === 'yes');
         hinweis('recent', z.recent === 'yes');
-        this.kosten(); this.lohnzuschuss();
-      },
-      kosten: function () {
-        var feld = wurzel.querySelector('[data-kosten]'), satz = wurzel.querySelector('[data-kosten-aus]');
-        if (!feld || !satz) return;
-        var k = parseFloat(feld.value);
-        if (!k || k <= 0) { satz.hidden = true; return; }
-        var gefoerdert = Math.round(k * this.kurs / 100);
-        aus('costFunded', zahl(gefoerdert)); aus('costOwn', zahl(Math.max(0, Math.round(k - gefoerdert))));
-        satz.hidden = false;
-      },
-      lohnzuschuss: function () {
-        var feld = wurzel.querySelector('[data-lohn]');
-        if (!feld) return;
-        aus('wageSub', zahl(Math.round((parseFloat(feld.value) || 0) * this.lohn / 100)));
       }
     },
 
@@ -151,35 +139,74 @@
 
   function aus(name, wert) { alle('[data-aus="' + name + '"]', function (e) { e.textContent = wert; }); }
   function hinweis(name, da) { alle('[data-hinweis="' + name + '"]', function (e) { e.hidden = !da; }); }
-  function zahl(n) { return Number(n).toLocaleString(document.documentElement.lang || 'de-DE'); }
+
+  /* Wie viele Fragen kommen nach dieser höchstens noch? Die Antwort steht in den Regeln: Jede Antwort der Frage wird durchgespielt (bei Mehrfachwahl "nichts gewählt"
+     und "etwas gewählt"), der längste Weg zählt. So bleibt die Zahl richtig, wenn sich die Regeln ändern. Im Förder-Check steht der Weg nach der ersten Antwort fest;
+     im AI-Act-Check hängt er von den Antworten ab, dort kann der Weg kürzer enden als angekündigt. */
+  function noch(feld) {
+    var werte = [], laengster = 0;
+    if (regeln.mehrfach.indexOf(feld) !== -1) werte = [[], ['x']];
+    else alle('[data-schritt="' + feld + '"] [data-feld]', function (k) { werte.push(k.getAttribute('data-wert')); });
+    werte.forEach(function (w) {
+      var n = regeln.weiter(feld, w);
+      if (typeof n === 'string') laengster = Math.max(laengster, 1 + noch(n));
+    });
+    return laengster;
+  }
+
+  /* Der Stand über der Frage, ab der zweiten: "Frage 2 von 7" und ein Stück je Frage, die bisherigen gefüllt */
+  function zeigeStand(da) {
+    var n = verlauf.length, von, i, stueck;
+    if (stand) stand.hidden = !da;
+    if (gang) gang.hidden = !da;
+    if (!da) return;
+    von = n + noch(verlauf[n - 1]);
+    aus('frageNr', n); aus('frageVon', von);
+    if (!gang) return;
+    gang.textContent = '';
+    for (i = 0; i < von; i++) { stueck = document.createElement('i'); if (i < n) stueck.className = 'voll'; gang.appendChild(stueck); }
+  }
 
   function verstecke() { alle('[data-schritt]', function (s) { s.hidden = true; }); ergebnis.hidden = true; }
 
-  /* Nach jedem Wechsel: Frage oder Ergebnis ins Bild holen (unter die Leiste) und den Titel für Tastatur und Vorleseprogramm ansteuern */
-  function hin(el, ohneRollen) {
-    var ziel = el.querySelector('h2, .vorzeile') || el;
+  /* Nach jedem Wechsel: den Titel für Tastatur und Vorleseprogramm ansteuern und den Blick an den Anfang des Rahmens holen (auf diesen Seiten der Anfang der Seite).
+     Dort stehen Foto, Titel und Glaskarte so, wie sie gebaut sind, und die Karte beginnt unter der Leiste. Vorher blieb die Seite nach einer langen Frage
+     (Mehrfachwahl, zu "Weiter" gescrollt) um ein Stück verschoben stehen (23.12.2026). Begänne die Karte am Anfang erst unten im Fenster, kommt sie selbst nach oben.
+     Beim Laden der Seite (still) geschieht nichts davon: Der erste Halt der Tab-Taste bleibt der Sprunglink. Bis 23.12.2026 wurde die Frage auch beim Laden angesteuert
+     und gleich wieder losgelassen; die Tab-Taste begann danach trotzdem bei der ersten Antwort, am Menü vorbei. */
+  function hin(el, still) {
+    if (still) return;
+    var ziel = el.querySelector('h2') || el.querySelector('[data-block]:not([hidden]) .vorzeile') || el;   /* im Ergebnis die Zeile des Blocks, der zu sehen ist */
     if (!ziel.hasAttribute('tabindex')) ziel.setAttribute('tabindex', '-1');
     ziel.focus({ preventScroll: true });
-    if (ohneRollen) return;
-    var oben = wurzel.getBoundingClientRect().top;
-    if (oben < 90 || oben > window.innerHeight * 0.6) window.scrollTo({ top: oben + window.scrollY - 110, behavior: ruhig ? 'auto' : 'smooth' });
+    var y = window.scrollY, oben = wurzel.getBoundingClientRect().top + y;
+    var anfang = Math.max(0, rahmen.getBoundingClientRect().top + y - 110);
+    var wohin = oben - anfang < window.innerHeight * 0.8 ? anfang : oben - 110;
+    if (Math.abs(wohin - y) > 2) window.scrollTo({ top: wohin, behavior: ruhig ? 'auto' : 'smooth' });
   }
 
-  function zeigeFrage(name, ohneRollen) {
+  function zeigeFrage(name, still) {
     verstecke();
     var el = schritt(name);
     if (!el) return;
     el.hidden = false;
     leiste.hidden = verlauf.length <= 1;
-    hin(el, ohneRollen);
+    rahmen.classList.toggle('unterwegs', verlauf.length > 1);
+    rahmen.classList.remove('am-ziel');
+    zeigeStand(verlauf.length > 1);
+    hin(el, still);
   }
 
   function zeigeErgebnis(klasse) {
     verstecke();
     alle('[data-block]', function (b) { b.hidden = b.getAttribute('data-block') !== klasse; });
     regeln.zeige(klasse);
+    /* Ein Wert in Prozent (.wert.prozent) bekommt seinen Balken: Die Zahl steht im inneren <strong> und wird als --p an css/check.css gereicht */
+    alle('.wert.prozent', function (w) { var p = parseFloat((w.querySelector('strong strong') || w).textContent); if (p >= 0) w.style.setProperty('--p', Math.min(p, 100)); });
     ergebnis.hidden = false;
     leiste.hidden = false;
+    rahmen.classList.add('unterwegs', 'am-ziel');
+    zeigeStand(false);
     hin(ergebnis);
     if (!gemeldet && window._paq) {   /* einmal je Seitenaufruf: Wer mit "Neu starten" andere Antworten durchspielt, ist derselbe Mensch */
       gemeldet = true;
@@ -193,11 +220,11 @@
     else { verlauf.push('#ergebnis'); zeigeErgebnis(n.ende); }
   }
 
-  function neu(ohneRollen) {
+  function neu(still) {
     z = {}; wahl = {}; namen = {}; verlauf = [regeln.erste];
     alle('.gewaehlt', function (k) { k.classList.remove('gewaehlt'); });
     alle('[aria-pressed]', function (k) { k.setAttribute('aria-pressed', 'false'); });
-    zeigeFrage(regeln.erste, ohneRollen);
+    zeigeFrage(regeln.erste, still);
   }
 
   function zurueck() {
@@ -244,14 +271,6 @@
     else neu();
   });
 
-  if (art === 'foerder') {
-    var kosten = wurzel.querySelector('[data-kosten]'), lohn = wurzel.querySelector('[data-lohn]');
-    if (kosten) kosten.addEventListener('input', function () { regeln.kosten(); });
-    if (lohn) lohn.addEventListener('input', function () { regeln.lohnzuschuss(); });
-  }
-
   alle('.mehrfach [data-feld]', function (k) { k.setAttribute('aria-pressed', 'false'); });
-  neu(true);
-  /* neu(true) richtet den Blick nicht aus und soll beim Laden auch nichts ansteuern: Der Titel der Seite bleibt der Anfang */
-  if (document.activeElement && wurzel.contains(document.activeElement)) document.activeElement.blur();
+  neu(true);   /* still: Beim Laden wird nichts angesteuert und nicht gescrollt */
 })();
