@@ -43,24 +43,24 @@
   Nach dem Umbau gegen diesen Stand vergleichen, Bildpunkt für Bildpunkt: Ablauf im Kopf von pruefung/vergleich_lauf.sh.
   Verlauf und Entscheidungen: Projekt/SESSIONS.md und brainstorm-startseite.md. Regeln: Projekt/REGELN-VOR-DEM-BAUEN.md.
 -->
-<link rel="stylesheet" href="css/grund.css?v=167">
-<link rel="stylesheet" href="css/leiste.css?v=167">
-<link rel="stylesheet" href="css/bausteine.css?v=167">   <!-- auch für alles unter Fassung A (Belege, Glaskarte, Bildkarten, Seitenfuß). css/lesetext.css lädt diese Seite seit 22.12.2026 nicht mehr: Mit den Bildkarten ist ihr letzter Lesetext entfallen -->
-<link rel="stylesheet" href="css/startseite.css?v=167">
+<link rel="stylesheet" href="css/grund.css?v=168">
+<link rel="stylesheet" href="css/leiste.css?v=168">
+<link rel="stylesheet" href="css/bausteine.css?v=168">   <!-- auch für alles unter Fassung A (Belege, Glaskarte, Bildkarten, Seitenfuß). css/lesetext.css lädt diese Seite seit 22.12.2026 nicht mehr: Mit den Bildkarten ist ihr letzter Lesetext entfallen -->
+<link rel="stylesheet" href="css/startseite.css?v=168">
 
 <!-- Skripte. "defer": Sie laufen in dieser Reihenfolge, sobald die Seite fertig gelesen ist.
      blocking="render": Der Browser zeichnet das erste Bild erst, wenn sie gelaufen sind. Nicht entfernen und die Skripte nicht ans Ende der Seite
      setzen: Sonst entsteht ein erstes Bild ohne die Form der Leiste, und die Ebenen werden an anderer Stelle gerastert (gemessen 02.12.2026). -->
-<script src="ein-take/seedance-daten.js?v=167" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
+<script src="ein-take/seedance-daten.js?v=168" defer blocking="render"></script>   <!-- Daten der Aufnahme (erzeugt von werkzeuge/spulvideo.py) -->
 <!-- Nur im Entwurf, vor dem Livegang diese Zeile entfernen: die Prüfhilfen -->
-<script src="js/pruefhilfen.js?v=167" defer blocking="render"></script>
+<script src="js/pruefhilfen.js?v=168" defer blocking="render"></script>
 <!-- Die Seite: zuerst die Leiste, dann die Fahrt -->
-<script src="js/leiste.js?v=167" defer blocking="render"></script>
-<script src="js/fuss.js?v=167" defer></script>
-<script src="js/startseite.js?v=167" defer blocking="render"></script>
-<script src="js/anmeldung.js?v=167" defer></script>   <!-- seit 18.12.2026: reicht die Adresse aus dem Feld zum Newsletter an die Seite Newsletter weiter -->
-<script src="js/bausteine.js?v=167" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
-<script src="js/besuche.js?v=167" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
+<script src="js/leiste.js?v=168" defer blocking="render"></script>
+<script src="js/fuss.js?v=168" defer></script>
+<script src="js/startseite.js?v=168" defer blocking="render"></script>
+<script src="js/anmeldung.js?v=168" defer></script>   <!-- seit 18.12.2026: reicht die Adresse aus dem Feld zum Newsletter an die Seite Newsletter weiter -->
+<script src="js/bausteine.js?v=168" defer></script>   <!-- seit 07.12.2026: Auftritt der Bildschirme unter Fassung A beim Scrollen, wie auf den anderen Seiten -->
+<script src="js/besuche.js?v=168" defer></script>   <!-- Besuche zählen mit Matomo, ohne Cookies, nur auf www.citech-ai.de (Kopf von js/besuche.js) -->
 <!-- SUCHDATEN:ANFANG Daten für Suchmaschinen (JSON-LD, seit 18.12.2026). Dieselben Angaben wie sichtbar auf der Seite: Ändert sich dort Preis, Umfang, Termin oder Anschrift, hier mitändern. -->
 <script type="application/ld+json">
 {
@@ -228,16 +228,18 @@
           <div class="schau" id="schau">
             <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/platzhalter-ende-hoch.webp"><img src="assets/platzhalter-ende-quer.webp" alt="" decoding="async"></picture>
             <div class="kerbe"></div>
-            <div class="frage"><h2><span class="zeile">Was steht bei</span> <span class="zeile">Ihnen an?</span></h2></div>
+            <div class="frage"><h2><span class="zeile">Womit möchten</span> <span class="zeile">Sie beginnen?</span></h2></div>
           </div>
           <!-- Helle Karte in der rechten Aussparung (im Hochformat entfällt sie) -->
-          <a class="hell" id="hell" href="checks.html"><strong>Drei kostenlose Checks</strong><span class="text">Für Förderung, EU AI Act und KI-Kompetenz, ohne Anmeldung.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-          <!-- Vier Zeilen rechts neben dem Bild. Nur Platzhaltertext (ihr Wunsch vom 06.12.2026): Die vier Bereiche stehen schon oben in der Leiste -->
+          <a class="hell" id="hell" href="checks.html"><strong>Drei kostenlose Checks</strong><span class="text">zeigen, wo Ihr Betrieb bei Förderung, EU&nbsp;AI&nbsp;Act und <span class="zusammen">KI-Kompetenz</span> steht.</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+          <!-- Vier Zeilen rechts neben dem Bild. Frage, Zeilen und Karte hat sie am 23.12.2026 aus drei Fassungen gewählt (Vorschaubild 41): Die Zeilen sagen, was der Besucher will;
+               die vier Bereiche selbst stehen schon oben in der Leiste. Jede Zeile hat zwei feste Hälften (span.zeile): im Querformat zwei Zeilen, im Hochformat und am Handy quer eine.
+               So sehen die vier Felder in jeder Fenstergröße gleich aus -->
           <div class="kacheln">
-            <a class="kachel" id="kachel0" href="schulungen.html"><strong>Team schulen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-            <a class="kachel" id="kachel1" href="foerderung.html"><strong>Förderung klären</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-            <a class="kachel" id="kachel2" href="beratung.html"><strong>EU AI Act angehen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
-            <a class="kachel" id="kachel3" href="tools.html"><strong>KI-Lösung planen</strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+            <a class="kachel" id="kachel0" href="schulungen.html"><strong><span class="zeile">Mehr aus KI</span> <span class="zeile">herausholen</span></strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+            <a class="kachel" id="kachel1" href="foerderung.html"><strong><span class="zeile">Kurs und Lohn</span> <span class="zeile">fördern lassen</span></strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+            <a class="kachel" id="kachel2" href="beratung.html"><strong><span class="zeile">Den EU AI Act</span> <span class="zeile">umsetzen</span></strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
+            <a class="kachel" id="kachel3" href="tools.html"><strong><span class="zeile">KI-Lösung</span> <span class="zeile">einführen</span></strong><span class="kreis" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><use href="#pfeil-schraeg"/></svg></span></a>
           </div>
         </div>
 
